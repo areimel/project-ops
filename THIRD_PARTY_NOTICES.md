@@ -10,6 +10,14 @@ The interface typeface is DM Sans (text and headings), distributed through `@fon
 
 Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence text ships with the package as `node_modules/@fontsource/dm-sans/LICENSE`.
 
+## IBM Plex Mono
+
+The mono typeface (labels, key caps, small print) is IBM Plex Mono, distributed through `@fontsource/ibm-plex-mono` and bundled with the app.
+
+> Copyright 2017 IBM Corp. All rights reserved.
+
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence text ships with the package as `node_modules/@fontsource/ibm-plex-mono/LICENSE`.
+
 ## Electron and Chromium
 
 Electron is MIT licensed, Copyright (c) Electron contributors and Copyright (c) 2013-2020 GitHub Inc. Chromium and the other components Electron includes are distributed under their own licences, listed in `LICENSES.chromium.html` in the app bundle.

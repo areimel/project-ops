@@ -23,7 +23,7 @@
   /* Type */
   --font-text: "DM Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-display: "DM Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 26px; --fs-3xl: 34px; --fs-display: 48px;
   --fw-regular: 400; --fw-medium: 500; --fw-bold: 600; --fw-heavy: 700;
   --lh-tight: 1.15; --lh-body: 1.6;
