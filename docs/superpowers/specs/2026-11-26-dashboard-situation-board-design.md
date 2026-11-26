@@ -53,7 +53,7 @@ Narrow widths: the Mosaic container queries already stack cells (`narrowSpan`).
 - `renderer/apps/dashboard/intelModel.ts` (new) + `tests/apps/intelModel.test.ts`:
   - `statusCounts(projects)`: total, active, paused, archived, dirty, missing.
   - `lastScanAt(projects)`.
-  - `attentionItems(projects, now)`: dirty; missing; active with no commit in more than `STALE_DAYS = 30` days; one summary row for "N projects with no category or tags", which opens the grid with the uncategorised filter. The rows are sorted by severity.
+  - `attentionItems(projects, now)`: dirty; missing; active with no commit in more than `STALE_DAYS = 30` days; one summary row for "N projects have no category" (tags do not count, so it matches the filter it opens), which opens the grid with the uncategorised filter. The rows are sorted by severity.
   - `commitWeeks(projects, now, weeks = 12)`: counts per week of each project's *last* commit (the only commit date stored, so the panel copy says "last commit by week").
   - `latestEvents(projects, n)`.
   - `launchSchedule(projects, now)`: upcoming launches (ascending, with days to go) and launches in the past 90 days.
@@ -88,4 +88,12 @@ Per-card refresh button (`projects:refresh` exists); bulk categorise from the "u
 
 ## As built
 
-(Filled in when the build lands.)
+Where the build differs from the plan above:
+
+- `Ledger` is its own component, not an extension of `List`, so the 44 px listbox rows stay as they are for the other screens.
+- Notes are not a `Ledger`: `NoteRow` in `NotesPanel.tsx` is its own small list, because note text wraps over several lines.
+- Undo on a note remove creates the note again with the same kind, text and done state (a new id and new timestamps). There is no restore channel.
+- The status line strip (an inverted strip on the plate, from `statusLine()`) was added after the first captures.
+- The tone for uncommitted changes is accent. There is no warning tone.
+- The unsorted row opens the grid with `UNSORTED_FILTER`, which sets the uncategorised category and clears the other filters.
+- The CSS split went further than planned: `panels.css` and `notes.css` sit beside `statusPlate.css` and `dashboard.css`.

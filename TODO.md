@@ -29,6 +29,7 @@ What is left. Tests and screenshot runs cover the logic and the first paint; the
 - Repositories with submodules (or any non-plain config) get no last-commit or dirty info; show it by another route or run git safely there.
 - Windows and macOS launchers are untested (`pnpm dist:win` / `pnpm dist:mac` never run).
 - `website/` is still the App Template site (see the rebrand item above).
+- Dashboard ideas (from the situation-board spec): bulk categorise from the "unsorted" attention row (see bulk edit above); link a to-do to a project (`projectId` on a note, shown on the dossier); a full commit history per project (needs `git log` in main; the activity strip has only each project's last commit).
 
 ## Styleguide follow-ups
 

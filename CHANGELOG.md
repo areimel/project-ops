@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 - 2026-11-26
+- Dashboard redesigned as a status board: the top shows the project counts (total, active, paused, archived, uncommitted, missing), a one-line summary of what needs attention and the next launch, the last scan time and Rescan
+- Needs attention on the dashboard: missing folders, projects with uncommitted changes, active projects with no commit in 30 days, and a row for projects with no category that opens them in the Projects grid
+- Activity strip of the last commits over 12 weeks, with the latest commits, opens and edits
+- Launches on the dashboard: a countdown to each upcoming site launch, and recent ones
+- Stack and category breakdowns on the dashboard; a row opens the Projects grid filtered to it
+- Recently opened projects on the dashboard are a compact list with open buttons; pinned projects keep the full card
+- Notes and to-dos on the dashboard: add a to-do, or a multi-line note, check to-dos off, edit any item in place, remove one with Undo, and clear done to-dos; they are part of export, import and reset, and are stored unencrypted
+- IBM Plex Mono for labels, serials and numerals across the app
+
 ## 0.2.0 - 2026-11-22
 - Dashboard: pinned and recent projects now show the same full card as the Projects screen, with copy path, pin and edit; a tag or category on a dashboard card opens the Projects screen filtered by it
 - Project dossier page: open a project from its card name, a dashboard tile or a deep link to see its details laid out as one page, with its folder, git state, stack, links and a timeline
