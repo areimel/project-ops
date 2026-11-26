@@ -9,6 +9,7 @@
 - Recently opened projects on the dashboard are a compact list with open buttons; pinned projects keep the full card
 - Notes and to-dos on the dashboard: add a to-do, or a multi-line note, check to-dos off, edit any item in place, remove one with Undo, and clear done to-dos; they are part of export, import and reset, and are stored unencrypted
 - IBM Plex Mono for labels, serials and numerals across the app
+- The dashboard fills the window: a sidebar on the left holds Needs attention, Recent, Launches and your links, and scrolls on its own beside the main board; fold it to a thin rail that still shows how many items need attention, and the choice is remembered
 
 ## 0.2.0 - 2026-11-22
 - Dashboard: pinned and recent projects now show the same full card as the Projects screen, with copy path, pin and edit; a tag or category on a dashboard card opens the Projects screen filtered by it
