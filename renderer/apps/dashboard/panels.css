@@ -1,0 +1,11 @@
+/* Situation board panels (attention, activity, launches, breakdown). Tokens only. */
+.dashboard-panel-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); color: var(--text-muted); }
+.dashboard-panel-hint { max-width: 48ch; padding: var(--sp-2) 0; }
+.dashboard-panel-more { align-self: flex-start; margin-top: var(--sp-1); }
+.dashboard-activity-caption { margin: 0 0 var(--sp-2); font-size: var(--fs-xs); color: var(--text-muted); }
+.dashboard-activity-axis {
+  display: flex; justify-content: space-between; margin: var(--sp-1) 0 var(--sp-3);
+  font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted);
+}
+.dashboard-code { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); min-width: 4ch; }
+.dashboard-launch-code { min-width: 5ch; font-variant-numeric: tabular-nums; }
