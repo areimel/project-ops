@@ -17,6 +17,8 @@ interface Props {
   now: number;
   scanning: boolean;
   onRescan(): void;
+  /** The one-line summary from statusLine(). */
+  line: { clear: boolean; text: string };
 }
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -32,7 +34,7 @@ const countsHex = (c: StatusCounts): string =>
   [c.total, c.active, c.paused, c.archived].map((n) => (n & 0xfff).toString(16).padStart(3, "0")).join("");
 
 /** The hero of the dashboard: the portfolio at a glance, in one framed plate. */
-export function StatusPlate({ counts, roots, lastScan, now, scanning, onRescan }: Props) {
+export function StatusPlate({ counts, roots, lastScan, now, scanning, onRescan, line }: Props) {
   const id = countsHex(counts);
   const footer = lastScan === null
     ? "No scan yet"
@@ -48,6 +50,10 @@ export function StatusPlate({ counts, roots, lastScan, now, scanning, onRescan }
           <span className="dashboard-plate-serial">{fileSerial(id)}</span>
           <Barcode id={id} height={24} className="dashboard-plate-barcode" />
         </header>
+        <p className={`dashboard-plate-line${line.clear ? "" : " is-alert"}`} role="status">
+          <span className="label dashboard-plate-line-tag">Status</span>
+          <span className="dashboard-plate-line-text">{line.text}</span>
+        </p>
         <ReadoutRow ariaLabel="Project counts">
           <Readout size="lg" value={counts.total} label="Total" />
           <Readout size="lg" value={counts.active} label="Active" />

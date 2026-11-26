@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  statusLine,
   STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, commitWeeks, lastScanAt, latestEvents,
   launchSchedule, statusCounts,
 } from "../../renderer/apps/dashboard/intelModel";
+import type { AttentionItem, AttentionKind, Launch } from "../../renderer/apps/dashboard/intelModel";
 import { UNCATEGORISED, defaultFilters } from "../../renderer/apps/projects/projectsModel";
 import type { ProjectView } from "../../shared/projects/view";
 
@@ -159,5 +161,26 @@ describe("breakdown", () => {
     expect(breakdownFilter("category", "Client")!(f)).toEqual({ ...defaultFilters(), category: "Client" });
     expect(breakdownFilter("category", UNCATEGORISED)!(f)).toEqual({ ...defaultFilters(), category: UNCATEGORISED });
     expect(breakdownFilter("stack", "")).toBeNull();
+  });
+});
+
+describe("statusLine", () => {
+  const item = (kind: AttentionKind): AttentionItem => ({ kind, projectId: kind === "unsorted" ? null : "x", name: "n", detail: "", tone: "muted" });
+  const launch = (days: number): Launch => ({ projectId: "a", name: "Atlas site", date: "2026-12-05", days });
+
+  it("is clear with nothing, or with only the unsorted row", () => {
+    expect(statusLine([], [])).toEqual({ clear: true, text: "All clear: no project needs attention" });
+    expect(statusLine([item("unsorted")], []).clear).toBe(true);
+  });
+
+  it("counts flagged projects by kind, in order", () => {
+    const r = statusLine([item("missing"), item("dirty"), item("dirty"), item("stale"), item("unsorted")], []);
+    expect(r).toEqual({ clear: false, text: "4 projects need attention: 1 missing, 2 uncommitted, 1 stale" });
+    expect(statusLine([item("dirty")], []).text).toBe("1 project needs attention: 1 uncommitted");
+  });
+
+  it("adds the next launch", () => {
+    expect(statusLine([], [launch(9), launch(20)]).text).toBe("All clear: no project needs attention. Next launch: Atlas site in 9 days");
+    expect(statusLine([], [launch(0)]).text).toBe("All clear: no project needs attention. Atlas site launches today");
   });
 });

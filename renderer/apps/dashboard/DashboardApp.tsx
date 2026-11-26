@@ -20,7 +20,7 @@ import { ActivityPanel } from "./ActivityPanel";
 import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
 import { knownGroups, pinnedTiles } from "./dashboardModel";
-import { attentionItems, breakdown, breakdownFilter, commitWeeks, lastScanAt, latestEvents, launchSchedule, statusCounts, UNSORTED_FILTER } from "./intelModel";
+import { attentionItems, breakdown, breakdownFilter, commitWeeks, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, UNSORTED_FILTER } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
 import { LinkDialog } from "./LinkDialog";
 import { NotesPanel } from "./NotesPanel";
@@ -104,7 +104,8 @@ export default function DashboardApp() {
             action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
           <Mosaic aria-label="Notes"><NotesPanel narrowSpan={12} /></Mosaic>
         </>) : (<>
-          <StatusPlate counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} />
+          <StatusPlate counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan}
+            line={statusLine(attention, schedule.upcoming)} />
           <Mosaic aria-label="Attention and activity">
             <AttentionPanel span={7} items={attention} onShow={show} onUnsorted={onUnsorted} />
             <ActivityPanel span={5} weeks={weeks} events={events} now={now} onShow={show} />

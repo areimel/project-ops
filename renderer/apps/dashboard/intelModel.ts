@@ -59,6 +59,22 @@ export function attentionItems(projects: readonly ProjectView[], now: number): A
 
 // ---- commits and events
 
+/**
+ * The plate's one-line summary: what needs attention by kind, then the next launch. `clear` is true when no project
+ * needs attention (an unsorted row alone does not count as trouble).
+ */
+export function statusLine(items: readonly AttentionItem[], upcoming: readonly Launch[]): { clear: boolean; text: string } {
+  const count = (k: AttentionKind) => items.filter((i) => i.kind === k).length;
+  const parts = [
+    [count("missing"), "missing"], [count("dirty"), "uncommitted"], [count("stale"), "stale"],
+  ].filter(([n]) => (n as number) > 0).map(([n, label]) => `${n} ${label}`);
+  const flagged = items.filter((i) => i.kind !== "unsorted").length;
+  let text = flagged === 0 ? "All clear: no project needs attention" : `${plural(flagged, "project needs", "projects need")} attention: ${parts.join(", ")}`;
+  const next = upcoming[0];
+  if (next) text += next.days === 0 ? `. ${next.name} launches today` : `. Next launch: ${next.name} in ${plural(next.days, "day", "days")}`;
+  return { clear: flagged === 0, text };
+}
+
 export interface CommitWeek { start: number; count: number }
 
 /** Projects by the week of their last commit, `weeks` buckets of 7 days ending at `now`, oldest first. */
