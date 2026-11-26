@@ -15,10 +15,9 @@ export const entry = {
   notFor: [
     "Two columns of ordinary page content that should not fill the height: use a plain CSS grid.",
     "Three or more regions: nest SplitPane or lay them out with CSS grid.",
-    "A resizable divider: the start width is fixed by startWidth, the pane does not drag.",
+    "A resizable divider: the start width is set by startWidth, the pane does not drag.",
   ],
   snippet: "<SplitPane label=\"Projects and detail\" startWidth=\"240px\"\n  start={<ProjectList />} end={<ProjectDetail />} />",
-  status: "not-in-use",
   specimens: [
     {
       label: "Default start width", wide: true,
@@ -46,5 +45,8 @@ export const entry = {
       ),
     },
   ],
-  notes: ["Both columns scroll on their own when their content is taller than the pane."],
+  notes: [
+    "Both columns scroll on their own when their content is taller than the pane.",
+    "Changing startWidth animates the columns (off under reduced motion), so a collapse toggle shows what moved. The dashboard sidebar uses it with startAs=\"aside\" and startId for the toggle's aria-controls.",
+  ],
 } satisfies CatalogueEntry;
