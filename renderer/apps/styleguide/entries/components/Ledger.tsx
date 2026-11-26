@@ -52,6 +52,7 @@ export const entry = {
   notes: [
     "Rows have the control height as a minimum and the hover wash; the meta line is cut with an ellipsis.",
     "A lead string is shown in mono; pass a StatusDot with hideLabel for a light.",
+    "The ledger is a size container: under 360px wide, a row with actions puts them on a line of their own (the dashboard sidebar).",
     "Styles are in renderer/styles/instruments.css (ledger).",
   ],
 } satisfies CatalogueEntry;

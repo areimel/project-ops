@@ -35,7 +35,7 @@ button.bar-list-row:focus-visible { outline-offset: -2px; }
 .bar-strip-bar.is-last { background: var(--accent); }
 
 /* Ledger: one-line rows with a lead, a title with muted meta under it, and actions. */
-.ledger { margin: 0; padding: 0; list-style: none; }
+.ledger { container-type: inline-size; margin: 0; padding: 0; list-style: none; }
 .ledger-row {
   display: flex; align-items: center; gap: var(--sp-3); min-height: var(--control-h); padding: var(--sp-1) var(--sp-2);
   border-bottom: var(--line-w) solid var(--line);
@@ -51,6 +51,12 @@ button.bar-list-row:focus-visible { outline-offset: -2px; }
 .ledger-title-btn:hover { color: var(--accent-text); }
 .ledger-meta { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
 .ledger-end { flex: none; display: flex; align-items: center; gap: var(--sp-1); }
+/* A narrow ledger (a sidebar) puts the actions on their own line, so the title keeps its room. */
+@container (max-width: 360px) {
+  .ledger-row:has(.ledger-end) { flex-wrap: wrap; row-gap: var(--sp-1); padding-bottom: var(--sp-2); }
+  .ledger-row .ledger-main { flex-basis: 0; }
+  .ledger-row .ledger-end { flex-basis: 100%; }
+}
 
 /* Checkbox: the native input is the control; the box is drawn beside it. */
 .checkbox { position: relative; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 22px; cursor: pointer; }

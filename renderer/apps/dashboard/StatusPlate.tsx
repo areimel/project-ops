@@ -54,7 +54,7 @@ export function StatusPlate({ counts, roots, lastScan, now, scanning, onRescan, 
           <span className="label dashboard-plate-line-tag">Status</span>
           <span className="dashboard-plate-line-text">{line.text}</span>
         </p>
-        <ReadoutRow ariaLabel="Project counts">
+        <ReadoutRow ariaLabel="Project counts" className="dashboard-plate-readouts">
           <Readout size="lg" value={counts.total} label="Total" />
           <Readout size="lg" value={counts.active} label="Active" />
           <Readout size="lg" value={counts.paused} label="Paused" />
