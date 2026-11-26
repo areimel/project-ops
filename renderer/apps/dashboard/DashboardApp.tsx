@@ -2,10 +2,12 @@ import { useMemo, useState } from "react";
 import { RESOURCE_LIMITS } from "../../../shared/resources/links";
 import type { ProjectView } from "../../../shared/projects/view";
 import { Button } from "../../components/common/Button";
+import { Mosaic } from "../../components/common/Mosaic";
 import { EmptyState } from "../../components/common/EmptyState";
 import { SectionHead } from "../../components/common/SectionHead";
 import { Spinner } from "../../components/common/Spinner";
 import { useAttempt } from "../../hooks/useAttempt";
+import { useRoots, useScanState } from "../../hooks/useProjectRoots";
 import { useProjects } from "../../hooks/useProjects";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
@@ -13,9 +15,18 @@ import { ProjectCard } from "../projects/ProjectCard";
 import { useProjectActions } from "../projects/useProjectActions";
 import { useProjectEditor } from "../projects/useProjectEditor";
 import { updateStoredFilters } from "../projects/viewStore";
-import { knownGroups, pinnedTiles, recentTiles } from "./dashboardModel";
+import { scanMessage } from "../../utils/projectText";
+import { ActivityPanel } from "./ActivityPanel";
+import { AttentionPanel } from "./AttentionPanel";
+import { BreakdownPanel } from "./BreakdownPanel";
+import { knownGroups, pinnedTiles } from "./dashboardModel";
+import { attentionItems, breakdown, breakdownFilter, commitWeeks, lastScanAt, latestEvents, launchSchedule, statusCounts, UNSORTED_FILTER } from "./intelModel";
+import { LaunchesPanel } from "./LaunchesPanel";
 import { LinkDialog } from "./LinkDialog";
+import { NotesPanel } from "./NotesPanel";
+import { RecentLedger } from "./RecentLedger";
 import { ResourceLinks } from "./ResourceLinks";
+import { StatusPlate } from "./StatusPlate";
 import "./dashboard.css";
 
 const PROJECTS_APP = "projects";
@@ -26,12 +37,21 @@ export default function DashboardApp() {
   const res = useResourceLinks();
   const { navigate, confirm } = useShell();
   const attempt = useAttempt();
+  const { roots } = useRoots();
+  const scanning = useScanState();
   /** The link dialog: null = closed, "new", or the id of the link being edited. */
   const [dialog, setDialog] = useState<string | null>(null);
   const { projects, status } = api;
   const now = useMemo(() => Date.now(), [projects]);
   const pinned = useMemo(() => pinnedTiles(projects), [projects]);
-  const recent = useMemo(() => recentTiles(projects), [projects]);
+  const counts = useMemo(() => statusCounts(projects), [projects]);
+  const lastScan = useMemo(() => lastScanAt(projects), [projects]);
+  const attention = useMemo(() => attentionItems(projects, now), [projects, now]);
+  const weeks = useMemo(() => commitWeeks(projects, now), [projects, now]);
+  const events = useMemo(() => latestEvents(projects, now), [projects, now]);
+  const schedule = useMemo(() => launchSchedule(projects, now), [projects, now]);
+  const stacks = useMemo(() => breakdown(projects, "stack"), [projects]);
+  const categories = useMemo(() => breakdown(projects, "category"), [projects]);
   const groups = useMemo(() => knownGroups(res.links), [res.links]);
 
   useTitleInfo({ count: status === "ready" && pinned.length > 0 ? `${pinned.length} pinned` : undefined });
@@ -44,6 +64,13 @@ export default function DashboardApp() {
     filter: (update) => { updateStoredFilters(update); navigate({ type: "open", appId: PROJECTS_APP }); },
   });
   const allProjects = () => navigate({ type: "open", appId: PROJECTS_APP });
+  const rescan = () => { if (!scanning) void attempt(api.scan, scanMessage); };
+  const onUnsorted = () => { updateStoredFilters(UNSORTED_FILTER); allProjects(); };
+  const onSelect = (kind: "stack" | "category") => (id: string) => {
+    const update = breakdownFilter(kind, id);
+    if (update) { updateStoredFilters(update); allProjects(); }
+  };
+  const show = (id: string) => actions.show(id);
 
   const full = res.links.length >= RESOURCE_LIMITS.max;
   useCommandHandlers(full ? {} : { "dashboard.add-link": () => setDialog("new") });
@@ -71,23 +98,30 @@ export default function DashboardApp() {
         {status === "error" ? (
           <EmptyState icon="warning" title="Projects could not be loaded" body={api.error ?? undefined}
             action={<Button variant="quiet" icon="refresh" onClick={() => void api.reload()}>Try again</Button>} />
-        ) : projects.length === 0 ? (
+        ) : projects.length === 0 ? (<>
           <EmptyState icon="folder" title="No projects yet"
             body="Add a folder of projects on the Projects screen. The ones you pin and the ones you open will show up here."
             action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
-        ) : (<>
+          <Mosaic aria-label="Notes"><NotesPanel narrowSpan={12} /></Mosaic>
+        </>) : (<>
+          <StatusPlate counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} />
+          <Mosaic aria-label="Attention and activity">
+            <AttentionPanel span={7} items={attention} onShow={show} onUnsorted={onUnsorted} />
+            <ActivityPanel span={5} weeks={weeks} events={events} now={now} onShow={show} />
+          </Mosaic>
           <section className="dashboard-section" aria-label="Pinned">
             <SectionHead title="Pinned" end={<Button variant="link" onClick={allProjects}>All projects</Button>} />
             {pinned.length > 0
               ? cards(pinned, "Pinned projects")
               : <p className="hint dashboard-hint">Nothing is pinned. Pin a project on the Projects screen to keep it here.</p>}
           </section>
-          <section className="dashboard-section" aria-label="Recent">
-            <SectionHead title="Recent" />
-            {recent.length > 0
-              ? cards(recent, "Recently opened projects")
-              : <p className="hint dashboard-hint">Projects you open in an editor, a terminal or the file manager are listed here, newest first.</p>}
-          </section>
+          <Mosaic aria-label="Recent, notes, launches and breakdowns">
+            <RecentLedger span={7} projects={projects} now={now} actions={actions} />
+            <NotesPanel span={5} />
+            <LaunchesPanel span={4} narrowSpan={12} schedule={schedule} onShow={show} />
+            <BreakdownPanel kind="stack" span={4} narrowSpan={6} rows={stacks} onSelect={onSelect("stack")} />
+            <BreakdownPanel kind="category" span={4} narrowSpan={6} rows={categories} onSelect={onSelect("category")} />
+          </Mosaic>
         </>)}
 
         {res.status === "error" ? (

@@ -1,0 +1,10 @@
+/* The status plate: the one bold piece of the dashboard. Tokens only. */
+.dashboard-plate { position: relative; border: var(--line-w) solid var(--line); background: var(--surface-raised); border-radius: var(--r); }
+.dashboard-plate-body { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-4); }
+.dashboard-plate-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.dashboard-plate-name { margin: 0; font-size: var(--fs-lg); }
+.dashboard-plate-asof, .dashboard-plate-serial { font-family: var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dashboard-plate-barcode { flex: 1 1 120px; max-width: 220px; margin-left: auto; color: var(--text-muted); }
+.dashboard-plate-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.dashboard-plate-foot-text { margin-right: auto; font-family: var(--font-mono); color: var(--text-muted); }
+.dashboard-plate-scanning { display: inline-flex; align-items: center; gap: var(--sp-2); }
