@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
 import { Button } from "../../components/common/Button";
-import { Stamp } from "../projects/dossier/DossierGraphics";
+import { Stamp } from "../../components/common/Graphics";
 import { SpecimenBoundary } from "./SpecimenBoundary";
 import { SpecimenFrames } from "./SpecimenFrame";
 import { anchorId, sheetSerial, spansRow, stackFrames, FAMILIES, type ModeChoice } from "./styleguideModel";

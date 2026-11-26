@@ -1,6 +1,6 @@
 import { Mosaic, MosaicCell } from "../../../../components/common/Mosaic";
-import { Barcode, DotGrid, HazardBand, RegMarks, Stamp } from "../../../projects/dossier/DossierGraphics";
-import { fileSerial } from "../../../projects/dossier/dossierModel";
+import { Barcode, DotGrid, HazardBand, RegMarks, Stamp } from "../../../../components/common/Graphics";
+import { fileSerial } from "../../../../components/common/graphicsModel";
 import { PROJECTS } from "../../fixtures";
 import type { CatalogueEntry } from "../../types";
 
@@ -11,7 +11,7 @@ export const entry = {
   id: "dossier-plate",
   title: "Dossier plate graphics",
   family: "patterns",
-  source: "renderer/apps/projects/dossier/DossierGraphics.tsx",
+  source: "renderer/components/common/Graphics.tsx",
   exports: ["HazardBand", "Barcode", "RegMarks", "Stamp", "DotGrid"],
   purpose: "The decoration of a project's file plate: a hazard band with a serial, registration marks, a status stamp, a barcode drawn from the id and a dot grid. They give the project page and this catalogue's header their technical-file look.",
   useFor: [
@@ -85,6 +85,6 @@ export const entry = {
     "These are decoration reserved for a record's title plate and this catalogue's header. Do not add them to ordinary sections.",
     "RegMarks places four marks in the nearest positioned ancestor, so the box needs position: relative and padding (the identity cell's class gives both). HazardBand, Barcode, Stamp and DotGrid are hidden from assistive technology except Stamp, which carries text.",
     "The Stamp has four tones, but a success stamp is drawn in the plain text colour, not green. Active uses the accent, Paused the muted colour, Folder missing the danger colour.",
-    "Helpers: fileSerial(id) gives PO-XXXX-XXXX-XXXX; barcodeBars(id) gives the bars. Both are pure and tested in dossierModel.ts.",
+    "Helpers: fileSerial(id) gives PO-XXXX-XXXX-XXXX; barcodeBars(id) gives the bars. Both are pure and tested in graphicsModel.test.ts.",
   ],
 } satisfies CatalogueEntry;

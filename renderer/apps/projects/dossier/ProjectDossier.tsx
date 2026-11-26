@@ -10,8 +10,8 @@ import { Toolbar } from "../../../components/common/Toolbar";
 import { cardCategory, cardStatus } from "../cardModel";
 import type { CardActions } from "../ProjectCard";
 import { GitCell, LinksCell, LocationCell, NotesCell, SiteCell, StackCell, TimelineCell } from "./DossierCells";
-import { Barcode, DotGrid, HazardBand, RegMarks, Stamp } from "./DossierGraphics";
-import { fileSerial } from "./dossierModel";
+import { Barcode, DotGrid, HazardBand, RegMarks, Stamp } from "../../../components/common/Graphics";
+import { fileSerial } from "../../../components/common/graphicsModel";
 import "./dossier.css";
 
 export interface DossierProps {
