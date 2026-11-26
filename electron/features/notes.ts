@@ -40,7 +40,8 @@ export function remove(id: string): void {
 /** Removes every done to-do and returns how many. */
 export function clearDone(): number {
   const store = notesStore();
-  const done = store.list().filter((n) => n.kind === "todo" && n.done);
-  for (const n of done) store.remove(n.id);
-  return done.length;
+  const all = store.list();
+  const keep = all.filter((n) => !(n.kind === "todo" && n.done));
+  if (keep.length !== all.length) store.replaceAll(keep);   // one write and one push, not one per item
+  return all.length - keep.length;
 }

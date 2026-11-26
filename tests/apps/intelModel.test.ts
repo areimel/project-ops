@@ -55,7 +55,7 @@ describe("attentionItems", () => {
     expect(items[0].tone).toBe("danger");
     expect(items[4].detail).toBe("No commit in 90 days");
     expect(items[3].detail).toBe("Uncommitted changes on main");
-    expect(items[6]).toMatchObject({ projectId: null, detail: "2 projects have no category or tags" });
+    expect(items[6]).toMatchObject({ projectId: null, detail: "2 projects have no category" });
   });
   it("stale needs active, present and older than the limit", () => {
     expect(STALE_DAYS).toBe(30);
@@ -69,8 +69,10 @@ describe("attentionItems", () => {
   it("leaves archived out of dirty, stale and unsorted; singular summary; none when all sorted", () => {
     const ps = [project({ status: "archived", dirty: true, lastCommitAt: ago(99), category: "", tags: [] })];
     expect(attentionItems(ps, NOW)).toEqual([]);
-    expect(attentionItems([project({ category: "", tags: [] })], NOW)[0].detail).toBe("1 project has no category or tags");
-    expect(attentionItems([project({ category: "", tags: ["x"] })], NOW)).toEqual([]);
+    expect(attentionItems([project({ category: "", tags: [] })], NOW)[0].detail).toBe("1 project has no category");
+    // Tags do not matter: the row opens the uncategorised filter, which ignores them.
+    expect(attentionItems([project({ category: "", tags: ["x"] })], NOW)[0].kind).toBe("unsorted");
+    expect(attentionItems([project({ category: "Work", tags: [] })], NOW)).toEqual([]);
   });
   it("UNSORTED_FILTER selects the uncategorised bucket", () => {
     expect(UNSORTED_FILTER({ ...defaultFilters(), query: "x", tags: ["a"] })).toEqual({ ...defaultFilters(), category: UNCATEGORISED });
@@ -182,5 +184,18 @@ describe("statusLine", () => {
   it("adds the next launch", () => {
     expect(statusLine([], [launch(9), launch(20)]).text).toBe("All clear: no project needs attention. Next launch: Atlas site in 9 days");
     expect(statusLine([], [launch(0)]).text).toBe("All clear: no project needs attention. Atlas site launches today");
+  });
+});
+
+describe("review fixes", () => {
+  it("statusCounts leaves archived projects out of uncommitted, as the attention list does", () => {
+    expect(statusCounts([project({ status: "archived", dirty: true }), project({ dirty: true })]).dirty).toBe(1);
+  });
+
+  it("launchSchedule counts days from the local calendar date", () => {
+    const d = new Date(NOW);
+    const local = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const s = launchSchedule([project({ site: { client: "", hosting: "", launchDate: local, services: [], notes: "" } })], NOW);
+    expect(s.upcoming[0]?.days).toBe(0);
   });
 });

@@ -14,7 +14,7 @@ export function statusCounts(projects: readonly ProjectView[]): StatusCounts {
   for (const p of projects) {
     c[p.status] += 1;
     if (p.missing) c.missing += 1;
-    else if (p.dirty === true) c.dirty += 1;
+    else if (p.dirty === true && p.status !== "archived") c.dirty += 1;   // as attentionItems counts it
   }
   return c;
 }
@@ -47,11 +47,12 @@ export function attentionItems(projects: readonly ProjectView[], now: number): A
     .filter((p) => p.status === "active" && !p.missing && p.lastCommitAt !== null && Math.floor((now - p.lastCommitAt) / DAY) > STALE_DAYS)
     .sort((a, b) => (a.lastCommitAt as number) - (b.lastCommitAt as number) || byName(a, b))
     .map((p) => item(p, "stale", `No commit in ${plural(Math.floor((now - (p.lastCommitAt as number)) / DAY), "day", "days")}`, "muted"));
-  const unsorted = live.filter((p) => p.category.trim() === "" && p.tags.length === 0).length;
+  // Exactly what UNSORTED_FILTER shows on the grid: no category (tags do not matter there).
+  const unsorted = live.filter((p) => p.category.trim() === "").length;
   const summary: AttentionItem[] = unsorted > 0
     ? [{
       kind: "unsorted", projectId: null, name: "Unsorted", tone: "muted",
-      detail: `${unsorted} ${unsorted === 1 ? "project has" : "projects have"} no category or tags`,
+      detail: `${unsorted} ${unsorted === 1 ? "project has" : "projects have"} no category`,
     }]
     : [];
   return [...missing, ...dirty, ...stale, ...summary];
@@ -112,7 +113,9 @@ export interface Launch { projectId: string; name: string; date: string; days: n
 const RECENT_DAYS = 90;
 
 export function launchSchedule(projects: readonly ProjectView[], now: number): { upcoming: Launch[]; recent: Launch[] } {
-  const today = Math.floor(now / DAY) * DAY;
+  // Today's local calendar date, as UTC midnight like the parsed launch dates, so "T-0" flips at local midnight.
+  const d = new Date(now);
+  const today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   const all: Launch[] = [];
   for (const p of projects) {
     const date = p.site.launchDate;

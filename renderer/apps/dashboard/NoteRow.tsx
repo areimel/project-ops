@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import type { NoteView } from "../../../shared/notes/notes";
+import { NOTE_LIMITS, type NoteView } from "../../../shared/notes/notes";
 import { Checkbox } from "../../components/common/Checkbox";
 import { IconButton } from "../../components/common/IconButton";
 import { TextArea } from "../../components/common/TextArea";
@@ -46,10 +46,10 @@ export function NoteRow({ note, onPatch, onRemove }: Props) {
             <span className="dashboard-notes-text">{note.text}</span>
           </>
         ) : isNote ? (
-          <TextArea label="Edit note" hideLabel autoFocus rows={3} value={draft} onChange={setDraft}
+          <TextArea label="Edit note" hideLabel autoFocus maxLength={NOTE_LIMITS.text} rows={3} value={draft} onChange={setDraft}
             onKeyDown={onKeyDown} onBlur={() => finish(true)} />
         ) : (
-          <TextField label="Edit to-do" hideLabel autoFocus value={draft} onChange={setDraft}
+          <TextField label="Edit to-do" hideLabel autoFocus maxLength={NOTE_LIMITS.text} value={draft} onChange={setDraft}
             onKeyDown={onKeyDown} onEnter={() => finish(true)} onBlur={() => finish(true)} />
         )}
       </div>

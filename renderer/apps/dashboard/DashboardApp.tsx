@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RESOURCE_LIMITS } from "../../../shared/resources/links";
 import type { ProjectView } from "../../../shared/projects/view";
 import { Button } from "../../components/common/Button";
@@ -42,7 +42,10 @@ export default function DashboardApp() {
   /** The link dialog: null = closed, "new", or the id of the link being edited. */
   const [dialog, setDialog] = useState<string | null>(null);
   const { projects, status } = api;
-  const now = useMemo(() => Date.now(), [projects]);
+  // "As of", relative times and week buckets follow the clock as well as the data: a tick each minute.
+  const [tick, setTick] = useState(0);
+  useEffect(() => { const t = setInterval(() => setTick((n) => n + 1), 60_000); return () => clearInterval(t); }, []);
+  const now = useMemo(() => Date.now(), [projects, tick]);
   const pinned = useMemo(() => pinnedTiles(projects), [projects]);
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
