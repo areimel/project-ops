@@ -3,6 +3,7 @@ import { applyCollections, buildBundle, clearCollections, exportCollections, hea
 import { createCollection } from "../../electron/store/collectionCore";
 import { brand } from "../../shared/brand";
 import { projectSpec, rootSpec } from "../../shared/projects";
+import { noteSpec } from "../../shared/notes/notes";
 import { resourceLinkSpec } from "../../shared/resources/links";
 import { defaultSettings } from "../../shared/settings";
 
@@ -50,6 +51,16 @@ describe("bundle", () => {
     ] }));
     expect(applyCollections(bundle!, s)).toEqual({ "resource-links": 1 });
     expect(s["resource-links"].list()[0]).toMatchObject({ name: "Netlify", url: "https://app.netlify.com/", group: "Hosting" });
+  });
+
+  it("carries notes, healed on import, and a file without them leaves them alone", () => {
+    const s = { ...stores(), "dashboard-notes": createCollection(noteSpec) };
+    s["dashboard-notes"].create({ kind: "note", text: "keep", done: false });
+    applyCollections(healBundle(wrap({ projects: [] }))!, s);
+    expect(s["dashboard-notes"].list()).toHaveLength(1);
+    const bundle = healBundle(wrap({ "dashboard-notes": [{ kind: "todo", text: " a " }, { text: "" }, 5] }));
+    expect(applyCollections(bundle!, s)).toEqual({ "dashboard-notes": 1 });
+    expect(s["dashboard-notes"].list()[0]).toMatchObject({ kind: "todo", text: "a", done: false });
   });
 
   it("garbage records are dropped and counted after healing", () => {
