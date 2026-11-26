@@ -1,7 +1,7 @@
-/* The dashboard: one scrolling column of sections. Tokens only; classes start with dashboard-. */
-.dashboard { overflow-y: auto; min-height: 0; }
+/* The dashboard: the sidebar and the main body, each scrolling on its own (sidebar.css). Tokens only; classes start with dashboard-. */
+.dashboard { overflow: hidden; min-height: 0; }
 .dashboard.dashboard-center { display: grid; place-items: center; }
-.dashboard-page { display: flex; flex-direction: column; gap: var(--sp-5); max-width: 1280px; margin: 0 auto; padding: var(--sp-5); }
+.dashboard-page { display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-5); }
 .dashboard-page > .empty-state { margin: var(--sp-6) auto; }
 
 .dashboard .section-head { min-height: var(--control-h); margin-bottom: var(--sp-3); }
