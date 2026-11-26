@@ -244,7 +244,7 @@ export const allCategories = (projects: readonly ProjectView[]): string[] => dis
 export const allHosting = (projects: readonly ProjectView[]): string[] => distinct(projects.map((p) => p.site.hosting));
 export const allServices = (projects: readonly ProjectView[]): string[] => distinct(projects.flatMap((p) => p.site.services));
 
-const DAY = 86_400_000;
+export const DAY = 86_400_000;
 
 /** "today", "3 days ago", "2 weeks ago", ... for card meta; locale-independent. */
 export function relativeTime(ms: number | null, now: number): string {

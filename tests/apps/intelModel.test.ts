@@ -1,0 +1,163 @@
+import { describe, expect, it } from "vitest";
+import {
+  STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, commitWeeks, lastScanAt, latestEvents,
+  launchSchedule, statusCounts,
+} from "../../renderer/apps/dashboard/intelModel";
+import { UNCATEGORISED, defaultFilters } from "../../renderer/apps/projects/projectsModel";
+import type { ProjectView } from "../../shared/projects/view";
+
+let n = 0;
+function project(o: Partial<ProjectView> = {}): ProjectView {
+  n += 1;
+  return {
+    id: String(n).padStart(16, "0"), createdAt: n, updatedAt: n, name: `Project ${n}`, description: null,
+    category: "Work", tags: ["t"], status: "active", pinned: false, missing: false, origin: "scan", links: {} as ProjectView["links"], site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
+    folder: `~/code/p${n}`, branch: null, lastCommitAt: null, dirty: null, stack: [], scannedAt: null, lastOpenedAt: null,
+    overrides: { name: null, description: null, links: {} as ProjectView["links"] },
+    detected: { name: `Project ${n}`, description: null, repo: null },
+    ...o,
+  };
+}
+const DAY = 86_400_000;
+const NOW = Date.UTC(2026, 10, 26, 15, 0, 0);
+const ago = (d: number) => NOW - d * DAY;
+const names = (l: { name: string }[]) => l.map((x) => x.name);
+
+describe("statusCounts and lastScanAt", () => {
+  it("counts statuses, dirty (not missing) and missing", () => {
+    const ps = [
+      project({ dirty: true }), project({ dirty: true, missing: true }), project({ status: "paused", dirty: false }),
+      project({ status: "archived", missing: true }),
+    ];
+    expect(statusCounts(ps)).toEqual({ total: 4, active: 2, paused: 1, archived: 1, dirty: 1, missing: 2 });
+    expect(statusCounts([])).toEqual({ total: 0, active: 0, paused: 0, archived: 0, dirty: 0, missing: 0 });
+  });
+  it("lastScanAt is the latest scannedAt or null", () => {
+    expect(lastScanAt([project(), project({ scannedAt: 5 }), project({ scannedAt: 9 })])).toBe(9);
+    expect(lastScanAt([project()])).toBeNull();
+    expect(lastScanAt([])).toBeNull();
+  });
+});
+
+describe("attentionItems", () => {
+  it("orders missing, dirty, stale (oldest first), then one unsorted row", () => {
+    const ps = [
+      project({ name: "s-new", lastCommitAt: ago(35) }), project({ name: "s-old", lastCommitAt: ago(90) }),
+      project({ name: "d-b", dirty: true, branch: "main" }), project({ name: "d-a", dirty: true }),
+      project({ name: "m-b", missing: true }), project({ name: "m-a", missing: true }),
+      project({ name: "u1", category: "", tags: [] }), project({ name: "u2", category: " ", tags: [] }),
+    ];
+    const items = attentionItems(ps, NOW);
+    expect(names(items)).toEqual(["m-a", "m-b", "d-a", "d-b", "s-old", "s-new", "Unsorted"]);
+    expect(items.map((i) => i.kind)).toEqual(["missing", "missing", "dirty", "dirty", "stale", "stale", "unsorted"]);
+    expect(items[0].tone).toBe("danger");
+    expect(items[4].detail).toBe("No commit in 90 days");
+    expect(items[3].detail).toBe("Uncommitted changes on main");
+    expect(items[6]).toMatchObject({ projectId: null, detail: "2 projects have no category or tags" });
+  });
+  it("stale needs active, present and older than the limit", () => {
+    expect(STALE_DAYS).toBe(30);
+    const ps = [
+      project({ name: "edge", lastCommitAt: ago(30) }), project({ name: "paused", status: "paused", lastCommitAt: ago(80) }),
+      project({ name: "gone", missing: true, lastCommitAt: ago(80) }), project({ name: "never" }),
+    ];
+    expect(attentionItems(ps, NOW).map((i) => i.kind)).toEqual(["missing"]);
+    expect(attentionItems([project({ lastCommitAt: ago(31) })], NOW)[0].detail).toBe("No commit in 31 days");
+  });
+  it("leaves archived out of dirty, stale and unsorted; singular summary; none when all sorted", () => {
+    const ps = [project({ status: "archived", dirty: true, lastCommitAt: ago(99), category: "", tags: [] })];
+    expect(attentionItems(ps, NOW)).toEqual([]);
+    expect(attentionItems([project({ category: "", tags: [] })], NOW)[0].detail).toBe("1 project has no category or tags");
+    expect(attentionItems([project({ category: "", tags: ["x"] })], NOW)).toEqual([]);
+  });
+  it("UNSORTED_FILTER selects the uncategorised bucket", () => {
+    expect(UNSORTED_FILTER({ ...defaultFilters(), query: "x", tags: ["a"] })).toEqual({ ...defaultFilters(), category: UNCATEGORISED });
+  });
+});
+
+describe("commitWeeks", () => {
+  it("buckets last commits into 7-day weeks ending at now, oldest first", () => {
+    const ps = [
+      project({ lastCommitAt: NOW }), project({ lastCommitAt: ago(3) }), project({ lastCommitAt: ago(8) }),
+      project({ lastCommitAt: ago(84) }), project({ lastCommitAt: ago(85) }), project({ lastCommitAt: NOW + 1 }), project(),
+    ];
+    const w = commitWeeks(ps, NOW);
+    expect(w).toHaveLength(12);
+    expect(w[11].count).toBe(2);
+    expect(w[10].count).toBe(1);
+    expect(w[0]).toEqual({ start: NOW - 84 * DAY, count: 1 });
+    expect(w.reduce((a, b) => a + b.count, 0)).toBe(4);
+    expect(w[1].start - w[0].start).toBe(7 * DAY);
+  });
+  it("takes a week count", () => {
+    expect(commitWeeks([project({ lastCommitAt: ago(1) })], NOW, 2).map((x) => x.count)).toEqual([0, 1]);
+  });
+});
+
+describe("latestEvents", () => {
+  it("combines commit, opened and edited, newest first, capped", () => {
+    const a = project({ name: "a", updatedAt: ago(10), lastCommitAt: ago(1), lastOpenedAt: ago(5) });
+    const b = project({ name: "b", updatedAt: ago(2) });
+    const ev = latestEvents([a, b], NOW);
+    expect(ev.map((e) => `${e.name}:${e.kind}`)).toEqual(["a:commit", "b:edited", "a:opened", "a:edited"]);
+    expect(ev[0]).toEqual({ projectId: a.id, name: "a", kind: "commit", at: ago(1) });
+    expect(latestEvents([a, b], NOW, 2)).toHaveLength(2);
+    expect(latestEvents([], NOW)).toEqual([]);
+  });
+  it("ignores future times", () => {
+    expect(latestEvents([project({ updatedAt: NOW + 5, lastCommitAt: ago(1) })], NOW).map((e) => e.kind)).toEqual(["commit"]);
+  });
+});
+
+describe("launchSchedule", () => {
+  const withLaunch = (name: string, launchDate: string | null, o: Partial<ProjectView> = {}) =>
+    project({ name, site: { client: "", hosting: "", launchDate, services: [], notes: "" }, ...o });
+  it("splits upcoming (soonest first) and recent (newest first, 90 days), skipping missing and bad dates", () => {
+    const ps = [
+      withLaunch("today", "2026-11-26"), withLaunch("soon", "2026-12-01"), withLaunch("later", "2027-03-01"),
+      withLaunch("yest", "2026-11-25"), withLaunch("old", "2026-09-01"), withLaunch("ancient", "2026-01-01"),
+      withLaunch("gone", "2026-12-02", { missing: true }), withLaunch("bad", "2026-13-45"), withLaunch("none", null),
+    ];
+    const { upcoming, recent } = launchSchedule(ps, NOW);
+    expect(upcoming.map((l) => [l.name, l.days])).toEqual([["today", 0], ["soon", 5], ["later", 95]]);
+    expect(upcoming[1]).toMatchObject({ date: "2026-12-01" });
+    expect(recent.map((l) => [l.name, l.days])).toEqual([["yest", -1], ["old", -86]]);
+  });
+  it("counts days from UTC midnight, not the time of day", () => {
+    const late = Date.UTC(2026, 10, 26, 23, 59);
+    expect(launchSchedule([withLaunch("x", "2026-11-27")], late).upcoming[0].days).toBe(1);
+  });
+});
+
+describe("breakdown", () => {
+  it("counts stacks with card labels, skips archived, sorts by count then label", () => {
+    const ps = [
+      project({ stack: ["react", "typescript"] }), project({ stack: ["react"] }), project({ stack: ["go", "zzz"] }),
+      project({ stack: ["react"], status: "archived" }),
+    ];
+    expect(breakdown(ps, "stack")).toEqual([
+      { id: "react", label: "React", count: 2 }, { id: "go", label: "Go", count: 1 },
+      { id: "typescript", label: "TypeScript", count: 1 }, { id: "zzz", label: "zzz", count: 1 },
+    ]);
+  });
+  it("folds the tail into Other", () => {
+    const ps = ["a", "b", "c", "d"].flatMap((c, i) => Array.from({ length: 4 - i }, () => project({ category: c })));
+    expect(breakdown(ps, "category", 2)).toEqual([
+      { id: "a", label: "a", count: 4 }, { id: "b", label: "b", count: 3 }, { id: "", label: "Other", count: 3 },
+    ]);
+    expect(breakdown(ps, "category", 4)).toHaveLength(4);
+  });
+  it("categories: empty is Uncategorised, case-only differences merge", () => {
+    const ps = [project({ category: "" }), project({ category: "Client" }), project({ category: "client" }), project({ category: "Client" })];
+    expect(breakdown(ps, "category")).toEqual([
+      { id: "Client", label: "Client", count: 3 }, { id: UNCATEGORISED, label: "Uncategorised", count: 1 },
+    ]);
+  });
+  it("breakdownFilter gives stored-filter updates, null for Other", () => {
+    const f = { ...defaultFilters(), query: "q" };
+    expect(breakdownFilter("stack", "react")!(f)).toEqual({ ...defaultFilters(), stack: ["react"] });
+    expect(breakdownFilter("category", "Client")!(f)).toEqual({ ...defaultFilters(), category: "Client" });
+    expect(breakdownFilter("category", UNCATEGORISED)!(f)).toEqual({ ...defaultFilters(), category: UNCATEGORISED });
+    expect(breakdownFilter("stack", "")).toBeNull();
+  });
+});
