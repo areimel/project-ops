@@ -13,13 +13,13 @@ export const DERIVED_TOKENS = [
 ] as const;
 
 export const FONT_SIZES = ["fs-xs", "fs-sm", "fs-md", "fs-lg", "fs-xl", "fs-2xl", "fs-3xl", "fs-display"] as const;
-export const FONT_WEIGHTS = ["fw-regular", "fw-medium", "fw-bold", "fw-heavy"] as const;
+export const FONT_WEIGHTS = ["fw-regular", "fw-medium", "fw-bold", "fw-heavy", "fw-display"] as const;
 export const SPACES = ["sp-1", "sp-2", "sp-3", "sp-4", "sp-5", "sp-6", "sp-7"] as const;
 
 /** Everything else: faces, line heights, tracking, the label look, shape, layers, motion, shell sizes, shadow. */
 export const OTHER_TOKENS = [
-  "font-text", "font-display", "font-mono",
-  "lh-tight", "lh-body", "track-heading",
+  "font-text", "font-heading", "font-display", "font-mono",
+  "lh-tight", "lh-body", "track-heading", "track-display",
   "label-font", "label-size", "label-weight", "label-track",
   "r", "r-pill", "hazard-w", "line-w", "focus-w", "focus-offset", "control-h", "bullet", "select-bar",
   "z-base", "z-chrome", "z-popover", "z-dialog", "z-toast",

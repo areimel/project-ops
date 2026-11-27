@@ -22,12 +22,13 @@
 :root {
   /* Type */
   --font-text: "DM Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-display: "DM Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-heading: "DM Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: "Black Ops One", "DM Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 26px; --fs-3xl: 34px; --fs-display: 48px;
-  --fw-regular: 400; --fw-medium: 500; --fw-bold: 600; --fw-heavy: 700;
+  --fw-regular: 400; --fw-medium: 500; --fw-bold: 600; --fw-heavy: 700; --fw-display: 400;
   --lh-tight: 1.15; --lh-body: 1.6;
-  --track-heading: -0.035em;
+  --track-heading: -0.035em; --track-display: 0;
   /* The mono label (buttons, badges, field labels, tabs, table heads, kickers): see .label in styles/base.css. */
   --label-font: var(--font-mono); --label-size: var(--fs-xs); --label-weight: var(--fw-medium); --label-track: 0.1em;
 

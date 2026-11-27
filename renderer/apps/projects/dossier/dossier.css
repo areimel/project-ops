@@ -8,8 +8,8 @@
 .projects-dossier-status .stamp { margin: auto 0; max-width: 100%; }
 .projects-dossier-identity { position: relative; padding: var(--sp-6) var(--sp-6) var(--sp-5); gap: var(--sp-3); }
 .projects-dossier-name {
-  margin: 0; font-size: var(--fs-display); font-weight: var(--fw-heavy); line-height: 1.05;
-  letter-spacing: -0.01em; overflow-wrap: anywhere; text-wrap: balance;
+  margin: 0; font-size: var(--fs-display); line-height: 1.05;
+  overflow-wrap: anywhere; text-wrap: balance;
 }
 .projects-dossier-name:focus { outline: none; }
 .projects-dossier-desc { margin: 0; max-width: 70ch; color: var(--text-muted); font-size: var(--fs-lg); line-height: 1.5; }

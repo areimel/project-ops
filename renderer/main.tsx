@@ -7,6 +7,7 @@ import "@fontsource/dm-sans/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
+import "@fontsource/black-ops-one/400.css";
 import "./theme/index.css";
 import "./styles/index.css";
 import "./shell/shell.css";

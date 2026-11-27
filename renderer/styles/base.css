@@ -15,9 +15,11 @@ body {
 #root { overflow: hidden; }
 
 h1, h2, h3, h4 {
-  margin: 0; font-family: var(--font-display); font-weight: var(--fw-heavy);
+  margin: 0; font-family: var(--font-heading); font-weight: var(--fw-heavy);
   line-height: var(--lh-tight); letter-spacing: var(--track-heading); text-wrap: balance;
 }
+/* Display face: page headlines, wordmark, empty states, card names. */
+h1, .titlebar-wordmark, .empty-state-title, .projects-card-name { font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: var(--track-display); }
 h1 { font-size: var(--fs-3xl); }
 h2 { font-size: var(--fs-2xl); }
 h3 { font-size: var(--fs-xl); }

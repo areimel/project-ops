@@ -18,6 +18,14 @@ The mono typeface (labels, key caps, small print) is IBM Plex Mono, distributed 
 
 Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence text ships with the package as `node_modules/@fontsource/ibm-plex-mono/LICENSE`.
 
+## Black Ops One
+
+The display typeface (page headlines, the wordmark, project card names) is Black Ops One, distributed through `@fontsource/black-ops-one` and bundled with the app.
+
+> Copyright 2022 The PinyonScript Project Authors (https://github.com/SorkinType/Black-Ops)
+
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence text ships with the package as `node_modules/@fontsource/black-ops-one/LICENSE`.
+
 ## Electron and Chromium
 
 Electron is MIT licensed, Copyright (c) Electron contributors and Copyright (c) 2013-2020 GitHub Inc. Chromium and the other components Electron includes are distributed under their own licences, listed in `LICENSES.chromium.html` in the app bundle.
