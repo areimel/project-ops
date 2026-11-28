@@ -53,3 +53,4 @@ What is left. Tests and screenshot runs cover the logic and the first paint; the
 - Windows launchers: `.cmd` shims (`code.cmd`) need an explicit `cmd.exe /d /s /c` call with safe quoting (see the comment in `electron/features/launch.ts`).
 - Read the description from `Cargo.toml` or `pyproject.toml` (only `package.json` is read now).
 - Auto-update, multiple windows, translations, SQLite, code signing: outlines in `docs/guides/not-built.md`.
+- The common `BarStrip` is no longer used by an app (the Activity card became a commit calendar); keep it for a future strip or remove it with its styleguide entry.

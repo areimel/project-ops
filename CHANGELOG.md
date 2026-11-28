@@ -3,7 +3,7 @@
 ## 0.3.0 - 2026-11-26
 - Dashboard redesigned as a status board: the top shows the project counts (total, active, paused, archived, uncommitted, missing), a one-line summary of what needs attention and the next launch, the last scan time and Rescan
 - Needs attention on the dashboard: missing folders, projects with uncommitted changes, active projects with no commit in 30 days, and a row for projects with no category that opens them in the Projects grid
-- Activity strip of the last commits over 12 weeks, with the latest commits, opens and edits
+- Activity calendar on the dashboard: commits per day over the last year across all projects, GitHub style, with a tooltip per day, plus the latest commits, opens and edits; a scan or refresh now reads each repository's commit history for it
 - Launches on the dashboard: a countdown to each upcoming site launch, and recent ones
 - Stack and category breakdowns on the dashboard; a row opens the Projects grid filtered to it
 - Recently opened projects on the dashboard are a compact list with open buttons; pinned projects keep the full card
