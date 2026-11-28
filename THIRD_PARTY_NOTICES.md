@@ -33,3 +33,19 @@ Electron is MIT licensed, Copyright (c) Electron contributors and Copyright (c) 
 ## React
 
 `react` and `react-dom` are MIT licensed, Copyright (c) Meta Platforms, Inc. and affiliates.
+
+## react-activity-calendar
+
+The dashboard's activity calendar. MIT licensed, Copyright (c) 2021 Jonathan Gruber.
+
+## Floating UI
+
+`@floating-ui/react`, `@floating-ui/react-dom`, `@floating-ui/dom`, `@floating-ui/core` and `@floating-ui/utils` (the activity calendar's tooltips) are MIT licensed, Copyright (c) 2021-present Floating UI contributors.
+
+## tabbable
+
+Used by Floating UI. MIT licensed, Copyright (c) 2015 David Clark.
+
+## date-fns
+
+Date maths in the activity calendar. MIT licensed, Copyright (c) 2021 Sasha Koss and Lesha Koss.

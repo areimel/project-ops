@@ -1,5 +1,6 @@
 // What the dashboard's situation board shows, computed from the project list. Pure: no React, no DOM, no clock
 // (every function takes `now`).
+import { localDayKey } from "../../../shared/projects/record";
 import type { ProjectView } from "../../../shared/projects/view";
 import type { StatusTone } from "../../components/common/StatusDot";
 import { stackLabel } from "../projects/cardModel";
@@ -76,20 +77,42 @@ export function statusLine(items: readonly AttentionItem[], upcoming: readonly L
   return { clear: flagged === 0, text };
 }
 
-export interface CommitWeek { start: number; count: number }
+export interface CalendarDay { date: string; count: number; level: number }
+export interface CommitCalendar { days: CalendarDay[]; total: number; activeDays: number; busiest: number }
 
-/** Projects by the week of their last commit, `weeks` buckets of 7 days ending at `now`, oldest first. */
-export function commitWeeks(projects: readonly ProjectView[], now: number, weeks = 12): CommitWeek[] {
-  const span = 7 * DAY;
-  const out: CommitWeek[] = Array.from({ length: weeks }, (_, i) => ({ start: now - (weeks - i) * span, count: 0 }));
+export const CALENDAR_LEVELS = 4;
+
+/**
+ * Commits per local day over `days` days ending today, oldest first, every day present (the calendar wants a full
+ * range), summed over every project (a missing folder's history still happened). The level is 0 for no commits,
+ * else 1 to CALENDAR_LEVELS relative to the busiest day.
+ */
+export function commitCalendar(projects: readonly ProjectView[], now: number, days = 365): CommitCalendar {
+  const keys: string[] = [];
+  const d = new Date(now);
+  for (let i = days - 1; i >= 0; i--) keys.push(localDayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - i).getTime()));
+  const counts = new Map(keys.map((k) => [k, 0]));
   for (const p of projects) {
-    const at = p.lastCommitAt;
-    if (at === null || at > now) continue;
-    const i = at === now ? weeks - 1 : Math.floor((at - (now - weeks * span)) / span);
-    if (i >= 0 && i < weeks) out[i].count += 1;
+    for (const [day, n] of p.commitDays) {
+      const c = counts.get(day);
+      if (c !== undefined) counts.set(day, c + n);
+    }
   }
-  return out;
+  const busiest = Math.max(0, ...counts.values());
+  let total = 0;
+  let activeDays = 0;
+  const out = keys.map((date) => {
+    const count = counts.get(date) ?? 0;
+    total += count;
+    if (count > 0) activeDays += 1;
+    return { date, count, level: count === 0 ? 0 : Math.ceil((CALENDAR_LEVELS * count) / busiest) };
+  });
+  return { days: out, total, activeDays, busiest };
 }
+
+/** The tooltip and screen-reader text for one calendar day. */
+export const calendarDayText = (d: Pick<CalendarDay, "date" | "count">): string =>
+  `${d.count === 0 ? "No commits" : plural(d.count, "commit", "commits")} on ${d.date}`;
 
 export interface LatestEvent { projectId: string; name: string; kind: "commit" | "opened" | "edited"; at: number }
 

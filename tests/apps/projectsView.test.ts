@@ -15,7 +15,7 @@ function project(o: Partial<ProjectView> = {}): ProjectView {
     id: String(n).padStart(16, "0"), createdAt: n, updatedAt: n, name: `Project ${n}`, description: null,
     category: "", tags: [], status: "active", pinned: false, missing: false, origin: "scan",
     site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
-    links: { repo: null, site: null, docs: null }, folder: `~/code/p${n}`, branch: null, lastCommitAt: null, dirty: null,
+    links: { repo: null, site: null, docs: null }, folder: `~/code/p${n}`, branch: null, lastCommitAt: null, commitDays: [], dirty: null,
     stack: [], scannedAt: null, lastOpenedAt: null, overrides: { name: null, description: null, links: { repo: null, site: null, docs: null } },
     detected: { name: `Project ${n}`, description: null, repo: null }, ...o,
   };

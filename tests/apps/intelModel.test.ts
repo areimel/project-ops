@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   statusLine,
-  STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, commitWeeks, lastScanAt, latestEvents,
+  STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, calendarDayText, commitCalendar, lastScanAt, latestEvents,
   launchSchedule, statusCounts,
 } from "../../renderer/apps/dashboard/intelModel";
 import type { AttentionItem, AttentionKind, Launch } from "../../renderer/apps/dashboard/intelModel";
 import { UNCATEGORISED, defaultFilters } from "../../renderer/apps/projects/projectsModel";
+import { localDayKey } from "../../shared/projects/record";
 import type { ProjectView } from "../../shared/projects/view";
 
 let n = 0;
@@ -14,7 +15,7 @@ function project(o: Partial<ProjectView> = {}): ProjectView {
   return {
     id: String(n).padStart(16, "0"), createdAt: n, updatedAt: n, name: `Project ${n}`, description: null,
     category: "Work", tags: ["t"], status: "active", pinned: false, missing: false, origin: "scan", links: {} as ProjectView["links"], site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
-    folder: `~/code/p${n}`, branch: null, lastCommitAt: null, dirty: null, stack: [], scannedAt: null, lastOpenedAt: null,
+    folder: `~/code/p${n}`, branch: null, lastCommitAt: null, commitDays: [], dirty: null, stack: [], scannedAt: null, lastOpenedAt: null,
     overrides: { name: null, description: null, links: {} as ProjectView["links"] },
     detected: { name: `Project ${n}`, description: null, repo: null },
     ...o,
@@ -79,22 +80,37 @@ describe("attentionItems", () => {
   });
 });
 
-describe("commitWeeks", () => {
-  it("buckets last commits into 7-day weeks ending at now, oldest first", () => {
-    const ps = [
-      project({ lastCommitAt: NOW }), project({ lastCommitAt: ago(3) }), project({ lastCommitAt: ago(8) }),
-      project({ lastCommitAt: ago(84) }), project({ lastCommitAt: ago(85) }), project({ lastCommitAt: NOW + 1 }), project(),
-    ];
-    const w = commitWeeks(ps, NOW);
-    expect(w).toHaveLength(12);
-    expect(w[11].count).toBe(2);
-    expect(w[10].count).toBe(1);
-    expect(w[0]).toEqual({ start: NOW - 84 * DAY, count: 1 });
-    expect(w.reduce((a, b) => a + b.count, 0)).toBe(4);
-    expect(w[1].start - w[0].start).toBe(7 * DAY);
+describe("commitCalendar", () => {
+  const today = localDayKey(NOW);
+  const back = (days: number) => { const d = new Date(NOW); return localDayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - days).getTime()); };
+
+  it("has one entry per day ending today, oldest first, zero-filled", () => {
+    const c = commitCalendar([], NOW);
+    expect(c.days).toHaveLength(365);
+    expect(c.days.at(-1)).toEqual({ date: today, count: 0, level: 0 });
+    expect(c.days[0].date).toBe(back(364));
+    expect(new Set(c.days.map((x) => x.date)).size).toBe(365);
+    expect(c).toMatchObject({ total: 0, activeDays: 0, busiest: 0 });
   });
-  it("takes a week count", () => {
-    expect(commitWeeks([project({ lastCommitAt: ago(1) })], NOW, 2).map((x) => x.count)).toEqual([0, 1]);
+  it("sums projects, missing ones too, and ignores days outside the range", () => {
+    const ps = [
+      project({ commitDays: [[back(400), 9], [back(2), 3], [today, 1]] }),
+      project({ missing: true, commitDays: [[back(2), 5]] }),
+      project({ commitDays: [["2999-01-01", 7]] }),
+    ];
+    const c = commitCalendar(ps, NOW);
+    expect(c.days.find((x) => x.date === back(2))?.count).toBe(8);
+    expect(c).toMatchObject({ total: 9, activeDays: 2, busiest: 8 });
+  });
+  it("scales levels to the busiest day", () => {
+    const c = commitCalendar([project({ commitDays: [[back(3), 1], [back(2), 4], [back(1), 6], [today, 8]] })], NOW);
+    expect(c.days.slice(-4).map((x) => x.level)).toEqual([1, 2, 3, 4]);
+  });
+  it("takes a day count", () => expect(commitCalendar([], NOW, 7).days).toHaveLength(7));
+  it("words a day", () => {
+    expect(calendarDayText({ date: "2026-11-02", count: 0 })).toBe("No commits on 2026-11-02");
+    expect(calendarDayText({ date: "2026-11-02", count: 1 })).toBe("1 commit on 2026-11-02");
+    expect(calendarDayText({ date: "2026-11-02", count: 3 })).toBe("3 commits on 2026-11-02");
   });
 });
 

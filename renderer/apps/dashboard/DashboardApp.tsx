@@ -22,7 +22,7 @@ import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
 import { DashboardSidebar, SIDEBAR_ID } from "./DashboardSidebar";
 import { knownGroups, pinnedTiles } from "./dashboardModel";
-import { attentionItems, breakdown, breakdownFilter, commitWeeks, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, UNSORTED_FILTER } from "./intelModel";
+import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, UNSORTED_FILTER } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
 import { LinkDialog } from "./LinkDialog";
 import { NotesPanel } from "./NotesPanel";
@@ -55,7 +55,7 @@ export default function DashboardApp() {
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
   const attention = useMemo(() => attentionItems(projects, now), [projects, now]);
-  const weeks = useMemo(() => commitWeeks(projects, now), [projects, now]);
+  const calendar = useMemo(() => commitCalendar(projects, now), [projects, now]);
   const events = useMemo(() => latestEvents(projects, now), [projects, now]);
   const schedule = useMemo(() => launchSchedule(projects, now), [projects, now]);
   const stacks = useMemo(() => breakdown(projects, "stack"), [projects]);
@@ -130,7 +130,7 @@ export default function DashboardApp() {
     <StatusPlate counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan}
       line={statusLine(attention, schedule.upcoming)} />
     <Mosaic aria-label="Activity and notes">
-      <ActivityPanel span={7} weeks={weeks} events={events} now={now} onShow={show} />
+      <ActivityPanel span={7} calendar={calendar} events={events} now={now} onShow={show} />
       <NotesPanel span={5} />
     </Mosaic>
     <section className="dashboard-section" aria-label="Pinned">

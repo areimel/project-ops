@@ -17,9 +17,10 @@ import { lstat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { log } from "./logger";
 import {
-  type GitInfo, configKeys, disallowedKeys, isPlainConfigText, parseCommitTime, parseHeadFile, parseOriginUrl,
-  parseStatus, remoteToHttps,
+  COMMIT_DAYS_BACK, type GitInfo, configKeys, disallowedKeys, isPlainConfigText, parseCommitDays, parseCommitTime,
+  parseHeadFile, parseOriginUrl, parseStatus, remoteToHttps,
 } from "./gitInfoCore";
+import { PROJECT_LIMITS } from "../../shared/projects/record";
 import { readSmallFile } from "./smallFile";
 import { which } from "./which";
 
@@ -29,7 +30,7 @@ const TIMEOUT_MS = 5000;
 const MAX_BUFFER = 1024 * 1024;
 const GIT_FILE_MAX = 64 * 1024;   // .git/HEAD and .git/config read from disk
 const running = new Set<ChildProcess>();
-const NONE: GitInfo = { branch: null, lastCommitAt: null, dirty: null, repoUrl: null };
+const NONE: GitInfo = { branch: null, lastCommitAt: null, dirty: null, repoUrl: null, commitDays: [] };
 
 let gitPath: string | null | undefined;   // undefined = not looked up yet; null = not found (behave as "no git")
 
@@ -111,6 +112,7 @@ async function readFromDisk(dotGit: string): Promise<GitInfo> {
     branch: head === null ? null : parseHeadFile(head),
     lastCommitAt: null,
     dirty: null,
+    commitDays: [],
     repoUrl: origin === null ? null : remoteToHttps(origin),
   };
 }
@@ -160,6 +162,9 @@ export async function readGitInfo(path: string): Promise<GitInfo> {
   }
   const status = await git(path, ["status", "--porcelain=v2", "--branch", "--ignore-submodules=all"]);
   const commit = await git(path, ["log", "-1", "--format=%ct", "--no-show-signature"]);
+  const now = Date.now();
+  const since = new Date(now - COMMIT_DAYS_BACK * 86_400_000).toISOString();
+  const history = await git(path, ["log", `--since=${since}`, "--format=%ct", `--max-count=${PROJECT_LIMITS.commitDayCount}`, "--no-show-signature"]);
   const remote = await git(path, ["config", "--get", "remote.origin.url"]);
   const parsed = status === null ? null : parseStatus(status);
   return {
@@ -167,6 +172,7 @@ export async function readGitInfo(path: string): Promise<GitInfo> {
     dirty: parsed?.dirty ?? null,
     lastCommitAt: commit === null ? null : parseCommitTime(commit),
     repoUrl: remote === null ? null : remoteToHttps(remote),
+    commitDays: history === null ? [] : parseCommitDays(history, now),
   };
 }
 

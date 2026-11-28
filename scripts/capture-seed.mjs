@@ -41,6 +41,19 @@ for (const [name, p] of Object.entries(folders)) {
 
 const noLinks = { repo: null, site: null, docs: null };
 const noSite = { client: "", hosting: "", launchDate: null, services: [], notes: "" };
+// A deterministic year of commit days ending `fromDays` before T0: weekdays busier, a few quiet stretches.
+const commitDays = (seed, density, fromDays = 0, spanDays = 360) => {
+  const out = [];
+  let x = seed;
+  for (let i = spanDays; i >= fromDays; i--) {
+    x = (x * 1103515245 + 12345) % 2147483648;
+    const d = new Date(T0 - i * DAY);
+    const weekday = d.getUTCDay() % 6 !== 0;
+    const r = x / 2147483648;
+    if (r < density * (weekday ? 1 : 0.3)) out.push([d.toISOString().slice(0, 10), 1 + Math.floor(((x >> 8) % 1000) / 1000 * 6)]);
+  }
+  return out;
+};
 const scan = (name, over = {}) => ({
   name, description: null, repoUrl: null, branch: null, lastCommitAt: null, dirty: null, stack: ["node"], scannedAt: T0, ...over,
 });
@@ -58,15 +71,15 @@ const projects = [
     pinned: true, lastOpenedAt: T0 - 2 * 3_600_000,
     links: { repo: "https://github.com/example/atlas-site", site: "https://atlas.example.com/", docs: "https://docs.example.com/atlas" },
     site: { client: "Atlas Coffee", hosting: "Netlify", launchDate: "2026-12-05", services: ["Design", "Build", "SEO"], notes: "Launch call on Friday.\nDNS is with the client." },
-    scan: scan("atlas-site", { description: "Seeded atlas-site", repoUrl: "https://github.com/example/atlas-site", branch: "main", lastCommitAt: T0 - 3 * DAY, dirty: false, stack: ["node", "astro", "typescript"] }),
+    scan: scan("atlas-site", { description: "Seeded atlas-site", repoUrl: "https://github.com/example/atlas-site", branch: "main", lastCommitAt: T0 - 3 * DAY, dirty: false, stack: ["node", "astro", "typescript"], commitDays: commitDays(7, 0.35, 3) }),
   }),
   rec("1000000000000002", 2, folders["harbor-api"], {
     origin: "scan", category: "Tools", tags: ["api", "node"], lastOpenedAt: T0 - DAY,
-    scan: scan("harbor-api", { description: "Harbor service API", repoUrl: "https://github.com/example/harbor-api", branch: "main", lastCommitAt: T0 - 2 * 3_600_000, dirty: true, stack: ["node", "typescript", "docker", "postgres"] }),
+    scan: scan("harbor-api", { description: "Harbor service API", repoUrl: "https://github.com/example/harbor-api", branch: "main", lastCommitAt: T0 - 2 * 3_600_000, dirty: true, stack: ["node", "typescript", "docker", "postgres"], commitDays: commitDays(11, 0.5, 0, 200) }),
   }),
   rec("1000000000000003", 3, folders["quiet-garden"], {
     origin: "scan", status: "paused", category: "Personal", tags: ["blog"], lastOpenedAt: T0 - 4 * DAY,
-    scan: scan("quiet-garden", { branch: "main", lastCommitAt: T0 - 40 * DAY, dirty: false, stack: ["node", "vite"] }),
+    scan: scan("quiet-garden", { branch: "main", lastCommitAt: T0 - 40 * DAY, dirty: false, stack: ["node", "vite"], commitDays: commitDays(3, 0.25, 40) }),
   }),
   rec("1000000000000004", 4, folders["old-brochure"], {
     origin: "scan", status: "archived", category: "Clients", tags: ["legacy"],
