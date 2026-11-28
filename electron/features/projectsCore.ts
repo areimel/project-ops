@@ -36,7 +36,7 @@ export function afterRootRemoved(projects: readonly ProjectRecord[], rootId: str
 
 /** `scan` with its git facts replaced by `git` and scannedAt stamped. */
 function withGit(scan: ProjectScan, git: GitInfo, now: number): ProjectScan {
-  return { ...scan, branch: git.branch, lastCommitAt: git.lastCommitAt, dirty: git.dirty, repoUrl: git.repoUrl, scannedAt: now };
+  return { ...scan, branch: git.branch, lastCommitAt: git.lastCommitAt, dirty: git.dirty, repoUrl: git.repoUrl, commitDays: git.commitDays, scannedAt: now };
 }
 
 /** Scan facts from a folder read: detected parts replace the old ones (kept when the read failed), git replaces git. */

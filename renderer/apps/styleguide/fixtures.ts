@@ -22,7 +22,7 @@ export function fixtureProject(overrides: Partial<ProjectView> = {}): ProjectVie
     category: "Clients", tags: ["web", "astro"], status: "active", pinned: false, missing: false, origin: "scan",
     site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
     links: { ...NO_LINKS }, folder: `~/code/${name.toLowerCase().replace(/\W+/g, "-")}`,
-    branch: "main", lastCommitAt: FIXTURE_NOW - 2 * DAY, dirty: false, stack: ["node", "typescript"],
+    branch: "main", lastCommitAt: FIXTURE_NOW - 2 * DAY, commitDays: [], dirty: false, stack: ["node", "typescript"],
     scannedAt: FIXTURE_NOW - HOUR, lastOpenedAt: FIXTURE_NOW - 5 * HOUR,
     overrides: { name: null, description: null, links: { ...NO_LINKS } },
     detected: { name, description: null, repo: null },

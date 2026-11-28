@@ -1,10 +1,31 @@
-node_modules
-dist
-dist-electron
-dist-renderer
-release
+# dependencies
+node_modules/
+
+# build output (pnpm build, pnpm dist)
+dist/
+dist-electron/
+dist-renderer/
+release/
+
+# caches and test output
+.vite/
+*.tsbuildinfo
+coverage/
+
+# logs
+*.log
+
+# environment variables (website/.env has its own ignore in website/.gitignore)
+.env
+.env.*
+!.env.example
+
+# OS and editor files
 .DS_Store
-release
-vendor
-fixtures
-.claude/worktrees
+Thumbs.db
+.idea/
+
+# local tooling
+.claude/worktrees/
+.claude/settings.local.json
+.codegraph/

@@ -9,8 +9,8 @@
   padding: var(--sp-5) var(--sp-7);
 }
 .styleguide-plate-title {
-  margin: 0; font-size: calc(var(--fs-display) * 1.75); line-height: 0.9; font-weight: var(--fw-heavy);
-  letter-spacing: var(--track-heading); text-wrap: nowrap;
+  margin: 0; font-size: calc(var(--fs-display) * 1.75); line-height: 0.9;
+  text-wrap: nowrap;
 }
 .styleguide-plate-lead { max-width: 52ch; margin-top: var(--sp-4); font-size: var(--fs-lg); }
 .styleguide-plate-limits { max-width: 60ch; margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--text-muted); }

@@ -21,6 +21,8 @@ export const PROJECT_LIMITS = {
   services: 20,        // service names per project
   service: 40,
   notes: 4000,
+  commitDays: 400,     // days with commits kept per project (the calendar shows one year)
+  commitDayCount: 20000, // commits counted on one day, and commits read per scan
 } as const;
 
 export const PROJECT_STATUSES = ["active", "paused", "archived"] as const;
@@ -47,7 +49,11 @@ export interface ProjectScan {
   dirty: boolean | null;         // null when not a repo or git failed
   stack: string[];               // stack ids from the scan table
   scannedAt: number | null;      // ms
+  commitDays: CommitDay[];       // commits per local day over the last year, oldest first; [] when not read
 }
+
+/** A local calendar day `YYYY-MM-DD` and how many commits it has (at least 1). */
+export type CommitDay = [day: string, count: number];
 
 /** The owner's site facts ("" = not set); `launchDate` is `YYYY-MM-DD`. */
 export interface ProjectSite {
@@ -142,7 +148,7 @@ export function healSite(x: unknown): ProjectSite {
 }
 
 export function emptyScan(): ProjectScan {
-  return { name: null, description: null, repoUrl: null, branch: null, lastCommitAt: null, dirty: null, stack: [], scannedAt: null };
+  return { name: null, description: null, repoUrl: null, branch: null, lastCommitAt: null, dirty: null, stack: [], scannedAt: null, commitDays: [] };
 }
 
 export function healScan(x: unknown): ProjectScan {
@@ -156,7 +162,28 @@ export function healScan(x: unknown): ProjectScan {
     dirty: boolOrNull(x.dirty),
     stack: strList(x.stack, PROJECT_LIMITS.stack, PROJECT_LIMITS.stackId),
     scannedAt: timestamp(x.scannedAt),
+    commitDays: healCommitDays(x.commitDays),
   };
+}
+
+/** The local calendar day of a time, as `YYYY-MM-DD`. */
+export function localDayKey(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** Valid `[day, count]` pairs only: a real date, an integer count from 1 to the cap, one per day, sorted, the newest kept. */
+export function healCommitDays(x: unknown): CommitDay[] {
+  if (!Array.isArray(x)) return [];
+  const byDay = new Map<string, number>();
+  for (const item of x) {
+    if (!Array.isArray(item) || item.length !== 2) continue;
+    const day = isoDate(item[0]);
+    const count = item[1];
+    if (day === null || byDay.has(day) || !Number.isInteger(count) || count < 1 || count > PROJECT_LIMITS.commitDayCount) continue;
+    byDay.set(day, count);
+  }
+  return [...byDay].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-PROJECT_LIMITS.commitDays);
 }
 
 /** A whole stored record's fields. Never throws; null when there is no usable absolute path. */

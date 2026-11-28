@@ -1,6 +1,6 @@
 import { KeyValue, KeyValueList } from "../../components/common/KeyValue";
 import { ALL_TOKENS } from "../../theme/tokenList";
-import { Barcode, HazardBand, RegMarks, Stamp } from "../projects/dossier/DossierGraphics";
+import { Barcode, HazardBand, RegMarks, Stamp } from "../../components/common/Graphics";
 import type { CatalogueEntry } from "./types";
 
 const SERIAL = "5c0e1d94a7b3f268";

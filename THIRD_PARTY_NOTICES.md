@@ -10,6 +10,22 @@ The interface typeface is DM Sans (text and headings), distributed through `@fon
 
 Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence text ships with the package as `node_modules/@fontsource/dm-sans/LICENSE`.
 
+## IBM Plex Mono
+
+The mono typeface (labels, key caps, small print) is IBM Plex Mono, distributed through `@fontsource/ibm-plex-mono` and bundled with the app.
+
+> Copyright 2017 IBM Corp. All rights reserved.
+
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence text ships with the package as `node_modules/@fontsource/ibm-plex-mono/LICENSE`.
+
+## Black Ops One
+
+The display typeface (page headlines, the wordmark, project card names) is Black Ops One, distributed through `@fontsource/black-ops-one` and bundled with the app.
+
+> Copyright 2022 The PinyonScript Project Authors (https://github.com/SorkinType/Black-Ops)
+
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence text ships with the package as `node_modules/@fontsource/black-ops-one/LICENSE`.
+
 ## Electron and Chromium
 
 Electron is MIT licensed, Copyright (c) Electron contributors and Copyright (c) 2013-2020 GitHub Inc. Chromium and the other components Electron includes are distributed under their own licences, listed in `LICENSES.chromium.html` in the app bundle.
@@ -17,3 +33,19 @@ Electron is MIT licensed, Copyright (c) Electron contributors and Copyright (c) 
 ## React
 
 `react` and `react-dom` are MIT licensed, Copyright (c) Meta Platforms, Inc. and affiliates.
+
+## react-activity-calendar
+
+The dashboard's activity calendar. MIT licensed, Copyright (c) 2021 Jonathan Gruber.
+
+## Floating UI
+
+`@floating-ui/react`, `@floating-ui/react-dom`, `@floating-ui/dom`, `@floating-ui/core` and `@floating-ui/utils` (the activity calendar's tooltips) are MIT licensed, Copyright (c) 2021-present Floating UI contributors.
+
+## tabbable
+
+Used by Floating UI. MIT licensed, Copyright (c) 2015 David Clark.
+
+## date-fns
+
+Date maths in the activity calendar. MIT licensed, Copyright (c) 2021 Sasha Koss and Lesha Koss.

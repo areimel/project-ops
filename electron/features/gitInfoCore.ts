@@ -1,5 +1,6 @@
 // Pure parsers for git output and remote URLs.
-import { healLink } from "../../shared/projects/record";
+import type { CommitDay } from "../../shared/projects/record";
+import { healLink, localDayKey, PROJECT_LIMITS } from "../../shared/projects/record";
 
 /** Git facts for one folder; every field null when it is not a repo or git could not be used. */
 export interface GitInfo {
@@ -7,6 +8,7 @@ export interface GitInfo {
   lastCommitAt: number | null;
   dirty: boolean | null;
   repoUrl: string | null;
+  commitDays: CommitDay[];
 }
 
 /** From `git status --porcelain=v2 --branch`. Detached HEAD gives a null branch; any non-header line is a change. */
@@ -30,6 +32,27 @@ export function parseCommitTime(stdout: string): number | null {
   const s = stdout.trim();
   if (!/^\d{1,12}$/.test(s)) return null;
   return Number(s) * 1000;
+}
+
+/** How far back the commit calendar reads, in days (a year and a day, so 53 calendar weeks are covered). */
+export const COMMIT_DAYS_BACK = 372;
+
+/**
+ * From `git log --since=... --format=%ct`: commits counted per local calendar day, oldest first. Lines that are not
+ * a plain seconds value and commits outside `[now - COMMIT_DAYS_BACK days, now]` are skipped.
+ */
+export function parseCommitDays(stdout: string, now: number): CommitDay[] {
+  const from = now - COMMIT_DAYS_BACK * 86_400_000;
+  const counts = new Map<string, number>();
+  for (const raw of stdout.split(/\r?\n/)) {
+    const s = raw.trim();
+    if (!/^\d{1,12}$/.test(s)) continue;
+    const at = Number(s) * 1000;
+    if (at < from || at > now) continue;
+    const day = localDayKey(at);
+    counts.set(day, Math.min((counts.get(day) ?? 0) + 1, PROJECT_LIMITS.commitDayCount));
+  }
+  return [...counts].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-PROJECT_LIMITS.commitDays);
 }
 
 /**
@@ -132,7 +155,7 @@ export function configKeys(text: string): string[] | null {
 //
 // core.hooksPath names a folder of programs, yet it is allowed: every git call passes `-c core.hooksPath=/dev/null`,
 // and a command-line `-c` (the "command" scope) wins over the repository's own config, so the repo's value is never
-// used; besides, the only commands run (status, log -1, config --get) run no hooks at all.
+// used; besides, the only commands run (status, log -1, log --since, config --get) run no hooks at all.
 // branch.<name>.github-pr-base-branch is written by the gh CLI: plain data.
 const ALLOWED: Record<string, { plain?: readonly string[]; sub?: readonly string[] }> = {
   core: { plain: ["repositoryformatversion", "filemode", "bare", "logallrefupdates", "ignorecase", "precomposeunicode", "symlinks", "autocrlf", "eol", "safecrlf", "hookspath"] },

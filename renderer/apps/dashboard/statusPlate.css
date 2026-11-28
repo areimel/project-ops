@@ -1,0 +1,26 @@
+/* The status plate: the one bold piece of the dashboard. Tokens only. */
+.dashboard-plate { position: relative; border: var(--line-w) solid var(--line); background: var(--surface-raised); border-radius: var(--r); }
+.dashboard-plate-body { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-4); }
+.dashboard-plate-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.dashboard-plate-name { margin: 0; font-size: var(--fs-lg); }
+.dashboard-plate-asof, .dashboard-plate-serial { font-family: var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dashboard-plate-barcode { flex: 1 1 120px; max-width: 220px; margin-left: auto; color: var(--text-muted); }
+.dashboard-plate-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.dashboard-plate-foot-text { margin-right: auto; font-family: var(--font-mono); color: var(--text-muted); }
+.dashboard-plate-scanning { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+/* The status line: an inverted strip that sums the board up in one sentence. */
+.dashboard-plate-line {
+  display: flex; align-items: baseline; gap: var(--sp-3); margin: 0; padding: var(--sp-2) var(--sp-3);
+  background: var(--text); color: var(--bg); font-family: var(--font-mono); font-size: var(--fs-sm);
+}
+.dashboard-plate-line-tag { flex: none; color: inherit; opacity: 0.7; }
+.dashboard-plate-line-tag::after { content: " //"; }
+.dashboard-plate-line.is-alert .dashboard-plate-line-tag { margin: calc(-1 * var(--sp-1)) 0; padding: var(--sp-1) var(--sp-2); background: var(--accent); color: var(--accent-ink); opacity: 1; }
+.dashboard-plate-line-text { min-width: 0; overflow-wrap: anywhere; }
+
+/* Six readouts: one row, else three by two, else two by three, so a row never ends with a hole. */
+.dashboard-plate-body { container-type: inline-size; }
+.dashboard-plate-readouts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@container (max-width: 820px) { .dashboard-plate-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 400px) { .dashboard-plate-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

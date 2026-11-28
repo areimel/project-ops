@@ -41,7 +41,7 @@ Never add a field main would later open (a path, a command) that the patch can s
 
 Site details are the `site` field of the record (`ProjectSite` in `shared/projects/record.ts`: client, hosting, launch date as `YYYY-MM-DD` or null, services, notes). Their limits are in `PROJECT_LIMITS`; the patch heals each key on its own (`patch.ts`). The edit form's Site section is `renderer/apps/projects/SiteFields.tsx`, and `projectDraft.ts` sends only the changed keys.
 
-The dossier page is `renderer/apps/projects/dossier/`: `ProjectDossier.tsx` (the page and its file plate), `DossierCells.tsx` (one component per cell), `DossierGraphics.tsx` (hazard band, barcode, registration marks, stamp) and `dossier.css`. The layout is `Mosaic` and `MosaicCell` (`renderer/components/common/Mosaic.tsx`, styles in `renderer/styles/mosaic.css`): a 12-column hairline grid (the gaps are the lines). Under 720px of container width each cell takes the full row unless it sets `narrowSpan={6}` (pair two halves so no hole is left); under 480px everything is one column.
+The dossier page is `renderer/apps/projects/dossier/`: `ProjectDossier.tsx` (the page and its file plate), `DossierCells.tsx` (one component per cell), `dossier.css`; its hazard band, barcode, registration marks, stamp and dot grid are the common `Graphics.tsx` (`renderer/styles/graphics.css`). The layout is `Mosaic` and `MosaicCell` (`renderer/components/common/Mosaic.tsx`, styles in `renderer/styles/mosaic.css`): a 12-column hairline grid (the gaps are the lines). Under 720px of container width each cell takes the full row unless it sets `narrowSpan={6}` (pair two halves so no hole is left); under 480px everything is one column.
 
 To add a cell:
 

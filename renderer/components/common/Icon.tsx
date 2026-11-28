@@ -41,6 +41,8 @@ const PATHS = {
   external: "M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6",
   chevronUp: "M5 15l7-7 7 7",
   chevronDown: "M5 9l7 7 7-7",
+  chevronLeft: "M15 5l-7 7 7 7",
+  chevronRight: "M9 5l7 7-7 7",
   warning: "M12 3L2.5 20h19z M12 10v5 M12 17.5h.01",
   info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 11v6 M12 7.5h.01",
 

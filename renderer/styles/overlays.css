@@ -9,7 +9,7 @@
 .panel-head {
   display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4); border-bottom: var(--line-w) solid var(--line);
-  font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--fw-heavy); letter-spacing: var(--track-heading);
+  font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-heavy); letter-spacing: var(--track-heading);
 }
 
 /* Dropdown */

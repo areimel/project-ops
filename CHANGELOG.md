@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 - 2026-11-26
+- Dashboard redesigned as a status board: the top shows the project counts (total, active, paused, archived, uncommitted, missing), a one-line summary of what needs attention and the next launch, the last scan time and Rescan
+- Needs attention on the dashboard: missing folders, projects with uncommitted changes, active projects with no commit in 30 days, and a row for projects with no category that opens them in the Projects grid
+- Activity calendar on the dashboard: commits per day over the last year across all projects, GitHub style, with a tooltip per day, plus the latest commits, opens and edits; a scan or refresh now reads each repository's commit history for it
+- Launches on the dashboard: a countdown to each upcoming site launch, and recent ones
+- Stack and category breakdowns on the dashboard; a row opens the Projects grid filtered to it
+- Recently opened projects on the dashboard are a compact list with open buttons; pinned projects keep the full card
+- Notes and to-dos on the dashboard: add a to-do, or a multi-line note, check to-dos off, edit any item in place, remove one with Undo, and clear done to-dos; they are part of export, import and reset, and are stored unencrypted
+- IBM Plex Mono for labels, serials and numerals across the app
+- Headlines (page titles, the wordmark, project card names, empty states) use Black Ops One, bundled from `@fontsource/black-ops-one`.
+- The dashboard fills the window: a sidebar on the left holds Needs attention, Recent, Launches and your links, and scrolls on its own beside the main board; fold it to a thin rail that still shows how many items need attention, and the choice is remembered
+
 ## 0.2.0 - 2026-11-22
 - Dashboard: pinned and recent projects now show the same full card as the Projects screen, with copy path, pin and edit; a tag or category on a dashboard card opens the Projects screen filtered by it
 - Project dossier page: open a project from its card name, a dashboard tile or a deep link to see its details laid out as one page, with its folder, git state, stack, links and a timeline

@@ -6,7 +6,7 @@ import { RESOURCE_LIMITS, type ResourceLinkPatch, type ResourceLinkView } from "
 
 export const RECENT_LIMIT = 8;
 
-const byName = (a: { name: string }, b: { name: string }): number =>
+export const byName = (a: { name: string }, b: { name: string }): number =>
   a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true });
 
 /** Every pinned project, by name, so a tile keeps its place from day to day. */

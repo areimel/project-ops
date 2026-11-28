@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   applyProjectPatch, healLink, healProject, healProjectPatch, healRoot, projectSpec, rootSpec,
-  emptySite, healSite, toProjectView, toProjectViews, toRootView, type ProjectRecord,
+  emptySite, healCommitDays, healSite, localDayKey, PROJECT_LIMITS, toProjectView, toProjectViews, toRootView, type ProjectRecord,
 } from "../../shared/projects";
 
 const garbage = [undefined, null, 0, 1, "x", true, [], [1], () => 1];
@@ -50,7 +50,7 @@ describe("project heal", () => {
     expect(healProject({ path: PATH, id: "x", extra: 1 })).toEqual({
       path: PATH, origin: "manual", rootId: null, missing: false, hidden: false, name: null, description: null,
       category: "", tags: [], status: "active", pinned: false, site: emptySite(), links: { repo: null, site: null, docs: null }, lastOpenedAt: null,
-      scan: { name: null, description: null, repoUrl: null, branch: null, lastCommitAt: null, dirty: null, stack: [], scannedAt: null },
+      scan: { name: null, description: null, repoUrl: null, branch: null, lastCommitAt: null, dirty: null, stack: [], scannedAt: null, commitDays: [] },
     });
   });
 
@@ -91,9 +91,21 @@ describe("project heal", () => {
     });
     expect(p?.scan).toEqual({
       name: "Pkg", description: null, repoUrl: null, branch: "main", lastCommitAt: null, dirty: null,
-      stack: ["node", "rust"], scannedAt: 10,
+      stack: ["node", "rust"], scannedAt: 10, commitDays: [],
     });
     expect(healProject({ path: PATH, scan: "x" })?.scan.stack).toEqual([]);
+  });
+
+  it("heals commit days: real dates, integer counts in range, one per day, sorted, capped", () => {
+    expect(healCommitDays([
+      ["2026-03-02", 2], ["2026-03-01", 1], ["2026-03-01", 9], ["2026-02-30", 1], ["2026-03-03", 0],
+      ["2026-03-04", 1.5], ["2026-03-05", PROJECT_LIMITS.commitDayCount + 1], ["2026-03-06"], "2026-03-07", null,
+    ])).toEqual([["2026-03-01", 1], ["2026-03-02", 2]]);
+    expect(healCommitDays("x")).toEqual([]);
+    const many = Array.from({ length: PROJECT_LIMITS.commitDays + 5 }, (_, i) => [localDayKey(Date.UTC(2020, 0, 1 + i, 12)), 1]);
+    const healed = healCommitDays(many);
+    expect(healed).toHaveLength(PROJECT_LIMITS.commitDays);
+    expect(healed.at(-1)).toEqual(many.at(-1));
   });
 });
 

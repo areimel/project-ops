@@ -14,10 +14,10 @@ export const entry = {
   family: "foundations",
   source: "renderer/styles/base.css",
   exports: ["renderer/theme/tokens.css"],
-  purpose: "DM Sans for text and headings, heavy and tightly tracked at the top of the scale. A mono face carries labels and small print.",
+  purpose: "DM Sans for text and headings, heavy and tightly tracked. Black Ops One is the display face: h1 page headlines, the wordmark, card names and empty states, at its one weight. A mono face carries labels and small print.",
   useFor: ["Headings by element: h1 to h4 already carry the right size, weight and tracking.", "Sizes by token, never a raw pixel value."],
   notFor: ["A new font size when a token fits.", "Bold body text: use the medium weight."],
-  snippet: ".projects-dossier-name { font-size: var(--fs-display); font-weight: var(--fw-heavy); letter-spacing: var(--track-heading); }",
+  snippet: ".projects-card-name { font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: var(--track-display); }",
   specimens: [
     {
       label: "Headings", wide: true,
@@ -43,7 +43,10 @@ export const entry = {
     {
       label: "Faces",
       render: () => (
-        <TokenRows names={["font-text", "font-display", "font-mono"]} draw={(n) => <span style={{ fontFamily: `var(--${n})` }}>Hamburgefonstiv 0123</span>} />
+        <div className="styleguide-stack">
+          <TokenRows names={["font-text", "font-heading", "font-display", "font-mono"]} draw={(n) => <span style={{ fontFamily: `var(--${n})` }}>Hamburgefonstiv 0123</span>} />
+          <p className="styleguide-muted">Black Ops One is the display face, for page headlines, the title-bar wordmark, card names and empty states, at its one weight. Other headings use the heading face, DM Sans.</p>
+        </div>
       ),
     },
     {
@@ -64,7 +67,7 @@ export const entry = {
       label: "Weights",
       render: () => (
         <TokenRows
-          names={["fw-regular", "fw-medium", "fw-bold", "fw-heavy"]} unused={["fw-bold"]}
+          names={["fw-regular", "fw-medium", "fw-bold", "fw-heavy", "fw-display"]} unused={["fw-bold"]}
           draw={(n) => <span style={{ fontWeight: `var(--${n})`, fontSize: "var(--fs-lg)" }}>Weight sample</span>}
         />
       ),
@@ -73,7 +76,7 @@ export const entry = {
       label: "Line height and tracking",
       render: () => (
         <TokenRows
-          names={["lh-tight", "lh-body", "track-heading", "label-track"]}
+          names={["lh-tight", "lh-body", "track-heading", "track-display", "label-track"]}
           draw={(n) => (n.startsWith("lh")
             ? <span className="styleguide-lines" style={{ lineHeight: `var(--${n})` }}>Two short lines of text<br />set at this height</span>
             : <span style={{ letterSpacing: `var(--${n})`, fontSize: "var(--fs-xl)", fontWeight: "var(--fw-heavy)" }}>Tracking sample</span>)}

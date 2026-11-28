@@ -1,7 +1,7 @@
 // The path-free view of a project: the only shape of a project the page ever receives.
 import type { RecordBase } from "../collections/base";
 import {
-  folderName, type ProjectFields, type ProjectLinks, type ProjectOrigin, type ProjectSite, type ProjectStatus,
+  type CommitDay, folderName, type ProjectFields, type ProjectLinks, type ProjectOrigin, type ProjectSite, type ProjectStatus,
 } from "./record";
 
 export type ProjectRecord = RecordBase & ProjectFields;
@@ -23,6 +23,7 @@ export interface ProjectView {
   folder: string;                // display text from displayPath (`~/…/a/b`), never the path
   branch: string | null;
   lastCommitAt: number | null;
+  commitDays: CommitDay[];       // commits per local day, last year, oldest first
   dirty: boolean | null;
   stack: string[];
   scannedAt: number | null;
@@ -59,6 +60,7 @@ export function toProjectView(record: ProjectRecord, displayPath: (abs: string) 
     folder: displayPath(record.path),
     branch: scan.branch,
     lastCommitAt: scan.lastCommitAt,
+    commitDays: scan.commitDays.map(([d, n]): CommitDay => [d, n]),
     dirty: scan.dirty,
     stack: scan.stack.slice(),
     scannedAt: scan.scannedAt,

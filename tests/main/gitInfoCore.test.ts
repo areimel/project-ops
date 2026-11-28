@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { healLink } from "../../shared/projects/record";
+import { healLink, localDayKey, PROJECT_LIMITS } from "../../shared/projects/record";
 import {
-  configEntries, configKeys, disallowedKeys, isPlainConfigText, isPlainRepoConfig, parseCommitTime, parseHeadFile,
+  configEntries, configKeys, disallowedKeys, isPlainConfigText, isPlainRepoConfig, parseCommitDays, parseCommitTime, parseHeadFile,
   parseOriginUrl, parseStatus, plainConfigValues, remoteToHttps,
 } from "../../electron/features/gitInfoCore";
 
@@ -23,6 +23,30 @@ describe("parseStatus", () => {
   it("handles empty output and CRLF", () => {
     expect(parseStatus("")).toEqual({ branch: null, dirty: false });
     expect(parseStatus("# branch.head x\r\n")).toEqual({ branch: "x", dirty: false });
+  });
+});
+
+describe("parseCommitDays", () => {
+  // Local noon times, so the day keys do not depend on the test machine's time zone.
+  const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h).getTime();
+  const sec = (ms: number) => String(Math.floor(ms / 1000));
+  const NOW = at(2026, 11, 28, 18);
+
+  it("counts commits per local day, oldest first", () => {
+    const out = [at(2026, 11, 28), at(2026, 11, 28, 9), at(2026, 11, 20), at(2026, 11, 27, 0)].map(sec).join("\n");
+    expect(parseCommitDays(out + "\n", NOW)).toEqual([["2026-11-20", 1], ["2026-11-27", 1], ["2026-11-28", 2]]);
+  });
+  it("splits at local midnight", () => {
+    const out = [new Date(2026, 10, 27, 23, 59, 59).getTime(), new Date(2026, 10, 28, 0, 0, 1).getTime()].map(sec).join("\n");
+    expect(parseCommitDays(out, NOW)).toEqual([["2026-11-27", 1], ["2026-11-28", 1]]);
+  });
+  it("skips junk lines, future commits and commits older than the window", () => {
+    const out = ["", "fatal: x", "-5", "12.5", sec(NOW + 3_600_000), sec(at(2025, 11, 1)), `  ${sec(at(2026, 6, 1))}\r`].join("\n");
+    expect(parseCommitDays(out, NOW)).toEqual([["2026-06-01", 1]]);
+  });
+  it("caps one day's count", () => {
+    const out = Array.from({ length: PROJECT_LIMITS.commitDayCount + 3 }, () => sec(at(2026, 11, 1))).join("\n");
+    expect(parseCommitDays(out, NOW)).toEqual([[localDayKey(at(2026, 11, 1)), PROJECT_LIMITS.commitDayCount]]);
   });
 });
 

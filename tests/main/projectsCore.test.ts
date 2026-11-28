@@ -22,8 +22,8 @@ function rec(over: Partial<ProjectFields> = {}): ProjectRecord {
   };
 }
 const found = (path: string, rootId = R1): FoundProject => ({ path, rootId, categoryHint: "", scan: { name: "x", description: null, stack: [] } });
-const git: GitInfo = { branch: "main", lastCommitAt: 5000, dirty: false, repoUrl: "https://h.example/u/r" };
-const noGit: GitInfo = { branch: null, lastCommitAt: null, dirty: null, repoUrl: null };
+const git: GitInfo = { branch: "main", lastCommitAt: 5000, dirty: false, repoUrl: "https://h.example/u/r", commitDays: [["2026-01-02", 3]] };
+const noGit: GitInfo = { branch: null, lastCommitAt: null, dirty: null, repoUrl: null, commitDays: [] };
 
 describe("countByRoot and toRootViews", () => {
   it("counts visible projects per root, zero for an empty root", () => {
@@ -86,7 +86,7 @@ describe("scanFacts and newManualProject", () => {
     const prev = { ...emptyScan(), name: "old", stack: ["go"], branch: "x", dirty: true };
     expect(scanFacts(prev, { name: "new", description: "d", stack: ["node"] }, git, 7)).toEqual({
       name: "new", description: "d", stack: ["node"], branch: "main", lastCommitAt: 5000, dirty: false,
-      repoUrl: "https://h.example/u/r", scannedAt: 7,
+      repoUrl: "https://h.example/u/r", commitDays: [["2026-01-02", 3]], scannedAt: 7,
     });
   });
   it("keeps detected facts when the folder read failed", () => {
@@ -124,7 +124,7 @@ describe("finishScan", () => {
   it("fills git facts by path and leaves other fields alone", () => {
     const a = rec({ path: "/a", scan: { ...emptyScan(), name: "a", stack: ["node"] } });
     const { next, newlyMissing } = finishScan([a], zipMap(["/a"], [git]), new Map(), 9);
-    expect(next[0]!.scan).toEqual({ ...a.scan, branch: "main", lastCommitAt: 5000, dirty: false, repoUrl: "https://h.example/u/r", scannedAt: 9 });
+    expect(next[0]!.scan).toEqual({ ...a.scan, branch: "main", lastCommitAt: 5000, dirty: false, repoUrl: "https://h.example/u/r", commitDays: [["2026-01-02", 3]], scannedAt: 9 });
     expect(next[0]!.id).toBe(a.id);
     expect(newlyMissing).toBe(0);
   });

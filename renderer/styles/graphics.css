@@ -1,0 +1,37 @@
+/* Graphics: hazard band, barcode, registration marks, stamp, dot grid. */
+.hazard {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: calc(var(--hazard-w) * 2.4);
+  background: repeating-linear-gradient(45deg, var(--accent) 0 var(--hazard-w), var(--accent-ink) var(--hazard-w) calc(var(--hazard-w) * 2));
+}
+.hazard-plate {
+  padding: 0 var(--sp-3); background: var(--bg); color: var(--text);
+  font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight);
+  letter-spacing: var(--label-track); text-transform: uppercase; line-height: 1.8;
+  border: var(--line-w) solid var(--line);
+}
+
+.barcode { display: block; color: var(--text); }
+
+.reg-mark { --reg: 12px; position: absolute; width: var(--reg); height: var(--reg); border: 0 solid var(--text-muted); pointer-events: none; }
+.reg-mark-tl { top: var(--sp-2); left: var(--sp-2); border-top-width: var(--line-w); border-left-width: var(--line-w); }
+.reg-mark-tr { top: var(--sp-2); right: var(--sp-2); border-top-width: var(--line-w); border-right-width: var(--line-w); }
+.reg-mark-bl { bottom: var(--sp-2); left: var(--sp-2); border-bottom-width: var(--line-w); border-left-width: var(--line-w); }
+.reg-mark-br { bottom: var(--sp-2); right: var(--sp-2); border-bottom-width: var(--line-w); border-right-width: var(--line-w); }
+
+.stamp {
+  display: inline-block; padding: 3px; color: var(--tone-text);
+  outline: var(--focus-w) solid var(--tone-text); outline-offset: 0;
+}
+/* A success stamp is plain text colour, not green. */
+.stamp.tone-success { --tone-text: var(--text); }
+.stamp-inner {
+  display: block; padding: var(--sp-1) var(--sp-3); border: var(--line-w) solid var(--tone-text);
+  font-family: var(--label-font); font-size: var(--fs-md); font-weight: var(--fw-medium);
+  letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.4; overflow-wrap: anywhere;
+}
+
+.dotgrid {
+  display: inline-block; width: 18px; height: 18px; color: var(--text-muted);
+  background: radial-gradient(circle, currentColor 1.5px, transparent 2px) 0 0 / 6px 6px;
+}

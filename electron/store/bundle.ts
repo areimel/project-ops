@@ -1,6 +1,7 @@
 import { brand } from "../../shared/brand";
 import { isObject } from "../../shared/collections/heal";
 import { projectSpec, rootSpec } from "../../shared/projects";
+import { noteSpec } from "../../shared/notes/notes";
 import { resourceLinkSpec } from "../../shared/resources/links";
 import { healSettingsPatch, type Settings } from "../../shared/settings";
 
@@ -19,7 +20,7 @@ export interface ImportBundle {
 }
 
 /** Names of the collections an export carries and an import accepts. */
-export const COLLECTION_NAMES: readonly string[] = [projectSpec.name, rootSpec.name, resourceLinkSpec.name];
+export const COLLECTION_NAMES: readonly string[] = [projectSpec.name, rootSpec.name, resourceLinkSpec.name, noteSpec.name];
 
 /** The part of a Collection the bundle code needs, so tests can pass in-memory ones. */
 export interface BundleCollection {

@@ -1,5 +1,7 @@
 # Dashboard home screen
 
+> Redesigned on 2026-11-26 as a situation board (status plate, intel panels, notes): see `docs/superpowers/specs/2026-11-26-dashboard-situation-board-design.md`. This file describes the first version.
+
 ## Context
 
 The owner wants a quick launchpad as the app's home: pinned projects, recently opened projects and a set of their own shortcut links (hosting, domains, analytics...). The projects grid already shows pinned first, but it is a dense browse-and-filter screen; the dashboard is the compact start-of-session screen, with the grid one step away.

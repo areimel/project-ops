@@ -29,6 +29,7 @@ What is left. Tests and screenshot runs cover the logic and the first paint; the
 - Repositories with submodules (or any non-plain config) get no last-commit or dirty info; show it by another route or run git safely there.
 - Windows and macOS launchers are untested (`pnpm dist:win` / `pnpm dist:mac` never run).
 - `website/` is still the App Template site (see the rebrand item above).
+- Dashboard ideas (from the situation-board spec): bulk categorise from the "unsorted" attention row (see bulk edit above); link a to-do to a project (`projectId` on a note, shown on the dossier); a full commit history per project (needs `git log` in main; the activity strip has only each project's last commit).
 
 ## Styleguide follow-ups
 
@@ -39,7 +40,6 @@ What is left. Tests and screenshot runs cover the logic and the first paint; the
 - [ ] `Field` takes `htmlFor`, but a control that is not an input (a custom group) gets no label link; the label is not tied to it.
 - [ ] `TagInput` at its `max` silently ignores further tags; it shows no message.
 - [ ] `Toast`'s Undo is a raw `btn btn-link` button, not `Button`.
-- [ ] `DossierGraphics` (hazard band, barcode, stamp) is used by the dossier and the styleguide only; move it to `components/common` at a third use.
 - [ ] The error screen (`ErrorBoundary`) and the info and error toasts were not captured after the tone change.
 - [ ] With an `error` set, `Combobox` and `TagInput` open their suggestion list below the error message, not below the input (the list hangs from the wrapper that also holds the message). No screen passes `error` to either yet; anchor the list to the input before one does.
 - [ ] `ProjectsToolbar` keeps its own `.projects-toolbar-end` wrapper instead of `Toolbar`'s `end` prop, because `.toolbar-end` (`flex: 1 1 0`) wraps differently.
@@ -53,3 +53,4 @@ What is left. Tests and screenshot runs cover the logic and the first paint; the
 - Windows launchers: `.cmd` shims (`code.cmd`) need an explicit `cmd.exe /d /s /c` call with safe quoting (see the comment in `electron/features/launch.ts`).
 - Read the description from `Cargo.toml` or `pyproject.toml` (only `package.json` is read now).
 - Auto-update, multiple windows, translations, SQLite, code signing: outlines in `docs/guides/not-built.md`.
+- The common `BarStrip` is no longer used by an app (the Activity card became a commit calendar); keep it for a future strip or remove it with its styleguide entry.

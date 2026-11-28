@@ -35,7 +35,7 @@
 /* A wrapping row of buttons. */
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 
-.split-pane { display: grid; height: 100%; min-height: 0; }
+.split-pane { display: grid; height: 100%; min-height: 0; transition: grid-template-columns var(--dur) var(--ease); }
 .split-pane-start { min-width: 0; min-height: 0; overflow: auto; border-right: var(--line-w) solid var(--line); }
 .split-pane-end { min-width: 0; min-height: 0; overflow: auto; }
 
