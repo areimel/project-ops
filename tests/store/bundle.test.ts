@@ -4,6 +4,7 @@ import { createCollection } from "../../electron/store/collectionCore";
 import { brand } from "../../shared/brand";
 import { projectSpec, rootSpec } from "../../shared/projects";
 import { noteSpec } from "../../shared/notes/notes";
+import { taskSpec } from "../../shared/tasks/tasks";
 import { resourceLinkSpec } from "../../shared/resources/links";
 import { defaultSettings } from "../../shared/settings";
 
@@ -61,6 +62,16 @@ describe("bundle", () => {
     const bundle = healBundle(wrap({ "dashboard-notes": [{ kind: "todo", text: " a " }, { text: "" }, 5] }));
     expect(applyCollections(bundle!, s)).toEqual({ "dashboard-notes": 1 });
     expect(s["dashboard-notes"].list()[0]).toMatchObject({ kind: "todo", text: "a", done: false });
+  });
+
+  it("carries tasks in order, healed on import, and a file without them leaves them alone", () => {
+    const s = { ...stores(), tasks: createCollection(taskSpec) };
+    s.tasks.create({ title: "keep", status: "doing" });
+    applyCollections(healBundle(wrap({ projects: [] }))!, s);
+    expect(s.tasks.list()).toHaveLength(1);
+    const bundle = healBundle(wrap({ tasks: [{ title: " b ", status: "done", priority: "high" }, { title: "" }, 5, { title: "a", status: "nope" }] }));
+    expect(applyCollections(bundle!, s)).toEqual({ tasks: 2 });
+    expect(s.tasks.list().map((t) => [t.title, t.status, t.priority])).toEqual([["b", "done", "high"], ["a", "todo", "normal"]]);
   });
 
   it("garbage records are dropped and counted after healing", () => {

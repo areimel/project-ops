@@ -7,6 +7,7 @@ import { log } from "./features/logger";
 import { APP_SCHEME_ENTRY, applyDevCsp, registerAppProtocol } from "./features/appProtocol";
 import { initProjects, shutdownProjects } from "./features/projects";
 import { initNotes } from "./features/notes";
+import { initTasks } from "./features/tasks";
 import { initResources } from "./features/resources";
 import { createTray, hasTray } from "./features/tray";
 import { registerIpc } from "./ipc/index";
@@ -65,6 +66,7 @@ if (!app.requestSingleInstanceLock()) {
     initProjects();        // pushes only; no scan at startup (scans run when a root is added and on demand)
     initResources();
     initNotes();
+    initTasks();
     openMainWindow();
     applySettingsToNative();
     const win = getWindow();
