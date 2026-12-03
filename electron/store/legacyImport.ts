@@ -11,7 +11,7 @@ import { taskSpec } from "../../shared/tasks/tasks";
 import type { CollectionSpec } from "../../shared/collections/base";
 import { log } from "../features/logger";
 import { readJsonFile } from "./jsonStore";
-import { importLegacy, planRenames } from "./legacyImportCore";
+import { importLegacy, planRenames, resetLegacyNewerFiles } from "./legacyImportCore";
 
 const SPECS: CollectionSpec<unknown>[] = [rootSpec, projectSpec, resourceLinkSpec, noteSpec, taskSpec] as CollectionSpec<unknown>[];
 const newer = new Set<string>();
@@ -42,4 +42,10 @@ export function runLegacyImport(db: DatabaseSync): void {
 /** True when `<name>.json` was saved by a newer version of the app and was left in place. */
 export function isLegacyNewer(name: string): boolean {
   return newer.has(name);
+}
+
+/** Reset: files left in place because a newer version wrote them are moved aside and never imported. */
+export function resetLegacyNewer(db: DatabaseSync, now: number): void {
+  const dir = app.getPath("userData");
+  resetLegacyNewerFiles(db, newer, now, (from, to) => renameSync(join(dir, from), join(dir, to)), (m) => log.warn("store", m));
 }

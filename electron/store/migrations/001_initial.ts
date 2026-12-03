@@ -14,12 +14,12 @@ CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
 
 CREATE TABLE scan_roots (
   ${ID}, ${STAMPS},
-  path TEXT NOT NULL UNIQUE CHECK (length(path) BETWEEN 1 AND 4096)
+  path TEXT NOT NULL CHECK (length(path) BETWEEN 1 AND 4096)
 );
 
 CREATE TABLE projects (
   ${ID}, ${STAMPS},
-  path TEXT NOT NULL UNIQUE CHECK (length(path) BETWEEN 1 AND 4096),
+  path TEXT NOT NULL CHECK (length(path) BETWEEN 1 AND 4096),
   origin TEXT NOT NULL CHECK (origin IN ('scan', 'manual')),
   root_id TEXT CHECK (root_id IS NULL OR length(root_id) = 16),
   ${BOOL("missing")},
@@ -31,6 +31,7 @@ CREATE TABLE projects (
   ${BOOL("pinned")},
   last_opened_at INTEGER
 );
+CREATE INDEX projects_path ON projects(path);
 CREATE INDEX projects_root_id ON projects(root_id);
 CREATE INDEX projects_category ON projects(category);
 CREATE INDEX projects_status ON projects(status);

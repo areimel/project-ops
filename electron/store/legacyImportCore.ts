@@ -12,16 +12,17 @@ import { insertRecord } from "./sql/tableEngine";
 /** `read` returns the parsed JSON; undefined = no file; a throw = the file could not be read or parsed. */
 export interface LegacySource { name: string; spec: CollectionSpec<unknown>; read: () => unknown }
 export interface LegacySettings { read: () => unknown }
-export interface LegacyResult { imported: string[]; newer: string[]; damaged: string[]; missing: string[] }
+export interface LegacyResult { imported: string[]; newer: string[]; damaged: string[]; missing: string[]; skipped: string[] }
 
-type Raw = { kind: "missing" } | { kind: "damaged" } | { kind: "value"; value: unknown };
+type Raw = { kind: "missing" } | { kind: "damaged" } | { kind: "skipped" } | { kind: "value"; value: unknown };
 
 function readRaw(read: () => unknown): Raw {
   try {
     const value = read();
     return value === undefined ? { kind: "missing" } : { kind: "value", value };
-  } catch {
-    return { kind: "damaged" };
+  } catch (e) {
+    // Only a JSON parse failure is damage; an I/O error (EACCES, EIO, EBUSY ...) may pass, so it is retried.
+    return e instanceof SyntaxError ? { kind: "damaged" } : { kind: "skipped" };
   }
 }
 
@@ -31,17 +32,18 @@ const stamp = (db: DatabaseSync, name: string): void => setMeta(db, marker(name)
 /**
  * Imports every source not yet marked, parents first, in one transaction. A missing or damaged file is marked
  * too (nothing to import, and the check must not repeat); a file from a newer version is reported and left
- * unmarked. The markers are committed with the data, so the file renames the caller does afterwards can fail
+ * unmarked. A file that cannot be read for an I/O reason (not a JSON parse error) is `skipped`: unmarked too. The markers are committed with the data, so the file renames the caller does afterwards can fail
  * or be cut short without a second import. Any other error rolls everything back.
  */
 export function importLegacy(db: DatabaseSync, sources: LegacySource[], settings: LegacySettings | null): LegacyResult {
-  const result: LegacyResult = { imported: [], newer: [], damaged: [], missing: [] };
+  const result: LegacyResult = { imported: [], newer: [], damaged: [], missing: [], skipped: [] };
   const byName = new Map(sources.map((s) => [s.name, s]));
   transaction(db, () => {
     for (const name of PARENT_FIRST) {
       const src = byName.get(name);
       if (src === undefined || getMeta(db, marker(name)) !== null) continue;
       const raw = readRaw(src.read);
+      if (raw.kind === "skipped") { result.skipped.push(name); continue; }
       if (raw.kind !== "value") {
         result[raw.kind === "missing" ? "missing" : "damaged"].push(name);
         stamp(db, name);
@@ -65,7 +67,8 @@ export function importLegacy(db: DatabaseSync, sources: LegacySource[], settings
     }
     if (settings !== null && getMeta(db, marker("settings")) === null) {
       const raw = readRaw(settings.read);
-      if (raw.kind === "missing" || raw.kind === "damaged") {
+      if (raw.kind === "skipped") result.skipped.push("settings");
+      else if (raw.kind === "missing" || raw.kind === "damaged") {
         result[raw.kind].push("settings");
         stamp(db, "settings");
       } else {
@@ -88,4 +91,20 @@ export function planRenames(result: LegacyResult, now: number): { from: string; 
     ...result.imported.map((n) => ({ from: `${n}.json`, to: `${n}.json.migrated-${now}` })),
     ...result.damaged.map((n) => ({ from: `${n}.json`, to: `${n}.json.unreadable-${now}` })),
   ];
+}
+
+/** Where each legacy file that came from a newer version goes when the owner resets the data. */
+export function planNewerReset(newer: ReadonlySet<string>, now: number): { name: string; from: string; to: string }[] {
+  return [...newer].map((name) => ({ name, from: `${name}.json`, to: `${name}.json.newer-${now}` }));
+}
+
+/** Moves those files aside, stamps their markers (so they are never imported later) and empties the set. */
+export function resetLegacyNewerFiles(
+  db: DatabaseSync, newer: Set<string>, now: number, rename: (from: string, to: string) => void, warn: (message: string) => void,
+): void {
+  for (const { name, from, to } of planNewerReset(newer, now)) {
+    try { rename(from, to); } catch (e) { warn(`Could not rename ${from}: ${e instanceof Error ? e.message : String(e)}`); }
+    stamp(db, name);
+  }
+  newer.clear();
 }

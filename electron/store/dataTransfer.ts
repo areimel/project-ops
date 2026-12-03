@@ -15,7 +15,8 @@ import { forgetRemovedTask } from "../features/tasks";
 import { resourceLinkSpec } from "../../shared/resources/links";
 import { resourceLinksStore } from "./resources";
 import { getSettings, resetSettings, updateSettings } from "./settings";
-import { isDbNewer, resetNewerDb } from "./db";
+import { getDb, isDbNewer, resetNewerDb } from "./db";
+import { resetLegacyNewer } from "./legacyImport";
 
 const targets = (): Record<string, BundleCollection> => ({
   [projectSpec.name]: projectsStore(), [rootSpec.name]: rootsStore(), [resourceLinkSpec.name]: resourceLinksStore(),
@@ -60,6 +61,7 @@ export function resetData(): void {
   invalidateScan();
   forgetRemovedTask();
   if (isDbNewer()) resetNewerDb();   // a database from a newer version is moved aside whole, never edited
+  resetLegacyNewer(getDb(), Date.now());   // legacy files from a newer version are moved aside, not imported later
   clearCollections(targets());
   resetSettings();
 }

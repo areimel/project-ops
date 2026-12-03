@@ -7,7 +7,8 @@ import type { TableDef } from "./tableDef";
 import { deleteAll, deleteRecord, insertRecord, readAll, setPosition, updateRecord } from "./tableEngine";
 
 type Rec = Record<string, unknown>;
-interface Snapshot { json: Map<string, string>; index: Map<string, number> }
+interface Entry { obj: unknown; json: string }
+interface Snapshot { entries: Map<string, Entry>; index: Map<string, number> }
 
 /** JSON with sorted keys, so a record read from a row and the same record built by heal() compare equal. */
 function stable(v: unknown): string {
@@ -16,37 +17,46 @@ function stable(v: unknown): string {
     : x));
 }
 
-function snapshot(items: Rec[]): Snapshot {
-  const json = new Map<string, string>();
+/** The collection core reuses the object of a record it did not change, so `===` with the old snapshot's object
+ * means unchanged and costs no serialising; only a different object is stringified (and compared). */
+function snapshot(items: Rec[], stringify: (v: unknown) => string, prev?: Snapshot): Snapshot {
+  const entries = new Map<string, Entry>();
   const index = new Map<string, number>();
-  items.forEach((r, i) => { json.set(r.id as string, stable(r)); index.set(r.id as string, i); });
-  return { json, index };
+  items.forEach((r, i) => {
+    const id = r.id as string;
+    const old = prev?.entries.get(id);
+    entries.set(id, old !== undefined && old.obj === r ? old : { obj: r, json: stringify(r) });
+    index.set(id, i);
+  });
+  return { entries, index };
 }
 
 export function createSqlIo(opts: {
   db: () => DatabaseSync; def: TableDef; version: number; newer: () => boolean; now?: () => number; newId?: () => string;
+  stringify?: (v: unknown) => string;   // injectable so a test can count serialisations
 }): CollectionIo {
   let last: Snapshot | null = null;
+  const stringify = opts.stringify ?? stable;
 
   return {
     read() {
       if (opts.newer()) return { version: opts.version + 1, items: [] };   // the tables may not match this code
       const items = readAll(opts.db(), opts.def);
-      last = snapshot(items);
+      last = snapshot(items, stringify);
       return { version: opts.version, items };
     },
     write(envelope) {
       const db = opts.db();
       const items = envelope.items as Rec[];
-      const before = last ?? snapshot(readAll(db, opts.def));
-      const after = snapshot(items);
+      const before = last ?? snapshot(readAll(db, opts.def), stringify);
+      const after = snapshot(items, stringify, before);
       transaction(db, () => {
-        for (const id of before.json.keys()) if (!after.json.has(id)) deleteRecord(db, opts.def, id);
+        for (const id of before.entries.keys()) if (!after.entries.has(id)) deleteRecord(db, opts.def, id);
         items.forEach((r, i) => {
           const id = r.id as string;
-          const old = before.json.get(id);
+          const old = before.entries.get(id);
           if (old === undefined) insertRecord(db, opts.def, r, i);
-          else if (old !== after.json.get(id)) updateRecord(db, opts.def, r, i);
+          else if (old.json !== after.entries.get(id)?.json) updateRecord(db, opts.def, r, i);
           else if (before.index.get(id) !== i) setPosition(db, opts.def, id, i);
         });
       });
@@ -54,7 +64,7 @@ export function createSqlIo(opts: {
     },
     remove() {
       transaction(opts.db(), () => deleteAll(opts.db(), opts.def));
-      last = snapshot([]);
+      last = snapshot([], stringify);
     },
     now: opts.now,
     newId: opts.newId,

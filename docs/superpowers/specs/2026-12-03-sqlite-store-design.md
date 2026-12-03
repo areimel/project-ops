@@ -39,8 +39,8 @@ Every entity table has `id TEXT PRIMARY KEY CHECK(length(id)=16)`, `created_at I
 ```
 meta(key PK, value)                                          -- legacy_import_done, settings_version
 settings(key PK, value TEXT /* JSON of one value */)
-scan_roots(id, created_at, updated_at, position, path UNIQUE NOT NULL)
-projects(id, created_at, updated_at, position, path UNIQUE NOT NULL, origin CHECK(scan|manual),
+scan_roots(id, created_at, updated_at, position, path NOT NULL)
+projects(id, created_at, updated_at, position, path NOT NULL /* indexed, not UNIQUE: heal() keeps duplicates, as the JSON did */, origin CHECK(scan|manual),
          root_id NULL /* references scan_roots.id, not enforced */,
          missing, hidden, name NULL, description NULL, category NOT NULL DEFAULT '',
          status CHECK(active|paused|archived), pinned, last_opened_at NULL)

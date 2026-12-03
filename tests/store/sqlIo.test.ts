@@ -13,6 +13,7 @@ function setup(newer = false) {
   const io = () => createSqlIo({ db: () => db, def: FIXTURE_DEFS.tasks, version: 1, newer: () => flag.newer });
   return { db, flag, io, open: () => createCollection(tasks, io()) };
 }
+const stableForTest = (v: unknown): string => JSON.stringify(v);
 const changes = (db: DatabaseSync): number => (db.prepare("SELECT total_changes() AS n").get() as { n: number }).n;
 
 describe("sql io", () => {
@@ -25,6 +26,22 @@ describe("sql io", () => {
     const before = changes(db);
     again.replaceAll(again.list());
     expect(changes(db)).toBe(before);
+  });
+
+  it("an update of one of 2000 records serialises only a handful of records", () => {
+    const { db, flag } = setup();
+    let calls = 0;
+    const counting = () => createSqlIo({
+      db: () => db, def: FIXTURE_DEFS.tasks, version: 1, newer: () => flag.newer,
+      stringify: (v) => { calls += 1; return stableForTest(v); },
+    });
+    const c = createCollection(tasks, counting());
+    c.replaceAll(Array.from({ length: 2000 }, (_, i) => ({ title: `t${i}` })));
+    const target = c.list()[1500];
+    calls = 0;
+    c.update(target.id, { title: "changed" });
+    expect(calls).toBeLessThanOrEqual(5);
+    expect(createCollection(tasks, createSqlIo({ db: () => db, def: FIXTURE_DEFS.tasks, version: 1, newer: () => false })).get(target.id)?.title).toBe("changed");
   });
 
   it("order-only change persists positions", () => {

@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { importLegacy, planRenames, type LegacySource } from "../../electron/store/legacyImportCore";
+import { importLegacy, planNewerReset, planRenames, resetLegacyNewerFiles, type LegacySource } from "../../electron/store/legacyImportCore";
 import { TABLE_DEFS } from "../../electron/store/mappers";
 import { configure, getMeta, migrate } from "../../electron/store/sql/dbCore";
 import { readAll } from "../../electron/store/sql/tableEngine";
@@ -56,7 +56,7 @@ describe("legacy import", () => {
     const db = memory();
     importLegacy(db, sources(files()), null);
     const r = importLegacy(db, sources(files()), null);
-    expect(r).toEqual({ imported: [], newer: [], damaged: [], missing: [] });
+    expect(r).toEqual({ imported: [], newer: [], damaged: [], missing: [], skipped: [] });
     expect(readAll(db, TABLE_DEFS.projects)).toHaveLength(2);
   });
 
@@ -72,7 +72,7 @@ describe("legacy import", () => {
 
   it("damaged source is marked and reported", () => {
     const db = memory();
-    const data = { ...files(), tasks: new Error("bad json"), "dashboard-notes": "junk" };
+    const data = { ...files(), tasks: new SyntaxError("bad json"), "dashboard-notes": "junk" };
     delete (data as Record<string, unknown>)["resource-links"];
     const r = importLegacy(db, sources(data), null);
     expect(r.damaged.sort()).toEqual(["dashboard-notes", "tasks"]);
@@ -80,6 +80,53 @@ describe("legacy import", () => {
     expect(getMeta(db, "legacy:tasks")).not.toBeNull();
     expect(getMeta(db, "legacy:resource-links")).not.toBeNull();
     expect(readAll(db, TABLE_DEFS.tasks)).toEqual([]);
+  });
+
+  it("two projects with the same path both import", () => {
+    const db = memory();
+    const dup = env(projectSpec as never, [
+      { id: id(2), createdAt: 1, updatedAt: 1, path: "/same", origin: "scan" },
+      { id: id(3), createdAt: 1, updatedAt: 1, path: "/same", origin: "manual" },
+    ]);
+    const r = importLegacy(db, sources({ projects: dup }), null);
+    expect(r.imported).toEqual(["projects"]);
+    expect(readAll(db, TABLE_DEFS.projects)).toHaveLength(2);
+  });
+
+  it("an I/O error is skipped: not stamped, not renamed, retried next time; a parse error is damaged", () => {
+    const db = memory();
+    const eacces = Object.assign(new Error("denied"), { code: "EACCES" });
+    const r = importLegacy(db, sources({ ...files(), tasks: eacces, "dashboard-notes": new SyntaxError("bad") }), { read: () => { throw eacces; } });
+    expect(r.skipped.sort()).toEqual(["settings", "tasks"]);
+    expect(r.damaged).toEqual(["dashboard-notes"]);
+    expect(getMeta(db, "legacy:tasks")).toBeNull();
+    expect(getMeta(db, "legacy:settings")).toBeNull();
+    expect(getMeta(db, "legacy:dashboard-notes")).not.toBeNull();
+    const plan = planRenames(r, 5).map((p) => p.from);
+    expect(plan).not.toContain("tasks.json");
+    expect(plan).not.toContain("settings.json");
+    const again = importLegacy(db, sources(files()), null);
+    expect(again.imported).toContain("tasks");
+  });
+
+  it("reset of newer files: plan, rename, stamp and clear", () => {
+    const db = memory();
+    expect(planNewerReset(new Set(["tasks", "projects"]), 9)).toEqual([
+      { name: "tasks", from: "tasks.json", to: "tasks.json.newer-9" },
+      { name: "projects", from: "projects.json", to: "projects.json.newer-9" },
+    ]);
+    const newer = new Set(["tasks", "projects"]);
+    const moved: string[] = [];
+    const warned: string[] = [];
+    resetLegacyNewerFiles(db, newer, 9, (from, to) => {
+      if (from === "projects.json") throw new Error("busy");
+      moved.push(`${from}>${to}`);
+    }, (m) => warned.push(m));
+    expect(moved).toEqual(["tasks.json>tasks.json.newer-9"]);
+    expect(warned).toHaveLength(1);
+    expect(getMeta(db, "legacy:tasks")).not.toBeNull();
+    expect(getMeta(db, "legacy:projects")).not.toBeNull();
+    expect(newer.size).toBe(0);
   });
 
   it("a throw mid-import rolls back every collection and sets no marker", () => {
@@ -93,7 +140,7 @@ describe("legacy import", () => {
 
   it("marker set before renames; rename failure still marks", () => {
     const db = memory();
-    const r = importLegacy(db, sources({ ...files(), tasks: new Error("x") }), { read: () => ({ version: 1, values: { mode: "light" } }) });
+    const r = importLegacy(db, sources({ ...files(), tasks: new SyntaxError("x") }), { read: () => ({ version: 1, values: { mode: "light" } }) });
     // the marker exists as soon as importLegacy returns, i.e. before any rename is planned or tried
     expect(getMeta(db, "legacy:projects")).not.toBeNull();
     const plan = planRenames(r, 1234);

@@ -36,6 +36,11 @@ describe("collection heal", () => {
     expect(line(null, 3, "x")).toBe("x");
   });
 
+  it("line strips NUL characters like text does", () => {
+    expect(line("\0abc", 10)).toBe("abc");
+    expect(line("a\0b\u0001c", 10)).toBe("abc");
+  });
+
   it("strList keeps strings, drops empties, dedupes case-insensitively and caps", () => {
     expect(strList([" Rust ", "rust", "RUST", "Go", "", "  ", 3, null, "Desktop  App"], 10, 20)).toEqual(["Rust", "Go", "Desktop App"]);
     expect(strList(["a", "b", "c"], 2, 5)).toEqual(["a", "b"]);

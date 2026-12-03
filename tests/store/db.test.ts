@@ -23,6 +23,16 @@ afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, f
 const NOW = 1700000000000;
 const opts = (warnings: string[] = []) => ({ now: () => NOW, warn: (m: string) => { warnings.push(m); } });
 
+describe("path uniqueness", () => {
+  it("no UNIQUE on scan_roots.path or projects.path, plain index on projects.path", () => {
+    const db = memory();
+    migrate(db);
+    const sql = (db.prepare("SELECT group_concat(sql, ' ') AS s FROM sqlite_master WHERE tbl_name IN ('scan_roots','projects')").get() as { s: string }).s;
+    expect(sql).not.toMatch(/UNIQUE/i);
+    expect(sql).toMatch(/INDEX projects_path ON projects\(path\)/);
+  });
+});
+
 describe("migrate", () => {
   it("sets user_version to MIGRATIONS.length and creates every table", () => {
     const db = memory();
