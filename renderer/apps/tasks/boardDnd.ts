@@ -80,7 +80,8 @@ export function dropTarget(
   return { status, beforeId: at >= 0 && at < full.length - 1 ? full[at + 1] : null };
 }
 
-const equal = (a: BoardOrder, b: BoardOrder): boolean =>
+/** True when two arrangements hold the same ids in the same places. A drop that leaves the board as it was is not a move. */
+export const sameOrder = (a: BoardOrder, b: BoardOrder): boolean =>
   TASK_STATUSES.every((s) => a[s].length === b[s].length && a[s].every((id, i) => id === b[s][i]));
 
 /**
@@ -90,7 +91,7 @@ const equal = (a: BoardOrder, b: BoardOrder): boolean =>
  * new ids appear where `fresh` has them. Returns `order` itself when the result is equal to it.
  */
 export function reconcile(order: BoardOrder, fresh: BoardOrder, activeId: string | null): BoardOrder {
-  const keep = (next: BoardOrder): BoardOrder => (equal(order, next) ? order : next);
+  const keep = (next: BoardOrder): BoardOrder => (sameOrder(order, next) ? order : next);
   const held = activeId === null ? null : taskColumn(order, activeId);
   if (activeId === null || held === null || taskColumn(fresh, activeId) === null) return keep(fresh);
   const out: BoardOrder = { backlog: [], todo: [], doing: [], done: [] };

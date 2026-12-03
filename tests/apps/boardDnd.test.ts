@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   columnIdOf, containerOf, dragOver, dropTarget, orderOf, reconcile, statusOfColumnId, type BoardOrder,
-} from "../../renderer/apps/tasks/boardDnd";
+ sameOrder } from "../../renderer/apps/tasks/boardDnd";
 import type { TaskStatus } from "../../shared/tasks/tasks";
 
 const o = (b: Partial<BoardOrder> = {}): BoardOrder => ({ backlog: [], todo: [], doing: [], done: [], ...b });
@@ -130,5 +130,15 @@ describe("reconcile", () => {
     const fresh = o({ backlog: ["a"], todo: ["b"] });
     reconcile(order, fresh, "a");
     expect(fresh).toEqual(o({ backlog: ["a"], todo: ["b"] }));
+  });
+});
+
+describe("sameOrder", () => {
+  it("is true for equal arrangements, whatever the object", () => {
+    expect(sameOrder(o({ todo: ["a", "b"] }), o({ todo: ["a", "b"] }))).toBe(true);
+  });
+  it("is false when a card changed place or column", () => {
+    expect(sameOrder(o({ todo: ["a", "b"] }), o({ todo: ["b", "a"] }))).toBe(false);
+    expect(sameOrder(o({ todo: ["a", "b"] }), o({ todo: ["a"], doing: ["b"] }))).toBe(false);
   });
 });

@@ -6,7 +6,7 @@ import { Dropdown, type Option } from "../../components/common/Dropdown";
 import { TextField } from "../../components/common/TextField";
 import { Toolbar } from "../../components/common/Toolbar";
 import { useHint } from "../../shell/ShellContext";
-import type { TaskFilters } from "./tasksModel";
+import { DEFAULT_FILTERS, filtersActive, type TaskFilters } from "./tasksModel";
 
 interface Props {
   filters: TaskFilters;
@@ -40,6 +40,7 @@ export function TasksToolbar({ filters, onFilters, projectOptions, doneCount, on
           <Badge key={p} variant="outline" pressed={filters.priorities.includes(p)} onClick={() => togglePriority(p)}>{PRIORITY_LABELS[p]}</Badge>
         ))}
       </div>
+      {filtersActive(filters) && <Button variant="link" onClick={() => onFilters(DEFAULT_FILTERS)}>Clear filters</Button>}
       <div className="tasks-toolbar-end">
         <Button variant="quiet" disabled={doneCount === 0} onClick={onClearDone}>Clear done</Button>
         <Button variant="primary" icon="plus" title={hint("tasks.new")} onClick={onNew}>New task</Button>

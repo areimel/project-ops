@@ -9,12 +9,11 @@ import { useTasks } from "../../hooks/useTasks";
 import { useShell } from "../../shell/ShellContext";
 import { plural } from "../../utils/plural";
 import { TaskCard } from "./TaskCard";
-import { DEFAULT_FILTERS, projectTasks } from "./tasksModel";
+import { DEFAULT_FILTERS, TASKS_APP_ID, projectTasks } from "./tasksModel";
 import { updateStoredTaskFilters } from "./tasksViewStore";
 import { useTaskEditor } from "./useTaskEditor";
 import "./tasksCell.css";
 
-const TASKS_APP = "tasks";
 const MAX_SHOWN = 6;
 
 /** A project's open tasks in its dossier: compact cards under their status, add a task, open the board on this project. */
@@ -32,7 +31,7 @@ export function ProjectTasksCell({ projectId }: { projectId: string }) {
   const shown = open.slice(0, MAX_SHOWN);
   const openBoard = () => {
     updateStoredTaskFilters(() => ({ ...DEFAULT_FILTERS, project: projectId }));
-    navigate({ type: "open", appId: TASKS_APP });
+    navigate({ type: "open", appId: TASKS_APP_ID });
   };
   return (
     <MosaicCell label="Tasks" span={12} className="tasks-cell">

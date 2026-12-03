@@ -65,6 +65,13 @@ export function taskAttention(intel: { overdue: number }): AttentionItem[] {
   return [{ kind: "tasks", projectId: null, name: "Tasks", detail: `${plural(intel.overdue, "task", "tasks")} overdue`, tone: "danger" }];
 }
 
+/** The task rows go after the leading danger rows (missing folders), so the list stays most severe first. */
+export function withTaskAttention(items: readonly AttentionItem[], taskRows: readonly AttentionItem[]): AttentionItem[] {
+  const at = items.findIndex((i) => i.tone !== "danger");
+  const cut = at < 0 ? items.length : at;
+  return [...items.slice(0, cut), ...taskRows, ...items.slice(cut)];
+}
+
 // ---- commits and events
 
 /**

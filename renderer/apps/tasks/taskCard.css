@@ -22,6 +22,8 @@
 .tasks-card-project { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tasks-card-project-removed { font-style: italic; }
 .tasks-card-tags { gap: var(--sp-1); }
+/* A done task: Card's muted dims its own parts; the title is ours. */
+.card.is-muted .tasks-card-title { color: var(--text-muted); }
 .tasks-card-compact { padding: var(--sp-2) var(--sp-3); }
 
 /* While dragging: the card left in the list is a faint placeholder, the lifted copy has a raised edge. */

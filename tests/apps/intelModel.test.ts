@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   statusLine,
   STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, calendarDayText, commitCalendar, lastScanAt, latestEvents,
-  launchSchedule, statusCounts, taskAttention,
+  launchSchedule, statusCounts, taskAttention, withTaskAttention,
 } from "../../renderer/apps/dashboard/intelModel";
 import type { AttentionItem, AttentionKind, Launch } from "../../renderer/apps/dashboard/intelModel";
 import { UNCATEGORISED, defaultFilters } from "../../renderer/apps/projects/projectsModel";
@@ -228,5 +228,21 @@ describe("taskAttention", () => {
     const rows = taskAttention({ overdue: 2 });
     expect(statusLine(rows, [])).toEqual(statusLine([], []));
     expect(statusLine([...rows, { ...rows[0], kind: "dirty" }], []).text).toBe("1 project needs attention: 1 uncommitted");
+  });
+});
+
+describe("withTaskAttention", () => {
+  const row = (kind: AttentionKind, tone: AttentionItem["tone"]): AttentionItem => ({ kind, projectId: null, name: kind, detail: "", tone });
+  const tasks = taskAttention({ overdue: 1 });
+  it("puts the task row after the danger rows and before the rest", () => {
+    const items = [row("missing", "danger"), row("dirty", "accent"), row("unsorted", "muted")];
+    expect(withTaskAttention(items, tasks).map((i) => i.kind)).toEqual(["missing", "tasks", "dirty", "unsorted"]);
+  });
+  it("leads when nothing is in danger and trails when everything is", () => {
+    expect(withTaskAttention([row("unsorted", "muted")], tasks).map((i) => i.kind)).toEqual(["tasks", "unsorted"]);
+    expect(withTaskAttention([row("missing", "danger")], tasks).map((i) => i.kind)).toEqual(["missing", "tasks"]);
+  });
+  it("changes nothing without task rows", () => {
+    expect(withTaskAttention([row("dirty", "accent")], [])).toEqual([row("dirty", "accent")]);
   });
 });

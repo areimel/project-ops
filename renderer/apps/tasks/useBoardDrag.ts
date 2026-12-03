@@ -4,18 +4,10 @@ import {
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { TASK_STATUSES, type TaskStatus, type TaskView } from "../../../shared/tasks/tasks";
-import { containerOf, dragOver, dropTarget, orderOf, reconcile, type BoardOrder } from "./boardDnd";
+import { containerOf, dragOver, dropTarget, orderOf, reconcile, sameOrder, type BoardOrder } from "./boardDnd";
 import type { TaskSpot } from "./boardAnnouncements";
 
 type Columns = Record<TaskStatus, TaskView[]>;
-
-/** True when dropping `id` at `target` leaves the task where it already is in the full list. */
-function unchanged(all: readonly TaskView[], id: string, target: { status: TaskStatus; beforeId: string | null }): boolean {
-  const task = all.find((t) => t.id === id);
-  if (!task || task.status !== target.status) return false;
-  const col = all.filter((t) => t.status === target.status);
-  return (col[col.findIndex((t) => t.id === id) + 1]?.id ?? null) === target.beforeId;
-}
 
 /**
  * Drag state of the board: ids per column while a card is lifted, the sensors, the dnd-kit handlers and where a
@@ -55,8 +47,10 @@ export function useBoardDrag(
     onDragEnd(e: DragEndEvent) {
       const id = String(e.active.id);
       const next = e.over ? dragOver(orderRef.current, id, String(e.over.id)) : orderRef.current;
-      const target = e.over ? dropTarget(next, id, all) : null;
-      if (!target || unchanged(all, id, target)) { reset(); return; }
+      // A drop that leaves every shown card where it was is not a move: on a filtered or capped board the place it
+      // would send (the next task of the full column) could still shuffle the card past a hidden one.
+      const target = e.over && !sameOrder(next, orderOf(columns)) ? dropTarget(next, id, all) : null;
+      if (!target) { reset(); return; }
       setOrder(next);
       setActive(null);
       onPlace?.(id, target.status, target.beforeId);

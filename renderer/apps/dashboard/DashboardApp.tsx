@@ -14,7 +14,8 @@ import { useTasks } from "../../hooks/useTasks";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
 import { localDayKey } from "../../../shared/projects/record";
-import { tasksIntel } from "../tasks/tasksModel";
+import { DEFAULT_FILTERS as DEFAULT_TASK_FILTERS, TASKS_APP_ID, tasksIntel } from "../tasks/tasksModel";
+import { updateStoredTaskFilters } from "../tasks/tasksViewStore";
 import { ProjectCard } from "../projects/ProjectCard";
 import { useProjectActions } from "../projects/useProjectActions";
 import { useProjectEditor } from "../projects/useProjectEditor";
@@ -25,7 +26,7 @@ import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
 import { DashboardSidebar, SIDEBAR_ID } from "./DashboardSidebar";
 import { knownGroups, pinnedTiles } from "./dashboardModel";
-import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, taskAttention, UNSORTED_FILTER } from "./intelModel";
+import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, taskAttention, UNSORTED_FILTER, withTaskAttention } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
 import { LinkDialog } from "./LinkDialog";
 import { NotesPanel } from "./NotesPanel";
@@ -36,7 +37,6 @@ import { StatusPlate } from "./StatusPlate";
 import "./dashboard.css";
 
 const PROJECTS_APP = "projects";
-const TASKS_APP = "tasks";
 
 /** The home screen: the situation board and pinned projects, beside a sidebar of attention, recent, launches and links. */
 export default function DashboardApp() {
@@ -60,7 +60,7 @@ export default function DashboardApp() {
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
   const taskStats = useMemo(() => tasksIntel(tasks, localDayKey(now)), [tasks, now]);
-  const attention = useMemo(() => [...attentionItems(projects, now), ...taskAttention(taskStats)], [projects, now, taskStats]);
+  const attention = useMemo(() => withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)), [projects, now, taskStats]);
   const calendar = useMemo(() => commitCalendar(projects, now), [projects, now]);
   const events = useMemo(() => latestEvents(projects, now), [projects, now]);
   const schedule = useMemo(() => launchSchedule(projects, now), [projects, now]);
@@ -79,7 +79,8 @@ export default function DashboardApp() {
   });
   const allProjects = () => navigate({ type: "open", appId: PROJECTS_APP });
   const rescan = () => { if (!scanning) void attempt(api.scan, scanMessage); };
-  const onTasks = () => navigate({ type: "open", appId: TASKS_APP });
+  // Like the unsorted row: clear the board's stored filters first, so the overdue tasks are not filtered away.
+  const onTasks = () => { updateStoredTaskFilters(() => DEFAULT_TASK_FILTERS); navigate({ type: "open", appId: TASKS_APP_ID }); };
   const onUnsorted = () => { updateStoredFilters(UNSORTED_FILTER); allProjects(); };
   const onSelect = (kind: "stack" | "category") => (id: string) => {
     const update = breakdownFilter(kind, id);

@@ -12,7 +12,7 @@ import { plural } from "../../utils/plural";
 import { TaskBoard } from "./TaskBoard";
 import { TasksToolbar } from "./TasksToolbar";
 import { useTaskEditor } from "./useTaskEditor";
-import { boardColumns, capDone, DEFAULT_FILTERS, filterTasks, filtersActive, projectOptions, taskCounts, type TaskFilters } from "./tasksModel";
+import { boardColumns, capDone, DEFAULT_FILTERS, NO_PROJECT, filterTasks, filtersActive, projectOptions, taskCounts, type TaskFilters } from "./tasksModel";
 import { loadTaskView, saveTaskView } from "./tasksViewStore";
 import "./tasks.css";
 
@@ -48,7 +48,7 @@ export default function TasksApp() {
     if (route.view === "app" && route.recordId && status === "ready") editor.edit(route.recordId);
   }, [route, status === "ready"]);
 
-  const add = (s: TaskStatus) => editor.create({ status: s, projectId: filters.project && filters.project !== "none" ? filters.project : null });
+  const add = (s: TaskStatus) => editor.create({ status: s, projectId: filters.project && filters.project !== NO_PROJECT ? filters.project : null });
   const clearDone = async () => {
     const ok = await confirm({
       title: "Clear done tasks?", body: `This removes ${plural(counts.done, "done task", "done tasks")}. It cannot be undone.`,

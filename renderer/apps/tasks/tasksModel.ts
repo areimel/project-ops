@@ -6,6 +6,8 @@ import { fold } from "../../utils/fold";
 import type { ProjectView } from "../../../shared/projects/view";
 import { TASK_STATUSES, type TaskPriority, type TaskStatus, type TaskView } from "../../../shared/tasks/tasks";
 
+/** The Tasks screen's app id, for screens that navigate to it. */
+export const TASKS_APP_ID = "tasks";
 export const NO_PROJECT = "none";                // filter value for "tasks with no project"; never a record id
 export const DONE_CAP = 20;
 export const REMOVED_PROJECT = "Project removed";

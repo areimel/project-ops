@@ -1,8 +1,9 @@
 import { lazy } from "react";
 import type { AppDefinition } from "../types";
+import { TASKS_APP_ID } from "./tasksModel";
 
 export const tasks: AppDefinition = {
-  id: "tasks",
+  id: TASKS_APP_ID,
   name: "Tasks",
   icon: "board",
   summary: "A kanban board for the work on your projects.",
