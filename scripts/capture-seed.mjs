@@ -1,7 +1,9 @@
 // Seeds an Electron user-data profile for the screenshot harness (CLAUDE.md, "Verifying without a person").
 //   node scripts/capture-seed.mjs <dir> [--light]
 // Writes <dir>/work/* (real folders with a package.json), projects.json (six records), resource-links.json
-// (five links in two groups plus one ungrouped), dashboard-notes.json (three to-dos, one done, and a note) and, with --light, settings.json. Fixed ids and times, so runs match.
+// (five links in two groups plus one ungrouped), dashboard-notes.json (three to-dos, one done, and a note),
+// tasks.json (seven tasks across the four columns, ids 400000000000000N; one overdue, the rest due in 2027 or none)
+// and, with --light, settings.json. Fixed ids and times, so runs match.
 //
 // Project ids (the first is the one to use in deep links, project-ops://open/projects/<id>):
 //   1000000000000001  atlas-site     pinned, active, 7 tags, links, site details
@@ -112,11 +114,26 @@ const notes = [
   note(4, "note", "Hosting renewals are due in January.\nCloudflare first, then Netlify."),
 ];
 
+const task = (n, status, title, over = {}) => ({
+  id: `400000000000000${n}`, createdAt: T0 - n * DAY, updatedAt: T0 - n * DAY,
+  title, notes: "", status, priority: "normal", due: null, tags: [], projectId: null, ...over,
+});
+const tasks = [
+  task(1, "doing", "Final copy review with the client", { projectId: "1000000000000001", priority: "high", due: "2027-01-15", tags: ["copy"], notes: "Two rounds agreed.\nHome and About first." }),
+  task(2, "todo", "Set up redirects from the old domain", { projectId: "1000000000000001", due: new Date(T0 - 5 * DAY).toISOString().slice(0, 10), tags: ["seo"] }),   // overdue: 5 days before the seed time, always past
+  task(3, "todo", "Rotate the staging API keys", { projectId: "1000000000000002", priority: "high", tags: ["security"] }),
+  task(4, "backlog", "Add rate limiting to the public endpoints", { projectId: "1000000000000002" }),
+  task(5, "backlog", "Try a lighter photo gallery", { projectId: "1000000000000003", priority: "low", tags: ["idea"] }),
+  task(6, "todo", "Renew the Cloudflare plan", { due: "2027-01-10", tags: ["admin"] }),                                        // no project
+  task(7, "done", "Write the deployment notes", { projectId: "1000000000000002" }),
+];
+
 const put = (file, data) => writeFileSync(join(dir, file), JSON.stringify(data) + "\n");
 mkdirSync(dir, { recursive: true });
 put("projects.json", { version: 1, items: projects });
 put("resource-links.json", { version: 1, items: links });
 put("dashboard-notes.json", { version: 1, items: notes });
+put("tasks.json", { version: 1, items: tasks });
 if (light) put("settings.json", { version: 1, values: { mode: "light" } });
 
 console.log(`profile: ${dir}`);
