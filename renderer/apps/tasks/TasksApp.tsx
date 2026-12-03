@@ -89,7 +89,7 @@ export default function TasksApp() {
       <TasksToolbar filters={filters} onFilters={setFilters} projectOptions={options} doneCount={counts.done}
         onNew={() => add("todo")} onClearDone={() => void clearDone()} searchRef={searchRef} />
       <TaskBoard all={tasks} columns={columns} hiddenDone={hiddenDone} onShowAllDone={() => setShowAllDone(true)}
-        projectsById={projectsById} todayKey={todayKey} onOpen={editor.edit} onAdd={add} onDragActive={setDragging} />
+        projectsById={projectsById} todayKey={todayKey} onOpen={editor.edit} onAdd={add} onPlace={(id, st, before) => void attempt(() => api.place(id, st, before))} onDragActive={setDragging} />
       {editor.dialog}
     </div>
   );

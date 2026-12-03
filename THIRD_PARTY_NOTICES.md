@@ -38,6 +38,10 @@ Electron is MIT licensed, Copyright (c) Electron contributors and Copyright (c) 
 
 The dashboard's activity calendar. MIT licensed, Copyright (c) 2021 Jonathan Gruber.
 
+## dnd kit
+
+`@dnd-kit/core`, `@dnd-kit/sortable` and `@dnd-kit/utilities` (drag and drop on the Tasks board) are MIT licensed, Copyright (c) 2021, Claudéric Demers.
+
 ## Floating UI
 
 `@floating-ui/react`, `@floating-ui/react-dom`, `@floating-ui/dom`, `@floating-ui/core` and `@floating-ui/utils` (the activity calendar's tooltips) are MIT licensed, Copyright (c) 2021-present Floating UI contributors.

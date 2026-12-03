@@ -7,7 +7,8 @@
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
 }
 .tasks-card-title:hover { text-decoration: underline; text-underline-offset: 3px; }
-.tasks-card-grip { flex: none; display: flex; margin: calc(-1 * var(--sp-1)) calc(-1 * var(--sp-1)) 0 0; }
+/* The grip is taller than one line of title: the negative margins keep it from pushing the next row down. */
+.tasks-card-grip { flex: none; display: flex; margin: calc(-1 * var(--sp-1)) calc(-1 * var(--sp-1)) calc(-1 * var(--sp-3)) 0; }
 .tasks-card-grip .icon-btn { color: var(--text-muted); cursor: grab; touch-action: none; }
 .tasks-card-grip .icon-btn:hover:not(:disabled) { color: var(--text); }
 .tasks-card-notes {
@@ -24,5 +25,5 @@
 .tasks-card-compact { padding: var(--sp-2) var(--sp-3); }
 
 /* While dragging: the card left in the list is a faint placeholder, the lifted copy has a raised edge. */
-.tasks-card-dragging { opacity: 0.4; }
+.tasks-card-dragging { opacity: 0.4; border-style: dashed; border-color: var(--accent); }
 .tasks-card-overlay { border-color: var(--accent); cursor: grabbing; box-shadow: var(--shadow-float); }
