@@ -31,7 +31,7 @@ export function lastScanAt(projects: readonly ProjectView[]): number | null {
 
 export const STALE_DAYS = 30;
 
-export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted";
+export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks";
 export interface AttentionItem { kind: AttentionKind; projectId: string | null; name: string; detail: string; tone: StatusTone }
 
 /** The stored-filter update that shows the uncategorised projects (the other filters are cleared). */
@@ -59,6 +59,12 @@ export function attentionItems(projects: readonly ProjectView[], now: number): A
   return [...missing, ...dirty, ...stale, ...summary];
 }
 
+/** One summary row when any task is overdue (opens the Tasks screen), else none. */
+export function taskAttention(intel: { overdue: number }): AttentionItem[] {
+  if (intel.overdue <= 0) return [];
+  return [{ kind: "tasks", projectId: null, name: "Tasks", detail: `${plural(intel.overdue, "task", "tasks")} overdue`, tone: "danger" }];
+}
+
 // ---- commits and events
 
 /**
@@ -70,7 +76,7 @@ export function statusLine(items: readonly AttentionItem[], upcoming: readonly L
   const parts = [
     [count("missing"), "missing"], [count("dirty"), "uncommitted"], [count("stale"), "stale"],
   ].filter(([n]) => (n as number) > 0).map(([n, label]) => `${n} ${label}`);
-  const flagged = items.filter((i) => i.kind !== "unsorted").length;
+  const flagged = items.filter((i) => i.kind !== "unsorted" && i.kind !== "tasks").length;
   let text = flagged === 0 ? "All clear: no project needs attention" : `${plural(flagged, "project needs", "projects need")} attention: ${parts.join(", ")}`;
   const next = upcoming[0];
   if (next) text += next.days === 0 ? `. ${next.name} launches today` : `. Next launch: ${next.name} in ${plural(next.days, "day", "days")}`;

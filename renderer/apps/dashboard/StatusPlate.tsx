@@ -18,6 +18,7 @@ interface Props {
   scanning: boolean;
   onRescan(): void;
   /** The one-line summary from statusLine(). */
+  tasks: { open: number; overdue: number };
   line: { clear: boolean; text: string };
 }
 
@@ -34,7 +35,7 @@ const countsHex = (c: StatusCounts): string =>
   [c.total, c.active, c.paused, c.archived].map((n) => (n & 0xfff).toString(16).padStart(3, "0")).join("");
 
 /** The hero of the dashboard: the portfolio at a glance, in one framed plate. */
-export function StatusPlate({ counts, roots, lastScan, now, scanning, onRescan, line }: Props) {
+export function StatusPlate({ counts, roots, lastScan, now, scanning, onRescan, tasks, line }: Props) {
   const id = countsHex(counts);
   const footer = lastScan === null
     ? "No scan yet"
@@ -54,13 +55,15 @@ export function StatusPlate({ counts, roots, lastScan, now, scanning, onRescan, 
           <span className="label dashboard-plate-line-tag">Status</span>
           <span className="dashboard-plate-line-text">{line.text}</span>
         </p>
-        <ReadoutRow ariaLabel="Project counts" className="dashboard-plate-readouts">
+        <ReadoutRow ariaLabel="Project and task counts" className="dashboard-plate-readouts">
           <Readout size="lg" value={counts.total} label="Total" />
           <Readout size="lg" value={counts.active} label="Active" />
           <Readout size="lg" value={counts.paused} label="Paused" />
           <Readout size="lg" value={counts.archived} label="Archived" />
           <Readout size="lg" value={counts.dirty} label="Uncommitted" tone={counts.dirty > 0 ? "accent" : undefined} />
           <Readout size="lg" value={counts.missing} label="Missing" tone={counts.missing > 0 ? "danger" : undefined} />
+          <Readout size="lg" value={tasks.open} label="Tasks" />
+          <Readout size="lg" value={tasks.overdue} label="Overdue" tone={tasks.overdue > 0 ? "danger" : undefined} />
         </ReadoutRow>
         <footer className="dashboard-plate-foot">
           <span className="dashboard-plate-foot-text">{footer}</span>
