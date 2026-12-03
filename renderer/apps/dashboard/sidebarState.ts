@@ -1,5 +1,6 @@
 // The dashboard sidebar's open or folded state, kept in localStorage. Every read is healed; storage that is off
 // or full just means the choice is not remembered. The pure parts are tested in tests/apps/sidebarState.test.ts.
+import { loadStored, saveStored } from "../../utils/storedState";
 
 export const SIDEBAR_KEY = "dashboard.sidebar.v1";
 /** Under this window width the sidebar starts folded, until the owner picks. */
@@ -21,14 +22,9 @@ export function isCollapsed(state: SidebarState, windowWidth: number): boolean {
 }
 
 export function loadSidebarState(): SidebarState {
-  try {
-    const raw = localStorage.getItem(SIDEBAR_KEY);
-    return healSidebarState(raw ? JSON.parse(raw) : null);
-  } catch {
-    return healSidebarState(null);
-  }
+  return loadStored(SIDEBAR_KEY, healSidebarState);
 }
 
 export function saveSidebarState(state: SidebarState): void {
-  try { localStorage.setItem(SIDEBAR_KEY, JSON.stringify(state)); } catch { /* storage off: the choice is not remembered */ }
+  saveStored(SIDEBAR_KEY, state);
 }
