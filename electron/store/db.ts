@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { brand } from "../../shared/brand";
 import { log } from "../features/logger";
+import { runLegacyImport } from "./legacyImport";
 import { moveAsideNewer, openStore } from "./sql/dbOpen";
 
 let state: { db: DatabaseSync; newer: boolean } | null = null;
@@ -14,6 +15,7 @@ function open(): { db: DatabaseSync; newer: boolean } {
   if (state === null) {
     state = openStore(dbPath(), { now: () => Date.now(), warn: (m) => log.warn("db", m) });
     if (state.newer) log.warn("db", "The database was saved by a newer version of the app and is open read-only.");
+    else runLegacyImport(state.db);
   }
   return state;
 }

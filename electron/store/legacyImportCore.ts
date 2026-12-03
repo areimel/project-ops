@@ -1,0 +1,91 @@
+// One-time import of the old JSON files into the database. Pure apart from the callbacks it is given: no electron.
+import type { DatabaseSync } from "node:sqlite";
+import { isObject } from "../../shared/collections/heal";
+import type { CollectionSpec } from "../../shared/collections/base";
+import { classifySettingsFile, healSettings, SETTINGS_VERSION } from "../../shared/settings";
+import { createCollection } from "./collectionCore";
+import { PARENT_FIRST, TABLE_DEFS } from "./mappers";
+import { getMeta, setMeta, transaction } from "./sql/dbCore";
+import { writeSettingsRows } from "./sql/settingsRows";
+import { insertRecord } from "./sql/tableEngine";
+
+/** `read` returns the parsed JSON; undefined = no file; a throw = the file could not be read or parsed. */
+export interface LegacySource { name: string; spec: CollectionSpec<unknown>; read: () => unknown }
+export interface LegacySettings { read: () => unknown }
+export interface LegacyResult { imported: string[]; newer: string[]; damaged: string[]; missing: string[] }
+
+type Raw = { kind: "missing" } | { kind: "damaged" } | { kind: "value"; value: unknown };
+
+function readRaw(read: () => unknown): Raw {
+  try {
+    const value = read();
+    return value === undefined ? { kind: "missing" } : { kind: "value", value };
+  } catch {
+    return { kind: "damaged" };
+  }
+}
+
+const marker = (name: string): string => `legacy:${name}`;
+const stamp = (db: DatabaseSync, name: string): void => setMeta(db, marker(name), "1");
+
+/**
+ * Imports every source not yet marked, parents first, in one transaction. A missing or damaged file is marked
+ * too (nothing to import, and the check must not repeat); a file from a newer version is reported and left
+ * unmarked. The markers are committed with the data, so the file renames the caller does afterwards can fail
+ * or be cut short without a second import. Any other error rolls everything back.
+ */
+export function importLegacy(db: DatabaseSync, sources: LegacySource[], settings: LegacySettings | null): LegacyResult {
+  const result: LegacyResult = { imported: [], newer: [], damaged: [], missing: [] };
+  const byName = new Map(sources.map((s) => [s.name, s]));
+  transaction(db, () => {
+    for (const name of PARENT_FIRST) {
+      const src = byName.get(name);
+      if (src === undefined || getMeta(db, marker(name)) !== null) continue;
+      const raw = readRaw(src.read);
+      if (raw.kind !== "value") {
+        result[raw.kind === "missing" ? "missing" : "damaged"].push(name);
+        stamp(db, name);
+        continue;
+      }
+      const file = raw.value;
+      const shaped = isObject(file) && Number.isFinite(file.version) && Array.isArray(file.items);
+      if (isObject(file) && Number.isFinite(file.version) && (file.version as number) > src.spec.version) {
+        result.newer.push(name);
+        continue;
+      }
+      if (!shaped) {
+        result.damaged.push(name);
+        stamp(db, name);
+        continue;
+      }
+      const items = createCollection(src.spec, { read: () => file, write: () => { throw new Error("read-only"); } }).list();
+      items.forEach((rec, i) => insertRecord(db, TABLE_DEFS[name], rec as unknown as Record<string, unknown>, i));
+      stamp(db, name);
+      result.imported.push(name);
+    }
+    if (settings !== null && getMeta(db, marker("settings")) === null) {
+      const raw = readRaw(settings.read);
+      if (raw.kind === "missing" || raw.kind === "damaged") {
+        result[raw.kind].push("settings");
+        stamp(db, "settings");
+      } else {
+        const kind = classifySettingsFile(raw.value);
+        if (kind === "newer") result.newer.push("settings");
+        else {
+          if (kind === "ok") { writeSettingsRows(db, healSettings(raw.value), SETTINGS_VERSION); result.imported.push("settings"); }
+          else result.damaged.push("settings");
+          stamp(db, "settings");
+        }
+      }
+    }
+  });
+  return result;
+}
+
+/** File names (relative to userData) to move aside once the import has committed. */
+export function planRenames(result: LegacyResult, now: number): { from: string; to: string }[] {
+  return [
+    ...result.imported.map((n) => ({ from: `${n}.json`, to: `${n}.json.migrated-${now}` })),
+    ...result.damaged.map((n) => ({ from: `${n}.json`, to: `${n}.json.unreadable-${now}` })),
+  ];
+}

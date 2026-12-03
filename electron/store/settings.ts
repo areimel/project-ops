@@ -3,6 +3,7 @@ import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, 
 import { WINDOW_BG } from "../../shared/theme";
 import { log } from "../features/logger";
 import { getDb, isDbNewer } from "./db";
+import { isLegacyNewer } from "./legacyImport";
 import { clearSettingsRows, readSettingsRows, writeSettingsRows } from "./sql/settingsRows";
 
 // Settings live in the database's `settings` table (one row per key) with meta.settings_version.
@@ -12,7 +13,7 @@ let newer = false;      // saved by a newer version (the rows or the whole datab
 
 export function getSettings(): Settings {
   if (current) return current;
-  if (isDbNewer()) { newer = true; return (current = defaultSettings()); }
+  if (isDbNewer() || isLegacyNewer("settings")) { newer = true; return (current = defaultSettings()); }
   const stored = readSettingsRows(getDb());
   if (stored === undefined) return (current = defaultSettings());
   newer = classifySettingsFile(stored) === "newer";
