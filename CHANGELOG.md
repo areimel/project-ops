@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 - 2026-12-03
+- Tasks screen: a kanban board with four columns (Backlog, To do, In progress, Done); drag a card between columns or within one, or pick it up by its grip and move it with the keyboard
+- Each task has a title, notes, a priority (low, normal or high), a due date, tags and an optional project; clear the done tasks at once, or remove one and undo it
+- Tasks filter by project and search by text, and the board remembers the filter between runs
+- A Tasks cell on each project's page lists that project's tasks
+- The dashboard shows open and overdue task counts, and overdue tasks appear under Needs attention
+- Tasks are part of export, import and reset
+
 ## 0.3.0 - 2026-11-26
 - Dashboard redesigned as a status board: the top shows the project counts (total, active, paused, archived, uncommitted, missing), a one-line summary of what needs attention and the next launch, the last scan time and Rescan
 - Needs attention on the dashboard: missing folders, projects with uncommitted changes, active projects with no commit in 30 days, and a row for projects with no category that opens them in the Projects grid

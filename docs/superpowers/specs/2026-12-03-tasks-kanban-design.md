@@ -602,3 +602,19 @@ New: `tests/tasks/tasks.test.ts` (heal, patch heal, problems, view), `tests/task
 - `TaskCard.tsx` brings its own `taskCard.css`, so the dossier cell renders the same card without loading `tasks.css`.
 - `reconcile` takes the fresh `BoardOrder` rather than the task list; `useTaskEditor().edit` takes an id rather than a task.
 - The plan's `AttentionPanel` switch is confirmed by the code: it branches on `projectId === null` today, which a task row would hit.
+
+## As built
+
+Where the code differs from the text above (the code wins):
+
+- `fold` lives in `renderer/utils/fold.ts`, not in `projects/projectsModel.ts`; `projectsModel.ts` imports it and re-exports it, and `tasksModel.ts` imports it from the util.
+- `TaskDialog` passes `buttonText` to its status and project `Dropdown`s. It also takes an `inline` prop (for the styleguide); no styleguide entry uses it yet.
+- `ProjectTasksCell` is `span={12}` with no `narrowSpan`, and its cards sit in an auto-fill grid (`minmax(260px, 1fr)`) under a status label, not in a single column.
+- `SortableTaskCard` puts the dnd-kit `listeners` on its wrapper `div`, so a pointer drag starts anywhere on a card; the grip `IconButton` carries `setActivatorNodeRef` and the attributes and is the only keyboard activator (not the only activator, as the keyboard section says).
+- A column highlights (`tasks-column-over`) while it holds the lifted card, from the board's drag state, not from a hover test on the column.
+- `useBoardDrag(columns, all, tasksById, onPlace, onDragActive)` also returns `spotOf` (the announcements' lookup) and calls `onDragActive`, which `TasksApp` uses to withhold `tasks.new` and `tasks.search`. `TaskColumn` takes a `receiving` prop for the highlight.
+- The root class of the screen is `tasks` (with `tasks-center` for the loading, error and empty states), not `tasks-app`; the `tasks-card*` rules are in `taskCard.css` and there is no `tasks-dialog` rule beyond the form class.
+- `taskAttention` takes `{ overdue: number }` rather than `Pick<TasksIntel, "overdue">`, and `StatusPlate` gets `tasks` as `{ open, overdue }`. `DashboardApp` passes `statusLine` the merged attention list, which `statusLine` filters.
+- The search field clears on Escape before the key reaches the shell (`TasksToolbar`).
+- The board's Done cap state (`showAllDone`) is in `TasksApp` and is not stored.
+- The reset and import wording in `DataSection.tsx` was updated, as planned; the "Docs" commit (11) is the `CLAUDE.md` update that this section accompanies.
