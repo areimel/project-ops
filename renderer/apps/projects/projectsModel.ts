@@ -1,4 +1,5 @@
 // Search, filter, sort and facet logic for the project list. Pure: no React, no DOM.
+import { fold } from "../../utils/fold";
 import { PROJECT_STATUSES, type ProjectStatus } from "../../../shared/projects/record";
 import type { ProjectView } from "../../../shared/projects/view";
 import { plural } from "../../utils/plural";
@@ -62,10 +63,7 @@ export function isFiltered(f: ProjectFilters): boolean {
   );
 }
 
-/** Lowercase and strip accents, so "Café" matches "cafe". */
-export function fold(s: string): string {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-}
+export { fold };
 
 /** Add the value, or remove it if present (case-insensitive); the list is not mutated. */
 export function toggle<T extends string>(list: readonly T[], value: T): T[] {

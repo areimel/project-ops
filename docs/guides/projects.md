@@ -31,9 +31,10 @@ Example: a `notes` text the owner types.
 2. `shared/projects/patch.ts`: if the owner edits it, add it to `ProjectPatch` and `healProjectPatch` (an invalid value drops the key).
 3. `shared/projects/view.ts`: add it to `ProjectView` and `toProjectView`. If the edit form must tell "set by you" from "detected", follow `overrides` and `detected`.
 4. (A field only main writes, like `lastOpenedAt`, skips the patch step: `healProjectPatch` must keep ignoring it.) Records are built by hand in two places that need the new field: `newManualProject` in `electron/features/projectsCore.ts` and the new-record literal in `mergeScan` in `electron/features/projectScanCore.ts`.
-5. Page: show it in `renderer/apps/projects/ProjectCard.tsx` (the one project card, also used on the dashboard; git, link and open-button pieces shared with the dossier are in `ProjectParts.tsx`), edit it in `ProjectDialog.tsx` (a `FormDialog` with `.form-grid`; fields take `error`) and `projectDraft.ts` (`ProjectDraft`, `draftFromView`, `draftPatch`), filter or search it in `projectsModel.ts` (`matchesQuery`, `passes`, facets, `ProjectFilters`; stored filters are healed in `filterState.ts`, so a new filter needs a line in `healViewState`).
-6. Export and import need nothing: the bundle holds whole records and heals them.
-7. Tests: `tests/projects/heal.test.ts` (defaults, limits, patch), then the page-side tests above.
+5. Storage: add the column to the `TableDef` in `electron/store/mappers/projects.ts` (a scalar goes in `cols` with its path and type `text`, `int` or `bool`; a list or a map goes in `children`, as a new child table). Then add a migration: a new file in `electron/store/migrations/` (`NNN_name.ts`, the `ALTER TABLE` or `CREATE TABLE` SQL, with its CHECKs in the style of `001_initial.ts`) and an entry in the array in `migrations/index.ts`. Never edit a shipped migration. Add the field to a record in `tests/store/mappers.test.ts` so its round trip (record, rows, record, heal, deep equal) covers it.
+6. Page: show it in `renderer/apps/projects/ProjectCard.tsx` (the one project card, also used on the dashboard; git, link and open-button pieces shared with the dossier are in `ProjectParts.tsx`), edit it in `ProjectDialog.tsx` (a `FormDialog` with `.form-grid`; fields take `error`) and `projectDraft.ts` (`ProjectDraft`, `draftFromView`, `draftPatch`), filter or search it in `projectsModel.ts` (`matchesQuery`, `passes`, facets, `ProjectFilters`; stored filters are healed in `filterState.ts`, so a new filter needs a line in `healViewState`).
+7. Export and import need nothing: the bundle holds whole records and heals them.
+8. Tests: `tests/projects/heal.test.ts` (defaults, limits, patch), `tests/store/mappers.test.ts` (the row round trip), then the page-side tests above.
 
 Never add a field main would later open (a path, a command) that the patch can set.
 
@@ -74,5 +75,5 @@ The fixed arguments git runs with are `SAFE_ARGS` in `electron/features/gitInfo.
 ## Checklist
 
 - [ ] `pnpm typecheck && pnpm test` exit 0
-- [ ] a seeded `projects.json` (`CLAUDE.md`, "Verifying without a person") still loads, and a record without the new field heals to the default
+- [ ] a seeded profile (legacy `projects.json`, `CLAUDE.md`, "Verifying without a person") still imports, and a record without the new field heals to the default; `pnpm test:e2e` passes where Xephyr is available
 - [ ] no view, push or error message contains an absolute path

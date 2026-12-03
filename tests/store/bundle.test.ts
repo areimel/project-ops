@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { applyCollections, buildBundle, clearCollections, exportCollections, healBundle } from "../../electron/store/bundle";
+import { applyCollections, buildBundle, clearCollections, COLLECTION_NAMES, exportCollections, healBundle } from "../../electron/store/bundle";
+import { PARENT_FIRST } from "../../electron/store/mappers";
 import { createCollection } from "../../electron/store/collectionCore";
 import { brand } from "../../shared/brand";
 import { projectSpec, rootSpec } from "../../shared/projects";
 import { noteSpec } from "../../shared/notes/notes";
+import { taskSpec } from "../../shared/tasks/tasks";
 import { resourceLinkSpec } from "../../shared/resources/links";
 import { defaultSettings } from "../../shared/settings";
 
@@ -63,6 +65,16 @@ describe("bundle", () => {
     expect(s["dashboard-notes"].list()[0]).toMatchObject({ kind: "todo", text: "a", done: false });
   });
 
+  it("carries tasks in order, healed on import, and a file without them leaves them alone", () => {
+    const s = { ...stores(), tasks: createCollection(taskSpec) };
+    s.tasks.create({ title: "keep", status: "doing" });
+    applyCollections(healBundle(wrap({ projects: [] }))!, s);
+    expect(s.tasks.list()).toHaveLength(1);
+    const bundle = healBundle(wrap({ tasks: [{ title: " b ", status: "done", priority: "high" }, { title: "" }, 5, { title: "a", status: "nope" }] }));
+    expect(applyCollections(bundle!, s)).toEqual({ tasks: 2 });
+    expect(s.tasks.list().map((t) => [t.title, t.status, t.priority])).toEqual([["b", "done", "high"], ["a", "todo", "normal"]]);
+  });
+
   it("garbage records are dropped and counted after healing", () => {
     const bundle = healBundle(wrap({ projects: [{ path: "/ok" }, 5, null, "x", {}, { path: "" }], "project-roots": "no" }));
     const s = stores();
@@ -117,5 +129,19 @@ describe("bundle", () => {
     expect(s["project-roots"].list()).toHaveLength(1);
     clearCollections(s);
     expect(s["project-roots"].list()).toEqual([]);
+  });
+});
+
+describe("collection order", () => {
+  it("COLLECTION_NAMES is parent-first and matches the table definitions", () => {
+    expect(COLLECTION_NAMES).toEqual(["project-roots", "projects", "resource-links", "dashboard-notes", "tasks"]);
+    expect(COLLECTION_NAMES).toEqual(PARENT_FIRST);
+  });
+
+  it("clear runs children first", () => {
+    const order: string[] = [];
+    const fake = (name: string) => ({ list: () => [], replaceAll: () => undefined, clear: () => { order.push(name); } });
+    clearCollections({ projects: fake("projects"), tasks: fake("tasks"), "project-roots": fake("project-roots") });
+    expect(order).toEqual(["tasks", "projects", "project-roots"]);
   });
 });

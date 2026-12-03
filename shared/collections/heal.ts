@@ -17,10 +17,14 @@ export function isoDate(x: unknown): string | null {
   return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== x ? null : x;
 }
 
+/** Removes control characters other than `\n` and `\t` (NUL included). */
+// eslint-disable-next-line no-control-regex
+const stripControl = (s: string): string => s.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "");
+
 /** One line of text: trimmed, inner whitespace (including line breaks) collapsed to one space, cut to `max`. */
 export function line(x: unknown, max: number, fallback = ""): string {
   if (typeof x !== "string") return fallback;
-  return x.replace(/\s+/g, " ").trim().slice(0, max).trimEnd();
+  return stripControl(x).replace(/\s+/g, " ").trim().slice(0, max).trimEnd();
 }
 
 /**
@@ -29,8 +33,7 @@ export function line(x: unknown, max: number, fallback = ""): string {
  */
 export function text(x: unknown, max: number): string {
   if (typeof x !== "string") return "";
-  // eslint-disable-next-line no-control-regex
-  return x.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim().slice(0, max).trimEnd();
+  return stripControl(x.replace(/\r\n?/g, "\n")).trim().slice(0, max).trimEnd();
 }
 
 /**

@@ -10,8 +10,12 @@ import { Spinner } from "../../components/common/Spinner";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useRoots, useScanState } from "../../hooks/useProjectRoots";
 import { useProjects } from "../../hooks/useProjects";
+import { useTasks } from "../../hooks/useTasks";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
+import { localDayKey } from "../../../shared/projects/record";
+import { DEFAULT_FILTERS as DEFAULT_TASK_FILTERS, TASKS_APP_ID, tasksIntel } from "../tasks/tasksModel";
+import { updateStoredTaskFilters } from "../tasks/tasksViewStore";
 import { ProjectCard } from "../projects/ProjectCard";
 import { useProjectActions } from "../projects/useProjectActions";
 import { useProjectEditor } from "../projects/useProjectEditor";
@@ -22,7 +26,7 @@ import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
 import { DashboardSidebar, SIDEBAR_ID } from "./DashboardSidebar";
 import { knownGroups, pinnedTiles } from "./dashboardModel";
-import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, UNSORTED_FILTER } from "./intelModel";
+import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, taskAttention, UNSORTED_FILTER, withTaskAttention } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
 import { LinkDialog } from "./LinkDialog";
 import { NotesPanel } from "./NotesPanel";
@@ -40,6 +44,7 @@ export default function DashboardApp() {
   const res = useResourceLinks();
   const { navigate, confirm } = useShell();
   const attempt = useAttempt();
+  const { tasks } = useTasks();
   const { roots } = useRoots();
   const scanning = useScanState();
   /** The link dialog: null = closed, "new", or the id of the link being edited. */
@@ -54,7 +59,8 @@ export default function DashboardApp() {
   const pinned = useMemo(() => pinnedTiles(projects), [projects]);
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
-  const attention = useMemo(() => attentionItems(projects, now), [projects, now]);
+  const taskStats = useMemo(() => tasksIntel(tasks, localDayKey(now)), [tasks, now]);
+  const attention = useMemo(() => withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)), [projects, now, taskStats]);
   const calendar = useMemo(() => commitCalendar(projects, now), [projects, now]);
   const events = useMemo(() => latestEvents(projects, now), [projects, now]);
   const schedule = useMemo(() => launchSchedule(projects, now), [projects, now]);
@@ -73,6 +79,8 @@ export default function DashboardApp() {
   });
   const allProjects = () => navigate({ type: "open", appId: PROJECTS_APP });
   const rescan = () => { if (!scanning) void attempt(api.scan, scanMessage); };
+  // Like the unsorted row: clear the board's stored filters first, so the overdue tasks are not filtered away.
+  const onTasks = () => { updateStoredTaskFilters(() => DEFAULT_TASK_FILTERS); navigate({ type: "open", appId: TASKS_APP_ID }); };
   const onUnsorted = () => { updateStoredFilters(UNSORTED_FILTER); allProjects(); };
   const onSelect = (kind: "stack" | "category") => (id: string) => {
     const update = breakdownFilter(kind, id);
@@ -110,7 +118,7 @@ export default function DashboardApp() {
     <DashboardSidebar collapsed={collapsed} onToggle={toggleSidebar}
       attention={hasProjects ? { count: attention.length, tone: attention[0]?.tone ?? "success" } : null}>
       {hasProjects && <>
-        <AttentionPanel items={attention} onShow={show} onUnsorted={onUnsorted} />
+        <AttentionPanel items={attention} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} />
         <RecentLedger projects={projects} now={now} actions={actions} />
         <LaunchesPanel schedule={schedule} onShow={show} />
       </>}
@@ -127,7 +135,7 @@ export default function DashboardApp() {
       action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
     <Mosaic aria-label="Notes"><NotesPanel narrowSpan={12} /></Mosaic>
   </>) : (<>
-    <StatusPlate counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan}
+    <StatusPlate counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={taskStats}
       line={statusLine(attention, schedule.upcoming)} />
     <Mosaic aria-label="Activity and notes">
       <ActivityPanel span={7} calendar={calendar} events={events} now={now} onShow={show} />

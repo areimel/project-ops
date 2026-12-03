@@ -1,0 +1,6 @@
+/* The dossier's Tasks cell. Loaded by ProjectTasksCell.tsx; the card rules come with TaskCard.tsx. Tokens only. */
+.tasks-cell-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; gap: var(--sp-2); }
+.tasks-cell-list > .label { grid-column: 1 / -1; margin-top: var(--sp-2); color: var(--text-muted); }
+.tasks-cell-list > .label:first-child { margin-top: 0; }
+.tasks-cell-empty, .tasks-cell-more { margin: 0; }
+.tasks-cell-actions { margin-top: var(--sp-3); }

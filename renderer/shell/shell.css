@@ -78,7 +78,8 @@ html, body, #root { height: 100%; }
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .titlebar-palette:hover { background: var(--hover); color: var(--text); border-color: var(--text); }
-@media (max-width: 760px) { .titlebar-palette span, .titlebar-name { display: none; } }
+/* Narrow: the palette button keeps only its icon (label and key cap go), so the app switch has room. */
+@media (max-width: 760px) { .titlebar-palette > :not(svg), .titlebar-name { display: none; } .titlebar-palette { padding: 0 var(--sp-2); } }
 
 /* The box an app renders into. The app root fills it and owns its scrolling. */
 .shell-content {

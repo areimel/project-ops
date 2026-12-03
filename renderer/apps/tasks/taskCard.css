@@ -1,0 +1,31 @@
+/* The task card, on the board and in a project's dossier. Loaded by TaskCard.tsx. Tokens only. */
+.tasks-card { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); min-width: 0; }
+.tasks-card-head { display: flex; align-items: flex-start; gap: var(--sp-2); }
+.tasks-card-title {
+  flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--text);
+  font: inherit; font-size: var(--fs-md); font-weight: 500; line-height: 1.35; text-align: left; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.tasks-card-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* The grip is taller than one line of title: the negative margins keep it from pushing the next row down. */
+.tasks-card-grip { flex: none; display: flex; margin: calc(-1 * var(--sp-1)) calc(-1 * var(--sp-1)) calc(-1 * var(--sp-3)) 0; }
+.tasks-card-grip .icon-btn { color: var(--text-muted); cursor: grab; touch-action: none; }
+.tasks-card-grip .icon-btn:hover:not(:disabled) { color: var(--text); }
+.tasks-card-notes {
+  margin: 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.5; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.tasks-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); font-size: var(--fs-xs); color: var(--text-muted); }
+.tasks-card-priority { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--tone-text); }
+.tasks-card-priority-dot { width: 6px; height: 6px; background: var(--tone, currentColor); }
+.tasks-card-due { color: var(--tone-text, var(--text-muted)); }
+.tasks-card-project { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tasks-card-project-removed { font-style: italic; }
+.tasks-card-tags { gap: var(--sp-1); }
+/* A done task: Card's muted dims its own parts; the title is ours. */
+.card.is-muted .tasks-card-title { color: var(--text-muted); }
+.tasks-card-compact { padding: var(--sp-2) var(--sp-3); }
+
+/* While dragging: the card left in the list is a faint placeholder, the lifted copy has a raised edge. */
+.tasks-card-dragging { opacity: 0.4; border-style: dashed; border-color: var(--accent); }
+.tasks-card-overlay { border-color: var(--accent); cursor: grabbing; box-shadow: var(--shadow-float); }

@@ -28,7 +28,7 @@ Remove a project from the edit dialog; an Undo message follows. A removed projec
 
 ## Where data lives
 
-JSON files in the app's data folder (Settings > Data > Show data folder): `projects.json`, `project-roots.json`, `settings.json`, `window-state.json` and `logs/`. Your folders are only read, never changed. Settings > Data exports projects, scan folders and settings to one file (it contains folder paths from this computer), imports one, or resets everything; reset does not touch your project folders.
+JSON files in the app's data folder (Settings > Data > Show data folder): `projects.json`, `project-roots.json`, `tasks.json`, `settings.json`, `window-state.json` and `logs/`. Your folders are only read, never changed. Settings > Data exports projects, scan folders and settings to one file (it contains folder paths from this computer), imports one, or resets everything; reset does not touch your project folders.
 
 ## Build
 

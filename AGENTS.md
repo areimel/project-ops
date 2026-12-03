@@ -13,7 +13,7 @@ Before every commit: `pnpm typecheck && pnpm test`, and check the exit status it
 - Main process code in `electron/`; the page in `renderer/`; code both sides import in `shared/`. Main never imports from `renderer/`; `shared/` never imports `electron` or React.
 - The page never sees an absolute path: stored records live in main (`shared/projects/record.ts`), the page gets `ProjectView`s and sends record ids and healed patches. Never add a channel that takes a path, a URL or a command.
 - Brand, IPC channels, commands, launchers and colour tokens are each declared in one place; edit that place instead of copying values.
-- The apps are `renderer/apps/dashboard/` and `renderer/apps/projects/`, plus the dev-only `renderer/apps/styleguide/`, listed in `renderer/apps/registry.ts`. Guides for common changes are in `docs/guides/`.
+- The apps are `renderer/apps/dashboard/`, `renderer/apps/projects/` and `renderer/apps/tasks/`, plus the dev-only `renderer/apps/styleguide/`, listed in `renderer/apps/registry.ts`. Guides for common changes are in `docs/guides/`.
 - Pure logic goes in a tested module under `tests/`; keep files under about 300 lines; reuse `renderer/components/common/*` (a new one needs a styleguide entry) and extract a shared piece at the third use.
 
 ## Style
