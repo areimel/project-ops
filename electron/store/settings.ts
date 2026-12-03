@@ -2,35 +2,28 @@ import { BrowserWindow, nativeTheme } from "electron";
 import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, healSettingsPatch, type Settings } from "../../shared/settings";
 import { WINDOW_BG } from "../../shared/theme";
 import { log } from "../features/logger";
-import { quarantineJson, readJsonFile, removeJson, writeJson } from "./jsonStore";
+import { getDb, isDbNewer } from "./db";
+import { clearSettingsRows, readSettingsRows, writeSettingsRows } from "./sql/settingsRows";
 
-const FILE = "settings.json";
+// Settings live in the database's `settings` table (one row per key) with meta.settings_version.
 const listeners = new Set<(s: Settings) => void>();
 let current: Settings | null = null;
-let newer = false;      // the file was written by a newer version: use defaults and never overwrite it
-let damaged = false;    // the file exists but is not settings: moved aside before the first write
+let newer = false;      // saved by a newer version (the rows or the whole database): use defaults and never write
 
 export function getSettings(): Settings {
   if (current) return current;
-  const r = readJsonFile(FILE);
-  if (r.status === "missing") return (current = defaultSettings());
-  const kind = r.status === "unreadable" ? "damaged" : classifySettingsFile(r.value);
-  newer = kind === "newer";
-  damaged = kind === "damaged";
-  if (newer) log.warn("settings", "settings.json was saved by a newer version; using defaults and leaving the file alone");
-  return (current = r.status === "ok" && kind === "ok" ? healSettings(r.value) : defaultSettings());
+  if (isDbNewer()) { newer = true; return (current = defaultSettings()); }
+  const stored = readSettingsRows(getDb());
+  if (stored === undefined) return (current = defaultSettings());
+  newer = classifySettingsFile(stored) === "newer";
+  if (newer) log.warn("settings", "The settings were saved by a newer version; using defaults and leaving them alone");
+  return (current = newer ? defaultSettings() : healSettings(stored));
 }
 
-/** Persists unless the file belongs to a newer version; a damaged file is moved aside first, never overwritten. */
+/** Persists unless the settings (or the database) belong to a newer version. A failed write is logged, not thrown. */
 function persist(next: Settings): void {
   if (newer) return;
-  if (damaged) {
-    try { log.warn("settings", `settings.json is unreadable; moved to ${quarantineJson(FILE)}`); damaged = false; } catch (e) {
-      log.error("settings", "Could not move the unreadable settings.json aside; not saving", e);
-      return;
-    }
-  }
-  writeJson(FILE, { version: SETTINGS_VERSION, values: next });
+  try { writeSettingsRows(getDb(), next, SETTINGS_VERSION); } catch (e) { log.error("settings", "Could not save the settings", e); }
 }
 
 /** nativeTheme follows the mode (menus, dialogs, prefers-color-scheme); the window background follows the theme. */
@@ -58,10 +51,10 @@ export function updateSettings(patch: unknown): Settings {
   return next;
 }
 
-/** Data reset: back to defaults and the file removed. */
+/** Data reset: back to defaults and the rows removed (a newer database is moved aside by resetData first). */
 export function resetSettings(): Settings {
-  try { removeJson(FILE); } catch { /* nothing to delete */ }
-  newer = damaged = false;
+  try { if (!isDbNewer()) clearSettingsRows(getDb()); } catch (e) { log.error("settings", "Could not clear the settings", e); }
+  newer = false;
   current = defaultSettings();
   applySettingsToNative(current);
   notify(current);
