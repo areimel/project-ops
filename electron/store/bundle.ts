@@ -1,9 +1,6 @@
 import { brand } from "../../shared/brand";
 import { isObject } from "../../shared/collections/heal";
-import { projectSpec, rootSpec } from "../../shared/projects";
-import { noteSpec } from "../../shared/notes/notes";
-import { taskSpec } from "../../shared/tasks/tasks";
-import { resourceLinkSpec } from "../../shared/resources/links";
+import { PARENT_FIRST } from "./mappers";
 import { healSettingsPatch, type Settings } from "../../shared/settings";
 
 export const BUNDLE_VERSION = 1;
@@ -21,7 +18,8 @@ export interface ImportBundle {
 }
 
 /** Names of the collections an export carries and an import accepts. */
-export const COLLECTION_NAMES: readonly string[] = [projectSpec.name, rootSpec.name, resourceLinkSpec.name, noteSpec.name, taskSpec.name];
+/** Parent first (roots before projects, projects before tasks): import writes in this order, reset clears in reverse. */
+export const COLLECTION_NAMES: readonly string[] = PARENT_FIRST;
 
 /** The part of a Collection the bundle code needs, so tests can pass in-memory ones. */
 export interface BundleCollection {
@@ -69,9 +67,11 @@ export function applyCollections(
   return counts;
 }
 
-/** Reset: every collection emptied (also a damaged or newer file). */
+/** Reset: every collection emptied, children before parents (also a damaged or newer collection). */
 export function clearCollections(targets: Record<string, BundleCollection>): void {
-  for (const c of Object.values(targets)) c.clear();
+  const rank = (name: string): number => { const i = COLLECTION_NAMES.indexOf(name); return i < 0 ? -1 : i; };
+  const names = Object.keys(targets).sort((a, b) => rank(b) - rank(a));   // children first
+  for (const name of names) targets[name].clear();
 }
 
 export function buildBundle(settings: Settings, collections: Record<string, unknown[]>, now: Date = new Date()): Bundle {

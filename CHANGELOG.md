@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 - 2026-12-03
+- Your data now lives in one local SQLite database, `project-ops.db`, in the app's data folder; the first start imports the old JSON files once, and each one is kept beside the database as a `.migrated` backup
+- Settings are stored in the database too
+- The app's end-to-end tests run the built app in a nested display with Playwright; they are not part of the automatic checks
+
 ## 0.4.0 - 2026-12-03
 - Tasks screen: a kanban board with four columns (Backlog, To do, In progress, Done); drag a card between columns or within one, or pick it up by its grip and move it with the keyboard
 - Each task has a title, notes, a priority (low, normal or high), a due date, tags and an optional project; clear the done tasks at once, or remove one and undo it

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyCollections, buildBundle, clearCollections, exportCollections, healBundle } from "../../electron/store/bundle";
+import { applyCollections, buildBundle, clearCollections, COLLECTION_NAMES, exportCollections, healBundle } from "../../electron/store/bundle";
+import { PARENT_FIRST } from "../../electron/store/mappers";
 import { createCollection } from "../../electron/store/collectionCore";
 import { brand } from "../../shared/brand";
 import { projectSpec, rootSpec } from "../../shared/projects";
@@ -128,5 +129,19 @@ describe("bundle", () => {
     expect(s["project-roots"].list()).toHaveLength(1);
     clearCollections(s);
     expect(s["project-roots"].list()).toEqual([]);
+  });
+});
+
+describe("collection order", () => {
+  it("COLLECTION_NAMES is parent-first and matches the table definitions", () => {
+    expect(COLLECTION_NAMES).toEqual(["project-roots", "projects", "resource-links", "dashboard-notes", "tasks"]);
+    expect(COLLECTION_NAMES).toEqual(PARENT_FIRST);
+  });
+
+  it("clear runs children first", () => {
+    const order: string[] = [];
+    const fake = (name: string) => ({ list: () => [], replaceAll: () => undefined, clear: () => { order.push(name); } });
+    clearCollections({ projects: fake("projects"), tasks: fake("tasks"), "project-roots": fake("project-roots") });
+    expect(order).toEqual(["tasks", "projects", "project-roots"]);
   });
 });

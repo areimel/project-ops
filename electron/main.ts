@@ -6,6 +6,7 @@ import { argvTargets } from "./features/deepLinkParse";
 import { log } from "./features/logger";
 import { APP_SCHEME_ENTRY, applyDevCsp, registerAppProtocol } from "./features/appProtocol";
 import { initProjects, shutdownProjects } from "./features/projects";
+import { closeDb } from "./store/db";
 import { initNotes } from "./features/notes";
 import { initTasks } from "./features/tasks";
 import { initResources } from "./features/resources";
@@ -21,6 +22,7 @@ import { createWindow, getWindow, handleBeforeQuit, lockDownContents, lockDownSe
  */
 function shutdown(): void {
   shutdownProjects();
+  closeDb();
 }
 
 function openMainWindow(): void {

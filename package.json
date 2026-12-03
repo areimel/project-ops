@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test:e2e": "vite build --configLoader runner && pnpm build:electron && playwright test",
     "build:electron": "node scripts/build-electron.mjs",
     "build": "pnpm typecheck && vite build --configLoader runner && pnpm build:electron",
     "test": "vitest run --configLoader runner",
@@ -29,6 +30,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
