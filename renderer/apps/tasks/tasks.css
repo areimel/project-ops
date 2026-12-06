@@ -1,0 +1,39 @@
+/* The Tasks board. Tokens only. The card's own rules are in taskCard.css. */
+.tasks { display: flex; flex-direction: column; min-height: 0; }
+.tasks.tasks-center { display: grid; place-items: center; overflow: auto; }
+
+.tasks-search { flex: 1 1 200px; max-width: 340px; }
+.tasks-search input { padding-left: var(--sp-3); }
+.tasks-project .dropdown-text { font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-track); text-transform: uppercase; }
+.tasks-project .dropdown-btn { padding: 0 var(--sp-3); }
+.tasks-toolbar-priorities { display: flex; gap: var(--sp-1); }
+.tasks-toolbar-end { display: flex; gap: var(--sp-2); margin-left: auto; }
+
+/* Four equal columns that each scroll on their own; the board scrolls sideways when narrow. */
+.tasks-board {
+  flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); overflow-x: auto; overflow-y: hidden;
+}
+.tasks-column {
+  display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  background: var(--surface); border: var(--line-w) solid var(--line); border-radius: var(--r);
+}
+.tasks-column-over { border-color: var(--accent); background: var(--surface-raised); }
+.tasks-column-head { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-bottom: var(--line-w) solid var(--line); }
+.tasks-column-title { margin: 0; flex: 1 1 auto; font-size: var(--fs-sm); font-weight: 600; }
+.tasks-column-count { color: var(--text-muted); }
+.tasks-column-list { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); overflow-y: auto; }
+.tasks-column-empty { margin: 0; padding: var(--sp-4) 0; text-align: center; }
+.tasks-column-more { align-self: center; }
+
+@media (max-width: 900px) {
+  .toolbar.tasks-toolbar { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .tasks-board { padding: var(--sp-3) var(--sp-4); }
+}
+
+/* Drag and drop: the sortable wrapper glides cards aside; under reduced motion they jump. */
+.tasks-sortable { min-width: 0; }
+.tasks-column-list { min-height: 80px; }
+@media (prefers-reduced-motion: reduce) {
+  .tasks-sortable { transition: none !important; }
+}

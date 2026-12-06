@@ -11,6 +11,8 @@ release/
 .vite/
 *.tsbuildinfo
 coverage/
+test-results/
+playwright-report/
 
 # logs
 *.log

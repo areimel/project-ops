@@ -13,6 +13,8 @@ const PATHS = {
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",
   gitBranch: "M6 3v12 M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 9c0 6-12 3-12 6",
   pencil: "M4 20l1-5L16 4l4 4L9 19z M14 6l4 4",
+  board: "M3 4h18v16H3z M9 4v16 M15 4v16",
+  grip: "M9 6h.01 M15 6h.01 M9 12h.01 M15 12h.01 M9 18h.01 M15 18h.01",
   archive: "M3 4h18v4H3z M5 8v12h14V8 M10 12h4",
   pinOff: "M8 3h8 M9 3v6l-3 4h12 M12 13v8 M4 4l16 16",
   filter: "M3 5h18l-7 8v6l-4 2v-8z",
