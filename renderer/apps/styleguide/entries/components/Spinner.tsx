@@ -8,7 +8,7 @@ export const entry = {
   family: "feedback",
   source: "renderer/components/common/Spinner.tsx",
   exports: ["Spinner"],
-  purpose: "A turning square that shows work is under way and the screen cannot show a result yet. It has a required label, which is read to screen readers. It is the only looping motion in the app.",
+  purpose: "A segment bar of four accent blocks that light up in turn; it shows work is under way and the screen cannot show a result yet. It has a required label, which is read to screen readers. It is the only looping motion in the app.",
   useFor: [
     "Whole-screen loading: the projects grid, the dashboard and a lazy screen while it loads.",
     "A scan in progress beside its control, in the Rescan actions and the projects toolbar.",
@@ -59,6 +59,6 @@ export const entry = {
     },
   ],
   notes: [
-    "The size is fixed at 24 pixels. The projects toolbar shrinks it to 12 pixels in its own stylesheet; there is no size prop.",
+    "Each block is 6 by 12 pixels. The projects toolbar halves it by setting --spinner-seg to 3px in its own stylesheet; there is no size prop. With reduced motion the blocks stop at stepped opacities.",
   ],
 } satisfies CatalogueEntry;

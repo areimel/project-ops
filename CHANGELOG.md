@@ -4,6 +4,7 @@
 - Your data now lives in one local SQLite database, `project-ops.db`, in the app's data folder; the first start imports the old JSON files once, and each one is kept beside the database as a `.migrated` backup
 - Settings are stored in the database too
 - The app's end-to-end tests run the built app in a nested display with Playwright; they are not part of the automatic checks
+- The loading indicator is now a bar of four orange blocks that light up in turn, easy to see in dark mode, and a screen that is still loading shows it centred
 
 ## 0.4.0 - 2026-12-03
 - Tasks screen: a kanban board with four columns (Backlog, To do, In progress, Done); drag a card between columns or within one, or pick it up by its grip and move it with the keyboard

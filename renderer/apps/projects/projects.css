@@ -52,7 +52,7 @@
 .projects-sort .dropdown-btn { padding: 0 var(--sp-3); }
 .projects-count { color: var(--text-muted); white-space: nowrap; }
 .projects-toolbar-end { display: flex; gap: var(--sp-2); margin-left: auto; }
-.projects-toolbar .spinner { width: 12px; height: 12px; }
+.projects-toolbar .spinner { --spinner-seg: 3px; }
 
 /* Active filters: removable chips under the toolbar. */
 .projects-active {
