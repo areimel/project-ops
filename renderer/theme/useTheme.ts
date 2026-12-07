@@ -42,12 +42,12 @@ export function useTheme(): { theme: ThemeId; mode: ResolvedMode; contrast: Cont
   const [settings] = useSettings();
   const loaded = useSettingsLoaded();
   const dark = useSystemDark();
-  const { mode, contrast } = resolveVariant(settings, dark);
+  const { theme, mode, contrast } = resolveVariant(settings, dark);
   // Until the saved settings arrive, keep what main.tsx applied from main's initial theme, so a saved
   // light or soft choice does not flash the defaults first.
   useLayoutEffect(() => {
     if (!loaded) return;
-    applyTheme(document.documentElement, settings.theme, mode, contrast, settings.accent);
-  }, [loaded, settings.theme, mode, contrast, settings.accent]);
-  return { theme: settings.theme, mode, contrast };
+    applyTheme(document.documentElement, theme, mode, contrast, settings.accent);
+  }, [loaded, theme, mode, contrast, settings.accent]);
+  return { theme, mode, contrast };
 }

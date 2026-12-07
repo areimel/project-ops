@@ -27,11 +27,11 @@ function persist(next: Settings): void {
   try { writeSettingsRows(getDb(), next, SETTINGS_VERSION); } catch (e) { log.error("settings", "Could not save the settings", e); }
 }
 
-/** nativeTheme follows the mode (menus, dialogs, prefers-color-scheme); the window background follows the theme. */
+/** nativeTheme follows the mode (menus, dialogs, prefers-color-scheme); the window background follows the variant. */
 export function applySettingsToNative(s: Settings = getSettings()): void {
   nativeTheme.themeSource = s.mode;
-  const { mode, contrast } = resolveVariant(s, nativeTheme.shouldUseDarkColors);
-  const bg = WINDOW_BG[s.theme][mode][contrast];
+  const { theme, mode, contrast } = resolveVariant(s, nativeTheme.shouldUseDarkColors);
+  const bg = WINDOW_BG[theme][mode][contrast];
   for (const win of BrowserWindow.getAllWindows()) if (!win.isDestroyed()) win.setBackgroundColor(bg);
 }
 

@@ -34,8 +34,8 @@ export function showWindow(): void {
 
 const variantOf = (s: Settings) => resolveVariant(s, nativeTheme.shouldUseDarkColors);
 const backgroundFor = (s: Settings): string => {
-  const { mode, contrast } = variantOf(s);
-  return WINDOW_BG[s.theme][mode][contrast];
+  const { theme, mode, contrast } = variantOf(s);
+  return WINDOW_BG[theme][mode][contrast];
 };
 
 /** APP_WINDOW_BOUNDS=1280x800 or x,y,w,h: dev aid that overrides saved bounds (ignored when packaged). */
@@ -68,7 +68,7 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
     webPreferences: {
       preload: join(__dirname, "preload.js"),
       contextIsolation: true, nodeIntegration: false, sandbox: true,
-      additionalArguments: [`--app-theme=${settings.theme}:${variantOf(settings).mode}:${variantOf(settings).contrast}`],
+      additionalArguments: [`--app-theme=${variantOf(settings).theme}:${variantOf(settings).mode}:${variantOf(settings).contrast}`],
     },
   });
   win = w;

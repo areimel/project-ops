@@ -4,7 +4,7 @@ import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, 
 describe("defaultSettings", () => {
   it("matches the contract defaults", () => {
     expect(defaultSettings()).toEqual({
-      theme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null,
     });
   });
 });
@@ -21,7 +21,7 @@ describe("healSettings", () => {
   it("reads the stored envelope", () => {
     const raw = { version: SETTINGS_VERSION, values: { theme: "kojima", mode: "light", accent: "#AABBCC", closeToTray: true } };
     expect(healSettings(raw)).toEqual({
-      theme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null,
     });
   });
   it("heals each key on its own and fills the rest", () => {
@@ -30,7 +30,7 @@ describe("healSettings", () => {
   });
   it("an old theme id (blueprint, graphite, kraft) heals to kojima", () => {
     for (const theme of ["blueprint", "graphite", "kraft"]) {
-      expect(healSettings({ version: 1, values: { theme, mode: "light" } })).toEqual({ ...defaultSettings(), theme: "kojima", mode: "light" });
+      expect(healSettings({ version: 1, values: { theme, mode: "light" } })).toEqual({ ...defaultSettings(), mode: "light" });
     }
   });
   it("a wrong-version envelope gives defaults, a bad version too", () => {
@@ -57,12 +57,24 @@ describe("classifySettingsFile", () => {
 
 describe("healSettingsPatch", () => {
   it("keeps valid keys only", () => {
-    expect(healSettingsPatch({ theme: "kojima", mode: "light", nope: 1, closeToTray: true })).toEqual({
-      theme: "kojima", mode: "light", closeToTray: true,
+    expect(healSettingsPatch({ lightTheme: "kojima", mode: "light", nope: 1, closeToTray: true })).toEqual({
+      lightTheme: "kojima", mode: "light", closeToTray: true,
     });
   });
+  it("a legacy theme heals into both per-mode themes and is not output itself", () => {
+    const out = healSettingsPatch({ theme: "kojima" });
+    expect(out).toEqual({ lightTheme: "kojima", darkTheme: "kojima" });
+    expect("theme" in out).toBe(false);
+  });
+  it("the new keys win over a legacy theme only where they are valid", () => {
+    expect(healSettingsPatch({ theme: "kojima", lightTheme: "kojima", darkTheme: "nope" })).toEqual({ lightTheme: "kojima", darkTheme: "kojima" });
+    expect(healSettingsPatch({ theme: "nope", lightTheme: "kojima", darkTheme: 4 })).toEqual({ lightTheme: "kojima" });
+  });
+  it("unknown per-mode themes are dropped", () => {
+    expect(healSettingsPatch({ lightTheme: "x", darkTheme: null })).toEqual({});
+  });
   it("drops invalid values", () => {
-    expect(healSettingsPatch({ theme: "x", mode: "auto", accent: "#12345", closeToTray: 1 })).toEqual({});
+    expect(healSettingsPatch({ lightTheme: "x", mode: "auto", accent: "#12345", closeToTray: 1 })).toEqual({});
   });
   it("accent: valid hex is lower-cased, null clears, anything else is dropped", () => {
     expect(healSettingsPatch({ accent: "#ABCDEF" })).toEqual({ accent: "#abcdef" });

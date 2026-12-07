@@ -22,13 +22,29 @@ export function resolveMode(mode: "system" | "light" | "dark", systemDark: boole
   return mode === "system" ? (systemDark ? "dark" : "light") : mode;
 }
 
-/** The mode in force and the contrast chosen for that mode. */
+/** The mode in force, with the theme and contrast chosen for that mode. */
 export function resolveVariant(
-  s: { mode: "system" | "light" | "dark"; lightContrast: Contrast; darkContrast: Contrast },
+  s: { mode: "system" | "light" | "dark"; lightTheme: ThemeId; darkTheme: ThemeId; lightContrast: Contrast; darkContrast: Contrast },
   systemDark: boolean,
-): { mode: ResolvedMode; contrast: Contrast } {
+): { theme: ThemeId; mode: ResolvedMode; contrast: Contrast } {
   const mode = resolveMode(s.mode, systemDark);
-  return { mode, contrast: mode === "dark" ? s.darkContrast : s.lightContrast };
+  return mode === "dark"
+    ? { theme: s.darkTheme, mode, contrast: s.darkContrast }
+    : { theme: s.lightTheme, mode, contrast: s.lightContrast };
+}
+
+/** A theme and contrast as one string ("kojima:soft"), the value of the settings' style dropdowns. */
+export const variantKey = (theme: ThemeId, contrast: Contrast): string => `${theme}:${contrast}`;
+
+export function parseVariantKey(key: unknown): { theme: ThemeId; contrast: Contrast } | null {
+  if (typeof key !== "string") return null;
+  const [theme, contrast, ...rest] = key.split(":");
+  return rest.length === 0 && isThemeId(theme) && isContrast(contrast) ? { theme, contrast } : null;
+}
+
+/** Every theme x contrast as dropdown options, e.g. "Kojima Soft". */
+export function variantOptions(): { value: string; label: string }[] {
+  return THEMES.flatMap((t) => CONTRASTS.map((c) => ({ value: variantKey(t.id, c.id), label: `${t.name} ${c.name}` })));
 }
 
 /** Every theme x mode x contrast, for the styleguide, tests and the settings. */

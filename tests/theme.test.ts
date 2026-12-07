@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CONTRASTS, THEMES, WINDOW_BG, isContrast, isThemeId, resolveMode, resolveVariant, themeVariants, type Contrast, type ThemeId } from "../shared/theme";
+import { CONTRASTS, THEMES, WINDOW_BG, isContrast, isThemeId, resolveMode, resolveVariant, themeVariants, variantKey, parseVariantKey, variantOptions, type Contrast, type ThemeId } from "../shared/theme";
 import { contrastRatio } from "../renderer/theme/color";
 import { ALL_TOKENS, BASE_TOKENS } from "../renderer/theme/tokenList";
 
@@ -70,7 +70,7 @@ describe("token list", () => {
     return [...css.matchAll(/(?:^|[{;\s])--([a-z0-9-]+)\s*:/g)].map((m) => m[1]);
   };
   it("matches the custom properties declared in tokens.css and the theme files", () => {
-    const found = new Set([...declared("tokens.css"), ...declared("themes/kojima.css")]);
+    const found = new Set([...declared("tokens.css"), ...THEMES.flatMap((t) => declared(`themes/${t.id}.css`))]);
     expect([...found].sort()).toEqual([...new Set(ALL_TOKENS)].sort());
   });
   it("lists no token twice", () => {
@@ -95,10 +95,27 @@ describe("theme helpers", () => {
     expect(isContrast("medium")).toBe(false);
   });
   it("resolves the variant from the mode and the contrast of that mode", () => {
-    const s = { mode: "system", lightContrast: "soft", darkContrast: "hard" } as const;
-    expect(resolveVariant(s, true)).toEqual({ mode: "dark", contrast: "hard" });
-    expect(resolveVariant(s, false)).toEqual({ mode: "light", contrast: "soft" });
-    expect(resolveVariant({ ...s, mode: "light" }, true)).toEqual({ mode: "light", contrast: "soft" });
+    const s = { mode: "system", lightTheme: "kojima", darkTheme: "kojima", lightContrast: "soft", darkContrast: "hard" } as const;
+    expect(resolveVariant(s, true)).toEqual({ theme: "kojima", mode: "dark", contrast: "hard" });
+    expect(resolveVariant(s, false)).toEqual({ theme: "kojima", mode: "light", contrast: "soft" });
+    expect(resolveVariant({ ...s, mode: "light" }, true)).toEqual({ theme: "kojima", mode: "light", contrast: "soft" });
+  });
+  it("picks the theme of the mode in force", () => {
+    const t = THEMES[THEMES.length - 1].id;
+    const s = { mode: "dark", lightTheme: THEMES[0].id, darkTheme: t, lightContrast: "soft", darkContrast: "hard" } as const;
+    expect(resolveVariant(s, false).theme).toBe(t);
+    expect(resolveVariant({ ...s, mode: "light" }, true).theme).toBe(THEMES[0].id);
+  });
+  it("round-trips variant keys and rejects junk", () => {
+    expect(variantKey("kojima", "soft")).toBe("kojima:soft");
+    for (const t of THEMES) for (const c of CONTRASTS) expect(parseVariantKey(variantKey(t.id, c.id))).toEqual({ theme: t.id, contrast: c.id });
+    for (const junk of ["", "kojima", "kojima:medium", "nope:soft", "kojima:soft:x", 4, null, undefined]) expect(parseVariantKey(junk)).toBeNull();
+  });
+  it("lists a dropdown option per theme and contrast", () => {
+    const o = variantOptions();
+    expect(o).toHaveLength(THEMES.length * CONTRASTS.length);
+    expect(o).toContainEqual({ value: "kojima:soft", label: "Kojima Soft" });
+    expect(o).toContainEqual({ value: "kojima:hard", label: "Kojima Hard" });
   });
   it("lists every theme, mode and contrast", () => {
     const v = themeVariants();

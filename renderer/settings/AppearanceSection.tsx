@@ -25,7 +25,7 @@ export function AppearanceSection() {
   useEffect(() => {
     const cs = getComputedStyle(document.documentElement);
     setThemed({ accent: cs.getPropertyValue("--accent").trim(), surface: cs.getPropertyValue("--surface").trim() });
-  }, [settings.theme, mode, settings.accent, settings.lightContrast, settings.darkContrast]);
+  }, [settings.lightTheme, settings.darkTheme, mode, settings.accent, settings.lightContrast, settings.darkContrast]);
   const shown = settings.accent ?? themed.accent;
 
   const save = (patch: Partial<Settings>) => { update(patch).catch((e: unknown) => console.error("Could not save settings:", e)); };
