@@ -2,9 +2,12 @@
 
 ## 0.6.0 - 2026-12-07
 - Each theme now has four looks: light or dark, each in a soft and a hard style; hard is the bolder, higher-contrast one and is the default, so the app looks as before after the upgrade
-- Settings > Appearance has a Light style and a Dark style (Soft or Hard), so System mode can be soft by day and hard by night
+- The style is chosen per mode, so System mode can be soft by day and hard by night
 - The danger red is bolder: a red fill for bars, dots and the danger button, and a separate readable red for error text and thin lines, so it no longer reads as pink in dark mode
 - The styleguide has a Palettes sheet that shows every theme variant's colours and contrast at once
+- A second theme, Gruvbox, in a soft and a hard style for light and dark; pick a theme for each mode in Settings or the header's Appearance menu
+- Light and dark each have their own theme, so the light theme and the dark theme can differ; an older single theme setting carries over to both
+- The mode button in the title bar opens an Appearance menu with the dark mode switch, Follow system, and the light and dark themes; Settings > Appearance has the same controls
 
 ## 0.5.0 - 2026-12-03
 - Your data now lives in one local SQLite database, `project-ops.db`, in the app's data folder; the first start imports the old JSON files once, and each one is kept beside the database as a `.migrated` backup
