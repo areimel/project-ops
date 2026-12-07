@@ -14,7 +14,7 @@ Before building or changing UI, read the matching entry in `renderer/apps/styleg
 
 | Path | What |
 | --- | --- |
-| `entries/foundations/` | colour, type, spacing, label look, icons (5 sheets) |
+| `entries/foundations/` | colour, type, spacing, label look, icons; the Palettes sheet shows a card for every theme variant (each theme in soft and hard, light and dark) at once, from `themeVariants()`, with `PaletteCard.tsx` |
 | `entries/components/` | one sheet per file in `renderer/components/common/*.tsx`, named after the file |
 | `entries/patterns/` | compositions that are not a common component (9 sheets: project card, dossier plate and cells, trait rows, filter chips, resource links, section heads, toolbars, dialog form) |
 | `types.ts` | the `CatalogueEntry` and `Specimen` contract |
@@ -25,7 +25,7 @@ Before building or changing UI, read the matching entry in `renderer/apps/styleg
 | `fixtures.ts` | fixed project views and resource links for the pattern entries |
 | `styleguide.css`, `styleguide-sheet.css` | styles, every class starts with `styleguide-` (tested) |
 
-`SpecimenFrame.tsx` renders each specimen set in a frame with its own `data-mode` and `applyTheme`, so the Dark, Light and Both switch in the index rail (it starts at the current mode) shows the real tokens of each mode. `SpecimenBoundary.tsx` catches a specimen that throws so one broken specimen does not blank the sheet.
+`SpecimenFrame.tsx` renders each specimen set in a frame with its own `data-mode`, `data-contrast` (the setting for that mode) and `applyTheme`, so the Dark, Light and Both switch in the index rail (it starts at the current mode) shows the real tokens of each mode. `SpecimenBoundary.tsx` catches a specimen that throws so one broken specimen does not blank the sheet.
 
 ## The entry contract
 

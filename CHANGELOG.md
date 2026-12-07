@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 - 2026-12-07
+- Each theme now has four looks: light or dark, each in a soft and a hard style; hard is the bolder, higher-contrast one and is the default, so the app looks as before after the upgrade
+- Settings > Appearance has a Light style and a Dark style (Soft or Hard), so System mode can be soft by day and hard by night
+- The danger red is bolder: a red fill for bars, dots and the danger button, and a separate readable red for error text and thin lines, so it no longer reads as pink in dark mode
+- The styleguide has a Palettes sheet that shows every theme variant's colours and contrast at once
+
 ## 0.5.0 - 2026-12-03
 - Your data now lives in one local SQLite database, `project-ops.db`, in the app's data folder; the first start imports the old JSON files once, and each one is kept beside the database as a `.migrated` backup
 - Settings are stored in the database too
