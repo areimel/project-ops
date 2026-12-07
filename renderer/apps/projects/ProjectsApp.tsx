@@ -5,18 +5,20 @@ import { SectionHead } from "../../components/common/SectionHead";
 import { Spinner } from "../../components/common/Spinner";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useLatest } from "../../hooks/useLatest";
+import { useTasks } from "../../hooks/useTasks";
+import { openTaskCounts } from "../tasks/tasksModel";
 import { useProjects, useRoots, useScanState } from "../../hooks/useProjects";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
 import { projectCount, scanMessage } from "../../utils/projectText";
 import { ActiveFilters } from "./ActiveFilters";
 import { FilterRail } from "./FilterRail";
 import { revealFilters } from "./filterState";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectGrid } from "./ProjectGrid";
+import { ProjectTable } from "./ProjectTable";
 import { ProjectDossier } from "./dossier/ProjectDossier";
 import { useProjectActions } from "./useProjectActions";
 import { useProjectEditor } from "./useProjectEditor";
 import { pinnedSplit } from "./projectsModel";
-import type { ProjectView } from "../../../shared/projects/view";
 import { ProjectsToolbar } from "./ProjectsToolbar";
 import { useProjectFilters } from "./useProjectFilters";
 import "./projects.css";
@@ -36,6 +38,8 @@ export default function ProjectsApp() {
   const [pendingFocus, setPendingFocus] = useState<string | null>(null);
   const scrolledTo = useRef<string | null>(null);
   const now = useMemo(() => Date.now(), [projects]);
+  const { tasks } = useTasks();
+  const openTasks = useMemo(() => openTaskCounts(tasks), [tasks]);
 
   useTitleInfo({ count: status === "ready" ? projectCount(projects.length) : undefined });
 
@@ -84,11 +88,13 @@ export default function ProjectsApp() {
 
   const dialog = editor.dialog;
   const split = pinnedSplit(view.results);
-  const grid = (list: readonly ProjectView[], label: string) => (
-    <ul className="card-grid projects-grid" aria-label={label}>
-      {list.map((p) => <ProjectCard key={p.id} project={p} selected={p.id === selected} now={now} actions={actions} />)}
-    </ul>
-  );
+  const pinned = view.results.slice(0, split);
+  const others = view.results.slice(split);
+  const cardProps = { now, actions, selected, openTasks };
+  // Pinned projects are always large cards; the rest follow the layout switch.
+  const rest = (label: string) => view.layout === "table"
+    ? <ProjectTable projects={others} label={label} selected={selected} now={now} actions={actions} sort={view.sort} onSort={view.setSort} />
+    : <ProjectGrid projects={others} size={view.layout} label={label} {...cardProps} />;
 
   if (status === "loading") {
     return <div className="app-root projects projects-center"><Spinner label="Loading projects" /></div>;
@@ -128,19 +134,20 @@ export default function ProjectsApp() {
       <FilterRail facets={view.facets} filters={view.filters} filtered={view.filtered} onChange={view.setFilters} onClear={view.clear} />
       <div className="projects-main">
         <ProjectsToolbar query={view.filters.query} onQuery={(q) => view.setFilters((f) => ({ ...f, query: q }))} searchRef={searchRef}
-          sort={view.sort} onSort={view.setSort} shown={view.results.length} total={projects.length}
+          sort={view.sort} onSort={view.setSort} layout={view.layout} onLayout={view.setLayout} shown={view.results.length} total={projects.length}
           scanning={scanning} onAddFolder={addFolder} onRescan={rescan} />
         <ActiveFilters filters={view.filters} onChange={view.setFilters} onClear={view.clear} />
         <div className="scroll-area projects-scroll">
           {view.results.length === 0 ? (
             <EmptyState icon="filter" title="No projects match" body="Nothing fits the search and filters you have set."
               action={<Button variant="quiet" icon="close" onClick={view.clear}>Clear filters</Button>} />
-          ) : split > 0 ? (<>
+          ) : pinned.length > 0 && others.length > 0 ? (<>
             <SectionHead title="Pinned" className="projects-group" />
-            {grid(view.results.slice(0, split), "Pinned projects")}
+            <ProjectGrid projects={pinned} size="lg" label="Pinned projects" {...cardProps} />
             <SectionHead title="Other projects" className="projects-group" />
-            {grid(view.results.slice(split), "Other projects")}
-          </>) : grid(view.results, "Projects")}
+            {rest("Other projects")}
+          </>) : pinned.length > 0 ? <ProjectGrid projects={pinned} size="lg" label="Pinned projects" {...cardProps} />
+          : rest("Projects")}
         </div>
       </div>
       {dialog}

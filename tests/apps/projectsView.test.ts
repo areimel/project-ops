@@ -172,10 +172,10 @@ describe("activeFilters", () => {
 });
 
 describe("pinnedSplit", () => {
-  it("splits only when both groups exist", () => {
+  it("counts the pinned projects at the front", () => {
     expect(pinnedSplit([])).toBe(0);
     expect(pinnedSplit([project(), project()])).toBe(0);
-    expect(pinnedSplit([project({ pinned: true }), project({ pinned: true })])).toBe(0);
+    expect(pinnedSplit([project({ pinned: true }), project({ pinned: true })])).toBe(2);
     expect(pinnedSplit([project({ pinned: true }), project({ pinned: true }), project()])).toBe(2);
   });
 });

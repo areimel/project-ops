@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { RESOURCE_LIMITS } from "../../../shared/resources/links";
-import type { ProjectView } from "../../../shared/projects/view";
 import { Button } from "../../components/common/Button";
 import { Mosaic } from "../../components/common/Mosaic";
 import { EmptyState } from "../../components/common/EmptyState";
@@ -14,9 +13,9 @@ import { useTasks } from "../../hooks/useTasks";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
 import { localDayKey } from "../../../shared/projects/record";
-import { DEFAULT_FILTERS as DEFAULT_TASK_FILTERS, TASKS_APP_ID, tasksIntel } from "../tasks/tasksModel";
+import { DEFAULT_FILTERS as DEFAULT_TASK_FILTERS, TASKS_APP_ID, openTaskCounts, tasksIntel } from "../tasks/tasksModel";
 import { updateStoredTaskFilters } from "../tasks/tasksViewStore";
-import { ProjectCard } from "../projects/ProjectCard";
+import { ProjectGrid } from "../projects/ProjectGrid";
 import { useProjectActions } from "../projects/useProjectActions";
 import { useProjectEditor } from "../projects/useProjectEditor";
 import { updateStoredFilters } from "../projects/viewStore";
@@ -57,6 +56,7 @@ export default function DashboardApp() {
   useEffect(() => { const t = setInterval(() => setTick((n) => n + 1), 60_000); return () => clearInterval(t); }, []);
   const now = useMemo(() => Date.now(), [projects, tick]);
   const pinned = useMemo(() => pinnedTiles(projects), [projects]);
+  const openTasks = useMemo(() => openTaskCounts(tasks), [tasks]);
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
   const taskStats = useMemo(() => tasksIntel(tasks, localDayKey(now)), [tasks, now]);
@@ -98,11 +98,6 @@ export default function DashboardApp() {
     void attempt(() => res.remove(id), "Link removed");
   };
 
-  const cards = (list: readonly ProjectView[], label: string) => (
-    <ul className="card-grid projects-grid" aria-label={label}>
-      {list.map((p) => <ProjectCard key={p.id} project={p} selected={false} now={now} actions={actions} />)}
-    </ul>
-  );
 
   if (status === "loading") {
     return <div className="app-root dashboard dashboard-center"><Spinner label="Loading the dashboard" /></div>;
@@ -144,7 +139,7 @@ export default function DashboardApp() {
     <section className="dashboard-section" aria-label="Pinned">
       <SectionHead title="Pinned" end={<Button variant="link" onClick={allProjects}>All projects</Button>} />
       {pinned.length > 0
-        ? cards(pinned, "Pinned projects")
+        ? <ProjectGrid projects={pinned} size="lg" label="Pinned projects" now={now} actions={actions} openTasks={openTasks} />
         : <p className="hint dashboard-hint">Nothing is pinned. Pin a project on the Projects screen to keep it here.</p>}
     </section>
     <Mosaic aria-label="Breakdowns">

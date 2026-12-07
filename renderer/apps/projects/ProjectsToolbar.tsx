@@ -1,10 +1,12 @@
 import type { Ref } from "react";
 import { Button } from "../../components/common/Button";
 import { Dropdown } from "../../components/common/Dropdown";
+import { Segmented } from "../../components/common/Segmented";
 import { Spinner } from "../../components/common/Spinner";
 import { TextField } from "../../components/common/TextField";
 import { Toolbar } from "../../components/common/Toolbar";
 import { useHint } from "../../shell/ShellContext";
+import { LAYOUT_OPTIONS, type ProjectLayout } from "./filterState";
 import { SORT_OPTIONS, type SortKey } from "./projectsModel";
 
 interface Props {
@@ -13,6 +15,8 @@ interface Props {
   searchRef: Ref<HTMLInputElement>;
   sort: SortKey;
   onSort(s: SortKey): void;
+  layout: ProjectLayout;
+  onLayout(l: ProjectLayout): void;
   shown: number;
   total: number;
   scanning: boolean;
@@ -20,7 +24,7 @@ interface Props {
   onRescan(): void;
 }
 
-/** Search, sort, the result count, and the two ways to find more projects. */
+/** Search, sort, the layout (card size or table), the result count, and the two ways to find more projects. */
 export function ProjectsToolbar(p: Props) {
   const hint = useHint();
   const sortLabel = SORT_OPTIONS.find((o) => o.value === p.sort)?.label ?? "";
@@ -31,6 +35,7 @@ export function ProjectsToolbar(p: Props) {
         onKeyDown={(e) => { if (e.key === "Escape" && p.query) { e.stopPropagation(); p.onQuery(""); } }} />
       <Dropdown className="projects-sort" label="Sort projects" buttonText={`Sort: ${sortLabel}`}
         options={SORT_OPTIONS} selected={p.sort} onSelect={p.onSort} />
+      <div className="projects-layout"><Segmented label="Layout" options={LAYOUT_OPTIONS} value={p.layout} onChange={p.onLayout} /></div>
       <span className="label projects-count" aria-live="polite" title={`${p.shown} of ${p.total} projects shown`}>
         {p.shown} / {p.total}
       </span>

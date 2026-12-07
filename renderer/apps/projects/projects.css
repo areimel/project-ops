@@ -50,6 +50,7 @@
 .projects-search input { padding-left: var(--sp-3); }
 .projects-sort .dropdown-text { font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-track); text-transform: uppercase; }
 .projects-sort .dropdown-btn { padding: 0 var(--sp-3); }
+.projects-layout { flex: none; }
 .projects-count { color: var(--text-muted); white-space: nowrap; }
 .projects-toolbar-end { display: flex; gap: var(--sp-2); margin-left: auto; }
 .projects-toolbar .spinner { --spinner-seg: 3px; }
