@@ -7,7 +7,7 @@
 - The styleguide has a Palettes sheet that shows every theme variant's colours and contrast at once
 - A second theme, Gruvbox, in a soft and a hard style for light and dark; pick a theme for each mode in Settings or the header's Appearance menu
 - Light and dark each have their own theme, so the light theme and the dark theme can differ; an older single theme setting carries over to both
-- The mode button in the title bar opens an Appearance menu with the dark mode switch, Follow system, and the light and dark themes; Settings > Appearance has the same controls
+- The mode button in the title bar opens an Appearance menu when the mouse rests on it (or on a click) with the dark mode switch, Follow system, and the light and dark themes; Settings > Appearance has the same controls
 
 ## 0.5.0 - 2026-12-03
 - Your data now lives in one local SQLite database, `project-ops.db`, in the app's data folder; the first start imports the old JSON files once, and each one is kept beside the database as a `.migrated` backup

@@ -43,6 +43,8 @@
   box-shadow: var(--shadow-float); z-index: var(--z-popover);
 }
 .popover-panel.is-start { right: auto; left: 0; }
+/* An invisible strip over the gap, so a pointer moving from the trigger to a hover-opened panel never leaves it. */
+.popover-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--sp-1) + var(--line-w)); }
 
 /* Dialog: appears at once (no motion that is not answering an action on the dialog itself). */
 .dialog-backdrop {

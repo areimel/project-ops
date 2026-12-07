@@ -20,9 +20,17 @@ export const entry = {
     "A form that needs Save and Cancel, or that must block the page: use FormDialog.",
     "A hint on hover: use the title attribute.",
   ],
-  snippet: "<Popover icon=\"settings\" label=\"Appearance\">\n  <Field label=\"Dark\">...</Field>\n</Popover>",
+  snippet: "<Popover icon=\"settings\" label=\"Appearance\" openOnHover>\n  <Field label=\"Dark\">...</Field>\n</Popover>",
   specimens: [
     { label: "Closed", render: () => <Popover icon="settings" label="Appearance">Content</Popover> },
+    {
+      label: "Opens on hover (live: rest the mouse on it)", minHeight: 150,
+      render: () => (
+        <Popover icon="settings" label="Appearance" align="start" openOnHover>
+          <Live initial={true}>{(on, set) => <Field label="Follow the system"><Switch checked={on} label="Follow the system" onChange={set} /></Field>}</Live>
+        </Popover>
+      ),
+    },
     {
       label: "Open, aligned to the end", minHeight: 150,
       render: () => (
@@ -46,5 +54,6 @@ export const entry = {
   notes: [
     "Opening it moves focus to the first control; Escape closes it and returns focus to the button. An open Dropdown inside closes first.",
     "A click outside closes it. defaultOpen exists for this page only.",
+    "openOnHover (the title bar's Appearance menu) also opens it while a mouse rests on the button, without moving focus, and closes it a moment after the mouse leaves the button and panel. A click pins it open; it stays open while focus is inside it.",
   ],
 } satisfies CatalogueEntry;

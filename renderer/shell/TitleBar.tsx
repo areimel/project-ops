@@ -54,7 +54,7 @@ export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings
           <span>Search commands</span>
           {paletteKey && <Kbd k={paletteKey} />}
         </button>
-        <Popover icon={MODE_ICON[mode]} label="Appearance" title={hintOf("shell.cycleMode")} panelClassName="titlebar-appearance">
+        <Popover icon={MODE_ICON[mode]} label="Appearance" title={hintOf("shell.cycleMode")} openOnHover panelClassName="titlebar-appearance">
           <p className="titlebar-appearance-head label">Appearance</p>
           <ThemeControls compact />
         </Popover>
