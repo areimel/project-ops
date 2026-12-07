@@ -17,6 +17,11 @@ export function useSettings(): [Settings, (patch: Partial<Settings>) => Promise<
   return [useSyncExternalStore(store.subscribe, () => store.getSnapshot().value), patchSettings];
 }
 
+/** False until `settings:get` has answered (or failed); until then the values are defaults. */
+export function useSettingsLoaded(): boolean {
+  return useSyncExternalStore(store.subscribe, () => store.getSnapshot().status !== "loading");
+}
+
 export function useSetting<K extends keyof Settings>(key: K): [Settings[K], (value: Settings[K]) => void] {
   const value = useSyncExternalStore(store.subscribe, () => store.getSnapshot().value[key]);
   const setValue = useCallback((v: Settings[K]) => {
