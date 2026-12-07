@@ -4,7 +4,7 @@ The styleguide is a third screen, `renderer/apps/styleguide/`, that shows every 
 
 It is dev-only. `__STYLEGUIDE__` (set in `vite.config.ts`, false only for `--mode release`) removes it from release builds: `pnpm build:release` (which `pnpm dist`, `dist:win` and `dist:mac` run) builds with the flag off, and `scripts/check-release.mjs` fails the build if `dist-renderer` still holds styleguide code.
 
-Open it with the "Styleguide" button in the title bar, `Ctrl/Cmd+3`, or "Go to Styleguide" in the command palette. In `pnpm dev` and plain `pnpm build` it is always there.
+Open it with the "Styleguide" button in the title bar, `Ctrl/Cmd+4` (it comes after Dashboard, Projects and Tasks), or "Go to Styleguide" in the command palette. In `pnpm dev` and plain `pnpm build` it is always there.
 
 ## The rule
 
