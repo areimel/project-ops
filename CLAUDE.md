@@ -80,7 +80,7 @@ renderer/
   apps/                   registry.ts (BASE_APPS = [dashboard, projects, tasks], DEV_APPS = [styleguide], APPS), types.ts (AppDefinition), dashboard/, projects/, tasks/ and styleguide/ (see below)
   settings/               SettingsScreen + ProjectsSection, AppearanceSection, DataSection, AboutSection, SettingsSection (the titled block they share); projectsSettingsModel.ts, themeTokens.ts (pure)
   theme/                  tokens.css, themes/kojima.css, index.css, useTheme.ts, color.ts (contrast maths), tokenList.ts (every token name, tested against tokens.css)
-  components/common/      Badge Button Card Combobox Dialog Dropdown EmptyState Field (+ fieldModel.ts) FormDialog Icon IconButton Kbd KeyValue List Mosaic Panel SectionHead Segmented
+  components/common/      Badge Button Card Combobox Dialog Dropdown EmptyState Field (+ fieldModel.ts) FormDialog Icon IconButton Kbd KeyValue List Mosaic Panel Popover SectionHead Segmented
                           Slider Spinner SplitPane StatusDot SuggestionList Switch TagInput (+ tagInputModel.ts) TextArea TextField Toast Toolbar
                           Graphics (+ graphicsModel.ts: hazard band, barcode, reg marks, stamp, dot grid), Readout, BarList, BarStrip, Ledger, Checkbox
   hooks/                  pushStore.ts, useProjects.ts, useProjectRoots.ts (useRoots, useScanState, useLaunchers), useResourceLinks.ts, useNotes.ts, useTasks.ts (list, edits, and `place`, the optimistic move), useSettings,

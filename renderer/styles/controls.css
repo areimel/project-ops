@@ -67,6 +67,7 @@
   border-radius: var(--r); background: var(--control-border);
   transition: background-color var(--dur) var(--ease);
 }
+.switch:disabled { opacity: 0.45; cursor: not-allowed; }
 .switch.is-on { background: var(--accent); border-color: var(--accent); }
 .switch.is-on .switch-knob { left: auto; right: 3px; background: var(--accent-ink); }
 

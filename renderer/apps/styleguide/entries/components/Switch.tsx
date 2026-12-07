@@ -33,6 +33,8 @@ export const entry = {
         <Live initial={false}>{(on, set) => <Switch checked={on} label="Pin to the top" onChange={set} />}</Live>
       ),
     },
+    { label: "Disabled, on", render: () => <Switch checked label="Pin to the top" disabled onChange={() => {}} /> },
+    { label: "Disabled, off", render: () => <Switch checked={false} label="Pin to the top" disabled onChange={() => {}} /> },
     {
       label: "In a field", wide: true,
       render: () => (
