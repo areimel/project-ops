@@ -130,3 +130,13 @@ export function allTaskTags(tasks: readonly TaskView[]): string[] {
   for (const t of tasks) for (const tag of t.tags) if (!seen.has(tag.toLowerCase())) seen.set(tag.toLowerCase(), tag);
   return [...seen.values()].sort((a, b) => a.localeCompare(b));
 }
+
+/** Open (not done) tasks per project id; tasks with no project are not counted. */
+export function openTaskCounts(tasks: readonly TaskView[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const t of tasks) {
+    if (t.status === "done" || t.projectId === null) continue;
+    counts.set(t.projectId, (counts.get(t.projectId) ?? 0) + 1);
+  }
+  return counts;
+}

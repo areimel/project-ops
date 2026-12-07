@@ -4,7 +4,7 @@ import { localDayKey } from "../../shared/projects/record";
 import type { TaskView } from "../../shared/tasks/tasks";
 import {
   DEFAULT_FILTERS, DONE_CAP, NO_PROJECT, allTaskTags, boardColumns, capDone, dueLabel, filterTasks, filtersActive, isOverdue,
-  priorityTone, projectLabel, projectOptions, projectTasks, taskCounts, tasksIntel,
+  openTaskCounts, priorityTone, projectLabel, projectOptions, projectTasks, taskCounts, tasksIntel,
 } from "../../renderer/apps/tasks/tasksModel";
 
 const P1 = "1000000000000001";
@@ -177,5 +177,17 @@ describe("allTaskTags", () => {
   it("is case-insensitively unique and sorted", () => {
     expect(allTaskTags([t({ tags: ["seo", "Copy"] }), t({ tags: ["SEO", "admin"] })])).toEqual(["admin", "Copy", "seo"]);
     expect(allTaskTags([])).toEqual([]);
+  });
+});
+
+describe("openTaskCounts", () => {
+  it("counts open tasks by project and ignores done and project-less ones", () => {
+    const m = openTaskCounts([
+      t({ projectId: P1 }), t({ projectId: P1, status: "doing" }), t({ projectId: P1, status: "done" }),
+      t({ projectId: P2, status: "backlog" }), t({ projectId: null }),
+    ]);
+    expect(m.get(P1)).toBe(2);
+    expect(m.get(P2)).toBe(1);
+    expect(m.size).toBe(2);
   });
 });
