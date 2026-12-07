@@ -73,4 +73,14 @@ TABLE (dense, sticky header; clicking Name or Last commit sets the sort, with ar
 
 ## As built
 
-(Filled in after the build.)
+The build follows the plan, with these differences (the code wins):
+
+- **No grid span.** The large card does not span two grid columns. It is a single card; its body becomes two columns from 580 px of card width (container query on `.projects-card-lg`). The large grid's `--card-min` is 600 px, so large cards are wide enough for the two-column body.
+- **Size tokens.** `--card-min` is 296 px for small, 360 px for medium and 600 px for large (`projectCard.css`). The per-size name size, padding, gap, trait size and `contain-intrinsic-size` are set on the `projects-card-<size>` class.
+- **Activity and tasks.** The large card's activity is `commitWeeks` (12 local weeks ending today, zero-filled, from every project's `commitDays`). The open-task count comes from `openTaskCounts` (tasksModel.ts) through `useTasks`, and the button opens the dossier.
+- **Open buttons.** On the large card all three labelled buttons show (Editor, Terminal, Folder). The table's actions cell uses `OpenActions` with the editor label and icon buttons, plus pin and edit icons, rather than a separate set of buttons.
+- **Pinned split.** `pinnedSplit` now returns the number of pinned projects at the front of the sorted list (the whole length when every project is pinned), instead of the index of the first unpinned one. The Projects screen renders those as large cards in every layout; the rest follow the layout, and a table sits below the pinned cards.
+- **Shared grid.** `ProjectGrid.tsx` is the one card grid for both the Projects screen and the dashboard (class `projects-grid-<size>`); the dashboard pins with `size="lg"`.
+- **Layout storage.** The layout is `layout` in the stored `projects.view.v1` view (`ViewState.layout`), healed to medium when the stored value is missing or unknown, so older stored views load unchanged.
+- **Table.** `ProjectTable.tsx` and `projectTable.css`; rows reuse the card's model and parts (`cardModel`, `ProjectParts`), and the Name and Last commit headers set the existing sort with `aria-sort`.
+- **Review fixes.** `.card-grid` columns are `minmax(min(var(--card-min), 100%), 1fr)`, so a large card never overflows a narrow container. The table wrapper has no overflow of its own, so the screen's scroll area scrolls it both ways and the sticky header sticks. Buttons in table cells draw their focus ring inside the cell, since cells clip their text. The open-task button is named "N open tasks: open project page", and the activity strip's name gives the total and the latest week (`activityLabel` in `cardModel.ts`).

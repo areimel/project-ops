@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - 2026-12-07
+- Project cards come in three sizes: small (the card as it was), medium (now the default, with bigger type, the full description and every tag) and large
+- Large cards show a file-plate header, the site details, the number of open tasks (a button that opens the project's page) and a 12-week activity strip, and have all three labelled open buttons; they use two columns on a wide card
+- A Layout control in the Projects toolbar chooses Small, Medium, Large or Table; the choice is remembered with the filters and sort
+- The table layout lists projects in dense rows with a sticky header; clicking the Name or Last commit heading sorts by it
+- Pinned projects always show as large cards, on the Projects screen (in every layout) and on the dashboard
+
 ## 0.6.0 - 2026-12-07
 - Each theme now has four looks: light or dark, each in a soft and a hard style; hard is the bolder, higher-contrast one and is the default, so the app looks as before after the upgrade
 - The style is chosen per mode, so System mode can be soft by day and hard by night
