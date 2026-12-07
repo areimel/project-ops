@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { resolveMode } from "../../shared/theme";
+import { CONTRASTS, resolveMode, type Contrast } from "../../shared/theme";
 import type { ModeSetting, Settings } from "../../shared/settings";
 import { Icon } from "../components/common/Icon";
 import { Button } from "../components/common/Button";
@@ -14,6 +14,7 @@ import { SettingsSection } from "./SettingsSection";
 const MODES: { value: ModeSetting; label: string }[] = [
   { value: "light", label: "Light" }, { value: "dark", label: "Dark" }, { value: "system", label: "System" },
 ];
+const CONTRAST_OPTIONS: { value: Contrast; label: string }[] = CONTRASTS.map((c) => ({ value: c.id, label: c.name }));
 
 export function AppearanceSection() {
   const [settings, update] = useSettings();
@@ -24,7 +25,7 @@ export function AppearanceSection() {
   useEffect(() => {
     const cs = getComputedStyle(document.documentElement);
     setThemed({ accent: cs.getPropertyValue("--accent").trim(), surface: cs.getPropertyValue("--surface").trim() });
-  }, [settings.theme, mode, settings.accent]);
+  }, [settings.theme, mode, settings.accent, settings.lightContrast, settings.darkContrast]);
   const shown = settings.accent ?? themed.accent;
 
   const save = (patch: Partial<Settings>) => { update(patch).catch((e: unknown) => console.error("Could not save settings:", e)); };
@@ -48,6 +49,14 @@ export function AppearanceSection() {
     <SettingsSection id="set-appearance" title="Appearance">
       <Field label="Mode" hint="System follows your operating system.">
         <Segmented<ModeSetting> label="Mode" options={MODES} value={settings.mode} onChange={(m) => save({ mode: m })} />
+      </Field>
+      <Field label="Light style" hint="Hard is bolder; soft is easier on the eyes.">
+        <Segmented<Contrast> label="Light style" options={CONTRAST_OPTIONS} value={settings.lightContrast}
+          onChange={(c) => save({ lightContrast: c })} />
+      </Field>
+      <Field label="Dark style">
+        <Segmented<Contrast> label="Dark style" options={CONTRAST_OPTIONS} value={settings.darkContrast}
+          onChange={(c) => save({ darkContrast: c })} />
       </Field>
       <Field label="Accent" hint="Replaces the orange accent.">
         <div className="settings-accent-control">
