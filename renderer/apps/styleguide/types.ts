@@ -13,6 +13,8 @@ export interface Specimen {
   /** Spans the whole row. */
   wide?: boolean;
   notInUse?: boolean;
+  /** Not tied to the frame's mode (it carries its own variant): the sheet draws one frame, not one per mode. */
+  single?: boolean;
 }
 
 export interface CatalogueEntry {
