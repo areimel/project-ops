@@ -1,19 +1,15 @@
 import { useEffect, useState } from "react";
 import { resolveMode } from "../../shared/theme";
-import type { ModeSetting, Settings } from "../../shared/settings";
+import type { Settings } from "../../shared/settings";
 import { Icon } from "../components/common/Icon";
 import { Button } from "../components/common/Button";
 import { Field } from "../components/common/Field";
-import { Segmented } from "../components/common/Segmented";
 import { TextField } from "../components/common/TextField";
 import { useSettings } from "../hooks/useSettings";
 import { useSystemDark } from "../theme/useTheme";
 import { accentIsHardToRead, normalizeHex } from "./themeTokens";
 import { SettingsSection } from "./SettingsSection";
-
-const MODES: { value: ModeSetting; label: string }[] = [
-  { value: "light", label: "Light" }, { value: "dark", label: "Dark" }, { value: "system", label: "System" },
-];
+import { ThemeControls } from "./ThemeControls";
 
 export function AppearanceSection() {
   const [settings, update] = useSettings();
@@ -24,7 +20,7 @@ export function AppearanceSection() {
   useEffect(() => {
     const cs = getComputedStyle(document.documentElement);
     setThemed({ accent: cs.getPropertyValue("--accent").trim(), surface: cs.getPropertyValue("--surface").trim() });
-  }, [settings.theme, mode, settings.accent]);
+  }, [settings.lightTheme, settings.darkTheme, mode, settings.accent, settings.lightContrast, settings.darkContrast]);
   const shown = settings.accent ?? themed.accent;
 
   const save = (patch: Partial<Settings>) => { update(patch).catch((e: unknown) => console.error("Could not save settings:", e)); };
@@ -46,9 +42,7 @@ export function AppearanceSection() {
 
   return (
     <SettingsSection id="set-appearance" title="Appearance">
-      <Field label="Mode" hint="System follows your operating system.">
-        <Segmented<ModeSetting> label="Mode" options={MODES} value={settings.mode} onChange={(m) => save({ mode: m })} />
-      </Field>
+      <ThemeControls />
       <Field label="Accent" hint="Replaces the orange accent.">
         <div className="settings-accent-control">
           <div className="settings-accent-row">

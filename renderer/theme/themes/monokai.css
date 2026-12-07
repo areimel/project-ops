@@ -1,0 +1,69 @@
+/* Monokai: classic Monokai (Wimer Hazenberg's TextMate theme, https://monokai.nl), not Monokai Pro. Pink accent.
+   Four variants: mode (light, dark) x contrast (soft, hard). Dark uses the stock colours: #f92672 pink, #a6e22e green,
+   #fd971f orange. Hard drops --bg below stock (#1e1f1c, stock #272822 becomes the surface); soft keeps #272822 as --bg and text a step quieter.
+   Pink is the accent, so danger is an orange-red, and accent text is a lighter pink (stock pink is under 4.5:1 on the dark surfaces).
+   There is no official light form: the light variants are original warm-paper derivations with darker pink, orange-red and olive. */
+:root[data-theme="monokai"][data-mode="dark"][data-contrast="hard"],
+[data-theme="monokai"][data-mode="dark"][data-contrast="hard"] {
+  --bg: #1e1f1c;
+  --surface: #272822;
+  --surface-raised: #3e3d32;
+  --text: #f8f8f2;
+  --text-muted: #b4ae94;
+  --line: #49483e;
+  --accent: #f92672;
+  --accent-text: #ff81ab;
+  --accent-ink: #1b1c19;
+  --danger: #ff5f2e;
+  --danger-ink: #1e1f1c;
+  --danger-text: #ff8a5c;
+  --success: #a6e22e;
+}
+:root[data-theme="monokai"][data-mode="dark"][data-contrast="soft"],
+[data-theme="monokai"][data-mode="dark"][data-contrast="soft"] {
+  --bg: #272822;
+  --surface: #2f302a;
+  --surface-raised: #3a3b33;
+  --text: #e6e6dc;
+  --text-muted: #b4ae94;
+  --line: #49483e;
+  --accent: #f92672;
+  --accent-text: #ff81ab;
+  --accent-ink: #1b1c19;
+  --danger: #ff5f2e;
+  --danger-ink: #1e1f1c;
+  --danger-text: #ff8a5c;
+  --success: #a6e22e;
+}
+:root[data-theme="monokai"][data-mode="light"][data-contrast="hard"],
+[data-theme="monokai"][data-mode="light"][data-contrast="hard"] {
+  --bg: #fafaf5;
+  --surface: #f3f3ea;
+  --surface-raised: #e6e6d9;
+  --text: #272822;
+  --text-muted: #5e5b4c;
+  --line: #c9c8b6;
+  --accent: #c4165a;
+  --accent-text: #b0124f;
+  --accent-ink: #fafaf5;
+  --danger: #b83a0c;
+  --danger-ink: #fafaf5;
+  --danger-text: #9c3008;
+  --success: #4a6b0a;
+}
+:root[data-theme="monokai"][data-mode="light"][data-contrast="soft"],
+[data-theme="monokai"][data-mode="light"][data-contrast="soft"] {
+  --bg: #ecebe0;
+  --surface: #f3f3ea;
+  --surface-raised: #e6e6d9;
+  --text: #3a3b33;
+  --text-muted: #5e5b4c;
+  --line: #c9c8b6;
+  --accent: #c4165a;
+  --accent-text: #b0124f;
+  --accent-ink: #fafaf5;
+  --danger: #b83a0c;
+  --danger-ink: #fafaf5;
+  --danger-text: #9c3008;
+  --success: #4a6b0a;
+}

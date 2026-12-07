@@ -21,7 +21,7 @@ export function useTokenValues(names: readonly string[]): [React.RefObject<HTMLD
     };
     const id = requestAnimationFrame(read);
     return () => cancelAnimationFrame(id);
-  }, [key, settings.accent, settings.theme]);
+  }, [key, settings.accent, settings.lightTheme, settings.darkTheme]);
   return [ref, values];
 }
 

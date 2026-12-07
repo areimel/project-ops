@@ -42,7 +42,7 @@
 .settings-accent-swatch::-webkit-color-swatch { border: 0; border-radius: var(--r); }
 .settings-accent-hex { width: 9rem; }
 .settings-note { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--text); }
-.settings-note.is-warning, .settings-note.is-error { color: var(--danger); }
+.settings-note.is-warning, .settings-note.is-error { color: var(--danger-text); }
 .settings-muted { color: var(--text-muted); font-size: var(--fs-md); }
 
 /* About: trait rows, key in the mono label style, value in body text. */

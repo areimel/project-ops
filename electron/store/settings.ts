@@ -1,6 +1,6 @@
 import { BrowserWindow, nativeTheme } from "electron";
 import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, healSettingsPatch, type Settings } from "../../shared/settings";
-import { WINDOW_BG } from "../../shared/theme";
+import { WINDOW_BG, resolveVariant } from "../../shared/theme";
 import { log } from "../features/logger";
 import { getDb, isDbNewer } from "./db";
 import { isLegacyNewer } from "./legacyImport";
@@ -27,10 +27,11 @@ function persist(next: Settings): void {
   try { writeSettingsRows(getDb(), next, SETTINGS_VERSION); } catch (e) { log.error("settings", "Could not save the settings", e); }
 }
 
-/** nativeTheme follows the mode (menus, dialogs, prefers-color-scheme); the window background follows the theme. */
+/** nativeTheme follows the mode (menus, dialogs, prefers-color-scheme); the window background follows the variant. */
 export function applySettingsToNative(s: Settings = getSettings()): void {
   nativeTheme.themeSource = s.mode;
-  const bg = WINDOW_BG[s.theme][nativeTheme.shouldUseDarkColors ? "dark" : "light"];
+  const { theme, mode, contrast } = resolveVariant(s, nativeTheme.shouldUseDarkColors);
+  const bg = WINDOW_BG[theme][mode][contrast];
   for (const win of BrowserWindow.getAllWindows()) if (!win.isDestroyed()) win.setBackgroundColor(bg);
 }
 

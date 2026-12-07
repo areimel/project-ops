@@ -1,14 +1,73 @@
-export const THEMES = [{ id: "kojima", name: "Kojima" }] as const;
+export const THEMES = [{ id: "kojima", name: "Kojima" }, { id: "gruvbox", name: "Gruvbox" }, { id: "nord", name: "Nord" }, { id: "monokai", name: "Monokai" }, { id: "catppuccin", name: "Catppuccin" }] as const;
 export type ThemeId = (typeof THEMES)[number]["id"];
 export type ResolvedMode = "light" | "dark";
+export const MODES = ["light", "dark"] as const;
 
-/** --bg per theme and mode, for BrowserWindow backgroundColor. tests/theme.test.ts checks it against the CSS. */
-export const WINDOW_BG: Record<ThemeId, { light: string; dark: string }> = {
-  kojima: { light: "#EFEBE0", dark: "#141310" },
+/** Soft is a lower-contrast variant of a mode, hard the high-contrast one. Chosen per mode in the settings. */
+export const CONTRASTS = [{ id: "soft", name: "Soft" }, { id: "hard", name: "Hard" }] as const;
+export type Contrast = (typeof CONTRASTS)[number]["id"];
+export const isContrast = (x: unknown): x is Contrast => CONTRASTS.some((c) => c.id === x);
+
+/** --bg per theme, mode and contrast, for BrowserWindow backgroundColor. tests/theme.test.ts checks it against the CSS. */
+export const WINDOW_BG: Record<ThemeId, Record<ResolvedMode, Record<Contrast, string>>> = {
+  kojima: {
+    light: { soft: "#E7E2D5", hard: "#F6F3EA" },
+    dark: { soft: "#1D1C18", hard: "#0E0D0B" },
+  },
+  gruvbox: {
+    light: { soft: "#F2E5BC", hard: "#F9F5D7" },
+    dark: { soft: "#282828", hard: "#1D2021" },
+  },
+  nord: {
+    light: { soft: "#E5E9F0", hard: "#ECEFF4" },
+    dark: { soft: "#2E3440", hard: "#242933" },
+  },
+  monokai: {
+    light: { soft: "#ECEBE0", hard: "#FAFAF5" },
+    dark: { soft: "#272822", hard: "#1E1F1C" },
+  },
+  catppuccin: {
+    light: { soft: "#E6E9EF", hard: "#EFF1F5" },
+    dark: { soft: "#1E2030", hard: "#11111B" },
+  },
 };
 export const isThemeId = (x: unknown): x is ThemeId => THEMES.some((t) => t.id === x);
 
 /** "system" follows the OS preference; anything else is taken as is. */
 export function resolveMode(mode: "system" | "light" | "dark", systemDark: boolean): ResolvedMode {
   return mode === "system" ? (systemDark ? "dark" : "light") : mode;
+}
+
+/** The mode in force, with the theme and contrast chosen for that mode. */
+export function resolveVariant(
+  s: { mode: "system" | "light" | "dark"; lightTheme: ThemeId; darkTheme: ThemeId; lightContrast: Contrast; darkContrast: Contrast },
+  systemDark: boolean,
+): { theme: ThemeId; mode: ResolvedMode; contrast: Contrast } {
+  const mode = resolveMode(s.mode, systemDark);
+  return mode === "dark"
+    ? { theme: s.darkTheme, mode, contrast: s.darkContrast }
+    : { theme: s.lightTheme, mode, contrast: s.lightContrast };
+}
+
+/** A theme and contrast as one string ("kojima:soft"), the value of the settings' style dropdowns. */
+export const variantKey = (theme: ThemeId, contrast: Contrast): string => `${theme}:${contrast}`;
+
+export function parseVariantKey(key: unknown): { theme: ThemeId; contrast: Contrast } | null {
+  if (typeof key !== "string") return null;
+  const [theme, contrast, ...rest] = key.split(":");
+  return rest.length === 0 && isThemeId(theme) && isContrast(contrast) ? { theme, contrast } : null;
+}
+
+/** Every theme x contrast as dropdown options, e.g. "Kojima Soft". */
+export function variantOptions(): { value: string; label: string }[] {
+  return THEMES.flatMap((t) => CONTRASTS.map((c) => ({ value: variantKey(t.id, c.id), label: `${t.name} ${c.name}` })));
+}
+
+/** Every theme x mode x contrast, for the styleguide, tests and the settings. */
+export function themeVariants(): { theme: ThemeId; themeName: string; mode: ResolvedMode; contrast: Contrast; label: string }[] {
+  const out: ReturnType<typeof themeVariants> = [];
+  for (const t of THEMES) for (const mode of MODES) for (const c of CONTRASTS) {
+    out.push({ theme: t.id, themeName: t.name, mode, contrast: c.id, label: `${mode === "dark" ? "Dark" : "Light"} ${c.id}` });
+  }
+  return out;
 }

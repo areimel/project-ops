@@ -1,0 +1,67 @@
+/* Catppuccin: soothing pastel palette with a mauve accent (palette by the Catppuccin org, github.com/catppuccin/palette, MIT).
+   Four variants: mode (light, dark) x contrast (soft, hard). Dark hard is Mocha, dark soft is Macchiato, light hard is Latte;
+   light soft is Latte with a darker page and quieter text. Changes from stock: see the Theme commit message. */
+:root[data-theme="catppuccin"][data-mode="dark"][data-contrast="hard"],
+[data-theme="catppuccin"][data-mode="dark"][data-contrast="hard"] {
+  --bg: #11111b;
+  --surface: #1e1e2e;
+  --surface-raised: #313244;
+  --text: #cdd6f4;
+  --text-muted: #a6adc8;
+  --line: #45475a;
+  --accent: #cba6f7;
+  --accent-text: #cba6f7;
+  --accent-ink: #11111b;
+  --danger: #f38ba8;
+  --danger-ink: #11111b;
+  --danger-text: #f38ba8;
+  --success: #a6e3a1;
+}
+:root[data-theme="catppuccin"][data-mode="dark"][data-contrast="soft"],
+[data-theme="catppuccin"][data-mode="dark"][data-contrast="soft"] {
+  --bg: #1e2030;
+  --surface: #24273a;
+  --surface-raised: #363a4f;
+  --text: #cad3f5;
+  --text-muted: #a5adcb;
+  --line: #494d64;
+  --accent: #c6a0f6;
+  --accent-text: #c6a0f6;
+  --accent-ink: #181926;
+  --danger: #ed8796;
+  --danger-ink: #181926;
+  --danger-text: #ed8796;
+  --success: #a6da95;
+}
+:root[data-theme="catppuccin"][data-mode="light"][data-contrast="hard"],
+[data-theme="catppuccin"][data-mode="light"][data-contrast="hard"] {
+  --bg: #eff1f5;
+  --surface: #e6e9ef;
+  --surface-raised: #dce0e8;
+  --text: #4c4f69;
+  --text-muted: #5c5f77;
+  --line: #bcc0cc;
+  --accent: #8839ef;
+  --accent-text: #7a33d7;
+  --accent-ink: #eff1f5;
+  --danger: #d20f39;
+  --danger-ink: #eff1f5;
+  --danger-text: #bd0e33;
+  --success: #276e1c;
+}
+:root[data-theme="catppuccin"][data-mode="light"][data-contrast="soft"],
+[data-theme="catppuccin"][data-mode="light"][data-contrast="soft"] {
+  --bg: #e6e9ef;
+  --surface: #eff1f5;
+  --surface-raised: #dce0e8;
+  --text: #4c4f69;
+  --text-muted: #5c5f77;
+  --line: #bcc0cc;
+  --accent: #8839ef;
+  --accent-text: #7a33d7;
+  --accent-ink: #eff1f5;
+  --danger: #d20f39;
+  --danger-ink: #eff1f5;
+  --danger-text: #bd0e33;
+  --success: #276e1c;
+}

@@ -1,10 +1,10 @@
 // Every design token by name (no leading "--"), grouped as tokens.css and the theme files declare them.
 // tests/theme.test.ts checks this list against the CSS in both directions, so a token is added here and in CSS together.
 
-/** The 12 colour tokens every theme sets for light and dark (themes/*.css). */
+/** The 13 colour tokens every theme sets for light and dark (themes/*.css). */
 export const BASE_TOKENS = [
   "bg", "surface", "surface-raised", "text", "text-muted", "line", "accent", "accent-text", "accent-ink",
-  "danger", "danger-ink", "success",
+  "danger", "danger-ink", "danger-text", "success",
 ] as const;
 
 /** Colours derived from the base tokens (tokens.css), so they follow the theme and the accent override. */

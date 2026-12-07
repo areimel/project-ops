@@ -1,6 +1,8 @@
 import { brand } from "../../shared/brand";
 import type { ModeSetting } from "../../shared/settings";
 import { Icon, type IconName } from "../components/common/Icon";
+import { Popover } from "../components/common/Popover";
+import { ThemeControls } from "../settings/ThemeControls";
 import { IconButton } from "../components/common/IconButton";
 import { Kbd } from "../components/common/Kbd";
 
@@ -15,7 +17,6 @@ interface Props {
   /** The palette command's key, from the command table. */
   paletteKey?: string;
   onPalette(): void;
-  onCycleMode(): void;
   onSettings(): void;
   /** The wordmark: back to the home screen. */
   onHome(): void;
@@ -29,7 +30,7 @@ interface Props {
 }
 
 /** In-page header under the native window frame: the wordmark, where you are, the command palette, mode and settings. */
-export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onCycleMode, onSettings, onHome, inSettings, apps, activeApp, onOpenApp }: Props) {
+export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings, onHome, inSettings, apps, activeApp, onOpenApp }: Props) {
   const switcher = apps.length > 1;
   return (
     <header className="titlebar">
@@ -53,7 +54,10 @@ export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onCycleMod
           <span>Search commands</span>
           {paletteKey && <Kbd k={paletteKey} />}
         </button>
-        <IconButton icon={MODE_ICON[mode]} label={hintOf("shell.cycleMode")} onClick={onCycleMode} />
+        <Popover icon={MODE_ICON[mode]} label="Appearance" title={hintOf("shell.cycleMode")} openOnHover panelClassName="titlebar-appearance">
+          <p className="titlebar-appearance-head label">Appearance</p>
+          <ThemeControls compact />
+        </Popover>
         <IconButton icon="settings" label={inSettings ? "Close settings" : hintOf("shell.settings")} active={inSettings} onClick={onSettings} />
       </div>
     </header>

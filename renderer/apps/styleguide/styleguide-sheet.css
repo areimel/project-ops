@@ -56,7 +56,7 @@
   letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-muted);
 }
 .styleguide-specimen { min-width: 0; max-width: 100%; position: relative; }
-.styleguide-error { padding: var(--sp-2) var(--sp-3); border: var(--line-w) solid var(--danger); color: var(--danger); font-size: var(--fs-sm); }
+.styleguide-error { padding: var(--sp-2) var(--sp-3); border: var(--line-w) solid var(--danger-text); color: var(--danger-text); font-size: var(--fs-sm); }
 
 .styleguide-bar-hint { font-size: var(--fs-sm); color: var(--text-muted); }
 /* One click selects the whole snippet: the page may not write the clipboard (the session grants no such permission). */
@@ -106,7 +106,7 @@
 .styleguide-table td { padding: var(--sp-2) var(--sp-3); border-bottom: var(--line-w) solid var(--line); }
 .styleguide-table code { font-family: var(--font-mono); font-size: var(--fs-xs); }
 .styleguide-sample { display: inline-block; padding: 0 var(--sp-3); border: var(--line-w) solid var(--line); font-weight: var(--fw-heavy); }
-.styleguide-fail { color: var(--danger); font-weight: var(--fw-medium); }
+.styleguide-fail { color: var(--danger-text); font-weight: var(--fw-medium); }
 
 /* ---- icons ---- */
 .styleguide-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }

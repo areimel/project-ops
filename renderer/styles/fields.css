@@ -14,7 +14,7 @@
 .text-field input:hover:not(:disabled):not(:focus), .text-area:hover:not(:disabled):not(:focus) { border-color: var(--text); }
 .text-field input::placeholder, .text-area::placeholder { color: var(--text-muted); opacity: 1; }
 .text-field input:disabled, .text-area:disabled { opacity: 0.55; cursor: not-allowed; }
-.text-field input[aria-invalid="true"], .text-area[aria-invalid="true"] { border-color: var(--danger); outline-color: var(--danger); }
+.text-field input[aria-invalid="true"], .text-area[aria-invalid="true"] { border-color: var(--danger-text); outline-color: var(--danger-text); }
 .text-field input[type="search"]::-webkit-search-cancel-button { appearance: none; }
 .text-field input[type="number"] { -moz-appearance: textfield; }
 
@@ -29,7 +29,7 @@
 .form-wide, .form-grid > .text-area-wrap { grid-column: 1 / -1; }
 .form-grid .field { align-content: start; }
 .form-grid .field-control { min-height: var(--control-h); }
-.field-error { color: var(--danger); font-size: var(--fs-sm); }   /* sits in the control's column, whose gap spaces it */
+.field-error { color: var(--danger-text); font-size: var(--fs-sm); }   /* sits in the control's column, whose gap spaces it */
 
 .field { display: grid; gap: var(--sp-1); }
 .field-control { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }

@@ -36,6 +36,8 @@ interface Props { entry: CatalogueEntry; index: number; choice: ModeChoice }
 export const Sheet = memo(function Sheet({ entry, index, choice }: Props) {
   const [round, setRound] = useState(0);
   const heading = `${anchorId(entry.id)}-title`;
+  // Specimens that carry their own variant are drawn once, whatever mode choice is active.
+  const frameChoice: ModeChoice = entry.specimens.every((s) => s.single) && choice === "both" ? "dark" : choice;
   const family = FAMILIES.find((f) => f.id === entry.family)?.title ?? entry.family;
 
 
@@ -60,7 +62,7 @@ export const Sheet = memo(function Sheet({ entry, index, choice }: Props) {
         <span className="styleguide-bar-title label">Specimens</span>
         <Button variant="quiet" onClick={() => setRound((r) => r + 1)}>Reset specimens</Button>
       </div>
-      <SpecimenFrames key={round} choice={choice} stacked={stackFrames(entry.specimens)}>
+      <SpecimenFrames key={round} choice={frameChoice} stacked={stackFrames(entry.specimens)}>
         {() => (
           <div className="styleguide-specimens">
             {entry.specimens.map((s) => <Cell key={s.label} s={s} />)}
