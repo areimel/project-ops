@@ -13,9 +13,9 @@
   --accent: #ff4d00;
   --accent-text: #ff4d00;
   --accent-ink: #141310;
-  --danger: #ff8a7a;
-  --danger-ink: #141310;
-  --danger-text: #ff8a7a;
+  --danger: #d42a25;
+  --danger-ink: #ffffff;
+  --danger-text: #ff5c4f;
   --success: #8fd18a;
 }
 :root[data-theme="kojima"][data-mode="dark"][data-contrast="soft"],
@@ -29,9 +29,9 @@
   --accent: #ff4d00;
   --accent-text: #ff4d00;
   --accent-ink: #141310;
-  --danger: #ff8a7a;
-  --danger-ink: #141310;
-  --danger-text: #ff8a7a;
+  --danger: #d42a25;
+  --danger-ink: #ffffff;
+  --danger-text: #ff5c4f;
   --success: #8fd18a;
 }
 :root[data-theme="kojima"][data-mode="light"][data-contrast="hard"],
@@ -45,9 +45,9 @@
   --accent: #ff4d00;
   --accent-text: #ad2f00;
   --accent-ink: #141310;
-  --danger: #a3261a;
+  --danger: #c8102e;
   --danger-ink: #ffffff;
-  --danger-text: #a3261a;
+  --danger-text: #b00d28;
   --success: #256331;
 }
 :root[data-theme="kojima"][data-mode="light"][data-contrast="soft"],
@@ -61,8 +61,8 @@
   --accent: #ff4d00;
   --accent-text: #ad2f00;
   --accent-ink: #141310;
-  --danger: #a3261a;
+  --danger: #c8102e;
   --danger-ink: #ffffff;
-  --danger-text: #a3261a;
+  --danger-text: #b00d28;
   --success: #256331;
 }

@@ -147,5 +147,5 @@ html, body, #root { height: 100%; }
 
 /* Error boundary fallback */
 .error-screen { display: grid; place-items: center; padding: var(--sp-5); }
-.error-screen .empty-state-icon { color: var(--danger); border-color: var(--danger); }
+.error-screen .empty-state-icon { color: var(--danger-text); border-color: var(--danger-text); }
 .error-screen-actions { flex-wrap: nowrap; justify-content: center; margin-top: var(--sp-3); }

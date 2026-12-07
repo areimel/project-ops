@@ -36,11 +36,15 @@ describe.each(themeVariants())("$theme $label", ({ theme, mode, contrast }) => {
       expect(ratio("accent-ink", "accent")).toBeGreaterThanOrEqual(4.5);
       expect(ratio("danger-ink", "danger")).toBeGreaterThanOrEqual(4.5);
     });
-    it.each(["surface", "surface-raised"] as const)("accent text, danger and success pass AA on %s", (bg) => {
-      for (const fg of ["accent-text", "danger", "success"] as const) expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+    it.each(["surface", "surface-raised"] as const)("accent text, danger text and success pass AA on %s", (bg) => {
+      for (const fg of ["accent-text", "danger-text", "success"] as const) expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
     });
-    it.each(["surface", "surface-raised"] as const)("danger text passes AA on %s", (bg) => {
-      expect(ratio("danger-text", bg)).toBeGreaterThanOrEqual(4.5);
+    it("danger text passes AA on bg", () => {
+      expect(ratio("danger-text", "bg")).toBeGreaterThanOrEqual(4.5);
+    });
+    it("danger fill (buttons, bars, dots) is visible on surface and bg (3:1)", () => {
+      expect(ratio("danger", "surface")).toBeGreaterThanOrEqual(3);
+      expect(ratio("danger", "bg")).toBeGreaterThanOrEqual(3);
     });
     it("accent line (focus ring, selection bar) is visible on surface and bg (3:1)", () => {
       expect(ratio("accent-text", "surface")).toBeGreaterThanOrEqual(3);

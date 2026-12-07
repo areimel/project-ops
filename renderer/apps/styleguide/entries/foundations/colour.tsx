@@ -11,7 +11,8 @@ const BASE: SwatchSpec[] = [
   { name: "accent", role: "Fills, bars and status lights" },
   { name: "accent-text", role: "The accent used as text or a thin line" },
   { name: "accent-ink", role: "Text on an accent fill" },
-  { name: "danger", role: "Errors and destructive actions" },
+  { name: "danger", role: "Destructive fills, bars and dots" },
+  { name: "danger-text", role: "Danger as text or a thin line" },
   { name: "danger-ink", role: "Text on a danger fill" },
   { name: "success", role: "Done and healthy" },
 ];

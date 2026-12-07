@@ -90,7 +90,7 @@ const PAIRS: [string, string][] = [
   ["text", "bg"], ["text", "surface"], ["text", "surface-raised"],
   ["text-muted", "bg"], ["text-muted", "surface"],
   ["accent-text", "bg"], ["accent-text", "surface"], ["accent-ink", "accent"],
-  ["danger", "surface"], ["danger-ink", "danger"], ["success", "surface"],
+  ["danger-text", "surface"], ["danger-ink", "danger"], ["success", "surface"],
 ];
 
 export interface ContrastPair { fg: string; bg: string; ratio: number; grade: ContrastGrade }
