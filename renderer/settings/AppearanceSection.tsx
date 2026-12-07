@@ -1,20 +1,15 @@
 import { useEffect, useState } from "react";
-import { CONTRASTS, resolveMode, type Contrast } from "../../shared/theme";
-import type { ModeSetting, Settings } from "../../shared/settings";
+import { resolveMode } from "../../shared/theme";
+import type { Settings } from "../../shared/settings";
 import { Icon } from "../components/common/Icon";
 import { Button } from "../components/common/Button";
 import { Field } from "../components/common/Field";
-import { Segmented } from "../components/common/Segmented";
 import { TextField } from "../components/common/TextField";
 import { useSettings } from "../hooks/useSettings";
 import { useSystemDark } from "../theme/useTheme";
 import { accentIsHardToRead, normalizeHex } from "./themeTokens";
 import { SettingsSection } from "./SettingsSection";
-
-const MODES: { value: ModeSetting; label: string }[] = [
-  { value: "light", label: "Light" }, { value: "dark", label: "Dark" }, { value: "system", label: "System" },
-];
-const CONTRAST_OPTIONS: { value: Contrast; label: string }[] = CONTRASTS.map((c) => ({ value: c.id, label: c.name }));
+import { ThemeControls } from "./ThemeControls";
 
 export function AppearanceSection() {
   const [settings, update] = useSettings();
@@ -47,17 +42,7 @@ export function AppearanceSection() {
 
   return (
     <SettingsSection id="set-appearance" title="Appearance">
-      <Field label="Mode" hint="System follows your operating system.">
-        <Segmented<ModeSetting> label="Mode" options={MODES} value={settings.mode} onChange={(m) => save({ mode: m })} />
-      </Field>
-      <Field label="Light style" hint="Hard is bolder; soft is easier on the eyes.">
-        <Segmented<Contrast> label="Light style" options={CONTRAST_OPTIONS} value={settings.lightContrast}
-          onChange={(c) => save({ lightContrast: c })} />
-      </Field>
-      <Field label="Dark style">
-        <Segmented<Contrast> label="Dark style" options={CONTRAST_OPTIONS} value={settings.darkContrast}
-          onChange={(c) => save({ darkContrast: c })} />
-      </Field>
+      <ThemeControls />
       <Field label="Accent" hint="Replaces the orange accent.">
         <div className="settings-accent-control">
           <div className="settings-accent-row">
