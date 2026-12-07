@@ -12,7 +12,7 @@
 
 /* The one grid for cards, tiles and link columns. An owner sets --card-min and --card-gap. */
 .card-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 280px), 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min, 280px), 100%), 1fr));
   gap: var(--card-gap, var(--sp-4)); margin: 0; padding: 0; list-style: none;
 }
 

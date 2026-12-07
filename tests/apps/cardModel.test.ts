@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { localDayKey, type CommitDay } from "../../shared/projects/record";
-import { cardSections, commitWeeks } from "../../renderer/apps/projects/cardModel";
+import { activityLabel, cardSections, commitWeeks } from "../../renderer/apps/projects/cardModel";
 
 const NOW = new Date(2027, 0, 12, 15, 0).getTime();
 const day = (n: number): string => localDayKey(new Date(2027, 0, 12 - n).getTime());
@@ -39,5 +39,15 @@ describe("commitWeeks", () => {
   });
   it("honours a different number of weeks", () => {
     expect(commitWeeks([], NOW, 4)).toHaveLength(4);
+  });
+});
+
+describe("activityLabel", () => {
+  it("says the total and the latest week", () => {
+    const weeks = [{ key: "a", value: 3 }, { key: "b", value: 1 }];
+    expect(activityLabel(weeks)).toBe("Commits per week, last 2 weeks: 4 commits in all, 1 commit this week");
+  });
+  it("handles no weeks", () => {
+    expect(activityLabel([])).toBe("Commits per week, last 0 weeks: 0 commits in all, 0 commits this week");
   });
 });

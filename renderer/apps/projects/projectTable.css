@@ -1,5 +1,6 @@
 /* The condensed table layout. Quiet on purpose: text face names, mono header labels, one line per row. */
-.projects-table-wrap { overflow-x: auto; min-width: 0; }
+/* No overflow here: the screen's scroll area scrolls both ways, so the sticky header sticks to it. */
+.projects-table-wrap { min-width: 0; }
 .projects-table { width: 100%; min-width: 960px; border-collapse: separate; border-spacing: 0; font-size: var(--fs-md); }
 
 .projects-table thead th {
@@ -17,6 +18,8 @@
   vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 18ch;
 }
 .projects-table-row:hover td { background: var(--hover); }
+/* Cells clip their text, so a focused button draws its ring inside. */
+.projects-table td button:focus-visible { outline-offset: -2px; }
 .projects-table-row.is-muted td { color: var(--text-muted); }
 .projects-table-row.is-selected td:first-child { box-shadow: inset var(--select-bar) 0 0 var(--accent); }
 
@@ -24,7 +27,7 @@
 .projects-table td.projects-table-name-cell { min-width: 200px; max-width: 32ch; }
 .projects-table-name-cell .projects-card-pin { display: inline-block; margin-right: var(--sp-1); vertical-align: middle; }
 .projects-table-row.is-muted .projects-card-pin { color: inherit; }
-.projects-table-name {
+.projects-table .projects-table-name {
   display: inline; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left;
   font-family: var(--font-text); font-size: inherit; font-weight: 500; letter-spacing: normal; text-transform: none;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;

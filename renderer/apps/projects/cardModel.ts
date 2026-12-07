@@ -112,3 +112,11 @@ export function commitWeeks(commitDays: readonly CommitDay[], now: number, weeks
   }
   return out;
 }
+
+/** The activity strip's accessible name: the bars carry no text, so it says the total and the latest week. */
+export function activityLabel(weeks: readonly BarStripValue[]): string {
+  const total = weeks.reduce((n, w) => n + w.value, 0);
+  const last = weeks.length > 0 ? weeks[weeks.length - 1].value : 0;
+  const c = (n: number) => `${n} ${n === 1 ? "commit" : "commits"}`;
+  return `Commits per week, last ${weeks.length} weeks: ${c(total)} in all, ${c(last)} this week`;
+}
