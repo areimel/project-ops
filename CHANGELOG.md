@@ -6,6 +6,7 @@
 - The danger red is bolder: a red fill for bars, dots and the danger button, and a separate readable red for error text and thin lines, so it no longer reads as pink in dark mode
 - The styleguide has a Palettes sheet that shows every theme variant's colours and contrast at once
 - A second theme, Gruvbox, in a soft and a hard style for light and dark; pick a theme for each mode in Settings or the header's Appearance menu
+- Three more themes, Nord, Monokai and Catppuccin, each in a soft and a hard style for light and dark
 - Light and dark each have their own theme, so the light theme and the dark theme can differ; an older single theme setting carries over to both
 - The mode button in the title bar opens an Appearance menu when the mouse rests on it (or on a click) with the dark mode switch, Follow system, and the light and dark themes; Settings > Appearance has the same controls
 

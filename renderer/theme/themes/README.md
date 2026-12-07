@@ -1,6 +1,6 @@
 # Themes
 
-One CSS file per theme (`kojima.css`, `gruvbox.css`). Each file has four blocks (light and dark, soft and hard) of the 13 base colour tokens; derived colours live in `../tokens.css`.
+One CSS file per theme (`kojima.css`, `gruvbox.css`, `nord.css`, `monokai.css`, `catppuccin.css`). Each file has four blocks (light and dark, soft and hard) of the 13 base colour tokens; derived colours live in `../tokens.css`.
 
 To add one, follow the runbook: [docs/guides/add-a-theme.md](../../../docs/guides/add-a-theme.md).
 

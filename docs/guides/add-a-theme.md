@@ -2,7 +2,7 @@
 
 The runbook for a new app theme. Follow it in order: pick a palette, write the CSS, run `pnpm theme:check <id>` until it is clean, then look at it. The contrast rules are in code (`renderer/theme/contrastRules.ts`), so most mistakes show up in the report before anyone opens the app.
 
-Examples use the id `slate`. The two themes that exist are Kojima (`renderer/theme/themes/kojima.css`) and Gruvbox (`gruvbox.css`); read both before you start.
+Examples use the id `slate`. The five themes that exist are Kojima (`renderer/theme/themes/kojima.css`), Gruvbox (`gruvbox.css`), Nord (`nord.css`), Monokai (`monokai.css`) and Catppuccin (`catppuccin.css`); read the ones closest to your palette before you start. Gruvbox and Catppuccin are the models for a palette that has its own light and dark forms, Nord for a cool palette, and Monokai for a dark-only palette whose light variants were derived.
 
 ## What a theme is
 
