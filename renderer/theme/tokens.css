@@ -1,10 +1,11 @@
 /* Semantic tokens. Colours that differ per theme live in themes/*.css:
    --bg --surface --surface-raised --text --text-muted --line --accent --accent-text --accent-ink
-   --danger --danger-ink --success. Everything here follows the theme and the accent override.
+   --danger --danger-ink --danger-text --success. Each theme file has four blocks, one per mode and
+   contrast (data-mode light|dark, data-contrast soft|hard). Everything here follows the theme and the accent override.
    --accent-text is the accent when it is used as text or a thin line (it can be darker than --accent
    on light themes). --control-border draws control boundaries; --line is for decorative rules only. */
 /* Derived colour. Custom properties are resolved where they are declared, so this block also applies to any
-   element that carries its own data-theme and data-mode and re-derives from that element's base tokens
+   element that carries its own data-theme, data-mode and data-contrast and re-derives from that element's base tokens
    instead of inheriting <html>'s. */
 :root, [data-theme][data-mode] {
   --hover: color-mix(in srgb, var(--text) 7%, transparent);

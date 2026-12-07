@@ -10,11 +10,12 @@ function Frame({ mode, labelled, children }: { mode: ResolvedMode; labelled: boo
   const [settings] = useSettings();
   const ref = useRef<HTMLDivElement>(null);
   // The frame re-derives every token from its own data-mode and keeps the owner's accent override.
+  const contrast = mode === "dark" ? settings.darkContrast : settings.lightContrast;
   useLayoutEffect(() => {
-    if (ref.current) applyTheme(ref.current, settings.theme, mode, settings.accent);
-  }, [settings.theme, mode, settings.accent]);
+    if (ref.current) applyTheme(ref.current, settings.theme, mode, contrast, settings.accent);
+  }, [settings.theme, mode, contrast, settings.accent]);
   return (
-    <div className="styleguide-frame" ref={ref} data-theme={settings.theme} data-mode={mode}>
+    <div className="styleguide-frame" ref={ref} data-theme={settings.theme} data-mode={mode} data-contrast={contrast}>
       {labelled && <p className="styleguide-frame-label label">{MODE_NAME[mode]}</p>}
       {children}
     </div>

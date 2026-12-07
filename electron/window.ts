@@ -2,7 +2,7 @@ import { BrowserWindow, app, nativeTheme, screen, session } from "electron";
 import { join } from "node:path";
 import { brand } from "../shared/brand";
 import type { Settings } from "../shared/settings";
-import { WINDOW_BG } from "../shared/theme";
+import { WINDOW_BG, resolveVariant } from "../shared/theme";
 import { appUrl } from "./features/appProtocol";
 import { emit } from "./ipc/handle";
 import { log } from "./features/logger";
@@ -32,8 +32,11 @@ export function showWindow(): void {
   w.focus();
 }
 
-const resolvedMode = (): "light" | "dark" => (nativeTheme.shouldUseDarkColors ? "dark" : "light");
-const backgroundFor = (s: Settings): string => WINDOW_BG[s.theme][resolvedMode()];
+const variantOf = (s: Settings) => resolveVariant(s, nativeTheme.shouldUseDarkColors);
+const backgroundFor = (s: Settings): string => {
+  const { mode, contrast } = variantOf(s);
+  return WINDOW_BG[s.theme][mode][contrast];
+};
 
 /** APP_WINDOW_BOUNDS=1280x800 or x,y,w,h: dev aid that overrides saved bounds (ignored when packaged). */
 function boundsOverride(): WindowState["bounds"] | undefined {
@@ -65,7 +68,7 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
     webPreferences: {
       preload: join(__dirname, "preload.js"),
       contextIsolation: true, nodeIntegration: false, sandbox: true,
-      additionalArguments: [`--app-theme=${settings.theme}:${resolvedMode()}`],
+      additionalArguments: [`--app-theme=${settings.theme}:${variantOf(settings).mode}:${variantOf(settings).contrast}`],
     },
   });
   win = w;

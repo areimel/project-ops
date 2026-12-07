@@ -1,12 +1,14 @@
 import { brand } from "./brand";
 import { isObject } from "./collections/heal";
 import { isEditorId, isTerminalId, type EditorId, type TerminalId } from "./launchers";
-import { isThemeId, type ThemeId } from "./theme";
+import { isContrast, isThemeId, type Contrast, type ThemeId } from "./theme";
 
 export type ModeSetting = "system" | "light" | "dark";
 export interface Settings {
   theme: ThemeId;            // from shared/theme.ts; an unknown (old) id heals to the default
   mode: ModeSetting;
+  lightContrast: Contrast;   // "soft" or "hard", used while the mode in force is light
+  darkContrast: Contrast;
   accent: string | null;     // ^#[0-9a-f]{6}$ override of --accent, null = theme accent
   closeToTray: boolean;      // default false
   editor: EditorId | null;   // shared/launchers.ts id; null = the first one installed
@@ -23,6 +25,7 @@ export function defaultSettings(): Settings {     // theme/mode from brand
   return {
     theme: isThemeId(brand.defaultTheme) ? brand.defaultTheme : "kojima",
     mode: brand.defaultMode,
+    lightContrast: "hard", darkContrast: "hard",
     accent: null, closeToTray: false,
     editor: null, terminal: null,
   };
@@ -34,6 +37,8 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
   if (!isObject(raw)) return out;
   if (isThemeId(raw.theme)) out.theme = raw.theme;
   if (MODES.includes(raw.mode as ModeSetting)) out.mode = raw.mode as ModeSetting;
+  if (isContrast(raw.lightContrast)) out.lightContrast = raw.lightContrast;
+  if (isContrast(raw.darkContrast)) out.darkContrast = raw.darkContrast;
   if (raw.accent === null) out.accent = null;
   else if (typeof raw.accent === "string" && HEX.test(raw.accent)) out.accent = raw.accent.toLowerCase();
   if (typeof raw.closeToTray === "boolean") out.closeToTray = raw.closeToTray;

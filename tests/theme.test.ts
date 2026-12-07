@@ -1,34 +1,32 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { THEMES, WINDOW_BG, isThemeId, resolveMode, type ThemeId } from "../shared/theme";
+import { CONTRASTS, THEMES, WINDOW_BG, isContrast, isThemeId, resolveMode, resolveVariant, themeVariants, type Contrast, type ThemeId } from "../shared/theme";
 import { contrastRatio } from "../renderer/theme/color";
 import { ALL_TOKENS, BASE_TOKENS } from "../renderer/theme/tokenList";
 
 const TOKENS = BASE_TOKENS;
 
-const MODES = ["light", "dark"] as const;
-
 type Palette = Record<(typeof TOKENS)[number], string>;
 
-function parse(theme: ThemeId, mode: (typeof MODES)[number]): Record<string, string> {
+function parse(theme: ThemeId, mode: "light" | "dark", contrast: Contrast): Record<string, string> {
   const css = readFileSync(resolve(__dirname, `../renderer/theme/themes/${theme}.css`), "utf8");
-  const sel = `\\[data-theme="${theme}"\\]\\[data-mode="${mode}"\\]`;   // `:root[...][...], [...][...] {`: root and any element
+  const sel = `\\[data-theme="${theme}"\\]\\[data-mode="${mode}"\\]\\[data-contrast="${contrast}"\\]`;   // `:root[...][...], [...][...] {`: root and any element
   const block = new RegExp(`:root${sel},\\s*${sel}\\s*\\{([^}]*)\\}`).exec(css);
-  if (!block) throw new Error(`no ${theme} ${mode} block`);
+  if (!block) throw new Error(`no ${theme} ${mode} ${contrast} block`);
   return Object.fromEntries([...block[1].matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1], m[2]]));
 }
 
-describe.each(THEMES.map((t) => t.id))("%s", (theme) => {
-  describe.each(MODES)("%s", (mode) => {
-    const p = parse(theme, mode) as Palette;
+describe.each(themeVariants())("$theme $label", ({ theme, mode, contrast }) => {
+  {
+    const p = parse(theme, mode, contrast) as Palette;
     const ratio = (fg: keyof Palette, bg: keyof Palette) => contrastRatio(p[fg], p[bg]);
 
     it("defines every base token and nothing else", () => {
       expect(Object.keys(p).sort()).toEqual([...TOKENS].sort());
     });
     it("window background matches --bg", () => {
-      expect(WINDOW_BG[theme][mode].toLowerCase()).toBe(p.bg.toLowerCase());
+      expect(WINDOW_BG[theme][mode][contrast].toLowerCase()).toBe(p.bg.toLowerCase());
     });
     it.each(["surface", "surface-raised", "bg"] as const)("text and muted text pass AA on %s", (bg) => {
       expect(ratio("text", bg)).toBeGreaterThanOrEqual(4.5);
@@ -41,6 +39,9 @@ describe.each(THEMES.map((t) => t.id))("%s", (theme) => {
     it.each(["surface", "surface-raised"] as const)("accent text, danger and success pass AA on %s", (bg) => {
       for (const fg of ["accent-text", "danger", "success"] as const) expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
     });
+    it.each(["surface", "surface-raised"] as const)("danger text passes AA on %s", (bg) => {
+      expect(ratio("danger-text", bg)).toBeGreaterThanOrEqual(4.5);
+    });
     it("accent line (focus ring, selection bar) is visible on surface and bg (3:1)", () => {
       expect(ratio("accent-text", "surface")).toBeGreaterThanOrEqual(3);
       expect(ratio("accent-text", "bg")).toBeGreaterThanOrEqual(3);
@@ -49,6 +50,13 @@ describe.each(THEMES.map((t) => t.id))("%s", (theme) => {
       expect(ratio("text-muted", "surface")).toBeGreaterThanOrEqual(3);
       expect(ratio("text-muted", "bg")).toBeGreaterThanOrEqual(3);
     });
+  }
+});
+
+describe.each(THEMES.map((t) => t.id))("%s soft vs hard", (theme) => {
+  it.each(["light", "dark"] as const)("%s soft has lower text contrast than hard", (mode) => {
+    const [soft, hard] = (["soft", "hard"] as const).map((c) => parse(theme, mode, c));
+    expect(contrastRatio(soft.text, soft.bg)).toBeLessThan(contrastRatio(hard.text, hard.bg));
   });
 });
 
@@ -76,5 +84,22 @@ describe("theme helpers", () => {
     expect(resolveMode("system", true)).toBe("dark");
     expect(resolveMode("system", false)).toBe("light");
     expect(resolveMode("light", true)).toBe("light");
+  });
+  it("knows the contrasts", () => {
+    expect(CONTRASTS.map((c) => c.id)).toEqual(["soft", "hard"]);
+    expect(isContrast("soft")).toBe(true);
+    expect(isContrast("medium")).toBe(false);
+  });
+  it("resolves the variant from the mode and the contrast of that mode", () => {
+    const s = { mode: "system", lightContrast: "soft", darkContrast: "hard" } as const;
+    expect(resolveVariant(s, true)).toEqual({ mode: "dark", contrast: "hard" });
+    expect(resolveVariant(s, false)).toEqual({ mode: "light", contrast: "soft" });
+    expect(resolveVariant({ ...s, mode: "light" }, true)).toEqual({ mode: "light", contrast: "soft" });
+  });
+  it("lists every theme, mode and contrast", () => {
+    const v = themeVariants();
+    expect(v).toHaveLength(THEMES.length * 2 * CONTRASTS.length);
+    expect(v.map((x) => x.label)).toContain("Dark hard");
+    expect(v.map((x) => x.label)).toContain("Light soft");
   });
 });

@@ -1,31 +1,68 @@
-/* Kojima: warm charcoal and ivory, safety orange as the only accent. Dark is the default. */
-:root[data-theme="kojima"][data-mode="light"],
-[data-theme="kojima"][data-mode="light"] {
-  --bg: #efebe0;
-  --surface: #f8f5ed;
-  --surface-raised: #e1dccf;
-  --text: #141310;
-  --text-muted: #625e53;
-  --line: #c4beaf;
-  --accent: #ff4d00;
-  --accent-text: #ad2f00;
-  --accent-ink: #141310;
-  --danger: #a3261a;
-  --danger-ink: #ffffff;
-  --success: #256331;
-}
-:root[data-theme="kojima"][data-mode="dark"],
-[data-theme="kojima"][data-mode="dark"] {
-  --bg: #141310;
-  --surface: #201f1a;
-  --surface-raised: #27251f;
-  --text: #efebe0;
-  --text-muted: #aaa596;
-  --line: #3f3b31;
+/* Kojima: warm charcoal and ivory, safety orange as the only accent. Dark is the default.
+   Four variants: mode (light, dark) x contrast (soft, hard). Hard is the high-contrast one (near-black or
+   near-white page, strong text); soft is easier on the eyes (page and text pulled toward each other, lower
+   text contrast, still AA). The accent is the same in all four; the owner picks a contrast per mode. */
+:root[data-theme="kojima"][data-mode="dark"][data-contrast="hard"],
+[data-theme="kojima"][data-mode="dark"][data-contrast="hard"] {
+  --bg: #0e0d0b;
+  --surface: #1a1915;
+  --surface-raised: #24221c;
+  --text: #f6f3ea;
+  --text-muted: #b3ae9f;
+  --line: #4a4539;
   --accent: #ff4d00;
   --accent-text: #ff4d00;
   --accent-ink: #141310;
   --danger: #ff8a7a;
   --danger-ink: #141310;
+  --danger-text: #ff8a7a;
   --success: #8fd18a;
+}
+:root[data-theme="kojima"][data-mode="dark"][data-contrast="soft"],
+[data-theme="kojima"][data-mode="dark"][data-contrast="soft"] {
+  --bg: #1d1c18;
+  --surface: #232119;
+  --surface-raised: #27251f;
+  --text: #d8d3c5;
+  --text-muted: #a39e90;
+  --line: #3a372f;
+  --accent: #ff4d00;
+  --accent-text: #ff4d00;
+  --accent-ink: #141310;
+  --danger: #ff8a7a;
+  --danger-ink: #141310;
+  --danger-text: #ff8a7a;
+  --success: #8fd18a;
+}
+:root[data-theme="kojima"][data-mode="light"][data-contrast="hard"],
+[data-theme="kojima"][data-mode="light"][data-contrast="hard"] {
+  --bg: #f6f3ea;
+  --surface: #fffdf7;
+  --surface-raised: #e4dfd2;
+  --text: #0c0b09;
+  --text-muted: #4f4b42;
+  --line: #b3ac9b;
+  --accent: #ff4d00;
+  --accent-text: #ad2f00;
+  --accent-ink: #141310;
+  --danger: #a3261a;
+  --danger-ink: #ffffff;
+  --danger-text: #a3261a;
+  --success: #256331;
+}
+:root[data-theme="kojima"][data-mode="light"][data-contrast="soft"],
+[data-theme="kojima"][data-mode="light"][data-contrast="soft"] {
+  --bg: #e7e2d5;
+  --surface: #eeeadf;
+  --surface-raised: #dbd5c6;
+  --text: #2b2923;
+  --text-muted: #5c584e;
+  --line: #c7c0af;
+  --accent: #ff4d00;
+  --accent-text: #ad2f00;
+  --accent-ink: #141310;
+  --danger: #a3261a;
+  --danger-ink: #ffffff;
+  --danger-text: #a3261a;
+  --success: #256331;
 }
