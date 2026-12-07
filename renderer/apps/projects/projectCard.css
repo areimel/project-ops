@@ -1,8 +1,15 @@
 /* The project card, on the Projects grid and the dashboard. Loaded by ProjectCard.tsx, so any screen gets it. Tokens only. */
 
 /* ---- Grid: separate cards with a gap, each with its own full border (.card-grid) ---- */
-.projects-grid { --card-min: 296px; }
-.projects-card { position: relative; content-visibility: auto; contain-intrinsic-size: auto 360px; }
+.projects-grid, .projects-grid-sm { --card-min: 296px; }
+.projects-grid-md { --card-min: 360px; }
+.projects-grid-lg { --card-min: 600px; }
+
+/* Per-size properties: name size, body padding and gap, trait value size, placeholder height while off screen. */
+.projects-card-sm { --pc-name: var(--fs-xl); --pc-pad: var(--sp-4); --pc-gap: var(--sp-3); --pc-trait: inherit; --pc-h: 360px; }
+.projects-card-md { --pc-name: var(--fs-2xl); --pc-pad: var(--sp-5); --pc-gap: var(--sp-4); --pc-trait: var(--fs-md); --pc-h: 420px; }
+.projects-card-lg { --pc-name: var(--fs-3xl); --pc-pad: var(--sp-5); --pc-gap: var(--sp-4); --pc-trait: var(--fs-md); --pc-h: 440px; container-type: inline-size; }
+.projects-card { position: relative; content-visibility: auto; contain-intrinsic-size: auto var(--pc-h, 360px); }
 
 .projects-card .card-header { min-height: 37px; }
 .projects-card .card-header-end { white-space: nowrap; }
@@ -14,10 +21,10 @@
 }
 .projects-card-cat:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-.projects-card-body { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4) var(--sp-4) 0; }
+.projects-card-body { display: flex; flex-direction: column; gap: var(--pc-gap, var(--sp-3)); padding: var(--pc-pad, var(--sp-4)) var(--pc-pad, var(--sp-4)) 0; }
 .projects-card-name {
   display: flex; align-items: baseline; gap: var(--sp-2); color: inherit;
-  font-size: var(--fs-xl); line-height: 1.2; text-wrap: pretty;
+  font-size: var(--pc-name, var(--fs-xl)); line-height: 1.2; text-wrap: pretty;
 }
 .projects-card-name-text {
   min-width: 0; overflow: hidden; overflow-wrap: anywhere;
@@ -29,13 +36,13 @@
 .card.is-muted .projects-card-pin { color: inherit; }
 .projects-card-desc {
   margin-top: calc(-1 * var(--sp-1)); color: var(--text-muted); font-size: var(--fs-md); line-height: 1.55;
-  overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--desc-lines, 3);
 }
 .projects-card-chips { align-items: center; }
 .projects-card-more { padding: 0 var(--sp-1); color: var(--text-muted); }
 
 /* Trait rows sit at the bottom of the body so rows line up across a grid row. */
-.projects-card-traits { margin-top: auto; }
+.projects-card-traits { margin-top: auto; font-size: var(--pc-trait, inherit); }
 .projects-card-traits .kv-row { padding: 5px 0; }
 /* One rule above the block; the rows inside it separate by space alone. */
 .projects-card-traits .kv-row + .kv-row { border-top: 0; }
@@ -51,3 +58,18 @@
 .projects-card-foot .icon-btn:hover:not(:disabled) { color: var(--text); }
 .projects-card-foot .icon-btn[aria-pressed="true"] { background: none; color: var(--accent-text); }
 .projects-card-foot-end { display: flex; margin-left: auto; }
+
+/* Large card: a file plate. Narrow hazard edge, a small barcode in the header, identity beside details. */
+.projects-card-hazard { --hazard-w: 4px; height: 10px; }
+.projects-card-hazard .hazard-plate { display: none; }
+.projects-card-barcode { width: 56px; height: 16px; flex: none; }
+.projects-card-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+.projects-card-identity, .projects-card-details { display: flex; flex-direction: column; gap: var(--pc-gap, var(--sp-3)); min-width: 0; }
+.projects-card-details { justify-content: flex-start; }
+.projects-card-site .kv-row:first-child { padding-top: 0; }
+.projects-card-activity { display: flex; flex-direction: column; gap: var(--sp-2); }
+.projects-card-activity-label { color: var(--text-muted); }
+@container (min-width: 580px) {
+  .projects-card-cols:not(.is-single) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-5); }
+}
+.projects-card-lg .projects-card-foot .btn { margin-right: var(--sp-1); }
