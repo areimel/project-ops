@@ -8,6 +8,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "theme:check": "node scripts/theme-check.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
     "test:e2e": "vite build --configLoader runner && pnpm build:electron && playwright test",
     "build:electron": "node scripts/build-electron.mjs",

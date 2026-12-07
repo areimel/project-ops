@@ -3,64 +3,50 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CONTRASTS, THEMES, WINDOW_BG, isContrast, isThemeId, resolveMode, resolveVariant, themeVariants, variantKey, parseVariantKey, variantOptions, type Contrast, type ThemeId } from "../shared/theme";
 import { contrastRatio } from "../renderer/theme/color";
-import { ALL_TOKENS, BASE_TOKENS } from "../renderer/theme/tokenList";
+import { ALL_TOKENS } from "../renderer/theme/tokenList";
+import { checkPalette, missingOrExtraTokens, parseThemeBlock, softBelowHard, type Palette } from "../renderer/theme/contrastRules";
 
-const TOKENS = BASE_TOKENS;
-
-type Palette = Record<(typeof TOKENS)[number], string>;
-
-function parse(theme: ThemeId, mode: "light" | "dark", contrast: Contrast): Record<string, string> {
+function parse(theme: ThemeId, mode: "light" | "dark", contrast: Contrast): Palette {
   const css = readFileSync(resolve(__dirname, `../renderer/theme/themes/${theme}.css`), "utf8");
-  const sel = `\\[data-theme="${theme}"\\]\\[data-mode="${mode}"\\]\\[data-contrast="${contrast}"\\]`;   // `:root[...][...], [...][...] {`: root and any element
-  const block = new RegExp(`:root${sel},\\s*${sel}\\s*\\{([^}]*)\\}`).exec(css);
-  if (!block) throw new Error(`no ${theme} ${mode} ${contrast} block`);
-  return Object.fromEntries([...block[1].matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1], m[2]]));
+  const p = parseThemeBlock(css, theme, mode, contrast);
+  if (!p) throw new Error(`no ${theme} ${mode} ${contrast} block`);
+  return p as Palette;
 }
 
 describe.each(themeVariants())("$theme $label", ({ theme, mode, contrast }) => {
-  {
-    const p = parse(theme, mode, contrast) as Palette;
-    const ratio = (fg: keyof Palette, bg: keyof Palette) => contrastRatio(p[fg], p[bg]);
+  const p = parse(theme, mode, contrast);
 
-    it("defines every base token and nothing else", () => {
-      expect(Object.keys(p).sort()).toEqual([...TOKENS].sort());
-    });
-    it("window background matches --bg", () => {
-      expect(WINDOW_BG[theme][mode][contrast].toLowerCase()).toBe(p.bg.toLowerCase());
-    });
-    it.each(["surface", "surface-raised", "bg"] as const)("text and muted text pass AA on %s", (bg) => {
-      expect(ratio("text", bg)).toBeGreaterThanOrEqual(4.5);
-      expect(ratio("text-muted", bg)).toBeGreaterThanOrEqual(4.5);
-    });
-    it("ink passes AA on accent and danger", () => {
-      expect(ratio("accent-ink", "accent")).toBeGreaterThanOrEqual(4.5);
-      expect(ratio("danger-ink", "danger")).toBeGreaterThanOrEqual(4.5);
-    });
-    it.each(["surface", "surface-raised"] as const)("accent text, danger text and success pass AA on %s", (bg) => {
-      for (const fg of ["accent-text", "danger-text", "success"] as const) expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
-    });
-    it("danger text passes AA on bg", () => {
-      expect(ratio("danger-text", "bg")).toBeGreaterThanOrEqual(4.5);
-    });
-    it("danger fill (buttons, bars, dots) is visible on surface and bg (3:1)", () => {
-      expect(ratio("danger", "surface")).toBeGreaterThanOrEqual(3);
-      expect(ratio("danger", "bg")).toBeGreaterThanOrEqual(3);
-    });
-    it("accent line (focus ring, selection bar) is visible on surface and bg (3:1)", () => {
-      expect(ratio("accent-text", "surface")).toBeGreaterThanOrEqual(3);
-      expect(ratio("accent-text", "bg")).toBeGreaterThanOrEqual(3);
-    });
-    it("control border (text-muted) is visible on surface and bg (3:1)", () => {
-      expect(ratio("text-muted", "surface")).toBeGreaterThanOrEqual(3);
-      expect(ratio("text-muted", "bg")).toBeGreaterThanOrEqual(3);
-    });
-  }
+  it("defines every base token and nothing else", () => {
+    expect(missingOrExtraTokens(p)).toEqual({ missing: [], extra: [] });
+  });
+  it("window background matches --bg", () => {
+    expect(WINDOW_BG[theme][mode][contrast].toLowerCase()).toBe(p.bg.toLowerCase());
+  });
+  it.each(checkPalette(p).map((r) => [`${r.rule.fg} on ${r.rule.bg} >= ${r.rule.min} (${r.rule.why})`, r] as const))("%s", (_name, r) => {
+    expect(r.ratio).toBeGreaterThanOrEqual(r.rule.min);
+  });
+});
+
+describe("checkPalette", () => {
+  const good = parse("kojima", "dark", "hard");
+  it("passes a real palette", () => {
+    expect(checkPalette(good).every((r) => r.ok && r.suggest === undefined)).toBe(true);
+  });
+  it("flags a failing pair and suggests a colour that passes", () => {
+    const bad = { ...good, "surface-raised": "#45403d", text: "#5a5550" };
+    const failed = checkPalette(bad).filter((r) => !r.ok);
+    expect(failed.length).toBeGreaterThan(0);
+    for (const r of failed) {
+      expect(r.ratio).toBeLessThan(r.rule.min);
+      expect(r.suggest).toBeDefined();
+      expect(contrastRatio(r.suggest!, bad[r.rule.bg])).toBeGreaterThanOrEqual(r.rule.min);
+    }
+  });
 });
 
 describe.each(THEMES.map((t) => t.id))("%s soft vs hard", (theme) => {
   it.each(["light", "dark"] as const)("%s soft has lower text contrast than hard", (mode) => {
-    const [soft, hard] = (["soft", "hard"] as const).map((c) => parse(theme, mode, c));
-    expect(contrastRatio(soft.text, soft.bg)).toBeLessThan(contrastRatio(hard.text, hard.bg));
+    expect(softBelowHard(parse(theme, mode, "soft"), parse(theme, mode, "hard"))).toBe(true);
   });
 });
 
