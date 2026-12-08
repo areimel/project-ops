@@ -13,14 +13,13 @@ import { useTasks } from "../../hooks/useTasks";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
 import { localDayKey } from "../../../shared/projects/record";
-import { DEFAULT_FILTERS as DEFAULT_TASK_FILTERS, TASKS_APP_ID, openTaskCounts, tasksIntel } from "../tasks/tasksModel";
-import { updateStoredTaskFilters } from "../tasks/tasksViewStore";
+import { openTaskCounts, tasksIntel } from "../tasks/tasksModel";
+import { openTasksBoard } from "../tasks/tasksViewStore";
 import { ProjectGrid } from "../projects/ProjectGrid";
 import { useProjectActions } from "../projects/useProjectActions";
 import { useProjectEditor } from "../projects/useProjectEditor";
 import { updateStoredFilters } from "../projects/viewStore";
 import { scanMessage } from "../../utils/projectText";
-import { ActivityPanel } from "./ActivityPanel";
 import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
 import { DashboardSidebar, SIDEBAR_ID } from "./DashboardSidebar";
@@ -28,11 +27,11 @@ import { knownGroups, pinnedTiles } from "./dashboardModel";
 import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, taskAttention, UNSORTED_FILTER, withTaskAttention } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
 import { LinkDialog } from "./LinkDialog";
-import { NotesPanel } from "./NotesPanel";
 import { RecentLedger } from "./RecentLedger";
 import { ResourceLinks } from "./ResourceLinks";
 import { isCollapsed, loadSidebarState, saveSidebarState } from "./sidebarState";
-import { StatusPlate } from "./StatusPlate";
+import { SituationBoard } from "./plate/SituationBoard";
+import { TaskFeed } from "./plate/TaskFeed";
 import "./dashboard.css";
 
 const PROJECTS_APP = "projects";
@@ -80,7 +79,7 @@ export default function DashboardApp() {
   const allProjects = () => navigate({ type: "open", appId: PROJECTS_APP });
   const rescan = () => { if (!scanning) void attempt(api.scan, scanMessage); };
   // Like the unsorted row: clear the board's stored filters first, so the overdue tasks are not filtered away.
-  const onTasks = () => { updateStoredTaskFilters(() => DEFAULT_TASK_FILTERS); navigate({ type: "open", appId: TASKS_APP_ID }); };
+  const onTasks = () => openTasksBoard(navigate);
   const onUnsorted = () => { updateStoredFilters(UNSORTED_FILTER); allProjects(); };
   const onSelect = (kind: "stack" | "category") => (id: string) => {
     const update = breakdownFilter(kind, id);
@@ -128,14 +127,10 @@ export default function DashboardApp() {
     <EmptyState icon="folder" title="No projects yet"
       body="Add a folder of projects on the Projects screen. The ones you pin and the ones you open will show up here."
       action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
-    <Mosaic aria-label="Notes"><NotesPanel narrowSpan={12} /></Mosaic>
+    <Mosaic aria-label="Tasks"><TaskFeed narrowSpan={12} /></Mosaic>
   </>) : (<>
-    <StatusPlate counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={taskStats}
-      line={statusLine(attention, schedule.upcoming)} />
-    <Mosaic aria-label="Activity and notes">
-      <ActivityPanel span={7} calendar={calendar} events={events} now={now} onShow={show} />
-      <NotesPanel span={5} />
-    </Mosaic>
+    <SituationBoard counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={taskStats}
+      line={statusLine(attention, schedule.upcoming)} calendar={calendar} events={events} onShow={show} />
     <section className="dashboard-section" aria-label="Pinned">
       <SectionHead title="Pinned" end={<Button variant="link" onClick={allProjects}>All projects</Button>} />
       {pinned.length > 0

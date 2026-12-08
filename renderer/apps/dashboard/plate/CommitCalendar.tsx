@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 import { ActivityCalendar, type DayName, type ThemeInput } from "react-activity-calendar";
-import { resolveMode } from "../../../shared/theme";
-import { useSetting } from "../../hooks/useSettings";
-import { useSystemDark } from "../../theme/useTheme";
-import { calendarDayText, CALENDAR_LEVELS, type CommitCalendar as Calendar } from "./intelModel";
+import { resolveMode } from "../../../../shared/theme";
+import { useSetting } from "../../../hooks/useSettings";
+import { useSystemDark } from "../../../theme/useTheme";
+import { calendarDayText, CALENDAR_LEVELS, type CommitCalendar as Calendar } from "../intelModel";
 
 // Two stops: the library mixes the levels between them (color-mix), so the scale follows the theme and the accent.
 const STOPS = ["var(--surface-raised)", "var(--accent)"];

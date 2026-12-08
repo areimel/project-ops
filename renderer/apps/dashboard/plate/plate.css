@@ -24,3 +24,6 @@
 .dashboard-plate-readouts { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 @container (max-width: 880px) { .dashboard-plate-readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @container (max-width: 400px) { .dashboard-plate-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* The inner mosaic: activity beside the task feed; it stacks by its own width (Mosaic container queries). */
+.dashboard-plate-mosaic { min-width: 0; }
