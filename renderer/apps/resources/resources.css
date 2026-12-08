@@ -1,0 +1,70 @@
+/* The Resources screen: a plate, then usage beside renewals, then the links. Tokens only; classes start with resources-. */
+.resources { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.resources.resources-center { display: grid; place-items: center; }
+.resources-page { display: flex; flex-direction: column; gap: var(--sp-5); }
+.resources-page > .mosaic { min-width: 0; flex: none; }
+.resources-hint { max-width: 64ch; }
+.resources-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.resources-code { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.resources-form-error { margin: 0; color: var(--danger-text); font-size: var(--fs-sm); }
+
+/* ---- The plate ---- */
+.resources-plate {
+  container-type: inline-size; display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-4);
+  border: var(--line-w) solid var(--line); border-radius: var(--r); background: var(--surface-raised);
+}
+.resources-plate-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.resources-plate-name { margin: 0; font-size: var(--fs-lg); }
+.resources-plate-asof, .resources-plate-serial { font-family: var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.resources-plate-barcode { flex: 1 1 120px; max-width: 220px; margin-left: auto; color: var(--text-muted); }
+.resources-plate-readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (max-width: 480px) { .resources-plate-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.resources-plate-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.resources-plate-foot-text { margin-right: auto; font-family: var(--font-mono); color: var(--text-muted); }
+.resources-plate-running { display: inline-flex; align-items: center; gap: var(--sp-2); font-family: var(--font-mono); color: var(--accent-text); }
+
+/* ---- Service cards and their meters ---- */
+.resources-services { --card-min: 280px; --card-gap: var(--sp-4); }
+.resources-service { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); }
+.resources-service.tone-danger { border-color: var(--danger); }
+.resources-service-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.resources-service-name { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-lg); }
+.resources-service-meta { margin: calc(-1 * var(--sp-2)) 0 0; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); overflow-wrap: anywhere; }
+.resources-service-error { margin: 0; color: var(--danger-text); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.resources-service-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-3); border-top: var(--line-w) solid var(--line); }
+.resources-service-fresh { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+
+.resources-meters { display: flex; flex-direction: column; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.resources-meter { display: flex; flex-direction: column; gap: var(--sp-1); }
+.resources-meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.resources-meter-label { font-weight: var(--fw-medium); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resources-meter-amounts { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--fs-sm); color: var(--text-muted); white-space: nowrap; }
+.resources-meter.tone-accent .resources-meter-amounts, .resources-meter.tone-danger .resources-meter-amounts { color: var(--tone-text); }
+/* The bar: a track with a tick every tenth and a heavier one at 80 %, where the meter turns accent. */
+.resources-meter-bar { position: relative; height: 12px; background: var(--line); }
+.resources-meter-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--fill, 0) * 100%); background: var(--tone, var(--text)); }
+.resources-meter-bar::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, var(--surface) 0 var(--line-w)) 80% 0 / var(--focus-w) 100% no-repeat,
+    repeating-linear-gradient(to right, transparent 0 calc(10% - var(--line-w)), var(--surface) calc(10% - var(--line-w)) 10%);
+  opacity: 0.8;
+}
+.resources-meter.is-none .resources-meter-fill { display: none; }
+.resources-meter-foot { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+.resources-meter-percent { font-variant-numeric: tabular-nums; }
+.resources-meter.tone-accent .resources-meter-percent, .resources-meter.tone-danger .resources-meter-percent { color: var(--tone-text); font-weight: var(--fw-bold); }
+.resources-meter-source { margin-left: auto; padding: 0 var(--sp-1); border: var(--line-w) solid var(--line); }
+
+/* ---- The service dialog ---- */
+.resources-provider, .resources-kind { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+.resources-meter-fields { display: flex; flex-direction: column; gap: var(--sp-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.resources-meter-fields legend { padding: 0; margin-bottom: var(--sp-2); }
+.resources-meter-edit { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); }
+.resources-meter-edit .text-field { flex: 1 1 140px; min-width: 0; }
+.resources-meter-edit.is-custom { padding-bottom: var(--sp-3); border-bottom: var(--line-w) solid var(--line); }
+.resources-presets { align-items: center; }
+.resources-token { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3); border: var(--line-w) solid var(--line); }
+.resources-token-saved { font-family: var(--font-mono); font-size: var(--fs-sm); }
+.resources-token-field { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+.resources-token-field .text-field { align-self: stretch; }

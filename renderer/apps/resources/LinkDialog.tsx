@@ -3,7 +3,7 @@ import { RESOURCE_LIMITS, type ResourceLinkPatch, type ResourceLinkView } from "
 import { Combobox } from "../../components/common/Combobox";
 import { FormDialog } from "../../components/common/FormDialog";
 import { TextField } from "../../components/common/TextField";
-import { draftFrom, draftInvalid, draftPatch, emptyDraft, urlProblem, type LinkDraft } from "./dashboardModel";
+import { draftFrom, draftInvalid, draftPatch, emptyDraft, urlProblem, type LinkDraft } from "./linksModel";
 
 interface Props {
   /** The link being edited; null for a new one. */
