@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 - 2026-12-08
+- One bar at the top of the window: the app's header is the title bar, with its own minimize, maximize or restore, and close buttons on the right (close turns red on hover); the separate system title bar and menu bar are gone
+- The menu bar's contents (File, Edit, View, Go, the current screen, Window and Help) are in a Menu button in the header, next to Settings; the developer items show in development builds only
+- The header and its window buttons dim when the window is not focused
+
 ## 0.7.0 - 2026-12-07
 - Project cards come in three sizes: small (the card as it was), medium (now the default, with bigger type, the full description and every tag) and large
 - Large cards show a file-plate header, the site details, the number of open tasks (a button that opens the project's page) and a 12-week activity strip, and have all three labelled open buttons; they use two columns on a wide card

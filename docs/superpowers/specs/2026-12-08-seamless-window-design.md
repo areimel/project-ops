@@ -58,4 +58,11 @@ New pure **`shared/windowActions.ts`**: `WINDOW_ACTIONS = ["minimize","toggle-ma
 
 ## As built
 
-(Filled in after the build.)
+Where the build differs from the design above:
+
+- No `shell.menu` command. A shell command needs a key (the command table's rule), and the menu button only needs a tooltip, so its tooltip is the plain label "Menu".
+- Dev items are a separate Developer section in the native menu too (`shared/menuModel.ts`), not under View. The native menu decides dev from `!app.isPackaged`; the in-page section uses `import.meta.env.DEV`.
+- Redo shows Ctrl+Y, Electron's binding on Linux and Windows (`ACTION_ACCELERATOR`), not Ctrl+Shift+Z.
+- The native Edit and Window menus are explicit items that map to roles, not the `editMenu` and `windowMenu` roles, so both come from the one model. On macOS the app menu role keeps its own About item.
+- About opens Settings, where the About section is, not the About section directly.
+- `TitleBar` takes `menu` and `windowControls` as slot props; `AppShell` passes `AppMenu` and `WindowControls`, so the header imports neither.
