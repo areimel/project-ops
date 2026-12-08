@@ -4,7 +4,7 @@ import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, 
 describe("defaultSettings", () => {
   it("matches the contract defaults", () => {
     expect(defaultSettings()).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null, usageRefreshHours: 6,
     });
   });
 });
@@ -21,7 +21,7 @@ describe("healSettings", () => {
   it("reads the stored envelope", () => {
     const raw = { version: SETTINGS_VERSION, values: { theme: "kojima", mode: "light", accent: "#AABBCC", closeToTray: true } };
     expect(healSettings(raw)).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null, usageRefreshHours: 6,
     });
   });
   it("heals each key on its own and fills the rest", () => {

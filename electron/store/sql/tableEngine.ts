@@ -83,6 +83,13 @@ export function readAll(db: DatabaseSync, def: TableDef): Rec[] {
           setPath(rec, child.path, o);
           break;
         }
+        case "objects":
+          setPath(rec, child.path, rows.map((r) => {
+            const o: Rec = {};
+            for (const c of child.cols) setPath(o, c.path, fromDb(c.type, r[c.column]));
+            return o;
+          }));
+          break;
         case "tuples":
           setPath(rec, child.path, rows.map((r) => child.cols.map((c) => fromDb(c.type, r[c.column]))));
           break;
@@ -95,6 +102,7 @@ export function readAll(db: DatabaseSync, def: TableDef): Rec[] {
 function orderedSelect(table: string, child: TableDef["children"][number], fk: string): string {
   const order = child.kind === "list" ? `${fk}, position`
     : child.kind === "map" ? `${fk}, ${child.keyColumn}`
+    : child.kind === "objects" ? `${fk}, position`
     : child.kind === "tuples" ? `${fk}, ${child.cols[0].column}`
     : fk;
   return `SELECT * FROM ${table} ORDER BY ${order}`;
@@ -123,6 +131,13 @@ function insertChildren(db: DatabaseSync, def: TableDef, rec: Rec): void {
         if (!isObj(value)) break;
         const s = stmt(db, `INSERT INTO ${child.table} (${fk}, ${child.keyColumn}, ${child.valueColumn}) VALUES (?, ?, ?)`);
         for (const [k, v] of Object.entries(value)) if (v !== null && v !== undefined) s.run(id, k, v as string);
+        break;
+      }
+      case "objects": {
+        if (!Array.isArray(value)) break;
+        const cols = child.cols;
+        const s = stmt(db, `INSERT INTO ${child.table} (${fk}, position, ${cols.map((c) => c.column).join(", ")}) VALUES (${marks(cols.length + 2)})`);
+        value.forEach((o, i) => s.run(id, i, ...cols.map((c) => toDb(c.type, getPath(o, c.path)))));
         break;
       }
       case "tuples": {

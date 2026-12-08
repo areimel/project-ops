@@ -1,10 +1,12 @@
 import { projectSpec, rootSpec } from "../../../shared/projects";
 import { resourceLinkSpec } from "../../../shared/resources/links";
+import { serviceSpec } from "../../../shared/usage/services";
 import { taskSpec } from "../../../shared/tasks/tasks";
 import type { TableDef } from "../sql/tableDef";
 import { projectsDef } from "./projects";
 import { resourceLinksDef } from "./resourceLinks";
 import { rootsDef } from "./roots";
+import { servicesDef } from "./services";
 import { tasksDef } from "./tasks";
 
 /** Table definitions keyed by the collection spec's name. */
@@ -13,7 +15,8 @@ export const TABLE_DEFS: Record<string, TableDef> = {
   [rootSpec.name]: rootsDef,
   [resourceLinkSpec.name]: resourceLinksDef,
   [taskSpec.name]: tasksDef,
+  [serviceSpec.name]: servicesDef,
 };
 
 /** Order for whole-set writes (import, reset): parents before the collections that point at them. */
-export const PARENT_FIRST: readonly string[] = [rootSpec.name, projectSpec.name, resourceLinkSpec.name, taskSpec.name];
+export const PARENT_FIRST: readonly string[] = [rootSpec.name, projectSpec.name, resourceLinkSpec.name, taskSpec.name, serviceSpec.name];

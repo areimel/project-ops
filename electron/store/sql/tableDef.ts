@@ -6,5 +6,6 @@ export type Child =
   | { kind: "row"; table: string; path: string; cols: Col[] }                  // one row; cols' paths relative to `path`
   | { kind: "list"; table: string; path: string; column: string }              // ordered string[] via position
   | { kind: "map"; table: string; path: string; keyColumn: string; valueColumn: string } // only non-null values stored
+  | { kind: "objects"; table: string; path: string; cols: Col[] }              // ordered list of objects via position; cols' paths relative to each item
   | { kind: "tuples"; table: string; path: string; cols: { column: string; type: ColType }[] }; // [a, b][] ordered by the first column
 export interface TableDef { table: string; fk: string; cols: Col[]; children: Child[] }
