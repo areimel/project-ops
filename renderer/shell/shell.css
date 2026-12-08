@@ -34,7 +34,7 @@ html, body, #root { height: 100%; }
 /* Window buttons sit flush with the window edge. */
 .titlebar:has(.titlebar-window) { padding-right: 0; }
 [data-platform="darwin"] .titlebar { padding-left: var(--traffic-lights-w); }
-.titlebar-start { display: flex; align-items: stretch; align-self: stretch; min-width: 0; }
+.titlebar-start { display: flex; align-items: stretch; align-self: stretch; min-width: 0; overflow: hidden; }
 .titlebar-wordmark {
   display: flex;
   align-items: center;
@@ -86,7 +86,12 @@ html, body, #root { height: 100%; }
 }
 .titlebar-palette:hover { background: var(--hover); color: var(--text); border-color: var(--text); }
 /* Narrow: the palette button keeps only its icon (label and key cap go), so the app switch has room. */
-@media (max-width: 760px) { .titlebar-palette > :not(svg), .titlebar-name { display: none; } .titlebar-palette { padding: 0 var(--sp-2); } }
+@media (max-width: 760px) {
+  .titlebar-palette > :not(svg), .titlebar-name { display: none; }
+  .titlebar-palette { padding: 0 var(--sp-2); }
+  .titlebar-nav-item { padding: 0 var(--sp-2); }
+  .titlebar-window-btn { width: 40px; }
+}
 
 /* The box an app renders into. The app root fills it and owns its scrolling. */
 .shell-content {
