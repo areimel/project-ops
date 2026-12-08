@@ -1,6 +1,7 @@
-// Runs the usage refresh and its schedule. One refresh at a time by counter: a newer refresh, a data import or
-// reset, or shutdown supersedes the running one, which then stops at its next check and writes nothing more. After
-// every await the record is read again, because it may have been removed or edited meanwhile.
+// Runs the usage refresh and its schedule. A data import or reset, or shutdown, supersedes every running refresh by
+// counter; it then stops at its next check and writes nothing more. One full refresh at a time (a second call joins
+// it); a single-service refresh runs beside it and never moves the schedule. After every await the record is read
+// again, because it may have been removed or edited meanwhile.
 import {
   PROVIDER_LABELS, isLiveProvider, type ServiceRecord, type UsageRefreshState,
 } from "../../shared/usage/services";
@@ -20,6 +21,8 @@ import { UsageError, fetchJson } from "./usageFetch";
 const CONCURRENCY = 2;
 
 let latest = 0;
+let active = 0;                               // refreshes running, full or single
+let fullRun: Promise<void> | null = null;
 let state: UsageRefreshState = { running: false, lastRunAt: null, nextRunAt: null };
 const inflight = new Set<AbortController>();
 let firstTimer: ReturnType<typeof setTimeout> | null = null;
@@ -59,8 +62,19 @@ function requestFor(rec: ServiceRecord, now: number): { req: UsageRequest; key: 
     : { req: cloudflareRequest(rec.account, now), key: "workers-requests" };
 }
 
-function fail(id: string, message: string): void {
-  if (servicesStore().get(id)) servicesStore().update(id, { lastError: message.slice(0, 200) }, { keepUpdatedAt: true });
+/** The record still points at the account `first` was fetched for (an edit clears readings and errors). */
+function sameTarget(first: ServiceRecord): ServiceRecord | null {
+  const rec = servicesStore().get(first.id);
+  return rec && rec.account === first.account && rec.accountKind === first.accountKind ? rec : null;
+}
+
+/** Stores an error unless the service was removed or re-pointed meanwhile; a failed write is logged, never thrown. */
+function fail(first: ServiceRecord, message: string): void {
+  try {
+    if (sameTarget(first)) servicesStore().update(first.id, { lastError: message.slice(0, 200) }, { keepUpdatedAt: true });
+  } catch (e) {
+    log.warn("usage", "Could not store a refresh error.", e instanceof Error ? e.message : String(e));
+  }
 }
 
 function errorText(e: unknown, provider: string): string {
@@ -80,20 +94,19 @@ async function refreshOne(first: ServiceRecord, isCurrent: () => boolean): Promi
   try {
     const token = await getToken(first.id);
     check();
-    if (token === null) { fail(first.id, "The saved token could not be read. Enter it again."); return; }
+    if (token === null) { fail(first, "The saved token could not be read. Enter it again."); return; }
     const now = Date.now();
     const { req, key } = requestFor(first, now);
     const json = await fetchJson(first.provider, req, token, ctl.signal);
     check();
     const used = first.provider === "github" ? parseGithubUsage(json, now) : parseCloudflareUsage(json);
-    const rec = servicesStore().get(first.id);
-    // Gone, or pointed at another account while the request ran: the reading is not this service's.
-    if (!rec || rec.account !== first.account || rec.accountKind !== first.accountKind) return;
+    const rec = sameTarget(first);
+    if (!rec) return;   // gone, or pointed at another account while the request ran: the reading is not this service's
     servicesStore().update(rec.id, { meters: applyReading(rec.meters, key, used, now), lastFetchedAt: now, lastError: null }, { keepUpdatedAt: true });
   } catch (e) {
     if (isSuperseded(e) || !isCurrent()) throw isSuperseded(e) ? e : supersededError();
     log.warn("usage", `Refresh of a ${first.provider} service failed.`, e instanceof Error ? e.name : "error");
-    fail(first.id, errorText(e, label));
+    fail(first, errorText(e, label));
   } finally {
     clearTimeout(timer);
     inflight.delete(ctl);
@@ -113,13 +126,11 @@ function targets(id: string | null): ServiceRecord[] {
   return servicesStore().list().filter((r) => isLiveProvider(r.provider) && ids.has(r.id));
 }
 
-/** Refreshes `id`, or every live service with a token. Returns quietly when superseded. */
-export async function refresh(id: string | null): Promise<void> {
-  const list = targets(id);
-  if (list.length === 0) return;
-  const mine = ++latest;
-  const isCurrent = (): boolean => mine === latest;
-  setState({ running: true });
+async function run(list: ServiceRecord[], full: boolean): Promise<void> {
+  const gen = latest;
+  const isCurrent = (): boolean => gen === latest;
+  active++;
+  if (!state.running) setState({ running: true });
   try {
     const queue = [...list];
     const worker = async (): Promise<void> => {
@@ -130,17 +141,37 @@ export async function refresh(id: string | null): Promise<void> {
       }
     };
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, list.length) }, worker));
-    if (isCurrent()) { const now = Date.now(); state = { ...state, lastRunAt: now }; setState({ running: false, nextRunAt: schedule() }); }
+    if (full && isCurrent()) { state = { ...state, lastRunAt: Date.now() }; setState({ nextRunAt: schedule() }); }
   } catch (e) {
     if (!isSuperseded(e)) throw e;
+  } finally {
+    active--;
+    if (active === 0 && state.running) setState({ running: false });
   }
+}
+
+/** Refreshes `id`, or every live service with a token (joining a full refresh already running). Quiet when superseded. */
+export function refresh(id: string | null): Promise<void> {
+  const list = targets(id);
+  if (list.length === 0) return Promise.resolve();
+  if (id !== null) return run(list, false);
+  if (fullRun) return fullRun;
+  const p = run(list, true);
+  fullRun = p;
+  const clear = (): void => { if (fullRun === p) fullRun = null; };
+  p.then(clear, clear);
+  return p;
 }
 
 function tick(): void {
   const hours = getSettings().usageRefreshHours;
-  if (state.running || !isRunDue(state.lastRunAt, hours, Date.now())) return;
-  if (targets(null).length === 0) return;
-  refresh(null).catch((e) => log.warn("usage", "A scheduled refresh failed.", e instanceof Error ? e.message : String(e)));
+  if (fullRun || !isRunDue(state.lastRunAt, hours, Date.now())) return;
+  let due: Promise<void>;
+  try { due = refresh(null); } catch (e) {   // e.g. a database saved by a newer version cannot be listed
+    log.warn("usage", "A scheduled refresh could not start.", e instanceof Error ? e.message : String(e));
+    return;
+  }
+  due.catch((e) => log.warn("usage", "A scheduled refresh failed.", e instanceof Error ? e.message : String(e)));
 }
 
 /** Pushes service changes to the page and starts the schedule: a first run after a minute, then a check every 15 minutes. */
