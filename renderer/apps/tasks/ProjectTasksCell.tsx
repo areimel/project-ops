@@ -9,8 +9,8 @@ import { useTasks } from "../../hooks/useTasks";
 import { useShell } from "../../shell/ShellContext";
 import { plural } from "../../utils/plural";
 import { TaskCard } from "./TaskCard";
-import { DEFAULT_FILTERS, TASKS_APP_ID, projectTasks } from "./tasksModel";
-import { updateStoredTaskFilters } from "./tasksViewStore";
+import { DEFAULT_FILTERS, projectTasks } from "./tasksModel";
+import { openTasksBoard } from "./tasksViewStore";
 import { useTaskEditor } from "./useTaskEditor";
 import "./tasksCell.css";
 
@@ -29,10 +29,7 @@ export function ProjectTasksCell({ projectId }: { projectId: string }) {
     return { open: mine.filter((t) => t.status !== "done"), done: mine.filter((t) => t.status === "done").length };
   }, [api.tasks, projectId]);
   const shown = open.slice(0, MAX_SHOWN);
-  const openBoard = () => {
-    updateStoredTaskFilters(() => ({ ...DEFAULT_FILTERS, project: projectId }));
-    navigate({ type: "open", appId: TASKS_APP_ID });
-  };
+  const openBoard = () => openTasksBoard(navigate, { ...DEFAULT_FILTERS, project: projectId });
   return (
     <MosaicCell label="Tasks" span={12} className="tasks-cell">
       {shown.length === 0 ? (

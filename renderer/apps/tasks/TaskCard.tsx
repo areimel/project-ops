@@ -18,12 +18,14 @@ export interface TaskCardProps {
   dragging?: boolean;
   /** The lifted copy under the pointer. */
   overlay?: boolean;
-  /** The dossier cell: no notes excerpt, no project label. */
+  /** The dossier cell and the feed: no notes excerpt (a project label shows only when `project` is given). */
   compact?: boolean;
+  /** Shown before the title (the dashboard feed's check box). */
+  lead?: ReactNode;
 }
 
 /** One task on the board or in a project's dossier. Presentational: the title opens the task. */
-export function TaskCard({ task, project, todayKey, onOpen, handle, dragging, overlay, compact }: TaskCardProps) {
+export function TaskCard({ task, project, todayKey, onOpen, handle, dragging, overlay, compact, lead }: TaskCardProps) {
   const due = dueLabel(task, todayKey);
   const tone = priorityTone(task.priority);
   const notes = task.notes.trim();
@@ -31,6 +33,7 @@ export function TaskCard({ task, project, todayKey, onOpen, handle, dragging, ov
     <Card className={cx("tasks-card", dragging && "tasks-card-dragging", overlay && "tasks-card-overlay", compact && "tasks-card-compact")}
       muted={task.status === "done"}>
       <div className="tasks-card-head">
+        {lead && <span className="tasks-card-lead">{lead}</span>}
         <button type="button" className="tasks-card-title" onClick={() => onOpen(task.id)}>{task.title}</button>
         {handle && <span className="tasks-card-grip">{handle}</span>}
       </div>
@@ -42,7 +45,7 @@ export function TaskCard({ task, project, todayKey, onOpen, handle, dragging, ov
           </span>
         )}
         {due && <span className={cx("tasks-card-due", due.tone && `tone-${due.tone}`)}>{due.text}</span>}
-        {!compact && project && (
+        {project && (
           <span className={cx("tasks-card-project", project.removed && "tasks-card-project-removed")}>
             {project.removed ? REMOVED_PROJECT : project.name}
           </span>

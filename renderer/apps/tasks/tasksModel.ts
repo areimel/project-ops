@@ -4,6 +4,7 @@ import type { StatusTone } from "../../components/common/StatusDot";
 import type { Option } from "../../components/common/Dropdown";
 import { fold } from "../../utils/fold";
 import type { ProjectView } from "../../../shared/projects/view";
+import { columnIds } from "../../../shared/tasks/order";
 import { TASK_STATUSES, type TaskPriority, type TaskStatus, type TaskView } from "../../../shared/tasks/tasks";
 
 /** The Tasks screen's app id, for screens that navigate to it. */
@@ -139,4 +140,39 @@ export function openTaskCounts(tasks: readonly TaskView[]): Map<string, number> 
     counts.set(t.projectId, (counts.get(t.projectId) ?? 0) + 1);
   }
   return counts;
+}
+
+export const FEED_CAP = 8;
+
+const RANK_AFTER_DUE: Record<TaskStatus, number> = { doing: 4, todo: 5, backlog: 6, done: 7 };
+
+/** Days from `todayKey` to `key` (calendar days; both are YYYY-MM-DD). */
+const daysBetween = (todayKey: string, key: string): number => dayNumber(key) - dayNumber(todayKey);
+
+function feedRank(t: TaskView, todayKey: string): number {
+  if (t.due !== null) {
+    if (isOverdue(t, todayKey)) return 0;
+    const days = daysBetween(todayKey, t.due);
+    if (days === 0) return 1;
+    if (days <= 7) return 2;
+  }
+  return RANK_AFTER_DUE[t.status];
+}
+
+/** The dashboard's task feed: open tasks only, ranked overdue (oldest first), due today, due within 7 days (by date),
+ *  then in progress, to do, backlog; ties keep board order. At most `cap` shown; `more` is how many open ones are left out. */
+export function feedTasks(tasks: readonly TaskView[], todayKey: string, cap = FEED_CAP): { shown: TaskView[]; more: number } {
+  const open = tasks.filter((t) => t.status !== "done");
+  const ranked = open.map((t, i) => ({ t, i, r: feedRank(t, todayKey) }));
+  ranked.sort((a, b) => a.r - b.r || (a.r <= 2 ? (a.t.due ?? "").localeCompare(b.t.due ?? "") : 0) || a.i - b.i);
+  const shown = ranked.slice(0, cap).map((x) => x.t);
+  return { shown, more: open.length - shown.length };
+}
+
+/** Where a task sits now, as the arguments that put it back: its status and the next task of that status (null = last). */
+export function undoTarget(tasks: readonly TaskView[], id: string): { status: TaskStatus; beforeId: string | null } | null {
+  const task = tasks.find((x) => x.id === id);
+  if (!task) return null;
+  const ids = columnIds(tasks, task.status);
+  return { status: task.status, beforeId: ids[ids.indexOf(id) + 1] ?? null };
 }
