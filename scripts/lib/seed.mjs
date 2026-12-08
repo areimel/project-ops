@@ -1,8 +1,7 @@
 // Seeds an Electron user-data profile for the screenshot harness (CLAUDE.md, "Verifying without a person").
 //   seedProfile(dir, { light }) (CLI: node scripts/capture-seed.mjs <dir> [--light])
 // Writes <dir>/work/* (real folders with a package.json), projects.json (six records), resource-links.json
-// (five links in two groups plus one ungrouped), dashboard-notes.json (three to-dos, one done, and a note),
-// tasks.json (seven tasks across the four columns, ids 400000000000000N; one overdue, the rest due in 2027 or none)
+// (five links in two groups plus one ungrouped), tasks.json (seven tasks across the four columns, ids 400000000000000N; one overdue, the rest due in 2027 or none)
 // and, with --light, settings.json. Fixed ids and times, so runs match.
 //
 // Project ids (the first is the one to use in deep links, project-ops://open/projects/<id>):
@@ -101,14 +100,6 @@ export function seedProfile(dirPath, { light = false } = {}) {
     link(6, "Status page", "https://status.example.com/", ""),
   ];
 
-  const note = (n, kind, text, done = false) => ({ id: `300000000000000${n}`, createdAt: T0 - n * DAY, updatedAt: T0 - n * DAY, kind, text, done });
-  const notes = [
-    note(1, "todo", "Send Atlas Coffee the launch checklist"),
-    note(2, "todo", "Rotate the harbor-api staging keys"),
-    note(3, "todo", "Archive the old brochure repo", true),
-    note(4, "note", "Hosting renewals are due in January.\nCloudflare first, then Netlify."),
-  ];
-
   const task = (n, status, title, over = {}) => ({
     id: `400000000000000${n}`, createdAt: T0 - n * DAY, updatedAt: T0 - n * DAY,
     title, notes: "", status, priority: "normal", due: null, tags: [], projectId: null, ...over,
@@ -127,7 +118,6 @@ export function seedProfile(dirPath, { light = false } = {}) {
   mkdirSync(dir, { recursive: true });
   put("projects.json", { version: 1, items: projects });
   put("resource-links.json", { version: 1, items: links });
-  put("dashboard-notes.json", { version: 1, items: notes });
   put("tasks.json", { version: 1, items: tasks });
   if (light) put("settings.json", { version: 1, values: { mode: "light" } });
 }
