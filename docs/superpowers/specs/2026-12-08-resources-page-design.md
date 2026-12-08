@@ -62,3 +62,12 @@ Service card: name, provider badge, meters as bars with tone (`.tone-*`), "updat
 - Netlify is left out: its credit-based plans have no documented usage API. A live adapter can be added when one exists.
 - GitHub's usage report gives minutes used, not the plan's allowance, so the limit is the owner's (preset 2000, Free).
 - Live API calls are never exercised by tests or captures (no tokens there); the owner checks a real token by hand.
+
+## As built
+
+- The store has a new child kind, `objects` (ordered rows of objects), used by `service_meters`; the meter limit column is `limit_value`.
+- Main is split into `usage.ts` (edits, tokens, open), `usageRun.ts` (refresh, state, schedule), `usageFetch.ts` (the one request) and `usageCore.ts` (pure).
+- A single-service refresh runs beside a full one and never moves the schedule; a second full refresh joins the running one. The schedule checks every 15 minutes.
+- Changing a live service's account clears its readings and error; a reading or error that arrives for the old account is dropped.
+- The dashboard teaser shows the first six links; `dashboard.add-link` is gone (`resources.add-link` replaces it).
+- Not built: a Settings control for `usageRefreshHours` (the setting exists, default 6), and styleguide entries for the Resources parts (all app-local).
