@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 - 2026-12-08
+- Notes and to-dos are removed from the dashboard; their table is deleted on upgrade, so export your data first if you want to keep them (an export made before this version still imports, and its notes are ignored)
+- The dashboard's situation board now holds the activity panel and, beside it, a task feed: the open tasks most in need of attention (overdue first, then due today, due within a week, then in progress, to do and backlog), up to eight, with a check box to mark one done (Undo is offered) and buttons to add a task or open the board
+- With no projects, the dashboard shows the task feed where the notes were
+
 ## 0.8.0 - 2026-12-08
 - One bar at the top of the window: the app's header is the title bar, with its own minimize, maximize or restore, and close buttons on the right (close turns red on hover); the separate system title bar and menu bar are gone
 - The menu bar's contents (File, Edit, View, Go, the current screen, Window and Help) are in a Menu button in the header, next to Settings; the developer items show in development builds only
