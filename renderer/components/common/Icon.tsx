@@ -30,6 +30,10 @@ const PATHS = {
   moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z",
   monitor: "M3 4h18v12H3z M8 20h8 M12 16v4",
   close: "M5 5l14 14 M19 5L5 19",
+  menu: "M4 6h16 M4 12h16 M4 18h16",
+  minimize: "M6 17h12",
+  maximize: "M6 6h12v12H6z",
+  restore: "M5 9h10v10H5z M9 9V5h10v10h-4",
 
   // Actions
   plus: "M12 4v16 M4 12h16",
