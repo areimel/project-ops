@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { brand } from "../../shared/brand";
 import type { ModeSetting } from "../../shared/settings";
 import { Icon, type IconName } from "../components/common/Icon";
@@ -27,10 +28,14 @@ interface Props {
   /** The screen on show; null in Settings. */
   activeApp: string | null;
   onOpenApp(id: string): void;
+  /** The menu button, between Appearance and Settings. */
+  menu: ReactNode;
+  /** The window buttons (render nothing on macOS or in fullscreen). */
+  windowControls: ReactNode;
 }
 
-/** In-page header under the native window frame: the wordmark, where you are, the command palette, mode and settings. */
-export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings, onHome, inSettings, apps, activeApp, onOpenApp }: Props) {
+/** The window's title bar (the window has no OS frame): the wordmark, where you are, the command palette, mode, the menu, settings and the window buttons. */
+export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings, onHome, inSettings, apps, activeApp, onOpenApp, menu, windowControls }: Props) {
   const switcher = apps.length > 1;
   return (
     <header className="titlebar">
@@ -58,7 +63,9 @@ export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings
           <p className="titlebar-appearance-head label">Appearance</p>
           <ThemeControls compact />
         </Popover>
+        {menu}
         <IconButton icon="settings" label={inSettings ? "Close settings" : hintOf("shell.settings")} active={inSettings} onClick={onSettings} />
+        {windowControls}
       </div>
     </header>
   );

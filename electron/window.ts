@@ -1,6 +1,7 @@
 import { BrowserWindow, app, nativeTheme, screen, session } from "electron";
 import { join } from "node:path";
 import { brand } from "../shared/brand";
+import { actionAllowed, type WindowAction, type WindowState as WinState } from "../shared/windowActions";
 import type { Settings } from "../shared/settings";
 import { WINDOW_BG, resolveVariant } from "../shared/theme";
 import { appUrl } from "./features/appProtocol";
@@ -65,6 +66,10 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
     title: brand.name,
     show: false,                                   // shown on ready-to-show: no white flash
     backgroundColor: backgroundFor(settings),
+    // The app header is the title bar: no OS frame (macOS keeps its traffic lights, inset into the 44 px header).
+    ...(process.platform === "darwin"
+      ? { titleBarStyle: "hiddenInset" as const, trafficLightPosition: { x: 14, y: 14 } }
+      : { frame: false }),
     webPreferences: {
       preload: join(__dirname, "preload.js"),
       contextIsolation: true, nodeIntegration: false, sandbox: true,
@@ -74,6 +79,10 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
   win = w;
   if (state.maximized && !override) w.maximize();
   if (!override) trackWindowState(w);
+
+  for (const ev of ["maximize", "unmaximize", "enter-full-screen", "leave-full-screen", "focus", "blur"] as const) {
+    w.on(ev as "focus", () => { if (!w.isDestroyed()) emit("window:state-changed", windowState()); });
+  }
 
   w.once("ready-to-show", () => w.show());
   w.webContents.once("did-fail-load", (_e, code, desc) => { log.error("window", `Renderer failed to load: ${desc} (${code})`); w.show(); });
@@ -145,6 +154,36 @@ export function handleBeforeQuit(e: { preventDefault(): void }): void {
 export function toggleFullscreen(): void {
   const w = getWindow();
   if (w) w.setFullScreen(!w.isFullScreen());
+}
+
+export function windowState(): WinState {
+  const w = getWindow();
+  return w
+    ? { maximized: w.isMaximized(), fullscreen: w.isFullScreen(), focused: w.isFocused() }
+    : { maximized: false, fullscreen: false, focused: false };
+}
+
+/** Runs a title-bar or in-page menu action. Close goes through the close guard and close-to-tray. */
+export function runWindowAction(action: WindowAction): void {
+  if (!actionAllowed(action, app.isPackaged)) { log.warn("window", `Ignored dev action ${action}`); return; }
+  if (action === "quit") { app.quit(); return; }
+  const w = getWindow();
+  if (!w) return;
+  const wc = w.webContents;
+  switch (action) {
+    case "minimize": w.minimize(); break;
+    case "toggle-maximize": if (w.isMaximized()) w.unmaximize(); else w.maximize(); break;
+    case "close": w.close(); break;
+    case "undo": wc.undo(); break;
+    case "redo": wc.redo(); break;
+    case "cut": wc.cut(); break;
+    case "copy": wc.copy(); break;
+    case "paste": wc.paste(); break;
+    case "select-all": wc.selectAll(); break;
+    case "reload": wc.reload(); break;
+    case "force-reload": wc.reloadIgnoringCache(); break;
+    case "toggle-devtools": wc.toggleDevTools(); break;
+  }
 }
 
 /** Session-wide lockdown, once, before any window: only fullscreen is granted; camera, mic and the rest stay denied. */

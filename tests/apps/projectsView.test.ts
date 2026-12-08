@@ -81,7 +81,7 @@ describe("healViewState", () => {
   it("has a versioned key", () => expect(VIEW_STATE_KEY).toMatch(/v1$/));
   it("gives defaults for junk", () => {
     for (const raw of [null, 3, "x", [], { filters: 5, sort: "nope" }]) {
-      expect(healViewState(raw)).toEqual({ filters: defaultFilters(), sort: "lastCommit" });
+      expect(healViewState(raw)).toEqual({ filters: defaultFilters(), sort: "lastCommit", layout: "md" });
     }
   });
   it("keeps valid values and drops bad ones", () => {
@@ -94,11 +94,17 @@ describe("healViewState", () => {
     });
     expect(r).toEqual({
       sort: "name",
+      layout: "md",
       filters: { query: "cli", category: "Work", tags: ["CLI"], excludeTags: ["tui"], statuses: ["archived"], stack: ["rust"] },
     });
   });
+  it("keeps a known layout and heals a missing or unknown one to md", () => {
+    expect(healViewState({ layout: "lg" }).layout).toBe("lg");
+    expect(healViewState({ layout: "huge" }).layout).toBe("md");
+    expect(healViewState({ sort: "name" }).layout).toBe("md");
+  });
   it("round-trips the uncategorised bucket and an empty status list", () => {
-    const s = { sort: "added", filters: { ...defaultFilters(), category: UNCATEGORISED, statuses: [] } };
+    const s = { sort: "added", layout: "table", filters: { ...defaultFilters(), category: UNCATEGORISED, statuses: [] } };
     expect(healViewState(JSON.parse(JSON.stringify(s)))).toEqual(s);
   });
 });
@@ -166,10 +172,10 @@ describe("activeFilters", () => {
 });
 
 describe("pinnedSplit", () => {
-  it("splits only when both groups exist", () => {
+  it("counts the pinned projects at the front", () => {
     expect(pinnedSplit([])).toBe(0);
     expect(pinnedSplit([project(), project()])).toBe(0);
-    expect(pinnedSplit([project({ pinned: true }), project({ pinned: true })])).toBe(0);
+    expect(pinnedSplit([project({ pinned: true }), project({ pinned: true })])).toBe(2);
     expect(pinnedSplit([project({ pinned: true }), project({ pinned: true }), project()])).toBe(2);
   });
 });

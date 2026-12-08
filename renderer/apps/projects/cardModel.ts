@@ -1,6 +1,7 @@
 // What a project card shows, decided once: status light, tag cap, stack labels, trait rows, folder split.
 // Pure: no React, no DOM.
-import { PROJECT_LINK_KEYS, type ProjectLinkKey } from "../../../shared/projects/record";
+import { PROJECT_LINK_KEYS, localDayKey, type CommitDay, type ProjectLinkKey } from "../../../shared/projects/record";
+import type { BarStripValue } from "../../components/common/BarStrip";
 import type { StatusTone } from "../../components/common/StatusDot";
 import type { ProjectView } from "../../../shared/projects/view";
 
@@ -76,3 +77,46 @@ export const branchTitle = (p: Pick<ProjectView, "branch" | "dirty">): string | 
 /** The tooltip for the Last commit row: the exact time when it was read, else why it was not. */
 export const lastCommitTitle = (p: Pick<ProjectView, "branch" | "lastCommitAt">): string =>
   gitInfo(p) === "read" ? new Date(p.lastCommitAt!).toLocaleString() : GIT_UNREAD_NOTE;
+
+export type CardSize = "sm" | "md" | "lg";
+
+export interface CardSections {
+  tagCap: number | null;
+  descLines: number | null;
+  details: boolean;
+  activity: boolean;
+  tasks: boolean;
+  allOpenButtons: boolean;
+}
+
+/** What a card of this size shows; null caps mean no cap. */
+export function cardSections(size: CardSize): CardSections {
+  if (size === "lg") return { tagCap: null, descLines: null, details: true, activity: true, tasks: true, allOpenButtons: true };
+  const small = size === "sm";
+  return { tagCap: small ? 6 : 12, descLines: small ? 3 : 6, details: false, activity: false, tasks: false, allOpenButtons: false };
+}
+
+/** Commits summed into `weeks` buckets of 7 local days ending today, oldest first, zero-filled; the key is the bucket's last day. */
+export function commitWeeks(commitDays: readonly CommitDay[], now: number, weeks = 12): BarStripValue[] {
+  const t = new Date(now);
+  const dayAt = (n: number): Date => new Date(t.getFullYear(), t.getMonth(), t.getDate() - n);
+  const byDay = new Map<string, number>(commitDays);
+  const out: BarStripValue[] = [];
+  for (let i = 0; i < weeks; i++) {
+    const last = 7 * (weeks - 1 - i);
+    let value = 0;
+    for (let n = last; n < last + 7; n++) value += byDay.get(localDayKey(dayAt(n).getTime())) ?? 0;
+    const end = dayAt(last);
+    const label = end.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    out.push({ key: localDayKey(end.getTime()), value, title: `Week to ${label}: ${value} ${value === 1 ? "commit" : "commits"}` });
+  }
+  return out;
+}
+
+/** The activity strip's accessible name: the bars carry no text, so it says the total and the latest week. */
+export function activityLabel(weeks: readonly BarStripValue[]): string {
+  const total = weeks.reduce((n, w) => n + w.value, 0);
+  const last = weeks.length > 0 ? weeks[weeks.length - 1].value : 0;
+  const c = (n: number) => `${n} ${n === 1 ? "commit" : "commits"}`;
+  return `Commits per week, last ${weeks.length} weeks: ${c(total)} in all, ${c(last)} this week`;
+}

@@ -2,7 +2,8 @@
 import { isRecordId } from "../../../shared/collections/base";
 import { TASK_PRIORITIES } from "../../../shared/tasks/tasks";
 import { loadStored, saveStored, updateStored } from "../../utils/storedState";
-import { DEFAULT_FILTERS, NO_PROJECT, type TaskFilters } from "./tasksModel";
+import type { RouterAction } from "../../shell/router";
+import { DEFAULT_FILTERS, NO_PROJECT, TASKS_APP_ID, type TaskFilters } from "./tasksModel";
 
 export const TASK_VIEW_KEY = "tasks.view.v1";
 export interface TaskViewState { filters: TaskFilters }
@@ -28,4 +29,10 @@ export const saveTaskView = (s: TaskViewState): void => saveStored(TASK_VIEW_KEY
 /** For another screen (the dossier cell) before it navigates to the board. */
 export function updateStoredTaskFilters(change: (f: TaskFilters) => TaskFilters): void {
   updateStored(TASK_VIEW_KEY, healTaskView, (s) => ({ ...s, filters: change(s.filters) }));
+}
+
+/** Set the board's stored filters (the defaults unless given), then open the Tasks screen. */
+export function openTasksBoard(navigate: (action: RouterAction) => void, filters: TaskFilters = DEFAULT_FILTERS): void {
+  updateStoredTaskFilters(() => filters);
+  navigate({ type: "open", appId: TASKS_APP_ID });
 }

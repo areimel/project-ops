@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { expect, expectText, invokeIn, test } from "./app";
 
 const DB = "project-ops.db";
-const LEGACY = ["projects", "resource-links", "dashboard-notes", "tasks"];
+const LEGACY = ["projects", "resource-links", "tasks"];
 const names = (dir: string): string[] => readdirSync(dir);
 const migrated = (dir: string): string[] => names(dir).filter((n) => /\.json\.migrated-\d+$/.test(n)).sort();
 const len = async (page: import("@playwright/test").Page, channel: string) => ((await invokeIn<unknown[]>(page, channel)) ?? []).length;
@@ -100,7 +100,5 @@ test.describe("newer database", () => {
     expect(names(profile).some((n) => n.startsWith(`${DB}.newer-`))).toBe(true);
     expect(statSync(path).size).toBeGreaterThan(0);
     expect(await len(page, "projects:list")).toBe(0);
-    await invokeIn(page, "notes:create", { kind: "note", text: "fresh start" });
-    expect(await len(page, "notes:list")).toBe(1);
   });
 });

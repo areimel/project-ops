@@ -3,8 +3,8 @@ import type { ProjectView } from "../../shared/projects/view";
 import { localDayKey } from "../../shared/projects/record";
 import type { TaskView } from "../../shared/tasks/tasks";
 import {
-  DEFAULT_FILTERS, DONE_CAP, NO_PROJECT, allTaskTags, boardColumns, capDone, dueLabel, filterTasks, filtersActive, isOverdue,
-  priorityTone, projectLabel, projectOptions, projectTasks, taskCounts, tasksIntel,
+  DEFAULT_FILTERS, DONE_CAP, NO_PROJECT, allTaskTags, boardColumns, capDone, dueLabel, feedTasks, FEED_CAP, undoTarget, filterTasks, filtersActive, isOverdue,
+  openTaskCounts, priorityTone, projectLabel, projectOptions, projectTasks, taskCounts, tasksIntel,
 } from "../../renderer/apps/tasks/tasksModel";
 
 const P1 = "1000000000000001";
@@ -177,5 +177,56 @@ describe("allTaskTags", () => {
   it("is case-insensitively unique and sorted", () => {
     expect(allTaskTags([t({ tags: ["seo", "Copy"] }), t({ tags: ["SEO", "admin"] })])).toEqual(["admin", "Copy", "seo"]);
     expect(allTaskTags([])).toEqual([]);
+  });
+});
+
+describe("openTaskCounts", () => {
+  it("counts open tasks by project and ignores done and project-less ones", () => {
+    const m = openTaskCounts([
+      t({ projectId: P1 }), t({ projectId: P1, status: "doing" }), t({ projectId: P1, status: "done" }),
+      t({ projectId: P2, status: "backlog" }), t({ projectId: null }),
+    ]);
+    expect(m.get(P1)).toBe(2);
+    expect(m.get(P2)).toBe(1);
+    expect(m.size).toBe(2);
+  });
+});
+
+describe("feedTasks", () => {
+  const today = "2026-12-03";
+  const ids = (r: { shown: TaskView[] }) => r.shown.map((x) => x.title);
+  it("ranks overdue, today, soon, then doing, todo, backlog", () => {
+    const list = [
+      t({ title: "backlog", status: "backlog" }), t({ title: "todo", status: "todo" }), t({ title: "doing", status: "doing" }),
+      t({ title: "soon", due: "2026-12-10" }), t({ title: "today", due: today }),
+      t({ title: "overdue new", due: "2026-12-02" }), t({ title: "overdue old", due: "2026-11-01" }),
+      t({ title: "far", status: "doing", due: "2026-12-11" }),
+    ];
+    expect(ids(feedTasks(list, today))).toEqual(["overdue old", "overdue new", "today", "soon", "doing", "far", "todo", "backlog"]);
+  });
+  it("excludes done tasks", () => {
+    const r = feedTasks([t({ title: "a", status: "done", due: "2020-01-01" }), t({ title: "b" })], today);
+    expect(ids(r)).toEqual(["b"]);
+    expect(r.more).toBe(0);
+  });
+  it("caps and counts the rest", () => {
+    const list = Array.from({ length: FEED_CAP + 3 }, (_, i) => t({ title: `x${i}` }));
+    const r = feedTasks(list, today);
+    expect(r.shown).toHaveLength(FEED_CAP);
+    expect(r.more).toBe(3);
+    expect(feedTasks(list, today, 2).more).toBe(FEED_CAP + 1);
+  });
+  it("keeps board order for ties", () => {
+    const list = [t({ title: "a" }), t({ title: "b" }), t({ title: "c" })];
+    expect(ids(feedTasks(list, today))).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("undoTarget", () => {
+  it("names the next task of the same status, or null for the last", () => {
+    const a = t({ status: "todo" }), b = t({ status: "doing" }), c = t({ status: "todo" });
+    expect(undoTarget([a, b, c], a.id)).toEqual({ status: "todo", beforeId: c.id });
+    expect(undoTarget([a, b, c], c.id)).toEqual({ status: "todo", beforeId: null });
+    expect(undoTarget([a, b, c], "nope")).toBeNull();
   });
 });

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.0 - 2026-12-08
+- Notes and to-dos are removed from the dashboard; their table is deleted on upgrade, so export your data first if you want to keep them (an export made before this version still imports, and its notes are ignored)
+- The dashboard's situation board now holds the activity panel and, beside it, a task feed: the open tasks most in need of attention (overdue first, then due today, due within a week, then in progress, to do and backlog), up to eight, with a check box to mark one done (Undo is offered) and buttons to add a task or open the board
+- With no projects, the dashboard shows the task feed where the notes were
+
+## 0.8.0 - 2026-12-08
+- One bar at the top of the window: the app's header is the title bar, with its own minimize, maximize or restore, and close buttons on the right (close turns red on hover); the separate system title bar and menu bar are gone
+- The menu bar's contents (File, Edit, View, Go, the current screen, Window and Help) are in a Menu button in the header, next to Settings; the developer items show in development builds only
+- The header and its window buttons dim when the window is not focused
+
+## 0.7.0 - 2026-12-07
+- Project cards come in three sizes: small (the card as it was), medium (now the default, with bigger type, the full description and every tag) and large
+- Large cards show a file-plate header, the site details, the number of open tasks (a button that opens the project's page) and a 12-week activity strip, and have all three labelled open buttons; they use two columns on a wide card
+- A Layout control in the Projects toolbar chooses Small, Medium, Large or Table; the choice is remembered with the filters and sort
+- The table layout lists projects in dense rows with a sticky header; clicking the Name or Last commit heading sorts by it
+- Pinned projects always show as large cards, on the Projects screen (in every layout) and on the dashboard
+
 ## 0.6.0 - 2026-12-07
 - Each theme now has four looks: light or dark, each in a soft and a hard style; hard is the bolder, higher-contrast one and is the default, so the app looks as before after the upgrade
 - The style is chosen per mode, so System mode can be soft by day and hard by night

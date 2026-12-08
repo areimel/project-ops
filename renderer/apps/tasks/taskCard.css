@@ -1,6 +1,7 @@
 /* The task card, on the board and in a project's dossier. Loaded by TaskCard.tsx. Tokens only. */
 .tasks-card { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); min-width: 0; }
 .tasks-card-head { display: flex; align-items: flex-start; gap: var(--sp-2); }
+.tasks-card-lead { flex: none; display: flex; align-items: center; min-height: 1.35em; }
 .tasks-card-title {
   flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--text);
   font: inherit; font-size: var(--fs-md); font-weight: 500; line-height: 1.35; text-align: left; overflow-wrap: anywhere;

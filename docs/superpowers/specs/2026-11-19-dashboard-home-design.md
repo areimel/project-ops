@@ -1,6 +1,6 @@
 # Dashboard home screen
 
-> Redesigned on 2026-11-26 as a situation board (status plate, intel panels, notes): see `docs/superpowers/specs/2026-11-26-dashboard-situation-board-design.md`. This file describes the first version.
+> Redesigned on 2026-11-26 as a situation board (status plate, intel panels, notes): see `docs/superpowers/specs/2026-11-26-dashboard-situation-board-design.md`. The board changed again on 2026-12-08 (Activity and a task feed in the plate, notes removed): see `docs/superpowers/specs/2026-12-08-situation-board-design.md`. This file describes the first version.
 
 ## Context
 
@@ -80,3 +80,7 @@ Non-goals: status counts or charts, drag-to-reorder, http/localhost links, favic
 ## As built (2026-11-26)
 
 The compact tile was removed: Pinned and Recent use `ProjectCard` from the projects app, so a project looks the same on both screens. That reverses the non-goal above: the card's pin, edit and copy buttons work on the dashboard (Edit opens the shared dialog from `useProjectEditor.tsx`), and a tag or category click stores that filter (`viewStore.ts`) and opens the Projects screen. The "Opened …" and "Commit …" notes went with the tile; Recent is still newest first.
+
+## As built (2026-12-08)
+
+The situation board became `renderer/apps/dashboard/plate/` (`SituationBoard.tsx` as a thin parent; `StatusPlate.tsx` is gone). Activity sits inside the plate beside a new task feed (`TaskFeed.tsx`, ranked by `feedTasks` in `tasksModel.ts`), which replaces the notes panel. The notes feature is removed entirely: `shared/notes`, the `notes:*` channels, the `notes` table (migration `002_drop_notes`) and the export key. See `docs/superpowers/specs/2026-12-08-situation-board-design.md` for the design and what it changed.

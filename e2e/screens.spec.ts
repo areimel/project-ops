@@ -1,13 +1,13 @@
 import { bodyText, expect, expectText, test } from "./app";
 
 test.describe("seeded profile", () => {
-  test("dashboard shows the plate, attention, pinned and notes", async ({ launch }) => {
+  test("dashboard shows the plate, attention, pinned, activity and tasks", async ({ launch }) => {
     const { page } = await launch();
     await expectText(page, "6 total", "4 active", "1 paused", "1 archived", "1 uncommitted", "1 missing", "6 tasks", "1 overdue");
     await expectText(page, "vanished-does-not-exist", "harbor-api", "quiet-garden", "atlas site", "2026-12-05");
     await expectText(page, "status page", "cloudflare", "netlify", "namecheap", "plausible");
-    await expectText(page, "rotate the harbor-api staging keys", "send atlas coffee the launch checklist", "archive the old brochure repo",
-      "hosting renewals are due in january", "2 open");
+    await expect(page.getByRole("region", { name: "Situation board" })).toContainText("Activity");
+    await expectText(page, "set up redirects from the old domain", "final copy review with the client", "6 open");
   });
 
   test("grid shows the five visible projects", async ({ launch }) => {
@@ -50,7 +50,7 @@ test.describe("empty profile", () => {
   test.use({ seed: "empty" });
   test("dashboard has no projects", async ({ launch }) => {
     const { page } = await launch();
-    await expectText(page, "notes and to-dos", "0 open");
+    await expectText(page, "no projects yet", "no open tasks", "0 open");
   });
 });
 

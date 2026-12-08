@@ -90,7 +90,19 @@ export function revealFilters(projects: readonly ProjectView[], f: ProjectFilter
 
 // ---- stored view state (localStorage) ----
 
-export interface ViewState { filters: ProjectFilters; sort: SortKey }
+/** How the grid lays projects out: three card sizes or a table. */
+export type ProjectLayout = "sm" | "md" | "lg" | "table";
+
+export const LAYOUT_OPTIONS: { value: ProjectLayout; label: string }[] = [
+  { value: "sm", label: "Small" },
+  { value: "md", label: "Medium" },
+  { value: "lg", label: "Large" },
+  { value: "table", label: "Table" },
+];
+
+export const DEFAULT_LAYOUT: ProjectLayout = "md";
+
+export interface ViewState { filters: ProjectFilters; sort: SortKey; layout: ProjectLayout }
 
 export const VIEW_STATE_KEY = "projects.view.v1";
 
@@ -117,6 +129,7 @@ export function healViewState(raw: unknown): ViewState {
   const o = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
   const fr = typeof o.filters === "object" && o.filters !== null ? (o.filters as Record<string, unknown>) : {};
   const sort = SORT_OPTIONS.some((s) => s.value === o.sort) ? (o.sort as SortKey) : DEFAULT_SORT;
+  const layout = LAYOUT_OPTIONS.some((l) => l.value === o.layout) ? (o.layout as ProjectLayout) : DEFAULT_LAYOUT;
   const category = fr.category === UNCATEGORISED ? UNCATEGORISED
     : typeof fr.category === "string" && fr.category.trim() !== "" && fr.category.length <= PROJECT_LIMITS.category ? fr.category.trim()
     : null;
@@ -127,6 +140,7 @@ export function healViewState(raw: unknown): ViewState {
     : d.statuses;
   return {
     sort,
+    layout,
     filters: {
       query: typeof fr.query === "string" ? fr.query.slice(0, 200) : "",
       category,

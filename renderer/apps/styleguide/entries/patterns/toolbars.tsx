@@ -3,6 +3,7 @@ import { Button } from "../../../../components/common/Button";
 import { IconButton } from "../../../../components/common/IconButton";
 import { Toolbar } from "../../../../components/common/Toolbar";
 import { ProjectsToolbar } from "../../../projects/ProjectsToolbar";
+import type { ProjectLayout } from "../../../projects/filterState";
 import type { SortKey } from "../../../projects/projectsModel";
 import { Live } from "../../Live";
 import type { CatalogueEntry } from "../../types";
@@ -14,8 +15,9 @@ function Bar({ scanning }: { scanning: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("name");
+  const [layout, setLayout] = useState<ProjectLayout>("md");
   return (
-    <ProjectsToolbar query={query} onQuery={setQuery} searchRef={ref} sort={sort} onSort={setSort}
+    <ProjectsToolbar query={query} onQuery={setQuery} searchRef={ref} sort={sort} onSort={setSort} layout={layout} onLayout={setLayout}
       shown={query ? 3 : 12} total={12} scanning={scanning} onAddFolder={noop} onRescan={noop} />
   );
 }

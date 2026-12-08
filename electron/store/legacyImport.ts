@@ -3,7 +3,6 @@ import { app } from "electron";
 import { renameSync } from "node:fs";
 import { join } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { noteSpec } from "../../shared/notes/notes";
 import { projectSpec } from "../../shared/projects/record";
 import { rootSpec } from "../../shared/projects/roots";
 import { resourceLinkSpec } from "../../shared/resources/links";
@@ -13,7 +12,7 @@ import { log } from "../features/logger";
 import { readJsonFile } from "./jsonStore";
 import { importLegacy, planRenames, resetLegacyNewerFiles } from "./legacyImportCore";
 
-const SPECS: CollectionSpec<unknown>[] = [rootSpec, projectSpec, resourceLinkSpec, noteSpec, taskSpec] as CollectionSpec<unknown>[];
+const SPECS: CollectionSpec<unknown>[] = [rootSpec, projectSpec, resourceLinkSpec, taskSpec] as CollectionSpec<unknown>[];
 const newer = new Set<string>();
 
 function reader(file: string): () => unknown {

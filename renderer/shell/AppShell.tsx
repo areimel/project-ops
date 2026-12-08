@@ -3,6 +3,7 @@ import { brand } from "../../shared/brand";
 import { APPS } from "../apps/registry";
 import { Spinner } from "../components/common/Spinner";
 import { ToastHost, useToasts } from "../components/common/Toast";
+import { useWindowState } from "../hooks/useWindowState";
 import { useSetting } from "../hooks/useSettings";
 import { useTheme } from "../theme/useTheme";
 import { CREDITS } from "../utils/credits";
@@ -11,6 +12,8 @@ import { CommandPalette } from "./CommandPalette";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { ShellProvider, type ShellApi, type ShellInternals, type TitleInfo } from "./ShellContext";
 import { ShortcutHelp } from "./ShortcutHelp";
+import { AppMenu } from "./AppMenu";
+import { WindowControls } from "./WindowControls";
 import { TitleBar } from "./TitleBar";
 import { TitleBlock } from "./TitleBlock";
 import { activeCommands, hintFor, keyFor } from "./commandTable";
@@ -36,6 +39,7 @@ export function AppShell() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [mode] = useSetting("mode");
+  const win = useWindowState();
 
   const app = route.view === "app" ? APPS.find((a) => a.id === route.appId) ?? null : null;
   const commands = useMemo(() => activeCommands(app, APPS), [app]);
@@ -70,12 +74,14 @@ export function AppShell() {
 
   return (
     <ShellProvider api={api} internals={internals}>
-      <div className="shell" data-view={route.view}>
+      <div className="shell" data-view={route.view} data-window-focused={win.focused} data-platform={window.app.platform}>
         <TitleBar
           name={name} mode={mode} hintOf={hintOf} paletteKey={keyFor(commands, "shell.palette")} onPalette={togglePalette}
           onSettings={() => navigate({ type: route.view === "settings" ? "home" : "settings" })}
           onHome={() => navigate({ type: "home" })} inSettings={route.view === "settings"}
           apps={APPS} activeApp={app?.id ?? null} onOpenApp={(id) => navigate({ type: "open", appId: id })}
+          menu={<AppMenu registry={registry} activeApp={app} maximized={win.maximized} onAbout={() => navigate({ type: "settings" })} />}
+          windowControls={<WindowControls state={win} />}
         />
         <main className="shell-content" id="content">{content}</main>
         <footer className="shell-footer">

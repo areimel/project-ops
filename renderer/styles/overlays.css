@@ -37,7 +37,7 @@
 /* Popover: a non-modal panel under an icon button. */
 .popover { position: relative; display: inline-block; }
 .popover-panel {
-  position: absolute; top: calc(100% + var(--sp-1)); right: 0; min-width: 18rem; padding: var(--sp-4);
+  position: absolute; top: calc(100% + var(--sp-1)); right: 0; min-width: 22rem; padding: var(--sp-4);
   display: flex; flex-direction: column; gap: var(--sp-3);
   background: var(--surface-raised); border: var(--line-w) solid var(--control-border); border-radius: var(--r);
   box-shadow: var(--shadow-float); z-index: var(--z-popover);
@@ -92,3 +92,27 @@
   box-shadow: var(--shadow-float); font-size: var(--fs-md);
 }
 .toast-actions { display: inline-flex; align-items: center; gap: var(--sp-1); }
+
+/* MenuButton: an icon button that opens grouped, keyboard-driven commands. */
+.menu-btn { position: relative; display: inline-block; }
+.menu-panel {
+  position: absolute; top: calc(100% + var(--sp-1)); right: 0; width: 22rem; max-height: min(70vh, 32rem); overflow-y: auto;
+  background: var(--surface-raised); color: var(--text);
+  border: var(--line-w) solid var(--control-border); border-radius: var(--r);
+  box-shadow: var(--shadow-float); z-index: var(--z-popover);
+}
+.menu-panel.is-start { right: auto; left: 0; }
+.menu-group + .menu-group { border-top: var(--line-w) solid var(--line); }
+.menu-group-label { padding: var(--sp-2) var(--sp-3) var(--sp-1); color: var(--text-muted); }
+.menu-item {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%;
+  padding: var(--sp-2) var(--sp-3); border: 0; border-radius: 0; background: none; color: var(--text);
+  font: inherit; font-size: var(--fs-md); text-align: left; cursor: pointer; user-select: none;
+}
+.menu-item.is-active { background: var(--hover); box-shadow: inset var(--select-bar) 0 0 var(--accent); }
+.menu-item:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: -2px; }
+/* The active item already shows the accent bar; a ring on top of it would mark it twice. */
+.menu-item.is-active:focus-visible { outline: none; }
+.menu-item.is-disabled { color: var(--text-muted); cursor: default; }
+.menu-item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-item-keys { flex: none; color: var(--text-muted); }

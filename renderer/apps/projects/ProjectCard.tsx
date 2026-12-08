@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, type CSSProperties } from "react";
 import type { OpenTarget, ProjectLinkKey } from "../../../shared/projects/record";
 import type { ProjectView } from "../../../shared/projects/view";
 import { Badge } from "../../components/common/Badge";
@@ -7,7 +7,9 @@ import { Icon } from "../../components/common/Icon";
 import { IconButton } from "../../components/common/IconButton";
 import { KeyValue, KeyValueList } from "../../components/common/KeyValue";
 import { StatusDot } from "../../components/common/StatusDot";
-import { capList, cardCategory, cardMuted, cardStatus, splitFolder, stackLabel, traitRows } from "./cardModel";
+import { Barcode, HazardBand } from "../../components/common/Graphics";
+import { capList, cardCategory, cardMuted, cardSections, cardStatus, splitFolder, stackLabel, traitRows, type CardSize } from "./cardModel";
+import { ProjectCardDetails, hasCardDetails } from "./ProjectCardDetails";
 import { GitRows, NoneText, OpenActions, ProjectLinks } from "./ProjectParts";
 import "./projectCard.css";
 
@@ -24,43 +26,64 @@ export interface CardActions {
   filterCategory(category: string): void;
 }
 
-const TAG_CAP = 6;
-
 interface Props {
   project: ProjectView;
   selected: boolean;
   now: number;
   actions: CardActions;
+  /** Default "md". "sm" is the compact card, "lg" the file-plate card with details. */
+  size?: CardSize;
+  /** Open tasks of this project; shown on the large card. */
+  openTasks?: number;
 }
 
-function ProjectCardImpl({ project: p, selected, now, actions: a }: Props) {
+function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", openTasks }: Props) {
+  const sec = cardSections(size);
+  const large = size === "lg";
   const status = cardStatus(p);
-  const tags = capList(p.tags, TAG_CAP);
+  const tags = sec.tagCap === null ? { shown: p.tags, more: 0 } : capList(p.tags, sec.tagCap);
   const category = cardCategory(p);
   const folder = splitFolder(p.folder);
   const rows = new Set(traitRows(p));
 
+  const details = large && sec.details && hasCardDetails(p, openTasks);
+  const identity = (
+    <>
+      <h3 className="projects-card-name" title={p.name}>
+        {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="pin" size={14} /><span className="visually-hidden">Pinned: </span></span>}
+        <button type="button" className="projects-card-name-text" title="Open project page" onClick={() => a.show(p.id)}>{p.name}</button>
+      </h3>
+      {p.description && <p className="projects-card-desc" title={p.description}>{p.description}</p>}
+      {p.tags.length > 0 && (
+        <div className="chip-row projects-card-chips">
+          {tags.shown.map((t) => (
+            <Badge key={t} variant="tag" title={`Show only ${t}`} onClick={() => a.filterTag(t)}>{t}</Badge>
+          ))}
+          {tags.more > 0 && <span className="projects-card-more label" title={p.tags.slice(sec.tagCap ?? 0).join(", ")}>+{tags.more}</span>}
+        </div>
+      )}
+    </>
+  );
+  const descStyle = { "--desc-lines": sec.descLines ?? "none" } as CSSProperties;
+
   return (
-    <Card as="li" className="projects-card" muted={cardMuted(p)} selected={selected} data-project-id={p.id} aria-label={p.name}>
+    <Card as="li" className={`projects-card projects-card-${size}`} style={descStyle} muted={cardMuted(p)} selected={selected} data-project-id={p.id} aria-label={p.name}>
+      {large && <HazardBand className="projects-card-hazard" />}
       <CardHeader
         start={<button type="button" className="projects-card-cat" title={`Show ${category} only`}
           onClick={() => a.filterCategory(p.category)}>{category}</button>}
-        end={<StatusDot tone={status.tone}>{status.label}</StatusDot>} />
+        end={<>
+          {large && <Barcode id={p.id} height={16} className="projects-card-barcode" />}
+          <StatusDot tone={status.tone}>{status.label}</StatusDot>
+        </>} />
 
       <CardBody className="projects-card-body">
-        <h3 className="projects-card-name" title={p.name}>
-          {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="pin" size={14} /><span className="visually-hidden">Pinned: </span></span>}
-          <button type="button" className="projects-card-name-text" title="Open project page" onClick={() => a.show(p.id)}>{p.name}</button>
-        </h3>
-        {p.description && <p className="projects-card-desc" title={p.description}>{p.description}</p>}
-        {p.tags.length > 0 && (
-          <div className="chip-row projects-card-chips">
-            {tags.shown.map((t) => (
-              <Badge key={t} variant="tag" title={`Show only ${t}`} onClick={() => a.filterTag(t)}>{t}</Badge>
-            ))}
-            {tags.more > 0 && <span className="projects-card-more label" title={p.tags.slice(TAG_CAP).join(", ")}>+{tags.more}</span>}
+        {large ? (
+          <div className={details ? "projects-card-cols" : "projects-card-cols is-single"}>
+            <div className="projects-card-identity">{identity}</div>
+            {details && <ProjectCardDetails project={p} now={now} openTasks={openTasks} onShow={() => a.show(p.id)} />}
           </div>
-        )}
+        ) : identity}
 
         <KeyValueList className="projects-card-traits">
           {rows.has("git") && (
@@ -83,7 +106,7 @@ function ProjectCardImpl({ project: p, selected, now, actions: a }: Props) {
       </CardBody>
 
       <CardFooter className="projects-card-foot">
-        <OpenActions project={p} editorClassName="projects-card-open" onOpen={(t) => a.open(p.id, t)} />
+        <OpenActions project={p} labels={sec.allOpenButtons ? "all" : "editor"} editorClassName="projects-card-open" onOpen={(t) => a.open(p.id, t)} />
         <IconButton icon="copy" label="Copy path" onClick={() => a.copyPath(p.id)} />
         <span className="projects-card-foot-end">
           <IconButton icon="pin" label="Pin to the top" aria-pressed={p.pinned}

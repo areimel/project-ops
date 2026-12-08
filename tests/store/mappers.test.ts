@@ -6,13 +6,12 @@ import { PARENT_FIRST, TABLE_DEFS } from "../../electron/store/mappers";
 import { projectSpec } from "../../shared/projects/record";
 import { rootSpec } from "../../shared/projects/roots";
 import { resourceLinkSpec } from "../../shared/resources/links";
-import { noteSpec } from "../../shared/notes/notes";
 import { taskSpec } from "../../shared/tasks/tasks";
 import type { CollectionSpec } from "../../shared/collections/base";
 
 const SPECS: Record<string, CollectionSpec<unknown>> = {
   projects: projectSpec, "project-roots": rootSpec, "resource-links": resourceLinkSpec,
-  "dashboard-notes": noteSpec, tasks: taskSpec,
+  tasks: taskSpec,
 } as Record<string, CollectionSpec<unknown>>;
 
 const ID = (n: number): string => n.toString(16).padStart(16, "0");
@@ -63,13 +62,10 @@ describe("table definitions", () => {
     roundTrip("projects", [{ path: "/p/x", scan: { commitDays: "bad" } }]);
   });
 
-  it("roots, resource links, notes", () => {
+  it("roots, resource links", () => {
     roundTrip("project-roots", [{ path: "/r/one" }, { path: "/r/two" }]);
     roundTrip("resource-links", [
       { name: "N 🚀", url: url2048, group: "Grp" }, { name: "plain", url: "https://a.dev/", group: "" },
-    ]);
-    roundTrip("dashboard-notes", [
-      { kind: "note", text: multiline.slice(0, 2000) }, { kind: "todo", text: "t", done: true }, { kind: "todo", text: "x" },
     ]);
   });
 

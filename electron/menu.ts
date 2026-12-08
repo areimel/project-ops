@@ -2,6 +2,7 @@ import { Menu, app } from "electron";
 import type { MenuContext } from "../shared/commands";
 import { emit } from "./ipc/handle";
 import { openLink, setAboutPanel } from "./features/links";
+import { runWindowAction } from "./window";
 import { buildTemplate } from "./menuTemplate";
 
 // The native menu is generated: shell commands from shared/commands.ts, the Go menu and the active app's
@@ -16,6 +17,7 @@ function rebuild(): void {
     context,
     send: (id) => emit("menu:command", id),
     openLink,
+    action: runWindowAction,
   })));
 }
 

@@ -1,11 +1,11 @@
-import { Ledger, LedgerRow } from "../../components/common/Ledger";
-import { MosaicCell } from "../../components/common/Mosaic";
-import { plural } from "../../utils/plural";
-import { relativeTime } from "../projects/projectsModel";
+import { Ledger, LedgerRow } from "../../../components/common/Ledger";
+import { MosaicCell } from "../../../components/common/Mosaic";
+import { plural } from "../../../utils/plural";
+import { relativeTime } from "../../projects/projectsModel";
 import { CommitCalendar } from "./CommitCalendar";
-import type { CommitCalendar as Calendar, LatestEvent } from "./intelModel";
-import { PanelHint } from "./PanelParts";
-import "./panels.css";
+import type { CommitCalendar as Calendar, LatestEvent } from "../intelModel";
+import { PanelHint } from "../PanelParts";
+import "../panels.css";
 
 interface Props {
   calendar: Calendar;
