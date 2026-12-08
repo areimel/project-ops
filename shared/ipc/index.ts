@@ -2,10 +2,11 @@ import { appIpc } from "./app"; import { dataIpc } from "./data"; import { setti
 import { projectsIpc } from "./projects";
 import { resourcesIpc } from "./resources";
 import { tasksIpc } from "./tasks";
+import { usageIpc } from "./usage";
 import type { InvokeSpec, DropSpec, EventSpec } from "./define";
 
-export const IPC_PARTS = { app: appIpc, data: dataIpc, settings: settingsIpc, projects: projectsIpc, resources: resourcesIpc, tasks: tasksIpc } as const;
-export const IPC = { ...appIpc, ...dataIpc, ...settingsIpc, ...projectsIpc, ...resourcesIpc, ...tasksIpc } as const;
+export const IPC_PARTS = { app: appIpc, data: dataIpc, settings: settingsIpc, projects: projectsIpc, resources: resourcesIpc, tasks: tasksIpc, usage: usageIpc } as const;
+export const IPC = { ...appIpc, ...dataIpc, ...settingsIpc, ...projectsIpc, ...resourcesIpc, ...tasksIpc, ...usageIpc } as const;
 type Ipc = typeof IPC;
 type ChannelsOf<K> = { [C in keyof Ipc]: Ipc[C] extends K ? C : never }[keyof Ipc];
 export type InvokeChannel = ChannelsOf<InvokeSpec<any, any>>;
