@@ -7,8 +7,8 @@ const apps = [{ id: "notes", name: "Notes" }, { id: "tasks", name: "Tasks" }];
 const cmd = (over: Partial<CommandSpec> = {}): CommandSpec => ({ id: "notes.new", label: "New note", group: "Notes", ...over });
 
 const build = (context: MenuContext, o: { mac?: boolean; dev?: boolean } = {}) => {
-  const send = vi.fn(); const openLink = vi.fn();
-  return { send, openLink, tpl: buildTemplate({ mac: !!o.mac, dev: !!o.dev, context, send, openLink }) };
+  const send = vi.fn(); const openLink = vi.fn(); const action = vi.fn();
+  return { send, openLink, action, tpl: buildTemplate({ mac: !!o.mac, dev: !!o.dev, context, send, openLink, action }) };
 };
 const sub = (tpl: MenuItemConstructorOptions[], label: string): MenuItemConstructorOptions[] =>
   (tpl.find((m) => m.label === label)?.submenu ?? []) as MenuItemConstructorOptions[];
@@ -73,7 +73,7 @@ describe("buildTemplate", () => {
 
   it("orders the menus and adds the app menu from the context", () => {
     const { tpl } = build(ctx);
-    expect(tpl.map((m) => m.label ?? m.role)).toEqual(["File", "editMenu", "View", "Go", "Notes", "windowMenu", "Help"]);
+    expect(tpl.map((m) => m.label ?? m.role)).toEqual(["File", "Edit", "View", "Go", "Notes", "Window", "Help"]);
     expect(build({ apps, app: null }).tpl.some((m) => m.label === "Notes")).toBe(false);
   });
   it("puts the macOS app menu first, and quit in File only off macOS", () => {
@@ -109,9 +109,25 @@ describe("buildTemplate", () => {
     expect(items[0]).toMatchObject({ accelerator: "N", registerAccelerator: false });
     expect(items[1].accelerator).toBeUndefined();
   });
-  it("adds reload and devtools only in dev", () => {
-    expect(sub(build(ctx, { dev: true }).tpl, "View").map((i) => i.role)).toEqual(expect.arrayContaining(["reload", "toggleDevTools"]));
-    expect(sub(build(ctx).tpl, "View").some((i) => i.role === "toggleDevTools")).toBe(false);
+  it("adds reload and devtools only in dev, in their own menu", () => {
+    expect(sub(build(ctx, { dev: true }).tpl, "Developer").map((i) => i.role)).toEqual(["reload", "forceReload", "toggleDevTools"]);
+    expect(build(ctx).tpl.some((m) => m.label === "Developer")).toBe(false);
+  });
+  it("maps actions to native roles", () => {
+    const { tpl } = build(ctx);
+    expect(sub(tpl, "Edit").map((i) => i.role ?? "sep")).toEqual(["undo", "redo", "sep", "cut", "copy", "paste", "selectAll"]);
+    expect(sub(tpl, "Window").filter((i) => i.role).map((i) => i.role)).toEqual(["minimize", "close"]);
+    expect(sub(build(ctx, { mac: true }).tpl, "File").map((i) => i.role).filter(Boolean)).toEqual(["close"]);
+  });
+  it("toggle maximize is a click that calls env.action", () => {
+    const { tpl, action } = build(ctx);
+    (sub(tpl, "Window").find((i) => i.label === "Maximize")?.click as () => void)();
+    expect(action).toHaveBeenCalledWith("toggle-maximize");
+  });
+  it("Help has the help role and About off macOS only", () => {
+    expect(build(ctx).tpl.find((m) => m.label === "Help")?.role).toBe("help");
+    expect(sub(build(ctx).tpl, "Help").some((i) => i.role === "about")).toBe(true);
+    expect(sub(build(ctx, { mac: true }).tpl, "Help").some((i) => i.role === "about")).toBe(false);
   });
   it("Help links go through openLink with fixed keys", () => {
     const { tpl, openLink } = build(ctx);

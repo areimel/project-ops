@@ -5,7 +5,8 @@ import { openLink } from "../features/links";
 import { log } from "../features/logger";
 import { setMenuContext } from "../menu";
 import { sanitizeMenuContext } from "../menuTemplate";
-import { confirmClose, setCloseGuard, toggleFullscreen } from "../window";
+import { WINDOW_ACTIONS } from "../../shared/windowActions";
+import { confirmClose, runWindowAction, setCloseGuard, toggleFullscreen, windowState } from "../window";
 import { handle } from "./handle";
 import { v } from "./validate";
 
@@ -30,6 +31,8 @@ export function register(): void {
   handle("window:set-guard", v.args(v.nullable(v.string({ max: 500 }))), (message) => { setCloseGuard(message); });
   handle("window:confirm-close", v.none, () => { confirmClose(); });
   handle("window:toggle-fullscreen", v.none, () => { toggleFullscreen(); });
+  handle("window:action", v.args(v.oneOf(WINDOW_ACTIONS)), (a) => { runWindowAction(a); });
+  handle("window:state", v.none, () => windowState());
   handle("log:write", v.args(v.oneOf(["info", "warn", "error"] as const), v.line({ max: 2000 })), (level, message) => {
     if (logAllowed(Date.now())) log[level]("renderer", message);
   });

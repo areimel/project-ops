@@ -1,5 +1,6 @@
 import type { LinkKey } from "../brand";
 import type { MenuContext } from "../commands";
+import type { WindowAction, WindowState } from "../windowActions";
 import { event, invoke } from "./define";
 
 export interface AppInfo { version: string; platform: string; electron: string; chrome: string; node: string; isPackaged: boolean }
@@ -17,6 +18,9 @@ export const appIpc = {
   "window:close-requested": event(),
   "window:confirm-close": invoke<[], void>(),
   "window:toggle-fullscreen": invoke<[], void>(),
+  "window:action": invoke<[WindowAction], void>(),
+  "window:state": invoke<[], WindowState>(),
+  "window:state-changed": event<WindowState>(),
   "log:write": invoke<[level: "info" | "warn" | "error", message: string], void>(),  // max 2 000 chars, 20/min
   "links:open": invoke<[LinkKey], void>(),
 } as const;

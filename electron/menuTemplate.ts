@@ -2,10 +2,12 @@
 // Imports electron types only, so tests can load it. menu.ts turns the result into a real Menu.
 import type { MenuItemConstructorOptions } from "electron";
 import {
-  COMMAND_ID, SHELL_COMMANDS, goCommands, toAccelerator,
+  COMMAND_ID, toAccelerator,
   type CommandSpec, type MenuContext,
 } from "../shared/commands";
-import { brand, type LinkKey } from "../shared/brand";
+import type { LinkKey } from "../shared/brand";
+import { menuSections, type MenuEntry } from "../shared/menuModel";
+import type { WindowAction } from "../shared/windowActions";
 import { IpcArgError } from "./ipc/validate";
 
 export const MAX_APPS = 20;
@@ -76,9 +78,14 @@ export interface MenuEnv {
   context: MenuContext;
   send(commandId: string): void;
   openLink(key: LinkKey): void;
+  action(a: WindowAction): void;
 }
 
-const LINK_ITEMS: ReadonlyArray<[LinkKey, string]> = [["website", "Website"], ["issues", "Report an issue"], ["source", "Source code"]];
+const ROLE: Record<Exclude<WindowAction, "toggle-maximize">, NonNullable<MenuItemConstructorOptions["role"]>> = {
+  "minimize": "minimize", "close": "close", "quit": "quit", "undo": "undo", "redo": "redo",
+  "cut": "cut", "copy": "copy", "paste": "paste", "select-all": "selectAll",
+  "reload": "reload", "force-reload": "forceReload", "toggle-devtools": "toggleDevTools",
+};
 
 export function buildTemplate(env: MenuEnv): MenuItemConstructorOptions[] {
   const used = new Set<string>();
@@ -92,38 +99,22 @@ export function buildTemplate(env: MenuEnv): MenuItemConstructorOptions[] {
     }
     return o;
   };
-  const items = (list: readonly CommandSpec[]): MenuItemConstructorOptions[] => list.filter((c) => c.menu !== false).map(item);
-
-  const shell = SHELL_COMMANDS.filter((c) => c.menu !== false);
-  const fromGroup = (g: string): MenuItemConstructorOptions[] => items(shell.filter((c) => c.group === g));
-  const sep: MenuItemConstructorOptions = { type: "separator" };
-
-  const fileItems = fromGroup("File");
-  const file = [...fileItems, ...(fileItems.length ? [sep] : []), env.mac ? { role: "close" as const } : { role: "quit" as const }];
-  const view: MenuItemConstructorOptions[] = [
-    ...fromGroup("View"),
-    ...(env.dev ? [sep, { role: "reload" as const }, { role: "forceReload" as const }, { role: "toggleDevTools" as const }] : []),
-  ];
-  const goApps = items(goCommands(env.context.apps));
-  const go = [...fromGroup("Go"), ...(goApps.length ? [sep] : []), ...goApps];
-  const helpItems = fromGroup("Help");
-  const help: MenuItemConstructorOptions[] = [
-    ...helpItems, ...(helpItems.length ? [sep] : []),
-    ...LINK_ITEMS.map(([key, text]): MenuItemConstructorOptions => ({ label: text, click: () => env.openLink(key) })),
-    ...(env.mac ? [] : [sep, { role: "about" as const, label: `About ${brand.name}` }]),
-  ];
-
-  const app = env.context.app;
-  const appMenu: MenuItemConstructorOptions[] = app ? [{ label: app.name, submenu: items(app.commands) }] : [];
-
-  return [
-    ...(env.mac ? [{ role: "appMenu" as const }] : []),
-    { label: "File", submenu: file },
-    { role: "editMenu" },
-    { label: "View", submenu: view },
-    { label: "Go", submenu: go },
-    ...appMenu,
-    { role: "windowMenu" },
-    { label: "Help", role: "help", submenu: help },
-  ];
+  const entry = (e: MenuEntry): MenuItemConstructorOptions => {
+    switch (e.kind) {
+      case "command": return item(e.spec);
+      case "action":
+        return e.action === "toggle-maximize"
+          ? { label: e.label, click: () => env.action("toggle-maximize") }
+          : { role: ROLE[e.action] };
+      case "link": return { label: e.label, click: () => env.openLink(e.key) };
+      case "about": return { role: "about", label: e.label };
+      case "separator": return { type: "separator" };
+    }
+  };
+  const sections = menuSections({ mac: env.mac, dev: env.dev, context: env.context }).map((s): MenuItemConstructorOptions => {
+    const o: MenuItemConstructorOptions = { label: s.label, submenu: s.entries.map(entry) };
+    if (s.label === "Help") o.role = "help";
+    return o;
+  });
+  return [...(env.mac ? [{ role: "appMenu" as const }] : []), ...sections];
 }
