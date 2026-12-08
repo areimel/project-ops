@@ -62,8 +62,11 @@ test("what the owner changes survives a relaunch", async ({ launch, relaunch }) 
   const columnsBefore = await taskColumns(page);
 
   // Light mode.
-  await page.locator(".titlebar-actions button").last().click();
-  await page.getByRole("radio", { name: "Light" }).click();
+  await page.getByRole("button", { name: /^Open settings/ }).click();
+  const follow = page.getByRole("switch", { name: "Follow system" }).first();
+  if ((await follow.getAttribute("aria-checked")) === "true") await follow.click();
+  const dark = page.getByRole("switch", { name: "Dark mode" }).first();
+  if ((await dark.getAttribute("aria-checked")) === "true") await dark.click();
   await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
 
   // Relaunch the same profile and look at everything again.
