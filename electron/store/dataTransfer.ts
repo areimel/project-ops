@@ -7,8 +7,6 @@ import { invalidateScan } from "../features/projectsScanRun";
 import { applyCollections, buildBundle, clearCollections, exportCollections, healBundle, type BundleCollection } from "./bundle";
 import { projectsStore, rootsStore } from "./projects";
 import { projectSpec, rootSpec } from "../../shared/projects";
-import { noteSpec } from "../../shared/notes/notes";
-import { notesStore } from "./notes";
 import { taskSpec } from "../../shared/tasks/tasks";
 import { tasksStore } from "./tasks";
 import { forgetRemovedTask } from "../features/tasks";
@@ -20,7 +18,7 @@ import { resetLegacyNewer } from "./legacyImport";
 
 const targets = (): Record<string, BundleCollection> => ({
   [projectSpec.name]: projectsStore(), [rootSpec.name]: rootsStore(), [resourceLinkSpec.name]: resourceLinksStore(),
-  [noteSpec.name]: notesStore(), [taskSpec.name]: tasksStore(),
+  [taskSpec.name]: tasksStore(),
 });
 
 const MAX_IMPORT_BYTES = 50 * 1024 * 1024;
@@ -55,7 +53,7 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
 }
 
 /**
- * Data reset: every collection (projects, scan folders, resource links, dashboard notes, tasks) is cleared and the settings deleted; a running scan is dropped first; the change is pushed to the renderer by the listener. The window position and the log files are kept on purpose.
+ * Data reset: every collection (projects, scan folders, resource links, tasks) is cleared and the settings deleted; a running scan is dropped first; the change is pushed to the renderer by the listener. The window position and the log files are kept on purpose.
  */
 export function resetData(): void {
   invalidateScan();

@@ -4,7 +4,6 @@ import { PARENT_FIRST } from "../../electron/store/mappers";
 import { createCollection } from "../../electron/store/collectionCore";
 import { brand } from "../../shared/brand";
 import { projectSpec, rootSpec } from "../../shared/projects";
-import { noteSpec } from "../../shared/notes/notes";
 import { taskSpec } from "../../shared/tasks/tasks";
 import { resourceLinkSpec } from "../../shared/resources/links";
 import { defaultSettings } from "../../shared/settings";
@@ -55,14 +54,11 @@ describe("bundle", () => {
     expect(s["resource-links"].list()[0]).toMatchObject({ name: "Netlify", url: "https://app.netlify.com/", group: "Hosting" });
   });
 
-  it("carries notes, healed on import, and a file without them leaves them alone", () => {
-    const s = { ...stores(), "dashboard-notes": createCollection(noteSpec) };
-    s["dashboard-notes"].create({ kind: "note", text: "keep", done: false });
-    applyCollections(healBundle(wrap({ projects: [] }))!, s);
-    expect(s["dashboard-notes"].list()).toHaveLength(1);
-    const bundle = healBundle(wrap({ "dashboard-notes": [{ kind: "todo", text: " a " }, { text: "" }, 5] }));
-    expect(applyCollections(bundle!, s)).toEqual({ "dashboard-notes": 1 });
-    expect(s["dashboard-notes"].list()[0]).toMatchObject({ kind: "todo", text: "a", done: false });
+  it("ignores a dashboard-notes key from an older export and still imports the rest", () => {
+    const s = stores();
+    const bundle = healBundle(wrap({ "dashboard-notes": [{ kind: "todo", text: "a" }], projects: [{ path: "/a/b" }] }));
+    expect(bundle!.collections).not.toHaveProperty("dashboard-notes");
+    expect(applyCollections(bundle!, s)).toEqual({ projects: 1 });
   });
 
   it("carries tasks in order, healed on import, and a file without them leaves them alone", () => {
@@ -134,7 +130,7 @@ describe("bundle", () => {
 
 describe("collection order", () => {
   it("COLLECTION_NAMES is parent-first and matches the table definitions", () => {
-    expect(COLLECTION_NAMES).toEqual(["project-roots", "projects", "resource-links", "dashboard-notes", "tasks"]);
+    expect(COLLECTION_NAMES).toEqual(["project-roots", "projects", "resource-links", "tasks"]);
     expect(COLLECTION_NAMES).toEqual(PARENT_FIRST);
   });
 

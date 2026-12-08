@@ -9,7 +9,7 @@ import { MIGRATIONS } from "../../electron/store/migrations";
 
 const TABLES = [
   "meta", "settings", "scan_roots", "projects", "project_tags", "project_links", "project_sites", "project_services",
-  "project_scans", "project_stack", "project_commit_days", "resource_links", "notes", "tasks", "task_tags",
+  "project_scans", "project_stack", "project_commit_days", "resource_links", "tasks", "task_tags",
 ];
 const names = (db: DatabaseSync): string[] =>
   (db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all() as { name: string }[]).map((r) => r.name);
@@ -167,12 +167,25 @@ describe("schema CHECKs", () => {
     expect(db.prepare("SELECT count(*) AS n FROM tasks").get()).toEqual({ n: 1 });   // reference column, not a FK
   });
 
-  it("rejects a bad id, a done to-do-less note and a zero commit count", () => {
+  it("rejects a bad id and a zero commit count", () => {
     const db = memory();
     migrate(db);
     expect(() => db.prepare("INSERT INTO scan_roots(id,created_at,updated_at,position,path) VALUES ('short',1,1,0,'/a')").run()).toThrow();
-    expect(() => db.prepare("INSERT INTO notes(id,created_at,updated_at,position,kind,text,done) VALUES (?,1,1,0,'note','x',1)").run(id)).toThrow();
     db.prepare("INSERT INTO projects(id,created_at,updated_at,position,path,origin) VALUES (?,?,?,?,?,?)").run(id, 1, 1, 0, "/a", "scan");
     expect(() => db.prepare("INSERT INTO project_commit_days(project_id,day,count) VALUES (?,'2026-01-01',0)").run(id)).toThrow();
+  });
+
+  it("migration 002 drops notes: latest version is 2 and a version 1 database with notes rows migrates cleanly", () => {
+    expect(MIGRATIONS.at(-1)?.version).toBe(MIGRATIONS.length);
+    expect(MIGRATIONS.length).toBe(2);
+    const db = memory();
+    db.exec("BEGIN");
+    db.exec(MIGRATIONS[0].sql);
+    db.exec("PRAGMA user_version = 1");
+    db.exec("COMMIT");
+    db.prepare("INSERT INTO notes(id,created_at,updated_at,position,kind,text,done) VALUES (?,1,1,0,'todo','x',0)").run("0123456789abcdef");
+    expect(migrate(db)).toEqual({ newer: false });
+    expect(version(db)).toBe(2);
+    expect(names(db)).not.toContain("notes");
   });
 });

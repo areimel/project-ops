@@ -2,8 +2,6 @@ import { expect, goTo, expectText, invokeIn, taskColumns, test } from "./app";
 
 const QUIET = "1000000000000003";
 const HARBOR = "1000000000000002";
-const TODO = "Book the e2e dentist";
-const NOTE_TEXT = "Hosting renewals are due in January.";
 
 test("what the owner changes survives a relaunch", async ({ launch, relaunch }) => {
   let { page } = await launch("project-ops://open/projects");
@@ -22,15 +20,8 @@ test("what the owner changes survives a relaunch", async ({ launch, relaunch }) 
   await page.locator(`.projects-card[data-project-id="${HARBOR}"]`).getByRole("button", { name: "Pin to the top" }).click();
   await expect(page.locator(`.projects-card[data-project-id="${HARBOR}"] .projects-card-pin`)).toHaveCount(1);
 
-  // Dashboard: add a to-do and check it, remove a note (the toast's Undo is not used), add a resource link.
+  // Dashboard: add a resource link.
   await goTo(page, "Dashboard");
-  await page.getByLabel("New to-do").fill(TODO);
-  await page.getByLabel("New to-do").press("Enter");
-  await expect(page.getByText(TODO, { exact: true })).toBeVisible();
-  await page.getByRole("checkbox", { name: `Done: ${TODO}` }).check({ force: true });
-  await expect(page.getByRole("checkbox", { name: `Done: ${TODO}` })).toBeChecked();
-  await page.getByRole("button", { name: /^Remove: Hosting renewals/ }).click();
-  await expect(page.getByText(NOTE_TEXT)).toHaveCount(0);
   await page.getByRole("button", { name: "Add link" }).click();
   dialog = page.getByRole("dialog", { name: "Add a link" });
   await dialog.getByLabel("Name").fill("E2E Tool");
@@ -78,8 +69,6 @@ test("what the owner changes survives a relaunch", async ({ launch, relaunch }) 
   await expect(page.locator(`.projects-card[data-project-id="${HARBOR}"] .projects-card-pin`)).toHaveCount(1);
 
   await goTo(page, "Dashboard");
-  await expect(page.getByRole("checkbox", { name: `Done: ${TODO}` })).toBeChecked();
-  await expect(page.getByText(NOTE_TEXT)).toHaveCount(0);
   await expectText(page, "e2e e2e tool");
 
   await goTo(page, "Tasks");
