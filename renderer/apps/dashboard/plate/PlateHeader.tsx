@@ -1,15 +1,8 @@
 import { brand } from "../../../../shared/brand";
 import { Barcode } from "../../../components/common/Graphics";
 import { fileSerial } from "../../../components/common/graphicsModel";
+import { stamp } from "../../../utils/format";
 import type { StatusCounts } from "../intelModel";
-
-const two = (n: number) => String(n).padStart(2, "0");
-
-/** "YYYY-MM-DD HH:MM" in local time. */
-export function stamp(ms: number): string {
-  const d = new Date(ms);
-  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
-}
 
 /** A stable hex string from the counts, so the serial and barcode change only when the numbers do. */
 export const countsHex = (c: StatusCounts): string =>

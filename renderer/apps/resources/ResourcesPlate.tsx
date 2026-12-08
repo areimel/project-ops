@@ -4,7 +4,7 @@ import { Button } from "../../components/common/Button";
 import { Readout, ReadoutRow } from "../../components/common/Readout";
 import { Spinner } from "../../components/common/Spinner";
 import type { UsageRefreshState } from "../../../shared/usage/services";
-import { stamp } from "../dashboard/plate/PlateHeader";
+import { stamp } from "../../utils/format";
 import { freshnessLabel, nextRefreshLabel, type PlateCounts } from "./resourcesModel";
 
 interface Props {

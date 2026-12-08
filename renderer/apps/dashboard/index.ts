@@ -7,7 +7,4 @@ export const dashboard: AppDefinition = {
   icon: "home",
   summary: "Your launchpad: pinned and recently opened projects, and links to the tools you use.",
   component: lazy(() => import("./DashboardApp")),
-  commands: [
-    { id: "dashboard.add-link", label: "Add a resource link", group: "Dashboard" },
-  ],
 };

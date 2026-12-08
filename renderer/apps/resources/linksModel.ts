@@ -2,7 +2,7 @@
 import { line } from "../../../shared/collections/heal";
 import { healLink } from "../../../shared/projects/record";
 import { RESOURCE_LIMITS, type ResourceLinkPatch, type ResourceLinkView } from "../../../shared/resources/links";
-import { byName } from "../dashboard/dashboardModel";
+import { byName } from "../../utils/byName";
 
 export interface LinkGroup { group: string; links: ResourceLinkView[] }   // group "" = ungrouped
 

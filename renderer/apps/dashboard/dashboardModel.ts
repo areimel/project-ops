@@ -1,10 +1,8 @@
 // What the dashboard shows. Pure: no React, no DOM.
 import type { ProjectView } from "../../../shared/projects/view";
+import { byName } from "../../utils/byName";
 
 export const RECENT_LIMIT = 8;
-
-export const byName = (a: { name: string }, b: { name: string }): number =>
-  a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true });
 
 /** Every pinned project, by name, so a tile keeps its place from day to day. */
 export function pinnedTiles(projects: readonly ProjectView[]): ProjectView[] {

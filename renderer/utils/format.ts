@@ -19,3 +19,11 @@ export function formatBytes(n: number): string {
 export function clamp(v: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, v));
 }
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+/** "YYYY-MM-DD HH:MM" in local time. */
+export function stamp(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+}

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { RESOURCE_LIMITS } from "../../../shared/resources/links";
 import { Button } from "../../components/common/Button";
 import { Mosaic } from "../../components/common/Mosaic";
 import { EmptyState } from "../../components/common/EmptyState";
@@ -7,11 +6,12 @@ import { SectionHead } from "../../components/common/SectionHead";
 import { SplitPane } from "../../components/common/SplitPane";
 import { Spinner } from "../../components/common/Spinner";
 import { useAttempt } from "../../hooks/useAttempt";
+import { useServices } from "../../hooks/useServices";
 import { useRoots, useScanState } from "../../hooks/useProjectRoots";
 import { useProjects } from "../../hooks/useProjects";
 import { useTasks } from "../../hooks/useTasks";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
-import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
+import { useShell, useTitleInfo } from "../../shell/ShellContext";
 import { localDayKey } from "../../../shared/projects/record";
 import { openTaskCounts, tasksIntel } from "../tasks/tasksModel";
 import { openTasksBoard } from "../tasks/tasksViewStore";
@@ -24,12 +24,11 @@ import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
 import { DashboardSidebar, SIDEBAR_ID } from "./DashboardSidebar";
 import { pinnedTiles } from "./dashboardModel";
-import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, taskAttention, UNSORTED_FILTER, withTaskAttention } from "./intelModel";
+import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, taskAttention, UNSORTED_FILTER, usageAttention, withTaskAttention } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
-import { LinkDialog } from "../resources/LinkDialog";
 import { RecentLedger } from "./RecentLedger";
-import { ResourceLinks } from "../resources/ResourceLinks";
-import { knownGroups } from "../resources/linksModel";
+import { ResourcesTeaser } from "./ResourcesTeaser";
+import { RESOURCES_APP_ID } from "../resources/resourcesModel";
 import { isCollapsed, loadSidebarState, saveSidebarState } from "./sidebarState";
 import { SituationBoard } from "./plate/SituationBoard";
 import { TaskFeed } from "./plate/TaskFeed";
@@ -41,13 +40,12 @@ const PROJECTS_APP = "projects";
 export default function DashboardApp() {
   const api = useProjects();
   const res = useResourceLinks();
-  const { navigate, confirm } = useShell();
+  const { navigate } = useShell();
   const attempt = useAttempt();
   const { tasks } = useTasks();
+  const { services } = useServices();
   const { roots } = useRoots();
   const scanning = useScanState();
-  /** The link dialog: null = closed, "new", or the id of the link being edited. */
-  const [dialog, setDialog] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState(() => isCollapsed(loadSidebarState(), window.innerWidth));
   const toggleSidebar = () => setCollapsed((c) => { saveSidebarState({ collapsed: !c }); return !c; });
   const { projects, status } = api;
@@ -60,13 +58,15 @@ export default function DashboardApp() {
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
   const taskStats = useMemo(() => tasksIntel(tasks, localDayKey(now)), [tasks, now]);
-  const attention = useMemo(() => withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)), [projects, now, taskStats]);
+  const attention = useMemo(() => [
+    ...withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)),
+    ...usageAttention(services, now),
+  ], [projects, now, taskStats, services]);
   const calendar = useMemo(() => commitCalendar(projects, now), [projects, now]);
   const events = useMemo(() => latestEvents(projects, now), [projects, now]);
   const schedule = useMemo(() => launchSchedule(projects, now), [projects, now]);
   const stacks = useMemo(() => breakdown(projects, "stack"), [projects]);
   const categories = useMemo(() => breakdown(projects, "category"), [projects]);
-  const groups = useMemo(() => knownGroups(res.links), [res.links]);
 
   useTitleInfo({ count: status === "ready" && pinned.length > 0 ? `${pinned.length} pinned` : undefined });
 
@@ -81,6 +81,7 @@ export default function DashboardApp() {
   const rescan = () => { if (!scanning) void attempt(api.scan, scanMessage); };
   // Like the unsorted row: clear the board's stored filters first, so the overdue tasks are not filtered away.
   const onTasks = () => openTasksBoard(navigate);
+  const onResources = () => navigate({ type: "open", appId: RESOURCES_APP_ID });
   const onUnsorted = () => { updateStoredFilters(UNSORTED_FILTER); allProjects(); };
   const onSelect = (kind: "stack" | "category") => (id: string) => {
     const update = breakdownFilter(kind, id);
@@ -88,32 +89,20 @@ export default function DashboardApp() {
   };
   const show = (id: string) => actions.show(id);
 
-  const full = res.links.length >= RESOURCE_LIMITS.max;
-  useCommandHandlers(full ? {} : { "dashboard.add-link": () => setDialog("new") });
-
-  const editing = dialog && dialog !== "new" ? res.links.find((l) => l.id === dialog) ?? null : null;
-  const removeLink = async (id: string, name: string) => {
-    if (!(await confirm({ title: `Remove ${name}?`, body: "The link is taken off the dashboard.", confirmLabel: "Remove", danger: true }))) return;
-    setDialog(null);
-    void attempt(() => res.remove(id), "Link removed");
-  };
-
-
   if (status === "loading") {
     return <div className="app-root dashboard dashboard-center"><Spinner label="Loading the dashboard" /></div>;
   }
 
   const hasProjects = status === "ready" && projects.length > 0;
   const resources = (
-    <ResourceLinks links={res.links} full={full} onAdd={() => setDialog("new")} onEdit={setDialog}
-      onOpen={(id) => void attempt(() => res.open(id))}
+    <ResourcesTeaser links={res.links} onOpen={(id) => void attempt(() => res.open(id))} onOpenResources={onResources}
       error={res.status === "error" ? <>Your links could not be loaded: {res.error} <Button variant="link" onClick={() => void res.reload()}>Try again</Button></> : undefined} />
   );
   const sidebar = (
     <DashboardSidebar collapsed={collapsed} onToggle={toggleSidebar}
       attention={hasProjects ? { count: attention.length, tone: attention[0]?.tone ?? "success" } : null}>
       {hasProjects && <>
-        <AttentionPanel items={attention} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} />
+        <AttentionPanel items={attention} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} />
         <RecentLedger projects={projects} now={now} actions={actions} />
         <LaunchesPanel schedule={schedule} onShow={show} />
       </>}
@@ -151,11 +140,6 @@ export default function DashboardApp() {
         end={<div className="dashboard-page">{main}</div>} />
 
       {editor.dialog}
-      {(dialog === "new" || editing) && (
-        <LinkDialog key={dialog} link={editing} groups={groups} onClose={() => setDialog(null)}
-          onRemove={() => { if (editing) void removeLink(editing.id, editing.name); }}
-          onSave={(patch) => attempt(() => (editing ? res.update(editing.id, patch) : res.create(patch)), editing ? "Saved" : "Link added")} />
-      )}
     </div>
   );
 }

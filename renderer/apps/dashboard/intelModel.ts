@@ -5,8 +5,10 @@ import type { ProjectView } from "../../../shared/projects/view";
 import type { StatusTone } from "../../components/common/StatusDot";
 import { stackLabel } from "../projects/cardModel";
 import { defaultFilters, DAY, fold, UNCATEGORISED, type ProjectFilters } from "../projects/projectsModel";
+import type { ServiceView } from "../../../shared/usage/services";
+import { meterAmounts, meterLevel, meterPercent, renewalCountdown } from "../resources/resourcesModel";
 import { plural } from "../../utils/plural";
-import { byName } from "./dashboardModel";
+import { byName } from "../../utils/byName";
 
 export interface StatusCounts { total: number; active: number; paused: number; archived: number; dirty: number; missing: number }
 
@@ -31,7 +33,10 @@ export function lastScanAt(projects: readonly ProjectView[]): number | null {
 
 export const STALE_DAYS = 30;
 
-export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks";
+export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks" | "usage";
+
+/** The kinds that name a project (the status line counts these only). */
+const PROJECT_KINDS: readonly AttentionKind[] = ["missing", "dirty", "stale"];
 export interface AttentionItem { kind: AttentionKind; projectId: string | null; name: string; detail: string; tone: StatusTone }
 
 /** The stored-filter update that shows the uncategorised projects (the other filters are cleared). */
@@ -72,6 +77,31 @@ export function withTaskAttention(items: readonly AttentionItem[], taskRows: rea
   return [...items.slice(0, cut), ...taskRows, ...items.slice(cut)];
 }
 
+/** A renewal this close (in days, today included) gets a row. */
+export const RENEWAL_ROW_DAYS = 7;
+
+const TONE_RANK: Record<StatusTone, number> = { danger: 0, accent: 1, muted: 2, success: 3 };
+
+/**
+ * The Resources screen's services as attention rows (kind "usage", no project). One row per service: a meter past its
+ * limit (danger, else a meter at 80 % or more, accent); a renewal within RENEWAL_ROW_DAYS (accent); a failed last
+ * fetch (muted). A meter without a limit makes no row. Most severe first.
+ */
+export function usageAttention(services: readonly ServiceView[], now: number): AttentionItem[] {
+  const out: AttentionItem[] = [];
+  const row = (s: ServiceView, detail: string, tone: StatusTone) => out.push({ kind: "usage", projectId: null, name: s.name, detail, tone });
+  for (const s of services) {
+    const over = s.meters.filter((m) => meterLevel(m) === "over").sort((a, b) => (meterPercent(b) ?? 0) - (meterPercent(a) ?? 0))[0];
+    const near = s.meters.find((m) => meterLevel(m) === "warn");
+    const meter = over ?? near;
+    if (meter) row(s, `${meter.label} ${meterAmounts(meter)}`, over ? "danger" : "accent");
+    const days = renewalCountdown(s.renewal, now);
+    if (days !== null && days >= 0 && days <= RENEWAL_ROW_DAYS) row(s, days === 0 ? "Renews today" : `Renews in ${plural(days, "day", "days")}`, "accent");
+    if (s.lastError) row(s, s.lastError, "muted");
+  }
+  return out.sort((a, b) => TONE_RANK[a.tone] - TONE_RANK[b.tone]);
+}
+
 // ---- commits and events
 
 /**
@@ -83,7 +113,7 @@ export function statusLine(items: readonly AttentionItem[], upcoming: readonly L
   const parts = [
     [count("missing"), "missing"], [count("dirty"), "uncommitted"], [count("stale"), "stale"],
   ].filter(([n]) => (n as number) > 0).map(([n, label]) => `${n} ${label}`);
-  const flagged = items.filter((i) => i.kind !== "unsorted" && i.kind !== "tasks").length;
+  const flagged = items.filter((i) => PROJECT_KINDS.includes(i.kind)).length;
   let text = flagged === 0 ? "All clear: no project needs attention" : `${plural(flagged, "project needs", "projects need")} attention: ${parts.join(", ")}`;
   const next = upcoming[0];
   if (next) text += next.days === 0 ? `. ${next.name} launches today` : `. Next launch: ${next.name} in ${plural(next.days, "day", "days")}`;
