@@ -54,7 +54,7 @@ function RowImpl({ project: p, selected, now, actions: a }: RowProps) {
       <td className="projects-table-serial"><SerialTag serial={p.serial} onCopy={() => a.copySerial(p.id)} /></td>
       <td className="projects-table-name-cell">
         {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="pin" size={14} /><span className="visually-hidden">Pinned: </span></span>}
-        <button type="button" className="projects-card-name-text projects-table-name" title={p.description || "Open project page"}
+        <button type="button" className="projects-card-name-text projects-table-name" title={p.description ? `${p.name}: ${p.description}` : p.name}
           onClick={() => a.show(p.id)}>{p.name}</button>
       </td>
       <td className="projects-table-text">
@@ -65,7 +65,7 @@ function RowImpl({ project: p, selected, now, actions: a }: RowProps) {
         {tags.shown.map((t) => <Badge key={t} variant="tag" title={`Show only ${t}`} onClick={() => a.filterTag(t)}>{t}</Badge>)}
         {tags.more > 0 && <span className="label text-muted" title={p.tags.slice(TAG_CAP).join(", ")}>+{tags.more}</span>}
       </td>
-      <td className="projects-table-text" title={p.stack.map(stackLabel).join(", ")}>{p.stack.map(stackLabel).join(", ")}</td>
+      <td className="projects-table-text projects-table-stack" title={p.stack.map(stackLabel).join(", ")}>{p.stack.map(stackLabel).join(", ")}</td>
       <td className="projects-table-text">
         {git === "none" ? <NoneText /> : <>{p.branch}{p.dirty && <DirtyMark />}</>}
       </td>
@@ -73,7 +73,7 @@ function RowImpl({ project: p, selected, now, actions: a }: RowProps) {
         {git === "read" ? relativeTime(p.lastCommitAt, now) : <NoneText>{git === "none" ? "None" : "Unknown"}</NoneText>}
       </td>
       <td className="projects-table-actions">
-        <OpenActions project={p} onOpen={(t) => a.open(p.id, t)} />
+        <OpenActions project={p} labels="none" onOpen={(t) => a.open(p.id, t)} />
         <IconButton icon="pin" label="Pin to the top" aria-pressed={p.pinned} onClick={() => a.togglePin(p.id)} />
         <IconButton icon="pencil" label="Edit project" onClick={() => a.edit(p.id)} />
       </td>
