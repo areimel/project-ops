@@ -9,7 +9,7 @@ let n = 0;
 function project(o: Partial<ProjectView> = {}): ProjectView {
   n += 1;
   return {
-    id: String(n).padStart(16, "0"), createdAt: n, updatedAt: n, name: `Project ${n}`, description: null,
+    id: String(n).padStart(16, "0"), createdAt: n, updatedAt: n, serialNo: n, serial: `XX-${String(n).padStart(4, "0")}`, name: `Project ${n}`, description: null,
     category: "", tags: [], status: "active", pinned: false, missing: false, origin: "scan", links: {} as ProjectView["links"], site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
     folder: `~/code/p${n}`, branch: null, lastCommitAt: null, commitDays: [], dirty: null, stack: [], scannedAt: null, lastOpenedAt: null,
     overrides: { name: null, description: null, links: {} as ProjectView["links"] },
@@ -246,5 +246,15 @@ describe("relativeTime", () => {
     expect(ago(364)).toBe("12 months ago");
     expect(ago(365)).toBe("1 year ago");
     expect(ago(800)).toBe("2 years ago");
+  });
+});
+
+describe("serial search", () => {
+  const p = project({ name: "Atlas", serialNo: 23, serial: "DT-0023" });
+  it("matches the serial, any case, and the bare number", () => {
+    for (const q of ["DT-0023", "dt-0023", "0023"]) expect(matchesQuery(p, q), q).toBe(true);
+  });
+  it("does not match another number", () => {
+    expect(matchesQuery(p, "0024")).toBe(false);
   });
 });

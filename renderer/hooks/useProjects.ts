@@ -22,6 +22,7 @@ const api = {
   open: (id: string, target: OpenTarget): Promise<void> => window.app.invoke("projects:open", id, target),
   openLink: (id: string, key: ProjectLinkKey): Promise<void> => window.app.invoke("projects:open-link", id, key),
   copyPath: (id: string): Promise<void> => window.app.invoke("projects:copy-path", id),
+  copySerial: (id: string): Promise<void> => window.app.invoke("projects:copy-serial", id),
 };
 
 /** The list changes only when main pushes `projects:changed`; mutations return the invoke promise. */

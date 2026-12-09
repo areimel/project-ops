@@ -21,6 +21,7 @@ export const projectsIpc = {
   "projects:open": invoke<[id: string, target: OpenTarget], void>(),
   "projects:open-link": invoke<[id: string, key: ProjectLinkKey], void>(),        // URL looked up in the record
   "projects:copy-path": invoke<[id: string], void>(),                             // main writes the real path
+  "projects:copy-serial": invoke<[id: string], void>(),                           // main writes the serial
   "projects:launchers": invoke<[], InstalledLaunchers>(),
   "projects:changed": event<ProjectView[]>(),                                     // after every write
   "projects:roots-changed": event<RootView[]>(),

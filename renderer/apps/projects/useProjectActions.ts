@@ -25,6 +25,7 @@ export function useProjectActions(inputs: Inputs): CardActions {
     return {
       open: (id, target) => void latest.current.attempt(() => latest.current.api.open(id, target)),
       openLink: (id, key) => void latest.current.attempt(() => latest.current.api.openLink(id, key)),
+      copySerial: (id) => void latest.current.attempt(() => latest.current.api.copySerial(id), "Serial copied"),
       copyPath: (id) => void latest.current.attempt(() => latest.current.api.copyPath(id), "Path copied"),
       togglePin: (id) => {
         const p = find(id);

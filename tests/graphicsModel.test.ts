@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { barcodeBars, fileSerial } from "../renderer/components/common/graphicsModel";
+import { barcodeBars, fileSerial, splitSerial } from "../renderer/components/common/graphicsModel";
 
 describe("fileSerial", () => {
   it("groups the first 12 hex chars", () => expect(fileSerial("0123456789abcdef")).toBe("PO-0123-4567-89AB"));
@@ -22,4 +22,12 @@ describe("barcodeBars", () => {
     expect(barcodeBars("ffff").bars).not.toEqual(barcodeBars("0000").bars);
     expect(barcodeBars("").bars.length).toBeGreaterThan(2);
   });
+});
+
+describe("splitSerial", () => {
+  it("splits at the last dash", () => {
+    expect(splitSerial("DT-0023")).toEqual({ code: "DT", no: "0023" });
+    expect(splitSerial("A-B-0007")).toEqual({ code: "A-B", no: "0007" });
+  });
+  it("has no code without a dash", () => expect(splitSerial("0023")).toEqual({ code: "", no: "0023" }));
 });

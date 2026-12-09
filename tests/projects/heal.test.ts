@@ -188,33 +188,40 @@ describe("site details", () => {
   });
 
   it("toProjectView copies site", () => {
+    const prefix = () => "PO";
     const r = record({ site: { services: ["a"] } });
-    const v = toProjectView(r, display);
+    const v = toProjectView(r, display, prefix);
     expect(v.site).toEqual(r.site);
     expect(v.site.services).not.toBe(r.site.services);
   });
 });
 
 describe("toProjectView", () => {
+  const prefix = () => "PO";
   const deepStrings = (x: unknown): string[] =>
     typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(deepStrings) : [];
 
   it("override ?? detected ?? folder name", () => {
-    expect(toProjectView(record(), display).name).toBe("project-ops");
+    expect(toProjectView(record(), display, prefix).name).toBe("project-ops");
     const scanned = record({ scan: { name: "Detected", description: "From manifest", repoUrl: "https://github.com/a/b" } });
-    expect(toProjectView(scanned, display)).toMatchObject({
+    expect(toProjectView(scanned, display, prefix)).toMatchObject({
       name: "Detected", description: "From manifest", links: { repo: "https://github.com/a/b" },
       overrides: { name: null, description: null }, detected: { name: "Detected", repo: "https://github.com/a/b" },
     });
     const edited = record({ name: "Mine", description: "My words", links: { repo: "https://gitlab.com/x" }, scan: { name: "Detected", repoUrl: "https://github.com/a/b" } });
-    expect(toProjectView(edited, display)).toMatchObject({
+    expect(toProjectView(edited, display, prefix)).toMatchObject({
       name: "Mine", description: "My words", links: { repo: "https://gitlab.com/x" },
       overrides: { name: "Mine", description: "My words" }, detected: { name: "Detected" },
     });
   });
 
+  it("carries the serial number and its formatted serial", () => {
+    expect(toProjectView(record({ serialNo: 23 }), display, () => "DT")).toMatchObject({ serialNo: 23, serial: "DT-0023" });
+    expect(toProjectView(record({ serialNo: null }), display, () => "DT")).toMatchObject({ serialNo: 0, serial: "DT-0000" });
+  });
+
   it("never exposes the path", () => {
-    const view = toProjectView(record({ scan: { name: "x", branch: "main", stack: ["node"] }, tags: ["a"] }), display);
+    const view = toProjectView(record({ scan: { name: "x", branch: "main", stack: ["node"] }, tags: ["a"] }), display, prefix);
     expect(view).not.toHaveProperty("path");
     expect(view.folder).toBe("~/…/desktop-app-projects/project-ops");
     for (const s of deepStrings(view)) {
@@ -224,7 +231,7 @@ describe("toProjectView", () => {
   });
 
   it("toProjectViews leaves hidden records out", () => {
-    const views = toProjectViews([record(), { ...record({ hidden: true }), id: "00000000000000aa" }], display);
+    const views = toProjectViews([record(), { ...record({ hidden: true }), id: "00000000000000aa" }], display, prefix);
     expect(views.map((v) => v.id)).toEqual(["0123456789abcdef"]);
   });
 });

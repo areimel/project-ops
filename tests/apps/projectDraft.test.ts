@@ -4,7 +4,7 @@ import type { ProjectView } from "../../shared/projects/view";
 
 const none = { repo: null, site: null, docs: null };
 const view = (o: Partial<ProjectView> = {}): ProjectView => ({
-  id: "0123456789abcdef", createdAt: 1, updatedAt: 1, name: "Detected", description: "Found text", category: "Work",
+  id: "0123456789abcdef", createdAt: 1, updatedAt: 1, serialNo: 1, serial: "XX-0001", name: "Detected", description: "Found text", category: "Work",
   tags: ["CLI"], status: "active", pinned: false, missing: false, origin: "scan",
   site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
   links: { repo: "https://github.com/a/b", site: null, docs: null }, folder: "~/code/b", branch: "main", lastCommitAt: 1, commitDays: [],

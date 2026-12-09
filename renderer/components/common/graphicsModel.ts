@@ -20,3 +20,9 @@ export function barcodeBars(id: string): { bars: Bar[]; width: number } {
   add(1, 1); add(1, 0); // end guard
   return { bars, width: x };
 }
+
+/** Splits "DT-0023" at the last "-" into its code and number. With no "-" the code is empty. */
+export function splitSerial(serial: string): { code: string; no: string } {
+  const i = serial.lastIndexOf("-");
+  return i < 0 ? { code: "", no: serial } : { code: serial.slice(0, i), no: serial.slice(i + 1) };
+}

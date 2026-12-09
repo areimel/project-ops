@@ -35,3 +35,26 @@
   display: inline-block; width: 18px; height: 18px; color: var(--text-muted);
   background: radial-gradient(circle, currentColor 1.5px, transparent 2px) 0 0 / 6px 6px;
 }
+
+/* Serial tag: an inventory tag, code block (accent) joined to a number block (outlined). */
+.serial-tag {
+  display: inline-flex; flex: none; align-items: stretch; margin: 0; padding: 0; border: 0; background: none;
+  font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: none; line-height: 1; white-space: nowrap;
+  color: inherit;
+}
+button.serial-tag { cursor: pointer; }
+.serial-tag-code, .serial-tag-no { display: inline-flex; align-items: center; }
+.serial-tag-code {
+  padding: var(--serial-pad-y) var(--serial-pad-x); border-radius: var(--r) 0 0 var(--r);
+  background: var(--accent); color: var(--accent-ink); font-weight: var(--fw-bold);
+}
+.serial-tag-no {
+  padding: var(--serial-pad-y) var(--serial-pad-x); border: var(--line-w) solid var(--line); border-left: 0;
+  border-radius: 0 var(--r) var(--r) 0; background: var(--surface); color: var(--text);
+  font-weight: 500; font-variant-numeric: tabular-nums;
+}
+/* With no code the number block stands alone and needs its left edge back. */
+.serial-tag-no:first-child { border-left: var(--line-w) solid var(--line); border-radius: var(--r); }
+.serial-tag-sm { --serial-pad-y: 3px; --serial-pad-x: 6px; font-size: var(--fs-xs); }
+.serial-tag-md { --serial-pad-y: 5px; --serial-pad-x: 9px; font-size: var(--fs-sm); }
+button.serial-tag:hover .serial-tag-no { border-color: var(--accent); }

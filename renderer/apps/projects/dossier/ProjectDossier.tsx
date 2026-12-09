@@ -12,7 +12,7 @@ import type { CardActions } from "../ProjectCard";
 import { ProjectTasksCell } from "../../tasks/ProjectTasksCell";
 import { GitCell, LinksCell, LocationCell, NotesCell, SiteCell, StackCell, TimelineCell } from "./DossierCells";
 import { Barcode, DotGrid, HazardBand, RegMarks, Stamp } from "../../../components/common/Graphics";
-import { fileSerial } from "../../../components/common/graphicsModel";
+import { SerialTag } from "../../../components/common/SerialTag";
 import "./dossier.css";
 
 export interface DossierProps {
@@ -39,7 +39,6 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
     );
   }
   const status = cardStatus(p);
-  const serial = fileSerial(p.id);
   return (
     <div className="projects-dossier">
       <Toolbar label="Project" inset="page" className="projects-dossier-bar">
@@ -52,7 +51,7 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
       </Toolbar>
       <div className="scroll-area projects-dossier-scroll">
         <Mosaic className="projects-dossier-mosaic" aria-label="Project file">
-          <MosaicCell as="div" span={12} className="projects-dossier-plate"><HazardBand>File {serial}</HazardBand></MosaicCell>
+          <MosaicCell as="div" span={12} className="projects-dossier-plate"><HazardBand>File {p.serial}</HazardBand></MosaicCell>
 
           <MosaicCell as="div" span={6} className="projects-dossier-identity">
             <RegMarks />
@@ -73,7 +72,7 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
 
           <MosaicCell label="Serial" span={3} narrowSpan={6}>
             <Barcode id={p.id} />
-            <span className="projects-dossier-serial">{serial}</span>
+            <SerialTag serial={p.serial} size="md" onCopy={() => a.copySerial(p.id)} />
             <span className="projects-dossier-origin">{p.origin === "scan" ? "Found by scan" : "Added by hand"}</span>
             <DotGrid />
           </MosaicCell>

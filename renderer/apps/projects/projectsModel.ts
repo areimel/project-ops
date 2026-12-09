@@ -81,7 +81,7 @@ export function matchesQuery(p: ProjectView, query: string): boolean {
   if (words.length === 0) return true;
   const hay = fold(
     [
-      p.name, p.description ?? "", p.category, ...p.tags, ...p.stack, p.branch ?? "", p.folder,
+      p.serial, String(p.serialNo).padStart(4, "0"), p.name, p.description ?? "", p.category, ...p.tags, ...p.stack, p.branch ?? "", p.folder,
       p.site.client, p.site.hosting, ...p.site.services,
     ].join("\n"),
   );

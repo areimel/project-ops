@@ -4,6 +4,7 @@ import type { ProjectView } from "../../../shared/projects/view";
 import { Badge } from "../../components/common/Badge";
 import { Icon } from "../../components/common/Icon";
 import { IconButton } from "../../components/common/IconButton";
+import { SerialTag } from "../../components/common/SerialTag";
 import { StatusDot } from "../../components/common/StatusDot";
 import { cx } from "../../utils/cx";
 import { capList, cardCategory, cardMuted, cardStatus, gitInfo, lastCommitTitle, stackLabel } from "./cardModel";
@@ -50,6 +51,7 @@ function RowImpl({ project: p, selected, now, actions: a }: RowProps) {
   return (
     <tr className={cx("projects-table-row", cardMuted(p) && "is-muted", selected && "is-selected")} data-project-id={p.id}>
       <td className="projects-table-status"><StatusDot tone={status.tone} hideLabel>{status.label}</StatusDot></td>
+      <td className="projects-table-serial"><SerialTag serial={p.serial} onCopy={() => a.copySerial(p.id)} /></td>
       <td className="projects-table-name-cell">
         {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="pin" size={14} /><span className="visually-hidden">Pinned: </span></span>}
         <button type="button" className="projects-card-name-text projects-table-name" title={p.description || "Open project page"}
@@ -88,6 +90,7 @@ export function ProjectTable({ projects, selected, now, actions, sort, onSort, l
         <thead>
           <tr>
             <th scope="col" className="projects-table-status label"><span className="visually-hidden">Status</span></th>
+            <th scope="col" className="label">Serial</th>
             <SortHead sortKey="name" sort={sort} onSort={onSort}>Name</SortHead>
             <th scope="col" className="label">Category</th>
             <th scope="col" className="label">Tags</th>

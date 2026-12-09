@@ -13,7 +13,7 @@ let n = 0;
 function project(o: Partial<ProjectView> = {}): ProjectView {
   n += 1;
   return {
-    id: String(n).padStart(16, "0"), createdAt: n, updatedAt: n, name: `Project ${n}`, description: null,
+    id: String(n).padStart(16, "0"), createdAt: n, updatedAt: n, serialNo: 1, serial: "XX-0001", name: `Project ${n}`, description: null,
     category: "Work", tags: ["t"], status: "active", pinned: false, missing: false, origin: "scan", links: {} as ProjectView["links"], site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
     folder: `~/code/p${n}`, branch: null, lastCommitAt: null, commitDays: [], dirty: null, stack: [], scannedAt: null, lastOpenedAt: null,
     overrides: { name: null, description: null, links: {} as ProjectView["links"] },

@@ -39,3 +39,4 @@
 .projects-table-tags > * + * { margin-left: var(--sp-1); }
 .projects-table td.projects-table-actions { width: 1%; max-width: none; overflow: visible; text-align: right; }
 .projects-table-actions > * { vertical-align: middle; }
+.projects-table td.projects-table-serial { width: 1%; max-width: none; overflow: visible; }

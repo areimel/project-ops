@@ -100,3 +100,8 @@ export function finishScan<T extends ProjectFields>(
 export function zipMap<V>(keys: readonly string[], values: readonly V[]): Map<string, V> {
   return new Map(keys.map((k, i) => [k, values[i]!]));
 }
+
+/** True when two category-code maps differ (the serial prefixes of the views then change). */
+export function codesChanged(a: Record<string, string>, b: Record<string, string>): boolean {
+  return JSON.stringify(a) !== JSON.stringify(b);
+}

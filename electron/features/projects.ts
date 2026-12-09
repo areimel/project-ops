@@ -9,9 +9,10 @@ import {
   applyProjectPatch, effectiveLinks, healProjectPatch, isNetworkPath, toProjectView, toProjectViews,
   type OpenTarget, type ProjectLinkKey, type ProjectRecord, type ProjectView, type RootView,
 } from "../../shared/projects";
+import { categoryCode } from "../../shared/projects/serial";
 import { emit } from "../ipc/handle";
 import { projectsStore, rootsStore } from "../store/projects";
-import { getSettings } from "../store/settings";
+import { getSettings, onSettingsChanged } from "../store/settings";
 import { getWindow } from "../window";
 import { pickFolder } from "./files";
 import { displayPath } from "./filesCore";
@@ -23,7 +24,7 @@ import { resolveLauncher } from "./launchCore";
 import { openExternalHttps } from "./links";
 import { log } from "./logger";
 import { inspectFolder } from "./projectScan";
-import { afterRootRemoved, newManualProject, scanFacts, toRootViews } from "./projectsCore";
+import { afterRootRemoved, codesChanged, newManualProject, scanFacts, toRootViews } from "./projectsCore";
 import { invalidateScan, scanInBackground } from "./projectsScanRun";
 
 export { scan } from "./projectsScanRun";
@@ -47,7 +48,9 @@ async function realDir(picked: string): Promise<string> {
 
 // ---- views and pushes
 
-export const listViews = (): ProjectView[] => toProjectViews(projectsStore().list(), display);
+const serialPrefix = (category: string): string => categoryCode(category, getSettings().categoryCodes);
+
+export const listViews = (): ProjectView[] => toProjectViews(projectsStore().list(), display, serialPrefix);
 export const rootViews = (): RootView[] => toRootViews(rootsStore().list(), projectsStore().list(), display);
 
 let initialised = false;
@@ -68,6 +71,12 @@ export function initProjects(): void {
   try { lastRoots = JSON.stringify(rootViews()); } catch { /* a newer file: list() throws; pushes still subscribe */ }
   projectsStore().onChange(() => { emit("projects:changed", listViews()); pushRoots(); });
   rootsStore().onChange(() => pushRoots());
+  let lastCodes = getSettings().categoryCodes;
+  onSettingsChanged((s) => {
+    if (!codesChanged(lastCodes, s.categoryCodes)) return;
+    lastCodes = s.categoryCodes;
+    try { emit("projects:changed", listViews()); } catch { /* a newer file: list() throws */ }   // every serial prefix may have moved
+  });
 }
 
 // ---- user edits
@@ -75,7 +84,7 @@ export function initProjects(): void {
 /** `raw` is untrusted: healed with healProjectPatch, so only user fields change. */
 export function update(id: string, raw: unknown): ProjectView {
   const current = record(id);
-  return toProjectView(projectsStore().update(id, applyProjectPatch(current, healProjectPatch(raw))), display);
+  return toProjectView(projectsStore().update(id, applyProjectPatch(current, healProjectPatch(raw))), display, serialPrefix);
 }
 
 /** A tombstone: the record stays (hidden) so a scan does not bring it back. */
@@ -185,6 +194,11 @@ export function openLink(id: string, key: ProjectLinkKey): void {
 
 export function copyPath(id: string): void {
   clipboard.writeText(record(id).path);
+}
+
+export function copySerial(id: string): void {
+  const r = record(id);
+  clipboard.writeText(toProjectView(r, display, serialPrefix).serial);
 }
 
 export const launchers = (): InstalledLaunchers => installedLaunchers();
