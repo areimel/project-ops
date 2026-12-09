@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 - 2026-12-09
+- Every project has a serial such as DT-0023, shown on its card, in the table and on its page; the letters follow the project's category
+- Click a serial to copy it; search finds a project by its serial or its number alone
+- Settings > Projects sets the letters for each category (blank keeps the automatic letters)
+- Existing projects are numbered in the order they were added
+
 ## 0.10.0 - 2026-12-08
 - A new Resources screen (Ctrl/Cmd+4): the owner's links move here from the dashboard, with the services and their usage meters beside them
 - Live usage meters for GitHub Actions minutes (this month) and Cloudflare Workers requests (today), refreshed in the background every few hours (set in Settings; 0 turns it off)

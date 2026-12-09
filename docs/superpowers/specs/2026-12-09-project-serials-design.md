@@ -79,4 +79,15 @@ Decisions made with the owner:
 
 ## As built
 
-(Filled in after the build.)
+What differs from the design, as built:
+- `toProjectView` takes a required `serialPrefix` argument (the category's code); main passes `categoryCode(c, getSettings().categoryCodes)`.
+- A null `serialNo` is shown as `<code>-0000` (the view uses `serialNo ?? 0`), not as a blank.
+- `autoCode` pads a one-character word with X (`A` gives `AX`). When only `project` or `projects` remain after the drop, those words are used after all, so `projects` gives `PR`.
+- `assignSerials` leaves a record null when the next number would pass 9999, and does not break or throw.
+- Main's `copySerial` builds the view and copies its `serial`, so the clipboard text is always the same string the page shows.
+- The large card's barcode is gone (the serial tag sits in the card header on every size). The dossier keeps its barcode in the Serial cell, and its hazard band reads `File DT-0023`. `fileSerial` stays for the dashboard and Resources plates.
+- The table's Serial column is the second column, after the status column.
+- Settings > Projects has the Serial codes block as designed: `SerialCodesField.tsx` renders it inside `ProjectsSection.tsx` (not a separate section file), and `serialCodesModel.ts` holds the rows, the draft and the validation. Codes that two categories share are shown as a warning under the rows.
+- The search matches the serial and the bare number padded to four digits (`0023`).
+- Uncategorised projects always use `XX`: the override key for "" is empty, which `healCategoryCodes` drops, so the Settings row shows "Automatic" instead of a field.
+- Each Settings row previews the code as a `SerialTag` (`CL-0000`); an override equal to the automatic code is removed rather than stored.
