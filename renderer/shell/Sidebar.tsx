@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "../components/common/Icon";
 import { IconButton } from "../components/common/IconButton";
-import type { StatusTone } from "../components/common/StatusDot";
+import type { NavBadge } from "./navBadges";
 import "./sidebar.css";
 
 export const SIDEBAR_ID = "shell-sidebar";
-
-/** A count on a link; `label` says what it counts ("3 need attention") and goes in the tooltip. */
-export interface NavBadge { count: number; tone: StatusTone; label?: string }
 
 export interface SidebarProps {
   /** Every screen, in registry order. */
@@ -37,7 +34,7 @@ export function Sidebar({ apps, activeApp, onOpenApp, hintOf, collapsed, onToggl
         {apps.map((a) => {
           const badge = badges?.[a.id];
           const hint = hintOf(`go.${a.id}`);
-          const title = badge && badge.count > 0 && badge.label ? `${a.name}: ${badge.label}${hint ? ` (${hint})` : ""}` : hint;
+          const title = badge && badge.count > 0 ? `${a.name}: ${badge.title}${hint ? ` (${hint})` : ""}` : hint;
           return (
             <button key={a.id} type="button" className="shell-sidebar-link" aria-current={a.id === activeApp ? "page" : undefined}
               title={title || undefined} onClick={() => onOpenApp(a.id)}>

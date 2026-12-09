@@ -14,6 +14,8 @@ import { ShellProvider, type ShellApi, type ShellInternals, type TitleInfo } fro
 import { ShortcutHelp } from "./ShortcutHelp";
 import { AppMenu } from "./AppMenu";
 import { Sidebar } from "./Sidebar";
+import { SidebarActions } from "./SidebarActions";
+import { useNavBadges } from "./useNavBadges";
 import { isCollapsed, loadSidebarState, saveSidebarState } from "./sidebarState";
 import { WindowControls } from "./WindowControls";
 import { TitleBar } from "./TitleBar";
@@ -47,6 +49,8 @@ export function AppShell() {
     setCollapsed((c) => { saveSidebarState({ collapsed: !c }); return !c; });
   }, []);
 
+  const badges = useNavBadges();
+
   const app = route.view === "app" ? APPS.find((a) => a.id === route.appId) ?? null : null;
   const commands = useMemo(() => activeCommands(app, APPS), [app]);
   const togglePalette = useCallback(() => setPaletteOpen((v) => !v), []);
@@ -63,6 +67,14 @@ export function AppShell() {
   useEffect(() => { document.title = route.view === "settings" || app ? `${name} - ${brand.name}` : brand.name; }, [route.view, app, name]);
 
   const hintOf = useCallback((id: string) => hintFor(commands, id, IS_MAC), [commands]);
+  // A link click drops a quick action still waiting for its screen (one a leave-guard cancelled).
+  const openApp = useCallback((id: string) => { registry.clearPending(); navigate({ type: "open", appId: id }); }, [registry, navigate]);
+  // A quick action: open the screen, then run its command once the screen has registered it.
+  const runQuick = useCallback((appId: string, commandId: string) => {
+    registry.clearPending();
+    navigate({ type: "open", appId });
+    registry.runWhenReady(commandId);
+  }, [registry, navigate]);
   const api = useMemo<ShellApi>(() => ({
     route, navigate, toast: toasts.push, confirm: confirm.confirm, hint: hintOf,
   }), [route, navigate, toasts.push, confirm.confirm, hintOf]);
@@ -89,9 +101,11 @@ export function AppShell() {
           windowControls={<WindowControls state={win} />}
         />
         <Sidebar
-          apps={APPS} activeApp={app?.id ?? null} onOpenApp={(id) => navigate({ type: "open", appId: id })}
-          hintOf={hintOf} collapsed={collapsed} onToggle={toggleSidebar}
-        />
+          apps={APPS} activeApp={app?.id ?? null} onOpenApp={openApp}
+          hintOf={hintOf} collapsed={collapsed} onToggle={toggleSidebar} badges={badges}
+        >
+          <SidebarActions collapsed={collapsed} hintOf={hintOf} onRun={runQuick} />
+        </Sidebar>
         <main className="shell-content" id="content">{content}</main>
         <footer className="shell-footer">
           <TitleBlock model={titleBlockModel(route, brand.name, name, titleInfo ?? {}, CREDITS.version)} />
