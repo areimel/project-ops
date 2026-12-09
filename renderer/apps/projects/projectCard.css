@@ -59,10 +59,9 @@
 .projects-card-foot .icon-btn[aria-pressed="true"] { background: none; color: var(--accent-text); }
 .projects-card-foot-end { display: flex; margin-left: auto; }
 
-/* Large card: a file plate. Narrow hazard edge, a small barcode in the header, identity beside details. */
+/* Large card: a file plate. Narrow hazard edge, identity beside details. */
 .projects-card-hazard { --hazard-w: 4px; height: 10px; }
 .projects-card-hazard .hazard-plate { display: none; }
-.projects-card-barcode { width: 56px; height: 16px; flex: none; }
 .projects-card-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
 .projects-card-identity, .projects-card-details { display: flex; flex-direction: column; gap: var(--pc-gap, var(--sp-3)); min-width: 0; }
 .projects-card-details { justify-content: flex-start; }

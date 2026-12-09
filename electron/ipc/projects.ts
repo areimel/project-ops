@@ -1,6 +1,6 @@
 import { OPEN_TARGETS, PROJECT_LINK_KEYS, type ProjectPatch } from "../../shared/projects";
 import {
-  addFolder, addRoot, copyPath, launchers, listViews, open, openLink, refresh, remove, removeRoot, restore,
+  addFolder, addRoot, copyPath, copySerial, launchers, listViews, open, openLink, refresh, remove, removeRoot, restore,
   rootViews, scan, update,
 } from "../features/projects";
 import { handle, type Check } from "./handle";
@@ -24,5 +24,6 @@ export function register(): void {
   handle("projects:open", v.args(v.recordId, v.oneOf(OPEN_TARGETS)), (id, target) => open(id, target));
   handle("projects:open-link", v.args(v.recordId, v.oneOf(PROJECT_LINK_KEYS)), (id, key) => openLink(id, key));
   handle("projects:copy-path", v.args(v.recordId), (id) => copyPath(id));
+  handle("projects:copy-serial", v.args(v.recordId), (id) => copySerial(id));
   handle("projects:launchers", v.none, () => launchers());
 }

@@ -4,7 +4,7 @@ import type { ProjectRecord } from "../../shared/projects/view";
 import type { GitInfo } from "../../electron/features/gitInfoCore";
 import { mergeScan, type FoundProject } from "../../electron/features/projectScanCore";
 import {
-  afterRootRemoved, countByRoot, finishScan, gitTargets, newManualProject, scanFacts, statTargets, toRootViews,
+  afterRootRemoved, codesChanged, countByRoot, finishScan, gitTargets, newManualProject, scanFacts, statTargets, toRootViews,
   visibleCount, zipMap,
 } from "../../electron/features/projectsCore";
 
@@ -18,7 +18,7 @@ function rec(over: Partial<ProjectFields> = {}): ProjectRecord {
     id: n.toString(16).padStart(16, "0"), createdAt: 1, updatedAt: 1,
     path: `/p/${n}`, origin: "scan", rootId: R1, missing: false, hidden: false,
     name: null, description: null, category: "", tags: [], status: "active", pinned: false,
-    site: emptySite(), links: { repo: null, site: null, docs: null }, lastOpenedAt: null, scan: emptyScan(), ...over,
+    site: emptySite(), links: { repo: null, site: null, docs: null }, lastOpenedAt: null, serialNo: null, scan: emptyScan(), ...over,
   };
 }
 const found = (path: string, rootId = R1): FoundProject => ({ path, rootId, categoryHint: "", scan: { name: "x", description: null, stack: [] } });
@@ -139,5 +139,14 @@ describe("finishScan", () => {
     expect(next[1]).toBe(stillGone);
     expect(next[3]).toBe(untouched);
     expect(newlyMissing).toBe(1);
+  });
+});
+
+describe("codesChanged", () => {
+  it("is false for equal maps and true for any difference", () => {
+    expect(codesChanged({}, {})).toBe(false);
+    expect(codesChanged({ dev: "DV" }, { dev: "DV" })).toBe(false);
+    expect(codesChanged({}, { dev: "DV" })).toBe(true);
+    expect(codesChanged({ dev: "DV" }, { dev: "DX" })).toBe(true);
   });
 });

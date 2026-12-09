@@ -163,6 +163,7 @@ export function mergeScan(
       site: emptySite(),
       links: { repo: null, site: null, docs: null },
       lastOpenedAt: null,
+      serialNo: null,
       scan: { ...emptyScan(), ...f.scan, scannedAt: now },
     });
     added++;

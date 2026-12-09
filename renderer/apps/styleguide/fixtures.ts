@@ -1,5 +1,6 @@
 // Data for the pattern entries. Plain values, no IPC: patterns render from props.
 import type { ProjectView } from "../../../shared/projects/view";
+import { autoCode, formatSerial } from "../../../shared/projects/serial";
 import type { ResourceLinkView } from "../../../shared/resources/links";
 import type { CardActions } from "../projects/ProjectCard";
 
@@ -17,9 +18,10 @@ export function fixtureProject(overrides: Partial<ProjectView> = {}): ProjectVie
   const mix = (k: number) => ((counter * k) >>> 0).toString(16).padStart(8, "0");
   const id = mix(2654435761) + mix(2246822519);
   const name = overrides.name ?? `Project ${counter}`;
+  const category = overrides.category ?? "Clients";
   return {
-    id, createdAt: FIXTURE_NOW - 60 * DAY, updatedAt: FIXTURE_NOW - 3 * DAY, name, description: "A short description of what this project is.",
-    category: "Clients", tags: ["web", "astro"], status: "active", pinned: false, missing: false, origin: "scan",
+    id, serialNo: counter, serial: formatSerial(autoCode(category), counter), createdAt: FIXTURE_NOW - 60 * DAY, updatedAt: FIXTURE_NOW - 3 * DAY, name, description: "A short description of what this project is.",
+    category, tags: ["web", "astro"], status: "active", pinned: false, missing: false, origin: "scan",
     site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
     links: { ...NO_LINKS }, folder: `~/code/${name.toLowerCase().replace(/\W+/g, "-")}`,
     branch: "main", lastCommitAt: FIXTURE_NOW - 2 * DAY, commitDays: [], dirty: false, stack: ["node", "typescript"],
@@ -54,5 +56,5 @@ export const RESOURCE_LINKS: ResourceLinkView[] = [
 
 const noop = () => {};
 export const NOOP_CARD_ACTIONS: CardActions = {
-  open: noop, openLink: noop, copyPath: noop, togglePin: noop, edit: noop, show: noop, refresh: noop, filterTag: noop, filterCategory: noop,
+  open: noop, openLink: noop, copyPath: noop, copySerial: noop, togglePin: noop, edit: noop, show: noop, refresh: noop, filterTag: noop, filterCategory: noop,
 };

@@ -7,7 +7,8 @@ import { Icon } from "../../components/common/Icon";
 import { IconButton } from "../../components/common/IconButton";
 import { KeyValue, KeyValueList } from "../../components/common/KeyValue";
 import { StatusDot } from "../../components/common/StatusDot";
-import { Barcode, HazardBand } from "../../components/common/Graphics";
+import { HazardBand } from "../../components/common/Graphics";
+import { SerialTag } from "../../components/common/SerialTag";
 import { capList, cardCategory, cardMuted, cardSections, cardStatus, splitFolder, stackLabel, traitRows, type CardSize } from "./cardModel";
 import { ProjectCardDetails, hasCardDetails } from "./ProjectCardDetails";
 import { GitRows, NoneText, OpenActions, ProjectLinks } from "./ProjectParts";
@@ -18,6 +19,7 @@ export interface CardActions {
   open(id: string, target: OpenTarget): void;
   openLink(id: string, key: ProjectLinkKey): void;
   copyPath(id: string): void;
+  copySerial(id: string): void;
   togglePin(id: string): void;
   edit(id: string): void;
   show(id: string): void;
@@ -73,7 +75,7 @@ function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", o
         start={<button type="button" className="projects-card-cat" title={`Show ${category} only`}
           onClick={() => a.filterCategory(p.category)}>{category}</button>}
         end={<>
-          {large && <Barcode id={p.id} height={16} className="projects-card-barcode" />}
+          <SerialTag serial={p.serial} onCopy={() => a.copySerial(p.id)} />
           <StatusDot tone={status.tone}>{status.label}</StatusDot>
         </>} />
 

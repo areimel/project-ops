@@ -14,8 +14,9 @@ import "./projectParts.css";
 interface OpenActionsProps {
   project: Pick<ProjectView, "name" | "missing">;
   onOpen(target: OpenTarget): void;
-  /** "editor": a labelled Editor button, then terminal and folder as icons. "all": three labelled buttons. */
-  labels?: "editor" | "all";
+  /** "editor": a labelled Editor button, then terminal and folder as icons. "all": three labelled buttons.
+   *  "none": three icon buttons (the table, where width is short). */
+  labels?: "editor" | "all" | "none";
   /** For the Editor button only (spacing differs between the card and the tile). */
   editorClassName?: string;
 }
@@ -29,6 +30,15 @@ export function OpenActions({ project: p, onOpen, labels = "editor", editorClass
         <Button variant="quiet" icon="code" disabled={gone} onClick={() => onOpen("editor")}>Editor</Button>
         <Button variant="quiet" icon="terminal" disabled={gone} onClick={() => onOpen("terminal")}>Terminal</Button>
         <Button variant="quiet" icon="folder" disabled={gone} onClick={() => onOpen("folder")}>Folder</Button>
+      </>
+    );
+  }
+  if (labels === "none") {
+    return (
+      <>
+        <IconButton icon="code" label="Open in editor" disabled={gone} onClick={() => onOpen("editor")} />
+        <IconButton icon="terminal" label="Open terminal here" disabled={gone} onClick={() => onOpen("terminal")} />
+        <IconButton icon="folder" label="Open folder" disabled={gone} onClick={() => onOpen("folder")} />
       </>
     );
   }

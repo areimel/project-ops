@@ -17,6 +17,8 @@ Always finish with `pnpm typecheck && pnpm test` and check the exit status. Befo
 | Folder display text (`displayPath`) | `tests/main/files.test.ts` |
 | Export, import, reset | `tests/store/bundle.test.ts` |
 | Search, filters, sort, facets | `tests/apps/projectsModel.test.ts` |
+| Serial rules, codes, `assignSerials` | `tests/projects/serial.test.ts` |
+| Serial codes settings block | `tests/settings/serialCodesModel.test.ts` |
 | Tag cycle, rail tags, reveal, stored view state, card model | `tests/apps/projectsView.test.ts` |
 | Edit form and the patch it sends | `tests/apps/projectDraft.test.ts` |
 | Dossier model (serial, barcode, site rows, timeline) | `tests/apps/dossierModel.test.ts` |
@@ -71,6 +73,16 @@ An existing project gets a new stack id on the next scan or refresh.
 `ALLOWED` in `electron/features/gitInfoCore.ts` is the list of config keys a repository may have for git to run in it: `plain` keys have no subsection (`core.filemode`), `sub` keys have one (`remote.origin.url`). If a repository's `.git/config` has any key not listed, git is not run there: branch and remote come from `.git/HEAD` and `.git/config`, and last commit and uncommitted changes stay empty. To allow a key, it must be plain data that cannot name a program or load another file: not `core.fsmonitor`, `core.sshCommand`, `core.pager`, `include.*`, `includeIf.*`, `filter.*`, `diff.*.textconv`, `alias.*`, `extensions.*`, `gpg.*` and similar. Values are checked too (`plainConfigValues`: format version 0, no `!` submodule update, no `<helper>::<address>` URLs); extend that function if the new key's value can carry a command. Tests: `isPlainConfigText and isPlainRepoConfig` in `tests/main/gitInfoCore.test.ts` (add the key as allowed and a hostile variant as refused). `core.hookspath` and `branch.<name>.github-pr-base-branch` are on the list on purpose: every call overrides hooks with `-c core.hooksPath=/dev/null`, and the gh CLI writes the other as plain data. Git is also pinned to the checked folder (`--git-dir`, `--work-tree`, a ceiling directory, `.git/HEAD`, `objects/` and `refs/` must exist, inherited `GIT_*` variables stripped in `gitInfo.ts`), so an incomplete `.git` cannot make git read a parent repository's config. The log line "not running git in a project folder: ..." names the first keys that failed.
 
 The fixed arguments git runs with are `SAFE_ARGS` in `electron/features/gitInfo.ts`.
+
+## Serials
+
+Every project has a serial such as `DT-0023`: a code from its category and a number.
+
+- The number (`serialNo`, 1 to 9999) is one count for the whole collection. The store assigns it in the collection's `finalize` pass (`assignSerials` in `shared/projects/serial.ts`), in creation order (`createdAt`, then list index). It is kept through rescans, edits, category changes and remove and restore; a hidden tombstone keeps its number, so a number is never reused. It is never in a patch, so the page cannot set it.
+- The code follows the project's current category. `autoCode`: two words give their first letters, one word its first two letters (a one-letter word is padded with X), the words `project` and `projects` are dropped (`projects` alone gives `PR`), and no category gives `XX`.
+- An owner override is a `categoryCodes` setting, keyed by `categoryKey` (trimmed, lower case, accents stripped), 2 or 3 characters from `A-Z` and `0-9`. Settings > Projects > Serial codes edits it: `renderer/settings/SerialCodesField.tsx` renders it, and the rows, draft and validation are in `serialCodesModel.ts`. Codes that two categories share are flagged there.
+- Main builds the view's `serial` (`toProjectView` with `categoryCode` as the prefix). When the codes change, main re-pushes `projects:changed`. The page shows the serial with `SerialTag` (the card in every size, the table and the dossier), and `projects:copy-serial` copies it. Search matches the serial and the bare number.
+- Where to change: the rules in `shared/projects/serial.ts`, the settings block in `renderer/settings/`. Tests: `tests/projects/serial.test.ts` and `tests/settings/serialCodesModel.test.ts`.
 
 ## Checklist
 

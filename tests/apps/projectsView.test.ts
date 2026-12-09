@@ -17,7 +17,7 @@ function project(o: Partial<ProjectView> = {}): ProjectView {
     site: { client: "", hosting: "", launchDate: null, services: [], notes: "" },
     links: { repo: null, site: null, docs: null }, folder: `~/code/p${n}`, branch: null, lastCommitAt: null, commitDays: [], dirty: null,
     stack: [], scannedAt: null, lastOpenedAt: null, overrides: { name: null, description: null, links: { repo: null, site: null, docs: null } },
-    detected: { name: `Project ${n}`, description: null, repo: null }, ...o,
+    detected: { name: `Project ${n}`, description: null, repo: null }, serialNo: n, serial: `XX-${String(n).padStart(4, "0")}`, ...o,
   };
 }
 const f = (o: Partial<ProjectFilters> = {}): ProjectFilters => ({ ...defaultFilters(), ...o });
