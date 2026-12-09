@@ -16,6 +16,7 @@ import { useAttempt } from "../hooks/useAttempt";
 import { useShell } from "../shell/ShellContext";
 import { projectCount, scanMessage } from "../utils/projectText";
 import { launcherChoices, settingFromValue } from "./projectsSettingsModel";
+import { SerialCodesField } from "./SerialCodesField";
 import { SettingsSection } from "./SettingsSection";
 
 /** One picker for the program a project opens in: the same field for the editor and the terminal. */
@@ -86,6 +87,7 @@ export function ProjectsSection() {
       <ScanFolders />
       <LauncherField kind="editor" settingKey="editor" label="Code editor" hint="Used by Open in editor." />
       <LauncherField kind="terminal" settingKey="terminal" label="Terminal" hint="Used by Open in terminal." />
+      <SerialCodesField />
       <Field label="Installed programs" hint="Looks for editors and terminals again, for example after you install one.">
         <Button variant="quiet" icon="refresh" disabled={checking} onClick={check}>Check again</Button>
       </Field>
