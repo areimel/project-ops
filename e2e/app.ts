@@ -91,5 +91,5 @@ export const taskColumns = (page: Page): Promise<Record<string, string[]>> =>
     Object.fromEntries(cols.map((c) => [c.getAttribute("data-status") ?? "", Array.from(c.querySelectorAll(".tasks-card-title")).map((t) => (t as HTMLElement).innerText)])));
 
 /** Goes to a screen through the title bar's switcher. */
-export const goTo = (page: Page, screen: "Dashboard" | "Projects" | "Tasks"): Promise<void> =>
+export const goTo = (page: Page, screen: "Dashboard" | "Projects" | "Tasks" | "Resources"): Promise<void> =>
   page.getByRole("navigation", { name: "Screens" }).getByRole("button", { name: screen, exact: true }).click();

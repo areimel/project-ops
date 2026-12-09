@@ -20,8 +20,8 @@ test("what the owner changes survives a relaunch", async ({ launch, relaunch }) 
   await page.locator(`.projects-card[data-project-id="${HARBOR}"]`).getByRole("button", { name: "Pin to the top" }).click();
   await expect(page.locator(`.projects-card[data-project-id="${HARBOR}"] .projects-card-pin`)).toHaveCount(1);
 
-  // Dashboard: add a resource link.
-  await goTo(page, "Dashboard");
+  // Resources: add a link.
+  await goTo(page, "Resources");
   await page.getByRole("button", { name: "Add link" }).click();
   dialog = page.getByRole("dialog", { name: "Add a link" });
   await dialog.getByLabel("Name").fill("E2E Tool");
@@ -68,8 +68,8 @@ test("what the owner changes survives a relaunch", async ({ launch, relaunch }) 
   await expect(quiet.getByText("e2e-tag", { exact: true })).toBeVisible();
   await expect(page.locator(`.projects-card[data-project-id="${HARBOR}"] .projects-card-pin`)).toHaveCount(1);
 
-  await goTo(page, "Dashboard");
-  await expectText(page, "e2e e2e tool");
+  await goTo(page, "Resources");
+  await expect(page.getByRole("list", { name: "E2E links" }).getByRole("button", { name: "E2E Tool", exact: true })).toBeVisible();
 
   await goTo(page, "Tasks");
   await expect.poll(async () => taskColumns(page)).toEqual(columnsBefore);
