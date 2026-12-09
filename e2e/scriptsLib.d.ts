@@ -8,3 +8,7 @@ declare module "*/scripts/lib/display.mjs" {
 declare module "*/scripts/lib/seed.mjs" {
   export function seedProfile(dir: string, opts?: { light?: boolean }): void;
 }
+declare module "*/scripts/lib/freePort.mjs" {
+  export function isPortFree(port: number): Promise<boolean>;
+  export function findFreePort(start: number, tries?: number, probe?: (port: number) => Promise<boolean>): Promise<number>;
+}
