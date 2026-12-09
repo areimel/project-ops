@@ -33,7 +33,7 @@ test("what the owner changes survives a relaunch", async ({ launch, relaunch }) 
 
   // Tasks: create one and move it to In progress, then put it first in that column.
   await goTo(page, "Tasks");
-  await page.getByRole("button", { name: "New task" }).click();
+  await page.locator("#content").getByRole("button", { name: "New task", exact: true }).click();
   dialog = page.getByRole("dialog", { name: "New task" });
   await dialog.getByLabel("Title").fill("E2E moved task");
   await dialog.getByRole("button", { name: "Add task" }).click();

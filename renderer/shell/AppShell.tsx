@@ -70,10 +70,10 @@ export function AppShell() {
   // A link click drops a quick action still waiting for its screen (one a leave-guard cancelled).
   const openApp = useCallback((id: string) => { registry.clearPending(); navigate({ type: "open", appId: id }); }, [registry, navigate]);
   // A quick action: open the screen, then run its command once the screen has registered it.
+  // Queued only once the move is made, so a leave-guard answered "Stay here" leaves nothing waiting.
   const runQuick = useCallback((appId: string, commandId: string) => {
     registry.clearPending();
-    navigate({ type: "open", appId });
-    registry.runWhenReady(commandId);
+    void navigate({ type: "open", appId }).then((moved) => { if (moved) registry.runWhenReady(commandId); });
   }, [registry, navigate]);
   const api = useMemo<ShellApi>(() => ({
     route, navigate, toast: toasts.push, confirm: confirm.confirm, hint: hintOf,
