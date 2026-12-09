@@ -4,6 +4,7 @@ import { brand } from "../../shared/brand";
 import { pickOpenFile, pickSaveFile } from "../features/files";
 import { getWindow } from "../window";
 import { invalidateScan } from "../features/projectsScanRun";
+import { invalidateUsage } from "../features/usageRun";
 import { applyCollections, buildBundle, clearCollections, exportCollections, healBundle, type BundleCollection } from "./bundle";
 import { projectsStore, rootsStore } from "./projects";
 import { projectSpec, rootSpec } from "../../shared/projects";
@@ -12,13 +13,16 @@ import { tasksStore } from "./tasks";
 import { forgetRemovedTask } from "../features/tasks";
 import { resourceLinkSpec } from "../../shared/resources/links";
 import { resourceLinksStore } from "./resources";
+import { serviceSpec } from "../../shared/usage/services";
+import { servicesStore } from "./services";
+import { clearTokens } from "./tokens";
 import { getSettings, resetSettings, updateSettings } from "./settings";
 import { getDb, isDbNewer, resetNewerDb } from "./db";
 import { resetLegacyNewer } from "./legacyImport";
 
 const targets = (): Record<string, BundleCollection> => ({
   [projectSpec.name]: projectsStore(), [rootSpec.name]: rootsStore(), [resourceLinkSpec.name]: resourceLinksStore(),
-  [taskSpec.name]: tasksStore(),
+  [taskSpec.name]: tasksStore(), [serviceSpec.name]: servicesStore(),
 });
 
 const MAX_IMPORT_BYTES = 50 * 1024 * 1024;
@@ -45,6 +49,7 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
   const bundle = healBundle(raw);
   if (!bundle) throw new Error(`That file is not an export from ${brand.name}.`);
   invalidateScan();   // a running scan must not write over what is imported
+  invalidateUsage();
   forgetRemovedTask();   // an Undo for a task must not outlive the data it came from
   // All or nothing: a newer-version collection refuses before any write; a failed write (or settings update)
   // puts back the collections already replaced, then throws.
@@ -57,9 +62,11 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
  */
 export function resetData(): void {
   invalidateScan();
+  invalidateUsage();
   forgetRemovedTask();
   if (isDbNewer()) resetNewerDb();   // a database from a newer version is moved aside whole, never edited
   resetLegacyNewer(getDb(), Date.now());   // legacy files from a newer version are moved aside, not imported later
   clearCollections(targets());
+  clearTokens();
   resetSettings();
 }

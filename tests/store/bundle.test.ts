@@ -130,7 +130,7 @@ describe("bundle", () => {
 
 describe("collection order", () => {
   it("COLLECTION_NAMES is parent-first and matches the table definitions", () => {
-    expect(COLLECTION_NAMES).toEqual(["project-roots", "projects", "resource-links", "tasks"]);
+    expect(COLLECTION_NAMES).toEqual(["project-roots", "projects", "resource-links", "tasks", "services"]);
     expect(COLLECTION_NAMES).toEqual(PARENT_FIRST);
   });
 

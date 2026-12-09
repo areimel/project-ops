@@ -1,0 +1,19 @@
+/* The resource links board. Tokens only; classes start with resources-. */
+.resources-links { --card-min: 220px; --card-gap: var(--sp-5) var(--sp-4); }
+.resources-link-group-name { margin: 0 0 var(--sp-2); padding-bottom: var(--sp-2); border-bottom: var(--line-w) solid var(--line); color: var(--text-muted); }
+.resources-link-list { margin: 0; padding: 0; list-style: none; }
+.resources-link { display: flex; align-items: center; gap: var(--sp-1); margin: 0 calc(-1 * var(--sp-2)); }
+.resources-link:hover, .resources-link:focus-within { background: var(--hover); }
+.resources-link-open {
+  display: flex; align-items: center; gap: var(--sp-1); flex: 1; min-width: 0; min-height: var(--control-h);
+  padding: 0 var(--sp-2); border: 0; background: none; color: var(--text); text-align: left;
+}
+.resources-link-open:hover { color: var(--accent-text); }
+.resources-link-open:focus-visible { outline-offset: -2px; }
+.resources-link-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resources-link-open svg { flex: none; color: var(--text-muted); }
+.resources-link-edit { flex: none; color: var(--text-muted); opacity: 0; }
+.resources-link:hover .resources-link-edit, .resources-link-edit:focus-visible { opacity: 1; }
+@media (hover: none) { .resources-link-edit { opacity: 1; } }
+
+.resources-hint { max-width: 64ch; }

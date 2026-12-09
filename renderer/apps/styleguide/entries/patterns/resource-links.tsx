@@ -1,4 +1,4 @@
-import { ResourceLinks } from "../../../dashboard/ResourceLinks";
+import { ResourceLinks } from "../../../resources/ResourceLinks";
 import { RESOURCE_LINKS } from "../../fixtures";
 import type { CatalogueEntry } from "../../types";
 
@@ -8,7 +8,7 @@ export const entry = {
   id: "resource-links",
   title: "Resource links",
   family: "patterns",
-  source: "renderer/apps/dashboard/ResourceLinks.tsx",
+  source: "renderer/apps/resources/ResourceLinks.tsx",
   exports: ["ResourceLinks", "groupLinks"],
   purpose: "The owner's own links (hosting, analytics and the like) on the dashboard, under group headings, with an Add link button. A link opens in the browser; a pencil that shows on hover or focus edits it.",
   useFor: [
@@ -21,7 +21,7 @@ export const entry = {
     "Links that live in the app's chrome, such as help or the website: those come from brand.links.",
     "A long list that needs search: this has no filtering.",
   ],
-  snippet: "<ResourceLinks links={links} full={links.length >= 100}\n  onOpen={(id) => openLink(id)}\n  onEdit={(id) => editLink(id)}\n  onAdd={addLink} />\n// groupLinks(links) in dashboardModel.ts: ungrouped first as\n// General, then groups A to Z, names A to Z inside each",
+  snippet: "<ResourceLinks links={links} full={links.length >= 100}\n  onOpen={(id) => openLink(id)}\n  onEdit={(id) => editLink(id)}\n  onAdd={addLink} />\n// groupLinks(links) in linksModel.ts: ungrouped first as\n// General, then groups A to Z, names A to Z inside each",
   specimens: [
     {
       label: "Grouped links", wide: true,
@@ -52,6 +52,6 @@ export const entry = {
     "The component takes links by prop and reports ids; opening, editing and the 100-link limit (full) belong to the dashboard, which owns the dialog.",
     "Groups come from groupLinks: ungrouped links first under General, names that differ only by case are one group.",
     "Empty state is a hint paragraph, not an EmptyState, because the section keeps its Add link button.",
-    "Styles are dashboard.css (.dashboard-links, .dashboard-link-*); the section head rule is scoped to .dashboard, so the specimen sits in a plain .dashboard wrapper (it only sets overflow).",
+    "Styles are resources/links.css (.resources-links, .resources-link-*); the section head rule is scoped to .dashboard, so the specimen sits in a plain .dashboard wrapper (it only sets overflow).",
   ],
 } satisfies CatalogueEntry;

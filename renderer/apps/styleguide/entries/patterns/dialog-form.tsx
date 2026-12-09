@@ -1,4 +1,4 @@
-import { LinkDialog } from "../../../dashboard/LinkDialog";
+import { LinkDialog } from "../../../resources/LinkDialog";
 import { ProjectDialog } from "../../../projects/ProjectDialog";
 import { PROJECTS, RESOURCE_LINKS } from "../../fixtures";
 import type { CatalogueEntry } from "../../types";

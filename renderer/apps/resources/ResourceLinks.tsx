@@ -4,7 +4,8 @@ import { Button } from "../../components/common/Button";
 import { Icon } from "../../components/common/Icon";
 import { IconButton } from "../../components/common/IconButton";
 import { MosaicCell } from "../../components/common/Mosaic";
-import { groupLinks } from "./dashboardModel";
+import "./links.css";
+import { groupLinks } from "./linksModel";
 
 interface Props {
   links: readonly ResourceLinkView[];
@@ -24,21 +25,21 @@ export function ResourceLinks({ links, error, full, onOpen, onEdit, onAdd }: Pro
       <Button variant="quiet" icon="plus" disabled={full} title={full ? "The list is full. Remove a link to add another." : undefined}
         onClick={onAdd}>Add link</Button>}>
       {error ? (
-        <p className="hint dashboard-hint">{error}</p>
+        <p className="hint resources-hint">{error}</p>
       ) : groups.length === 0 ? (
-        <p className="hint dashboard-hint">Keep the tools you open all the time here: hosting, domains, analytics. They open in your browser.</p>
+        <p className="hint resources-hint">Keep the tools you open all the time here: hosting, domains, analytics. They open in your browser.</p>
       ) : (
-        <div className="card-grid dashboard-links">
+        <div className="card-grid resources-links">
           {groups.map((g) => (
-            <div key={g.group} className="dashboard-link-group">
-              <h3 className="label dashboard-link-group-name">{g.group === "" ? "General" : g.group}</h3>
-              <ul className="dashboard-link-list" aria-label={g.group === "" ? "General links" : `${g.group} links`}>
+            <div key={g.group} className="resources-link-group">
+              <h3 className="label resources-link-group-name">{g.group === "" ? "General" : g.group}</h3>
+              <ul className="resources-link-list" aria-label={g.group === "" ? "General links" : `${g.group} links`}>
                 {g.links.map((l) => (
-                  <li key={l.id} className="dashboard-link">
-                    <button type="button" className="dashboard-link-open" title={l.url} onClick={() => onOpen(l.id)}>
-                      <span className="dashboard-link-name">{l.name}</span><Icon name="arrowUpRight" size={12} />
+                  <li key={l.id} className="resources-link">
+                    <button type="button" className="resources-link-open" title={l.url} onClick={() => onOpen(l.id)}>
+                      <span className="resources-link-name">{l.name}</span><Icon name="arrowUpRight" size={12} />
                     </button>
-                    <IconButton icon="pencil" label={`Edit ${l.name}`} className="dashboard-link-edit" onClick={() => onEdit(l.id)} />
+                    <IconButton icon="pencil" label={`Edit ${l.name}`} className="resources-link-edit" onClick={() => onEdit(l.id)} />
                   </li>
                 ))}
               </ul>

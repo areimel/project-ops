@@ -9,7 +9,7 @@ import { MIGRATIONS } from "../../electron/store/migrations";
 
 const TABLES = [
   "meta", "settings", "scan_roots", "projects", "project_tags", "project_links", "project_sites", "project_services",
-  "project_scans", "project_stack", "project_commit_days", "resource_links", "tasks", "task_tags",
+  "project_scans", "project_stack", "project_commit_days", "resource_links", "tasks", "task_tags", "services", "service_meters", "service_tokens",
 ];
 const names = (db: DatabaseSync): string[] =>
   (db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all() as { name: string }[]).map((r) => r.name);
@@ -175,9 +175,9 @@ describe("schema CHECKs", () => {
     expect(() => db.prepare("INSERT INTO project_commit_days(project_id,day,count) VALUES (?,'2026-01-01',0)").run(id)).toThrow();
   });
 
-  it("migration 002 drops notes: latest version is 2 and a version 1 database with notes rows migrates cleanly", () => {
+  it("migration 002 drops notes: a version 1 database with notes rows migrates cleanly", () => {
     expect(MIGRATIONS.at(-1)?.version).toBe(MIGRATIONS.length);
-    expect(MIGRATIONS.length).toBe(2);
+    expect(MIGRATIONS[1].name).toBe("drop_notes");
     const db = memory();
     db.exec("BEGIN");
     db.exec(MIGRATIONS[0].sql);
@@ -185,7 +185,7 @@ describe("schema CHECKs", () => {
     db.exec("COMMIT");
     db.prepare("INSERT INTO notes(id,created_at,updated_at,position,kind,text,done) VALUES (?,1,1,0,'todo','x',0)").run("0123456789abcdef");
     expect(migrate(db)).toEqual({ newer: false });
-    expect(version(db)).toBe(2);
+    expect(version(db)).toBe(MIGRATIONS.length);
     expect(names(db)).not.toContain("notes");
   });
 });

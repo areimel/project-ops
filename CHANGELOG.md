@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 - 2026-12-08
+- A new Resources screen (Ctrl/Cmd+4): the owner's links move here from the dashboard, with the services and their usage meters beside them
+- Live usage meters for GitHub Actions minutes (this month) and Cloudflare Workers requests (today), refreshed in the background every few hours (set in Settings; 0 turns it off)
+- Services have custom meters, renewal dates and notes; a custom service's meters are typed in by hand
+- API tokens are stored encrypted with the system keyring, are never shown again once saved, and are never exported; without a keyring, live usage is refused
+- Usage flags on the dashboard's Needs attention: a meter near or over its limit, a renewal within a week, and a failed fetch
+
 ## 0.9.0 - 2026-12-08
 - Notes and to-dos are removed from the dashboard; their table is deleted on upgrade, so export your data first if you want to keep them (an export made before this version still imports, and its notes are ignored)
 - The dashboard's situation board now holds the activity panel and, beside it, a task feed: the open tasks most in need of attention (overdue first, then due today, due within a week, then in progress, to do and backlog), up to eight, with a check box to mark one done (Undo is offered) and buttons to add a task or open the board

@@ -14,6 +14,7 @@ export interface Settings {
   closeToTray: boolean;      // default false
   editor: EditorId | null;   // shared/launchers.ts id; null = the first one installed
   terminal: TerminalId | null;
+  usageRefreshHours: number; // integer 0..168, hours between usage refreshes; 0 = off
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -30,6 +31,7 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     lightContrast: "hard", darkContrast: "hard",
     accent: null, closeToTray: false,
     editor: null, terminal: null,
+    usageRefreshHours: 6,
   };
 }
 
@@ -50,6 +52,9 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
   if (typeof raw.closeToTray === "boolean") out.closeToTray = raw.closeToTray;
   if (raw.editor === null || isEditorId(raw.editor)) out.editor = raw.editor;
   if (raw.terminal === null || isTerminalId(raw.terminal)) out.terminal = raw.terminal;
+  if (typeof raw.usageRefreshHours === "number" && Number.isInteger(raw.usageRefreshHours) && raw.usageRefreshHours >= 0 && raw.usageRefreshHours <= 168) {
+    out.usageRefreshHours = raw.usageRefreshHours;
+  }
   return out;
 }
 

@@ -4,7 +4,7 @@ import { joinIds } from "./fieldModel";
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
   label: string; hideLabel?: boolean; value: string; onChange(v: string): void; onEnter?(): void;
-  type?: "text" | "search" | "number" | "date";
+  type?: "text" | "search" | "number" | "date" | "password";
   /** Draws the error border and sets `aria-invalid`. Say what is wrong in text next to the field (or use `error`). */
   invalid?: boolean;
   /** What is wrong, in words: shown under the field, linked with `aria-describedby`, and marks it invalid. */
