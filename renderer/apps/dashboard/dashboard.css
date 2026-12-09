@@ -1,5 +1,5 @@
-/* The dashboard: the sidebar and the main body, each scrolling on its own (sidebar.css). Tokens only; classes start with dashboard-. */
-.dashboard { overflow: hidden; min-height: 0; }
+/* The dashboard page, scrolling inside the shell content area. Tokens only; classes start with dashboard-. */
+.dashboard { min-height: 0; overflow: auto; }
 .dashboard.dashboard-center { display: grid; place-items: center; }
 .dashboard-page { display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-5); }
 .dashboard-page > .empty-state { margin: var(--sp-6) auto; }

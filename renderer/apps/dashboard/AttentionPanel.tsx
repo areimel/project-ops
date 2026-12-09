@@ -4,19 +4,17 @@ import { Ledger, LedgerRow } from "../../components/common/Ledger";
 import { MosaicCell } from "../../components/common/Mosaic";
 import { StatusDot } from "../../components/common/StatusDot";
 import type { AttentionItem } from "./intelModel";
-import { PanelCount, PanelHint } from "./PanelParts";
+import { PanelCount, PanelHint, type PanelSpan } from "./PanelParts";
 import "./panels.css";
 
 const CAP = 6;
 
-interface Props {
+interface Props extends PanelSpan {
   items: AttentionItem[];
   onShow(id: string): void;
   onUnsorted(): void;
   onTasks(): void;
   onResources(): void;
-  span?: number;
-  narrowSpan?: 6 | 12;
 }
 
 const TONE_LABEL = { accent: "Notice", danger: "Problem", muted: "Note", success: "Fine" } as const;
