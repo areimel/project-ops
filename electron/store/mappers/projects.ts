@@ -15,6 +15,7 @@ export const projectsDef: TableDef = {
     { column: "status", path: "status", type: "text" },
     { column: "pinned", path: "pinned", type: "bool" },
     { column: "last_opened_at", path: "lastOpenedAt", type: "int" },
+    { column: "serial", path: "serialNo", type: "int" },
   ],
   // A row child comes before the lists nested under it.
   children: [

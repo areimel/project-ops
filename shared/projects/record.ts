@@ -2,6 +2,7 @@
 // ProjectView (view.ts), and changes one only through a healed ProjectPatch (patch.ts).
 import type { CollectionSpec } from "../collections/base";
 import { isRecordId } from "../collections/base";
+import { assignSerials } from "./serial";
 import { bool, boolOrNull, isObject, isoDate, line, oneOf, strList, text, timestamp } from "../collections/heal";
 
 export const PROJECT_LIMITS = {
@@ -79,6 +80,7 @@ export interface ProjectFields {
   site: ProjectSite;             // user values
   links: ProjectLinks;           // user values; the view falls back to scan.repoUrl for repo
   lastOpenedAt: number | null;   // ms; set by main when projects:open succeeds, never by the page
+  serialNo: number | null;       // the global serial number (1..9999), assigned once by the store (assignSerials); never set by the page
   scan: ProjectScan;
 }
 
@@ -206,11 +208,12 @@ export function healProject(raw: unknown): ProjectFields | null {
     site: healSite(raw.site),
     links: healLinks(raw.links),
     lastOpenedAt: timestamp(raw.lastOpenedAt),
+    serialNo: typeof raw.serialNo === "number" && Number.isInteger(raw.serialNo) && raw.serialNo >= 1 && raw.serialNo <= 9999 ? raw.serialNo : null,
     scan: healScan(raw.scan),
   };
 }
 
 /** Not in any table the page can name: only main opens it (openCollection(projectSpec)). */
 export const projectSpec: CollectionSpec<ProjectFields> = {
-  name: "projects", version: 1, max: PROJECT_LIMITS.max, heal: healProject,
+  name: "projects", version: 1, max: PROJECT_LIMITS.max, heal: healProject, finalize: assignSerials,
 };

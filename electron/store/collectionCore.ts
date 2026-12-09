@@ -60,7 +60,7 @@ export function createCollection<F>(spec: CollectionSpec<F>, io: CollectionIo = 
       const rec = toRecord(item, used);
       if (rec) out.push(rec);
     }
-    return out;
+    return spec.finalize ? spec.finalize(out) : out;
   }
 
   // `{version, items}`. Missing reads as empty. A file that exists but is not an envelope is "damaged": it is
@@ -86,14 +86,17 @@ export function createCollection<F>(spec: CollectionSpec<F>, io: CollectionIo = 
     if (newer) throw new Error(`These ${spec.name} were saved by a newer version of the app. Update the app to open them.`);
   };
 
-  /** Saves, then adopts `next`. A failed write throws and leaves the previous state in place. */
-  function commit(next: R[]): void {
+  /** Finalizes, saves, then adopts the list. A failed write throws and leaves the previous state in place.
+   *  Returns the list as committed, so a caller can read back the record with any finalized fields. */
+  function commit(list: R[]): R[] {
+    const next = spec.finalize ? spec.finalize(list) : list;
     if (damaged) {
       try { io.quarantine?.(); } catch (e) { throw new Error(`Could not save your ${spec.name}: ${reason(e)}`); }
       damaged = false;
     }
     try { io.write?.({ version: spec.version, items: next }); } catch (e) { throw new Error(`Could not save your ${spec.name}: ${reason(e)}`); }
     publish(next);
+    return next;
   }
 
   function publish(next: R[]): void {
@@ -107,6 +110,8 @@ export function createCollection<F>(spec: CollectionSpec<F>, io: CollectionIo = 
   const reason = (e: unknown): string => (e instanceof Error ? e.message : String(e));
   const indexOf = (id: string): number => items.findIndex((r) => r.id === id);
   const full = (): void => { if (items.length >= spec.max) throw new Error(`Limit reached: ${spec.max} ${spec.name}`); };
+  /** The record as committed (finalize may have changed it), else the one built. */
+  const committed = (list: R[], rec: R): R => list.find((r) => r.id === rec.id) ?? rec;
   const unusable = (): never => { throw new Error(`Invalid ${spec.name} record`); };
 
   return {
@@ -118,8 +123,7 @@ export function createCollection<F>(spec: CollectionSpec<F>, io: CollectionIo = 
       const fields = spec.heal(input) ?? unusable();
       const t = now();
       const rec = { ...fields, id: freshId(new Set(items.map((r) => r.id))), createdAt: t, updatedAt: t } as R;
-      commit([...items, rec]);
-      return rec;
+      return committed(commit([...items, rec]), rec);
     },
     update(id, patch, opts) {
       open();
@@ -129,8 +133,7 @@ export function createCollection<F>(spec: CollectionSpec<F>, io: CollectionIo = 
       const { id: _id, createdAt, updatedAt, ...current } = items[i] as RecordBase & Record<string, unknown>;
       const fields = spec.heal({ ...current, ...(patch as Record<string, unknown>) }) ?? unusable();
       const rec = { ...fields, id, createdAt, updatedAt: opts?.keepUpdatedAt ? updatedAt : now() } as R;
-      commit(items.map((r, j) => (j === i ? rec : r)));
-      return rec;
+      return committed(commit(items.map((r, j) => (j === i ? rec : r))), rec);
     },
     remove(id) {
       open();
@@ -145,8 +148,7 @@ export function createCollection<F>(spec: CollectionSpec<F>, io: CollectionIo = 
       full();
       const rec = toRecord(record, new Set(items.map((r) => r.id))) ?? unusable();
       const at = Number.isInteger(index) ? Math.min(Math.max(index, 0), items.length) : items.length;
-      commit([...items.slice(0, at), rec, ...items.slice(at)]);
-      return rec;
+      return committed(commit([...items.slice(0, at), rec, ...items.slice(at)]), rec);
     },
     reorder(ids) {
       open();

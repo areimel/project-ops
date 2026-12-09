@@ -8,5 +8,8 @@ export interface CollectionSpec<F> {
   /** Fields only. Fills defaults, trims to limits, drops unknown keys; null = unusable. Used for file reads,
    *  create (heal(input)), update (heal({...current, ...patch})) and restore. */
   heal(raw: unknown): F | null;
+  /** A whole-list pass run after healing on load, replaceAll and the legacy import's read, and before every write
+   *  (e.g. projects number their serials). Returns the same array when nothing changed. */
+  finalize?(items: (RecordBase & F)[]): (RecordBase & F)[];
 }
 export type Removed<T> = { record: T; index: number };

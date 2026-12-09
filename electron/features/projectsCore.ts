@@ -52,6 +52,7 @@ export function newManualProject(path: string, detected: DetectedScan | null, gi
     site: emptySite(),
     links: { repo: null, site: null, docs: null },
     lastOpenedAt: null,
+    serialNo: null,
     scan: scanFacts(emptyScan(), detected, git, now),
   };
 }

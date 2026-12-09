@@ -49,7 +49,7 @@ describe("project heal", () => {
   it("fills defaults and drops unknown keys", () => {
     expect(healProject({ path: PATH, id: "x", extra: 1 })).toEqual({
       path: PATH, origin: "manual", rootId: null, missing: false, hidden: false, name: null, description: null,
-      category: "", tags: [], status: "active", pinned: false, site: emptySite(), links: { repo: null, site: null, docs: null }, lastOpenedAt: null,
+      category: "", tags: [], status: "active", pinned: false, site: emptySite(), links: { repo: null, site: null, docs: null }, lastOpenedAt: null, serialNo: null,
       scan: { name: null, description: null, repoUrl: null, branch: null, lastCommitAt: null, dirty: null, stack: [], scannedAt: null, commitDays: [] },
     });
   });
@@ -126,6 +126,12 @@ describe("healProjectPatch", () => {
     expect(healProjectPatch({ lastOpenedAt: 5, pinned: true })).toEqual({ pinned: true });
     expect(healProject({ path: PATH, lastOpenedAt: 1234 })?.lastOpenedAt).toBe(1234);
     expect(healProject({ path: PATH, lastOpenedAt: "soon" })?.lastOpenedAt).toBeNull();
+  });
+
+  it("the page cannot set serialNo; a stored one heals as an integer 1..9999", () => {
+    expect(healProjectPatch({ serialNo: 5, pinned: true })).toEqual({ pinned: true });
+    expect(healProject({ path: PATH, serialNo: 23 })?.serialNo).toBe(23);
+    for (const bad of [0, 10000, 1.5, "3", null, -1]) expect(healProject({ path: PATH, serialNo: bad })?.serialNo).toBeNull();
   });
 
   it("keeps valid user fields, drops invalid ones", () => {

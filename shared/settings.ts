@@ -1,5 +1,6 @@
 import { brand } from "./brand";
 import { isObject } from "./collections/heal";
+import { healCategoryCodes } from "./projects/serial";
 import { isEditorId, isTerminalId, type EditorId, type TerminalId } from "./launchers";
 import { isContrast, isThemeId, type Contrast, type ThemeId } from "./theme";
 
@@ -15,6 +16,7 @@ export interface Settings {
   editor: EditorId | null;   // shared/launchers.ts id; null = the first one installed
   terminal: TerminalId | null;
   usageRefreshHours: number; // integer 0..168, hours between usage refreshes; 0 = off
+  categoryCodes: Record<string, string>; // per-category serial code overrides keyed by categoryKey; {} = all auto
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -32,6 +34,7 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     accent: null, closeToTray: false,
     editor: null, terminal: null,
     usageRefreshHours: 6,
+    categoryCodes: {},
   };
 }
 
@@ -55,6 +58,7 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
   if (typeof raw.usageRefreshHours === "number" && Number.isInteger(raw.usageRefreshHours) && raw.usageRefreshHours >= 0 && raw.usageRefreshHours <= 168) {
     out.usageRefreshHours = raw.usageRefreshHours;
   }
+  if (isObject(raw.categoryCodes)) out.categoryCodes = healCategoryCodes(raw.categoryCodes);
   return out;
 }
 
