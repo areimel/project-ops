@@ -13,6 +13,8 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { ShellProvider, type ShellApi, type ShellInternals, type TitleInfo } from "./ShellContext";
 import { ShortcutHelp } from "./ShortcutHelp";
 import { AppMenu } from "./AppMenu";
+import { Sidebar } from "./Sidebar";
+import { isCollapsed, loadSidebarState, saveSidebarState } from "./sidebarState";
 import { WindowControls } from "./WindowControls";
 import { TitleBar } from "./TitleBar";
 import { TitleBlock } from "./TitleBlock";
@@ -40,6 +42,10 @@ export function AppShell() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [mode] = useSetting("mode");
   const win = useWindowState();
+  const [collapsed, setCollapsed] = useState(() => isCollapsed(loadSidebarState(), window.innerWidth));
+  const toggleSidebar = useCallback(() => {
+    setCollapsed((c) => { saveSidebarState({ collapsed: !c }); return !c; });
+  }, []);
 
   const app = route.view === "app" ? APPS.find((a) => a.id === route.appId) ?? null : null;
   const commands = useMemo(() => activeCommands(app, APPS), [app]);
@@ -74,14 +80,17 @@ export function AppShell() {
 
   return (
     <ShellProvider api={api} internals={internals}>
-      <div className="shell" data-view={route.view} data-window-focused={win.focused} data-platform={window.app.platform}>
+      <div className="shell" data-view={route.view} data-window-focused={win.focused} data-platform={window.app.platform} data-sidebar={collapsed ? "folded" : "open"}>
         <TitleBar
           name={name} mode={mode} hintOf={hintOf} paletteKey={keyFor(commands, "shell.palette")} onPalette={togglePalette}
           onSettings={() => navigate({ type: route.view === "settings" ? "home" : "settings" })}
           onHome={() => navigate({ type: "home" })} inSettings={route.view === "settings"}
-          apps={APPS} activeApp={app?.id ?? null} onOpenApp={(id) => navigate({ type: "open", appId: id })}
           menu={<AppMenu registry={registry} activeApp={app} maximized={win.maximized} onAbout={() => navigate({ type: "settings" })} />}
           windowControls={<WindowControls state={win} />}
+        />
+        <Sidebar
+          apps={APPS} activeApp={app?.id ?? null} onOpenApp={(id) => navigate({ type: "open", appId: id })}
+          hintOf={hintOf} collapsed={collapsed} onToggle={toggleSidebar}
         />
         <main className="shell-content" id="content">{content}</main>
         <footer className="shell-footer">
