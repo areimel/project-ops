@@ -4,7 +4,7 @@ The styleguide is a third screen, `renderer/apps/styleguide/`, that shows every 
 
 It is dev-only. `__STYLEGUIDE__` (set in `vite.config.ts`, false only for `--mode release`) removes it from release builds: `pnpm build:release` (which `pnpm dist`, `dist:win` and `dist:mac` run) builds with the flag off, and `scripts/check-release.mjs` fails the build if `dist-renderer` still holds styleguide code.
 
-Open it with the "Styleguide" button in the title bar, `Ctrl/Cmd+4` (it comes after Dashboard, Projects and Tasks), or "Go to Styleguide" in the command palette. In `pnpm dev` and plain `pnpm build` it is always there.
+Open it with the "Styleguide" link at the foot of the sidebar's screen list, `Ctrl/Cmd+5` (it comes after Dashboard, Projects, Tasks and Resources), or "Go to Styleguide" in the command palette. In `pnpm dev` and plain `pnpm build` it is always there.
 
 ## The rule
 
@@ -125,12 +125,12 @@ The rail and the sheet numbers (`SG-01`, ...) follow `FAMILIES` in `styleguideMo
 
 ## Capture a sheet
 
-All captures go through `scripts/capture.mjs` (its header lists the options and env vars; it needs Xephyr). Build first, then open the styleguide by clicking its title bar button and scroll to the sheet by its anchor, `styleguide-<id>`. The eval's promise is awaited before the screenshot, so the scroll can wait for the screen to mount.
+All captures go through `scripts/capture.mjs` (its header lists the options and env vars; it needs Xephyr). Build first, then open the styleguide by clicking its link in the sidebar and scroll to the sheet by its anchor, `styleguide-<id>`. The eval's promise is awaited before the screenshot, so the scroll can wait for the screen to mount.
 
 ```bash
 pnpm exec vite build --configLoader runner && pnpm build:electron
 node scripts/capture.mjs --out /tmp/sheet.png --delay 4000 --eval "new Promise((done) => {
-  [...document.querySelectorAll('.titlebar-nav-item')].find((b) => b.textContent.trim() === 'Styleguide').click();
+  [...document.querySelectorAll('nav[aria-label="Screens"] button')].find((b) => b.textContent.trim() === 'Styleguide').click();
   setTimeout(() => { document.getElementById('styleguide-toolbar').scrollIntoView({ block: 'start' }); done('ok'); }, 1000);
 })"
 ```
