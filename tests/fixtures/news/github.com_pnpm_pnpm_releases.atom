@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/pnpm/pnpm/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/pnpm/pnpm/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/pnpm/pnpm/releases.atom"/>
+  <title>Release notes from pnpm</title>
+  <updated>2026-12-11T12:16:59Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/50565430/v13.0.0-alpha.0</id>
+    <updated>2026-12-11T15:00:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pnpm/pnpm/releases/tag/v13.0.0-alpha.0"/>
+    <title>pnpm 13 Alpha 0</title>
+    <content type="html">&lt;p&gt;The first pnpm 13 prerelease uses the global virtual store and the &lt;code&gt;v13&lt;/code&gt; lockfile format by default. Peer dependencies now come only from the project that depends on them, and many deprecated settings are gone. pnpm is no longer published as &lt;code&gt;@pnpm/exe&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;Major Changes&lt;/h3&gt;
+&lt;h4&gt;Installing pnpm&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;pnpm is no longer published as &lt;code&gt;@pnpm/exe&lt;/code&gt;. Install th</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/50565430/v11.29.1</id>
+    <updated>2026-12-10T19:47:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pnpm/pnpm/releases/tag/v11.29.1"/>
+    <title>pnpm 11.29.1</title>
+    <content type="html">&lt;p&gt;This release carries security fixes. It updates vulnerable dependencies, makes pnpm read package tarballs the way npm does, and removes terminal control characters from &lt;code&gt;pnpm list --long&lt;/code&gt; output. It also stops installs from changing the directory that a &lt;code&gt;node_modules&lt;/code&gt; symlink or junction points to.&lt;/p&gt;
+&lt;h3&gt;Patch Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Updated &lt;code&gt;cross-spawn&lt;/code&gt;, &lt;code&gt;tar&lt;/cod</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/50565430/v10.34.10</id>
+    <updated>2026-12-10T19:28:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pnpm/pnpm/releases/tag/v10.34.10"/>
+    <title>pnpm 10.34.10</title>
+    <content type="html">&lt;p&gt;This release fixes a Windows command injection through &lt;code&gt;cross-spawn&lt;/code&gt; and strips terminal control characters from package metadata output. A lockfile that relies on very large YAML merges must be regenerated.&lt;/p&gt;
+&lt;h3&gt;Patch Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class=&quot;commit-link&quot; data-hovercard-type=&quot;commit&quot; data-hovercard-url=&quot;https://github.com/pnpm/pnpm/commit/ae1139e1457cd2a67940f38e091beccea0c4cfef/hovercard&quot; h</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/50565430/v12.29.0</id>
+    <updated>2026-12-10T00:48:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pnpm/pnpm/releases/tag/v12.29.0"/>
+    <title>pnpm 12.29</title>
+    <content type="html">&lt;p&gt;This release lets &lt;code&gt;pnpm install --filter&lt;/code&gt; install only selected dependencies, builds the executables of &lt;code&gt;crate:&lt;/code&gt; development dependencies, and adds &lt;code&gt;rustup&lt;/code&gt; as a tool dependency. Crates that pnpm builds now honor &lt;code&gt;minimumReleaseAge&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;Minor Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;pnpm install --filter&lt;/code&gt; accepts a selector that names direct depen</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+</feed>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RENEWAL_ROW_DAYS, usageAttention } from "../../renderer/apps/dashboard/intelModel";
+import { RENEWAL_ROW_DAYS, statusLine, usageAttention, withNewsAttention, type AttentionItem, type AttentionKind } from "../../renderer/apps/dashboard/intelModel";
 import type { Meter, ServiceView } from "../../shared/usage/services";
 
 // Local noon, so the local calendar day of `now` is the 8th whatever the zone.
@@ -78,5 +78,20 @@ describe("usageAttention", () => {
       service({ name: "Full", meters: [meter({ used: 3000 })] }),
     ], NOW);
     expect(rows.map((r) => [r.name, r.tone])).toEqual([["Full", "danger"], ["Soon", "accent"], ["Broke", "muted"]]);
+  });
+});
+
+describe("news attention rows", () => {
+  const row = (kind: AttentionKind, tone: AttentionItem["tone"]): AttentionItem => ({ kind, projectId: null, name: kind, detail: "", tone });
+
+  it("go after the task rows and before the first lesser row", () => {
+    const base = [row("missing", "danger"), row("tasks", "danger"), row("dirty", "accent"), row("stale", "muted")];
+    expect(withNewsAttention(base, [row("news", "danger")]).map((r) => r.kind)).toEqual(["missing", "tasks", "news", "dirty", "stale"]);
+    expect(withNewsAttention([row("dirty", "accent")], [row("news", "danger")]).map((r) => r.kind)).toEqual(["news", "dirty"]);
+    expect(withNewsAttention([], [row("news", "danger")]).map((r) => r.kind)).toEqual(["news"]);
+  });
+
+  it("are not counted by the status line", () => {
+    expect(statusLine([row("news", "danger")], []).clear).toBe(true);
   });
 });

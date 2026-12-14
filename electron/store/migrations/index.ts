@@ -3,7 +3,8 @@ import { INITIAL } from "./001_initial";
 import { DROP_NOTES } from "./002_drop_notes";
 import { SERVICES } from "./003_services";
 import { PROJECT_SERIALS } from "./004_project_serials";
+import { NEWS } from "./005_news";
 
 export interface Migration { version: number; name: string; sql: string }
 
-export const MIGRATIONS: readonly Migration[] = [INITIAL, DROP_NOTES, SERVICES, PROJECT_SERIALS];
+export const MIGRATIONS: readonly Migration[] = [INITIAL, DROP_NOTES, SERVICES, PROJECT_SERIALS, NEWS];

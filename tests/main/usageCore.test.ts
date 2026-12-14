@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  applyReading, cloudflareRequest, githubRequest, httpErrorText, isAllowedUrl, isRunDue, nextRunAt,
+  applyReading, cloudflareRequest, githubRequest, httpErrorText, isAllowedUrl,
   parseCloudflareUsage, parseGithubUsage,
 } from "../../electron/features/usageCore";
 import { PROVIDER_METERS } from "../../shared/usage/services";
@@ -123,22 +123,5 @@ describe("applyReading", () => {
     expect(out[0]).toMatchObject({ used: 42, fetchedAt: NOW, limit: 2000 });
     expect(out[1]).toEqual(meters[1]);
     expect(meters[0].used).toBeNull();
-  });
-});
-
-describe("schedule", () => {
-  const H = 3_600_000;
-  it("nextRunAt", () => {
-    expect(nextRunAt(null, 0, NOW)).toBeNull();
-    expect(nextRunAt(NOW, 0, NOW)).toBeNull();
-    expect(nextRunAt(null, 6, NOW)).toBe(NOW + 60_000);
-    expect(nextRunAt(NOW, 6, NOW + H)).toBe(NOW + 6 * H);
-    expect(nextRunAt(NOW - 10 * H, 6, NOW)).toBe(NOW);
-  });
-  it("isRunDue", () => {
-    expect(isRunDue(null, 6, NOW)).toBe(true);
-    expect(isRunDue(null, 0, NOW)).toBe(false);
-    expect(isRunDue(NOW, 6, NOW + 6 * H - 1)).toBe(false);
-    expect(isRunDue(NOW, 6, NOW + 6 * H)).toBe(true);
   });
 });

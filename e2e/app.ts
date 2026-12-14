@@ -46,7 +46,8 @@ export const test = base.extend<Fixtures, { display: void }>({
     const held: { app: ElectronApplication | null } = { app: null };
     const start = async (link?: string): Promise<Running> => {
       await held.app?.close().catch(() => undefined);
-      const env = { ...process.env, DISPLAY: `:${DISPLAY_NUM}`, APP_WINDOW_BOUNDS: "1280x800" } as Record<string, string>;
+      // News is read from the saved answers in tests/fixtures/news, never from the network.
+      const env = { ...process.env, DISPLAY: `:${DISPLAY_NUM}`, APP_WINDOW_BOUNDS: "1280x800", APP_NEWS_FIXTURES: join(ROOT, "tests", "fixtures", "news") } as Record<string, string>;
       delete env.WAYLAND_DISPLAY;
       const app = await electron.launch({
         executablePath: require("electron") as string,

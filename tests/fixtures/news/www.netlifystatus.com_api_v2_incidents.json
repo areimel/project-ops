@@ -1,0 +1,390 @@
+{
+ "page": {
+  "id": "83dz7syz0j3x",
+  "name": "Netlify",
+  "url": "https://www.netlifystatus.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T14:55:24.113Z"
+ },
+ "incidents": [
+  {
+   "id": "s5c71nrz121q",
+   "name": "Some Agent Runner changes not pushing to Netlify Git",
+   "status": "resolved",
+   "created_at": "2026-12-08T15:00:22.151Z",
+   "updated_at": "2026-12-08T17:22:12.107Z",
+   "monitoring_at": "2026-12-08T15:00:22.297Z",
+   "resolved_at": "2026-12-08T17:22:10.979Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/849dwrdljcb8",
+   "started_at": "2026-12-08T15:00:22.141Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "6bvf2k3xcg98",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "s5c71nrz121q",
+     "created_at": "2026-12-08T17:22:10.979Z",
+     "updated_at": "2026-12-08T17:22:11.840Z",
+     "display_at": "2026-12-08T17:22:10.979Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "vlfv3sjxqxd0",
+       "name": "Agent Runners",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2130352252426899476
+    },
+    {
+     "id": "8x6kv7wh6v8v",
+     "status": "monitoring",
+     "body": "Between 14:18 and 14:44 UTC, some Agent Runner code changes did not push to Netlify Git. Deploys still went live. We rolled back the change that caused this and are monitoring the results.",
+     "incident_id": "s5c71nrz121q",
+     "created_at": "2026-12-08T15:00:22.297Z",
+     "updated_at": "2026-12-08T15:00:23.187Z",
+     "display_at": "2026-12-08T15:00:22.297Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "vlfv3sjxqxd0",
+       "name": "Agent Runners",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2130316564641755579
+    }
+   ],
+   "components": [
+    {
+     "id": "999zpz7s4z44",
+     "name": "Build Pipeline",
+     "status": "operational",
+     "created_at": "2016-08-26T19:06:12.274Z",
+     "updated_at": "2026-12-08T17:22:10.926Z",
+     "position": 4,
+     "description": "The system that builds your source code into websites (for git-backed deployments)",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "vlfv3sjxqxd0",
+     "name": "Agent Runners",
+     "status": "operational",
+     "created_at": "2025-10-21T07:25:12.390Z",
+     "updated_at": "2026-12-08T17:22:10.949Z",
+     "position": 28,
+     "description": null,
+     "showcase": true,
+     "start_date": "2025-10-21",
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "cn7t01y9gf8b",
+   "name": "Analytics and Billing Usage Metrics Delayed or Unavailable",
+   "status": "resolved",
+   "created_at": "2026-12-08T10:35:46.603Z",
+   "updated_at": "2026-12-08T10:55:41.230Z",
+   "monitoring_at": "2026-12-08T10:40:36.797Z",
+   "resolved_at": "2026-12-08T10:55:40.493Z",
+   "impact": "major",
+   "shortlink": "https://stspg.io/dr4wrm0czywz",
+   "started_at": "2026-12-08T10:35:46.596Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "pd8yrb0tcmhg",
+     "status": "resolved",
+     "body": "This incident has been resolved. Netlify Analytics data and billing usage metrics are available and operating normally. No data was lost.",
+     "incident_id": "cn7t01y9gf8b",
+     "created_at": "2026-12-08T10:55:40.493Z",
+     "updated_at": "2026-12-08T10:55:41.221Z",
+     "display_at": "2026-12-08T10:55:40.493Z",
+     "affected_components": [
+      {
+       "code": "rdfdmhqxp2wq",
+       "name": "Analytics",
+       "old_status": "partial_outage",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2130254983912366241
+    },
+    {
+     "id": "gy5n02yw38d9",
+     "status": "monitoring",
+     "body": "A fix has been applied and Netlify Analytics data and billing usage metrics are recovering. No data was lost. Data from the affected period may take some time to appear. We are monitoring the results and will post another update within 30 minutes.",
+     "incident_id": "cn7t01y9gf8b",
+     "created_at": "2026-12-08T10:40:36.797Z",
+     "updated_at": "2026-12-08T10:40:37.365Z",
+     "display_at": "2026-12-08T10:40:36.797Z",
+     "affected_components": [
+      {
+       "code": "rdfdmhqxp2wq",
+       "name": "Analytics",
+       "old_status": "partial_outage",
+       "new_status": "partial_outage"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2130251192941019614
+    },
+    {
+     "id": "nqvyp172cx4r",
+     "status": "identified",
+     "body": "Starting at 10:10 UTC, Netlify Analytics data and billing usage metrics may be unavailable or not up to date. We have identified the cause and are working on a fix.",
+     "incident_id": "cn7t01y9gf8b",
+     "created_at": "2026-12-08T10:36:39.503Z",
+     "updated_at": "2026-12-08T10:36:39.991Z",
+     "display_at": "2026-12-08T10:36:39.503Z",
+     "affected_components": [
+      {
+       "code": "rdfdmhqxp2wq",
+       "name": "Analytics",
+       "old_status": "partial_outage",
+       "new_status": "partial_outage"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2130250197251055992
+    }
+   ],
+   "components": [
+    {
+     "id": "rdfdmhqxp2wq",
+     "name": "Analytics",
+     "status": "operational",
+     "created_at": "2019-11-08T17:02:09.624Z",
+     "updated_at": "2026-12-08T10:55:40.447Z",
+     "position": 11,
+     "description": "Analytics provides data captured directly from our servers.",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "gp2vrj0fls9x",
+   "name": "Elevated errors for builds",
+   "status": "resolved",
+   "created_at": "2026-11-23T22:20:18.297Z",
+   "updated_at": "2026-11-23T22:30:42.005Z",
+   "monitoring_at": "2026-11-23T22:24:33.808Z",
+   "resolved_at": "2026-11-23T22:30:41.229Z",
+   "impact": "major",
+   "shortlink": "https://stspg.io/5t1xrtx1x9d9",
+   "started_at": "2026-11-23T22:20:18.288Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "f3d349l6w2gy",
+     "status": "resolved",
+     "body": "This incident has been resolved. Builds are completing successfully.",
+     "incident_id": "gp2vrj0fls9x",
+     "created_at": "2026-11-23T22:30:41.229Z",
+     "updated_at": "2026-11-23T22:30:42.000Z",
+     "display_at": "2026-11-23T22:30:41.229Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "partial_outage",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2124994071785853102
+    },
+    {
+     "id": "91ktdgmdhxkb",
+     "status": "monitoring",
+     "body": "A fix has been applied and builds are completing successfully again. We are monitoring to confirm stability. If a deploy failed during this incident, please retry it.",
+     "incident_id": "gp2vrj0fls9x",
+     "created_at": "2026-11-23T22:24:33.808Z",
+     "updated_at": "2026-11-23T22:24:35.225Z",
+     "display_at": "2026-11-23T22:24:33.808Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "partial_outage",
+       "new_status": "partial_outage"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2124992532400759234
+    },
+    {
+     "id": "mcr6k4nqb29n",
+     "status": "investigating",
+     "body": "We are investigating elevated errors affecting production builds. Some builds are failing during the build step, and affected deploys will show a failed status. Sites that are already deployed are not known to be affected. Our engineering team is actively working on this. We will post another update within 15 minutes.",
+     "incident_id": "gp2vrj0fls9x",
+     "created_at": "2026-11-23T22:20:18.411Z",
+     "updated_at": "2026-11-23T22:20:19.176Z",
+     "display_at": "2026-11-23T22:20:18.411Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "operational",
+       "new_status": "partial_outage"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2124991459489349701
+    }
+   ],
+   "components": [
+    {
+     "id": "999zpz7s4z44",
+     "name": "Build Pipeline",
+     "status": "operational",
+     "created_at": "2016-08-26T19:06:12.274Z",
+     "updated_at": "2026-12-08T17:22:10.926Z",
+     "position": 4,
+     "description": "The system that builds your source code into websites (for git-backed deployments)",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "84jj827kqwzf",
+   "name": "Delayed Support Email Delivery to Microsoft 365 and Outlook Mailboxes",
+   "status": "resolved",
+   "created_at": "2026-11-13T10:29:28.829Z",
+   "updated_at": "2026-11-14T05:53:55.230Z",
+   "monitoring_at": "2026-11-13T18:47:16.000Z",
+   "resolved_at": "2026-11-14T05:53:54.423Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/pz0hkk5cxxmc",
+   "started_at": "2026-11-13T10:29:28.822Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "4ww57gq0hvv8",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "84jj827kqwzf",
+     "created_at": "2026-11-14T05:53:54.423Z",
+     "updated_at": "2026-11-14T05:53:55.222Z",
+     "display_at": "2026-11-14T05:53:54.423Z",
+     "affected_components": [
+      {
+       "code": "ty3v83kprpr0",
+       "name": "Netlify Helpdesk",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2121481733216579745
+    },
+    {
+     "id": "2h6pdqq1j2dc",
+     "status": "monitoring",
+     "body": "We are monitoring email delivery and will provide another update once delivery is back to normal.",
+     "incident_id": "84jj827kqwzf",
+     "created_at": "2026-11-13T18:47:16.236Z",
+     "updated_at": "2026-11-13T18:51:11.937Z",
+     "display_at": "2026-11-13T18:47:16.000Z",
+     "affected_components": [
+      {
+       "code": "ty3v83kprpr0",
+       "name": "Netlify Helpdesk",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2121313967817797985
+    },
+    {
+     "id": "zrx9xxmw4h7v",
+     "status": "identified",
+     "body": "We are aware that some Netlify Support email responses to customers using Microsoft 365 and Outlook-hosted mailboxes are experiencing delivery delays.\n\nThese delays appear to be related to an ongoing Microsoft Exchange Online service disruption, with some messages being temporarily deferred by Microsoft's mail servers.\n\nOur Support team continues to process and respond to tickets, but affected customers may experience delays receiving our replies.\n\nWe are monitoring email delivery and will provi…",
+     "incident_id": "84jj827kqwzf",
+     "created_at": "2026-11-13T10:29:28.926Z",
+     "updated_at": "2026-11-13T10:29:29.683Z",
+     "display_at": "2026-11-13T10:29:28.926Z",
+     "affected_components": [
+      {
+       "code": "ty3v83kprpr0",
+       "name": "Netlify Helpdesk",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2121188695856623628
+    }
+   ],
+   "components": [
+    {
+     "id": "ty3v83kprpr0",
+     "name": "Netlify Helpdesk",
+     "status": "operational",
+     "created_at": "2025-03-27T15:39:15.792Z",
+     "updated_at": "2026-11-14T05:53:54.382Z",
+     "position": 24,
+     "description": "Submissions coming from https://netlify.com/support",
+     "showcase": false,
+     "start_date": "2025-03-27",
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  }
+ ]
+}

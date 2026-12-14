@@ -18,6 +18,14 @@ html, body, #root { height: 100%; }
   font-variant-numeric: tabular-nums;
 }
 
+/* The news strip (ShellNewsStrip) takes its own row under the title bar, outside the drag region. With no strip the
+   grid is the three rows above, unchanged. */
+.shell[data-news="on"] {
+  grid-template-rows: var(--titlebar-h) auto minmax(0, 1fr) var(--footer-h);
+  grid-template-areas: "titlebar titlebar" "news news" "sidebar content" "footer footer";
+}
+.shell > .news-strip { grid-area: news; }
+
 /* The screen switch folds to an icon rail (the sidebar's own styles are in sidebar.css). */
 .shell[data-sidebar="folded"] { grid-template-columns: var(--nav-rail-w) minmax(0, 1fr); }
 

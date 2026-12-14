@@ -1,0 +1,69 @@
+/* NewsStrip: a one-line tape under the title bar. A solid lead block (hazard stripes when an incident is open),
+   a clipped track sliding right to left, a pause button. Tokens only. The one deliberate exception to
+   "motion only in answer to an action": it holds on hover and focus, has a pause button, and does not move under
+   prefers-reduced-motion. */
+.news-strip {
+  --news-strip-h: 30px;
+  display: flex; align-items: stretch; height: var(--news-strip-h); flex: none; min-width: 0;
+  background: var(--surface); border-bottom: var(--line-w) solid var(--line); overflow: hidden;
+}
+
+/* The lead block: a filled plate with a hazard-striped edge. */
+.news-strip-lead {
+  position: relative; flex: none; display: flex; align-items: center;
+  padding: 0 var(--sp-4) 0 calc(var(--sp-4) + var(--sp-3)); border: 0; border-radius: 0;
+  background: var(--tone, var(--accent)); color: var(--accent-ink);
+  font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight);
+  letter-spacing: var(--label-track); text-transform: uppercase; line-height: 1; white-space: nowrap;
+}
+.news-strip-lead.tone-danger { color: var(--danger-ink); }
+.news-strip-lead.tone-success, .news-strip-lead.tone-muted { color: var(--bg); }
+.news-strip-lead::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: var(--sp-3);
+  background: repeating-linear-gradient(45deg, var(--accent-ink) 0 3px, transparent 3px 6px); opacity: 0.55;
+}
+.news-strip-lead.tone-danger::before { background: repeating-linear-gradient(45deg, var(--danger-ink) 0 3px, transparent 3px 6px); }
+button.news-strip-lead { cursor: pointer; }
+button.news-strip-lead:hover { filter: brightness(1.08); }
+button.news-strip-lead:focus-visible { outline-offset: -3px; outline-color: currentColor; }
+/* An open incident: the whole strip's rule turns danger, and the lead plate carries full hazard stripes. */
+.news-strip-alert { border-bottom-color: var(--danger); }
+.news-strip-alert .news-strip-lead::before { width: var(--sp-4); opacity: 0.9; }
+.news-strip-alert .news-strip-lead { padding-left: calc(var(--sp-4) + var(--sp-4)); }
+
+/* The viewport clips; the track holds one copy, or two for the loop. */
+.news-strip-viewport {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--bg) var(--sp-4), var(--bg) calc(100% - var(--sp-4)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, var(--bg) var(--sp-4), var(--bg) calc(100% - var(--sp-4)), transparent 100%);
+}
+.news-strip-track { display: flex; width: max-content; flex: none; will-change: transform; }
+.news-strip-scroll .news-strip-track { animation: news-strip-slide var(--news-strip-time, 60s) linear infinite; }
+.news-strip-scroll.is-held .news-strip-track { animation-play-state: paused; }
+@keyframes news-strip-slide { from { transform: translateX(0); } to { transform: translateX(calc(var(--news-strip-shift, 0px) * -1)); } }
+
+/* Reduced motion: a plain row you scroll by hand, with one copy. */
+.news-strip-reduced .news-strip-viewport { overflow-x: auto; overflow-y: hidden; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
+.news-strip-reduced .news-strip-track { animation: none; }
+
+/* The inset keeps the first item clear of the left fade; both copies carry it, so the loop stays seamless. */
+.news-strip-list { display: flex; align-items: center; flex: none; margin: 0; padding: 0 0 0 var(--sp-4); list-style: none; width: max-content; }
+.news-strip-li { display: flex; align-items: center; flex: none; }
+.news-strip-item {
+  display: inline-flex; align-items: center; gap: var(--sp-2); height: var(--news-strip-h); padding: 0 var(--sp-1);
+  border: 0; border-radius: var(--r); background: none; color: var(--text); cursor: pointer; white-space: nowrap;
+  font-size: var(--fs-sm); line-height: 1;
+}
+.news-strip-item:hover .news-strip-text { text-decoration: underline; text-underline-offset: 3px; }
+.news-strip-item:focus-visible { outline-offset: -2px; background: var(--hover); }
+.news-strip-label {
+  font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight);
+  letter-spacing: var(--label-track); text-transform: uppercase; color: var(--tone-text, var(--text-muted));
+}
+.news-strip-meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+/* The separator: a small solid square, like the kicker's mark. */
+.news-strip-sep { flex: none; width: 5px; height: 5px; margin: 0 var(--sp-4); background: var(--line); }
+
+.news-strip-toggle { flex: none; width: var(--news-strip-h); height: var(--news-strip-h); border-radius: 0; border-top: 0; border-bottom: 0; border-right: 0; border-left: var(--line-w) solid var(--line); }
+.news-strip-toggle:hover:not(:disabled) { border-color: var(--line); }
+.news-strip-toggle:focus-visible { outline-offset: -3px; }

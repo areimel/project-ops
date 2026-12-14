@@ -26,6 +26,8 @@ import { LaunchesPanel } from "./LaunchesPanel";
 import { RecentLedger } from "./RecentLedger";
 import { ResourcesTeaser } from "./ResourcesTeaser";
 import { RESOURCES_APP_ID } from "../resources/resourcesModel";
+import { NewsPreview } from "../resources/news/NewsPreview";
+import { openNewsSection } from "../resources/news/openNews";
 import { useAttention } from "./useAttention";
 import { SituationBoard } from "./plate/SituationBoard";
 import { TaskFeed } from "./plate/TaskFeed";
@@ -69,6 +71,7 @@ export default function DashboardApp() {
   // Like the unsorted row: clear the board's stored filters first, so the overdue tasks are not filtered away.
   const onTasks = () => openTasksBoard(navigate);
   const onResources = () => navigate({ type: "open", appId: RESOURCES_APP_ID });
+  const onNews = () => openNewsSection(navigate);
   const onUnsorted = () => { updateStoredFilters(UNSORTED_FILTER); allProjects(); };
   const onSelect = (kind: "stack" | "category") => (id: string) => {
     const update = breakdownFilter(kind, id);
@@ -81,8 +84,9 @@ export default function DashboardApp() {
   }
 
   const hasProjects = status === "ready" && projects.length > 0;
+  const news = <NewsPreview span={4} narrowSpan={12} onOpenNews={onNews} />;
   const resources = (
-    <ResourcesTeaser span={6} narrowSpan={12} links={res.links} onOpen={(id) => void attempt(() => res.open(id))} onOpenResources={onResources}
+    <ResourcesTeaser span={4} narrowSpan={12} links={res.links} onOpen={(id) => void attempt(() => res.open(id))} onOpenResources={onResources}
       error={res.status === "error" ? <>Your links could not be loaded: {res.error} <Button variant="link" onClick={() => void res.reload()}>Try again</Button></> : undefined} />
   );
   const main = status === "error" ? (
@@ -93,14 +97,15 @@ export default function DashboardApp() {
       body="Add a folder of projects on the Projects screen. The ones you pin and the ones you open will show up here."
       action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
     <Mosaic aria-label="Tasks and resources">
-      <TaskFeed span={6} narrowSpan={12} />
+      <TaskFeed span={4} narrowSpan={12} />
+      {news}
       {resources}
     </Mosaic>
   </>) : (<>
     <SituationBoard counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={taskStats}
       line={statusLine(attention, schedule.upcoming)} calendar={calendar} events={events} onShow={show} />
     <Mosaic aria-label="Attention and launches">
-      <AttentionPanel items={attention} span={6} narrowSpan={12} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} />
+      <AttentionPanel items={attention} span={6} narrowSpan={12} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} onNews={onNews} />
       <LaunchesPanel schedule={schedule} span={6} narrowSpan={12} onShow={show} />
     </Mosaic>
     <section className="dashboard-section" aria-label="Pinned">
@@ -110,7 +115,8 @@ export default function DashboardApp() {
         : <p className="hint dashboard-hint">Nothing is pinned. Pin a project on the Projects screen to keep it here.</p>}
     </section>
     <Mosaic aria-label="Recent and resources">
-      <RecentLedger projects={projects} now={now} actions={actions} span={6} narrowSpan={12} />
+      <RecentLedger projects={projects} now={now} actions={actions} span={4} narrowSpan={12} />
+      {news}
       {resources}
     </Mosaic>
     <Mosaic aria-label="Breakdowns">

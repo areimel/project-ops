@@ -1,0 +1,475 @@
+{
+ "page": {
+  "id": "bqlf8qjztdtr",
+  "name": "Atlassian Bitbucket",
+  "url": "https://bitbucket.status.atlassian.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T14:55:07.878Z"
+ },
+ "scheduled_maintenances": [
+  {
+   "id": "4ctw4vp2lpd3",
+   "name": "Bitbucket Cloud - Packages Maintenance",
+   "status": "completed",
+   "created_at": "2026-11-25T23:07:27.678Z",
+   "updated_at": "2026-11-29T04:30:09.338Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-11-29T04:30:07.348Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/bj19mdhjjjq7",
+   "started_at": "2026-11-25T23:07:27.670Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "8gzxl28jwbtm",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "4ctw4vp2lpd3",
+     "created_at": "2026-11-29T04:30:07.348Z",
+     "updated_at": "2026-11-29T04:30:09.308Z",
+     "display_at": "2026-11-29T04:30:07.348Z",
+     "affected_components": [
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "fwjr473vzj2z",
+       "name": "Packages",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2126896470972575946
+    },
+    {
+     "id": "zfs67qdl5ynw",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. We will provide updates as necessary.",
+     "incident_id": "4ctw4vp2lpd3",
+     "created_at": "2026-11-29T02:30:15.014Z",
+     "updated_at": "2026-11-29T02:30:26.493Z",
+     "display_at": "2026-11-29T02:30:15.014Z",
+     "affected_components": [
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "fwjr473vzj2z",
+       "name": "Packages",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2126866344088080705
+    },
+    {
+     "id": "jbn1cvnj784f",
+     "status": "scheduled",
+     "body": "Maintenance will begin as scheduled in 60 minutes.",
+     "incident_id": "4ctw4vp2lpd3",
+     "created_at": "2026-11-29T01:30:09.323Z",
+     "updated_at": "2026-11-29T01:30:10.045Z",
+     "display_at": "2026-11-29T01:30:09.323Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2126851175547023755
+    }
+   ],
+   "components": [
+    {
+     "id": "rzh2n85q7vtt",
+     "name": "Pipelines",
+     "status": "operational",
+     "created_at": "2016-08-23T20:04:54.469Z",
+     "updated_at": "2026-11-29T04:30:07.211Z",
+     "position": 9,
+     "description": "Continuous integration and delivery for Bitbucket repos",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "fwjr473vzj2z",
+     "name": "Packages",
+     "status": "operational",
+     "created_at": "2026-05-11T19:17:24.879Z",
+     "updated_at": "2026-11-29T04:30:07.268Z",
+     "position": 15,
+     "description": null,
+     "showcase": true,
+     "start_date": "2026-05-11",
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2026-11-29T02:30:00.000Z",
+   "scheduled_until": "2026-11-29T04:30:00.000Z"
+  },
+  {
+   "id": "yzdz6dlym1g8",
+   "name": "Bitbucket Cloud - Database Maintenance",
+   "status": "completed",
+   "created_at": "2026-10-06T23:40:11.547Z",
+   "updated_at": "2026-10-17T16:30:08.909Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-10-17T16:30:07.477Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/28bm2lzsv91l",
+   "started_at": "2026-10-06T23:40:11.537Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "8s8mtrnvykgj",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "yzdz6dlym1g8",
+     "created_at": "2026-10-17T16:30:07.477Z",
+     "updated_at": "2026-10-17T16:30:08.901Z",
+     "display_at": "2026-10-17T16:30:07.477Z",
+     "affected_components": [
+      {
+       "code": "c1qmcrcbc5zy",
+       "name": "Git via HTTPS",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2111494984998490565
+    },
+    {
+     "id": "zft5bby8xx0z",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. We will provide updates as necessary.",
+     "incident_id": "yzdz6dlym1g8",
+     "created_at": "2026-10-17T16:00:11.327Z",
+     "updated_at": "2026-10-17T16:00:15.049Z",
+     "display_at": "2026-10-17T16:00:11.327Z",
+     "affected_components": [
+      {
+       "code": "c1qmcrcbc5zy",
+       "name": "Git via HTTPS",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2111487460899508610
+    },
+    {
+     "id": "d04pwpkm139v",
+     "status": "scheduled",
+     "body": "Maintenance will begin as scheduled in 60 minutes.",
+     "incident_id": "yzdz6dlym1g8",
+     "created_at": "2026-10-17T15:00:15.856Z",
+     "updated_at": "2026-10-17T15:00:16.601Z",
+     "display_at": "2026-10-17T15:00:15.856Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2111472368053043231
+    }
+   ],
+   "scheduled_for": "2026-10-17T16:00:00.000Z",
+   "scheduled_until": "2026-10-17T16:30:00.000Z"
+  },
+  {
+   "id": "2snsqx10b2g6",
+   "name": "Bitbucket Cloud - Database Maintenance",
+   "status": "completed",
+   "created_at": "2026-08-17T08:24:28.448Z",
+   "updated_at": "2026-08-30T02:00:09.103Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-08-30T02:00:09.061Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/g9kxcr9m3f2z",
+   "started_at": "2026-08-17T08:24:28.438Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "22gsfndz0y1w",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "2snsqx10b2g6",
+     "created_at": "2026-08-30T02:00:09.061Z",
+     "updated_at": "2026-08-30T02:00:09.061Z",
+     "display_at": "2026-08-30T02:00:09.061Z",
+     "affected_components": [
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "z77j0h15wwpx",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. We will provide updates as necessary.",
+     "incident_id": "2snsqx10b2g6",
+     "created_at": "2026-08-30T00:00:07.444Z",
+     "updated_at": "2026-08-30T00:00:07.444Z",
+     "display_at": "2026-08-30T00:00:07.444Z",
+     "affected_components": [
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "mzlggcfpn9bd",
+     "status": "scheduled",
+     "body": "Maintenance will begin as scheduled in 60 minutes.",
+     "incident_id": "2snsqx10b2g6",
+     "created_at": "2026-08-29T23:00:14.619Z",
+     "updated_at": "2026-08-29T23:00:14.619Z",
+     "display_at": "2026-08-29T23:00:14.619Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "g0lfj4sv2fhf",
+     "name": "Website",
+     "status": "operational",
+     "created_at": "2013-09-26T03:34:27.377Z",
+     "updated_at": "2026-11-16T12:53:20.723Z",
+     "position": 1,
+     "description": "Access to bitbucket.org",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "k0x2yw1435v7",
+     "name": "API",
+     "status": "operational",
+     "created_at": "2015-06-05T19:34:43.541Z",
+     "updated_at": "2026-11-16T12:53:20.753Z",
+     "position": 2,
+     "description": "Access to api.bitbucket.org",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2026-08-30T00:00:00.000Z",
+   "scheduled_until": "2026-08-30T02:00:00.000Z"
+  },
+  {
+   "id": "90rnklj6v5g7",
+   "name": "Bitbucket Cloud - Database Maintenance",
+   "status": "completed",
+   "created_at": "2026-05-27T18:40:27.932Z",
+   "updated_at": "2026-06-13T19:00:08.121Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-06-13T19:00:08.068Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/br69sz7bjbrl",
+   "started_at": "2026-05-27T18:40:27.920Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "88wcxtfr8spn",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "90rnklj6v5g7",
+     "created_at": "2026-06-13T19:00:08.068Z",
+     "updated_at": "2026-06-13T19:00:08.068Z",
+     "display_at": "2026-06-13T19:00:08.068Z",
+     "affected_components": [
+      {
+       "code": "c1qmcrcbc5zy",
+       "name": "Git via HTTPS",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      },
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "c960fjrnjr9f",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. We will provide updates as necessary.",
+     "incident_id": "90rnklj6v5g7",
+     "created_at": "2026-06-13T17:00:08.364Z",
+     "updated_at": "2026-06-13T17:00:08.364Z",
+     "display_at": "2026-06-13T17:00:08.364Z",
+     "affected_components": [
+      {
+       "code": "c1qmcrcbc5zy",
+       "name": "Git via HTTPS",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      },
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "6j2drndg6zxj",
+     "status": "scheduled",
+     "body": "Maintenance will begin as scheduled in 60 minutes.",
+     "incident_id": "90rnklj6v5g7",
+     "created_at": "2026-06-13T16:01:30.360Z",
+     "updated_at": "2026-06-13T16:01:30.360Z",
+     "display_at": "2026-06-13T16:01:30.360Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "scheduled_for": "2026-06-13T17:00:00.000Z",
+   "scheduled_until": "2026-06-13T19:00:00.000Z"
+  }
+ ]
+}

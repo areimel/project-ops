@@ -1,0 +1,68 @@
+/* The News section, its rows and dialogs. A log on a situation board: dense rows, mono labels, tone only where it means something.
+   Tokens only; classes start with resources-news. No motion here (the Refresh spinner is the common one). */
+.resources-news-body { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.resources-news-count { color: var(--accent-text); }
+.resources-news-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.resources-news-refreshed { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+.resources-news-problem { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
+.resources-news-more { align-self: flex-start; }
+.mosaic-cell-end .spinner { flex: none; }
+
+/* ---- Rows ---- */
+.resources-news-list { container-type: inline-size; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.resources-news-row {
+  display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); align-items: start; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-1); border-bottom: var(--line-w) solid var(--line);
+}
+.resources-news-row:last-child { border-bottom: 0; }
+.resources-news-row:hover { background: var(--hover); }
+.resources-news-kind { min-width: 0; }
+.resources-news-kind .badge { max-width: 100%; color: var(--tone-text); border-color: var(--tone); }
+.resources-news-row.is-quiet .resources-news-kind .badge { border-color: var(--line); }
+.resources-news-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.resources-news-line { display: flex; align-items: baseline; gap: var(--sp-2); min-width: 0; }
+.resources-news-title {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left;
+}
+button.resources-news-title { cursor: pointer; }
+button.resources-news-title:hover { color: var(--accent-text); }
+.resources-news-title.is-plain { cursor: default; }
+.resources-news-row.is-quiet .resources-news-title { font-weight: var(--fw-regular); }
+.resources-news-new {
+  flex: none; padding: 0 var(--sp-1); border: var(--line-w) solid var(--accent); color: var(--accent-text);
+  font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.04em;
+}
+.resources-news-meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+.resources-news-meta > * + *::before { content: "\00b7"; margin-right: var(--sp-2); }
+.resources-news-summary {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0;
+  max-width: 90ch; font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere;
+}
+/* The compact row (the dashboard cell): the kind sits above the title instead of beside it. */
+.resources-news-row.is-compact { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.resources-news-row.is-compact .resources-news-kind { justify-self: start; }
+@container (max-width: 420px) { .resources-news-row { grid-template-columns: minmax(0, 1fr); gap: 2px; } .resources-news-kind { justify-self: start; } }
+
+/* ---- Sources dialog ---- */
+.resources-news-sources { display: flex; flex-direction: column; gap: var(--sp-5); }
+.resources-news-group { display: flex; flex-direction: column; gap: var(--sp-2); }
+.resources-news-sourcelist { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.resources-news-source-row { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: var(--line-w) solid var(--line); }
+.resources-news-source-row:last-child { border-bottom: 0; }
+.resources-news-source-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.resources-news-source-name { font-weight: var(--fw-medium); }
+.resources-news-source-error { font-size: var(--fs-xs); color: var(--danger-text); overflow-wrap: anywhere; }
+
+/* ---- Source dialog ---- */
+.resources-news-field { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+.resources-news-fixed { font-family: var(--font-mono); font-size: var(--fs-sm); }
+.resources-news-url { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.resources-news-url .text-field { flex: 1; min-width: 0; }
+.resources-news-url .btn { margin-top: calc(var(--fs-sm) * 1.5 + var(--sp-2)); flex: none; }
+.resources-news-map { display: flex; flex-direction: column; gap: var(--sp-1); }
+.resources-news-test { padding: var(--sp-3); border: var(--line-w) solid var(--line); display: flex; flex-direction: column; gap: var(--sp-2); }
+.resources-news-test .label { margin: 0; }
+.resources-news-testlist { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.resources-news-testlist li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.resources-news-test-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); }

@@ -5,6 +5,8 @@ copyright: Copyright © Alec Reimel. MIT licence.
 directories:
   output: release
   buildResources: build
+asarUnpack:
+  - dist-electron/newsParseWorker.js*
 files:
   - dist-electron/**
   - dist-renderer/**

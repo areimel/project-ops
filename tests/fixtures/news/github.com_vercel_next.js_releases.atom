@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/vercel/next.js/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/vercel/next.js/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/vercel/next.js/releases.atom"/>
+  <title>Release notes from next.js</title>
+  <updated>2026-12-13T23:18:40Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/70107786/v16.6.0-canary.18</id>
+    <updated>2026-12-13T23:48:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.18"/>
+    <title>v16.6.0-canary.18</title>
+    <content type="html">&lt;h3&gt;Core Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;[static-gen] Simplify export worker setup: &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6977388906&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/vercel/next.js/issues/103282&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vercel/next.js/pull/103282/hovercard&quot; href=&quot;https://github.com/vercel/nex</content>
+    <author>
+      <name>next-js-bot[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/3491438?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/70107786/v16.6.0-canary.17</id>
+    <updated>2026-12-12T23:53:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.17"/>
+    <title>v16.6.0-canary.17</title>
+    <content type="html">&lt;h3&gt;Core Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Expose Next.js configuration warnings through MCP: &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6950014532&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/vercel/next.js/issues/103234&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vercel/next.js/pull/103234/hovercard&quot; href=&quot;https://github.com/ve</content>
+    <author>
+      <name>next-js-bot[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/3491438?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/70107786/v16.6.0-canary.16</id>
+    <updated>2026-12-12T00:05:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.16"/>
+    <title>v16.6.0-canary.16</title>
+    <content type="html">&lt;h3&gt;Core Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;fix: default permanentRedirect to push in Server Actions: &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6941814493&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/vercel/next.js/issues/103209&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vercel/next.js/pull/103209/hovercard&quot; href=&quot;https://github</content>
+    <author>
+      <name>next-js-bot[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/3491438?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/70107786/v16.6.0-canary.15</id>
+    <updated>2026-12-11T13:30:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.15"/>
+    <title>v16.6.0-canary.15</title>
+    <content type="html">&lt;h3&gt;Misc Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Skip already published or staged packages when retrying the release publish: &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6942137610&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/vercel/next.js/issues/103213&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vercel/next.js/pull/103213/hovercard&quot; href=</content>
+    <author>
+      <name>next-js-bot[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/3491438?s=60&amp;v=4"/>
+  </entry>
+</feed>

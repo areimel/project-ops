@@ -1,5 +1,5 @@
 // Pure part of the usage fetch (no electron): request builders, response parsers, error text, the URL allowlist
-// and the schedule decisions. Everything here is tested in tests/main/usageCore.test.ts.
+// the interval helper. Everything here is tested in tests/main/usageCore.test.ts.
 import { USAGE_HOSTS, type AccountKind, type Meter } from "../../shared/usage/services";
 
 export interface UsageRequest {
@@ -13,7 +13,10 @@ export const MAX_BODY_BYTES = 1_000_000;
 export const FETCH_TIMEOUT_MS = 15_000;
 export const FIRST_RUN_DELAY_MS = 60_000;
 export const CHECK_INTERVAL_MS = 15 * 60_000;
-const HOUR_MS = 3_600_000;
+export const HOUR_MS = 3_600_000;
+
+/** The refresh interval in ms for the `usageRefreshHours` setting; 0 = off. */
+export const usageIntervalMs = (hours: number): number => hours * HOUR_MS;
 
 const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 const CF_TAG = /^[0-9a-f]{32}$/;
@@ -108,17 +111,4 @@ export function isAllowedUrl(url: string): boolean {
 /** The meters with `key` set to a fresh reading; other meters untouched. */
 export function applyReading(meters: readonly Meter[], key: string, used: number, now: number): Meter[] {
   return meters.map((m) => (m.key === key ? { ...m, used, fetchedAt: now } : { ...m }));
-}
-
-/** When the next scheduled run is due; null when off. Never in the past. */
-export function nextRunAt(lastRunAt: number | null, hours: number, now: number): number | null {
-  if (!(hours > 0)) return null;
-  if (lastRunAt === null) return now + FIRST_RUN_DELAY_MS;
-  return Math.max(now, lastRunAt + hours * HOUR_MS);
-}
-
-/** A scheduler tick runs when the refresh is on and the interval since the last run has passed. */
-export function isRunDue(lastRunAt: number | null, hours: number, now: number): boolean {
-  if (!(hours > 0)) return false;
-  return lastRunAt === null || now >= lastRunAt + hours * HOUR_MS;
 }

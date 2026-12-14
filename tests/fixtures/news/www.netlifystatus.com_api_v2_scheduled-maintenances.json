@@ -1,0 +1,350 @@
+{
+ "page": {
+  "id": "83dz7syz0j3x",
+  "name": "Netlify",
+  "url": "https://www.netlifystatus.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T14:55:24.113Z"
+ },
+ "scheduled_maintenances": [
+  {
+   "id": "tgx0cjyghpkn",
+   "name": "Scheduled maintenance affecting CDP websockets",
+   "status": "completed",
+   "created_at": "2022-02-02T15:34:54.385Z",
+   "updated_at": "2022-02-02T20:30:31.044Z",
+   "monitoring_at": null,
+   "resolved_at": "2022-02-02T20:30:30.617Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/y7y1x7y364vm",
+   "started_at": "2022-02-02T15:34:54.380Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "w6jrzwr60q0f",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "tgx0cjyghpkn",
+     "created_at": "2022-02-02T20:30:30.617Z",
+     "updated_at": "2022-02-02T20:30:31.039Z",
+     "display_at": "2022-02-02T20:30:30.617Z",
+     "affected_components": [
+      {
+       "code": "xrk5sg40bdvs",
+       "name": "Collaborative Deploy Previews",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1488973122892013573
+    },
+    {
+     "id": "ztz0bgg9c8y1",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. We will provide updates as necessary.",
+     "incident_id": "tgx0cjyghpkn",
+     "created_at": "2022-02-02T17:30:39.914Z",
+     "updated_at": "2022-02-02T17:30:40.365Z",
+     "display_at": "2022-02-02T17:30:39.914Z",
+     "affected_components": [
+      {
+       "code": "xrk5sg40bdvs",
+       "name": "Collaborative Deploy Previews",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1488927863436820481
+    },
+    {
+     "id": "rkd85njrjxx6",
+     "status": "scheduled",
+     "body": "We will be undergoing scheduled maintenance on February 2, 2022 (Wednesday) beginning 5:30pm UTC that affects CDP websockets. Websocket updates for CDP will be disabled. We will update when the maintenance is complete.",
+     "incident_id": "tgx0cjyghpkn",
+     "created_at": "2022-02-02T15:34:54.437Z",
+     "updated_at": "2022-02-02T15:34:56.214Z",
+     "display_at": "2022-02-02T15:34:54.437Z",
+     "affected_components": [
+      {
+       "code": "xrk5sg40bdvs",
+       "name": "Collaborative Deploy Previews",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1488898737044791296
+    }
+   ],
+   "components": [
+    {
+     "id": "xrk5sg40bdvs",
+     "name": "Collaborative Deploy Previews",
+     "status": "operational",
+     "created_at": "2021-05-19T16:40:54.745Z",
+     "updated_at": "2026-05-23T19:40:03.048Z",
+     "position": 13,
+     "description": null,
+     "showcase": false,
+     "start_date": "2021-05-19",
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2022-02-02T17:30:00.000Z",
+   "scheduled_until": "2022-02-02T20:30:00.000Z"
+  },
+  {
+   "id": "wgnnjgnzf4c4",
+   "name": "Scheduled maintenance affecting builds and deploys",
+   "status": "completed",
+   "created_at": "2021-11-08T20:45:51.681Z",
+   "updated_at": "2021-11-16T13:32:59.507Z",
+   "monitoring_at": null,
+   "resolved_at": "2021-11-16T13:32:59.007Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/9c8v5xtq592z",
+   "started_at": "2021-11-08T20:45:51.744Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "0mg4ss2zcyn1",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "wgnnjgnzf4c4",
+     "created_at": "2021-11-16T13:32:59.007Z",
+     "updated_at": "2021-11-16T13:32:59.500Z",
+     "display_at": "2021-11-16T13:32:59.007Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1460601795588157446
+    },
+    {
+     "id": "2g156cvq2pxk",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is still in progress. We will provide updates as necessary.",
+     "incident_id": "wgnnjgnzf4c4",
+     "created_at": "2021-11-16T11:58:00.641Z",
+     "updated_at": "2021-11-16T11:58:01.009Z",
+     "display_at": "2021-11-16T11:58:00.641Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "under_maintenance",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1460577894267121670
+    },
+    {
+     "id": "d0zm8xnllq4n",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. While builds and deploys are finishing normally right now, during the time of the maintenance, customers could see a brief pause in deploys finishing. We are extending the window for this maintenance and targeting 1:30pm UTC as the completion time.",
+     "incident_id": "wgnnjgnzf4c4",
+     "created_at": "2021-11-16T11:33:21.449Z",
+     "updated_at": "2021-11-16T11:57:58.559Z",
+     "display_at": "2021-11-16T11:33:21.449Z",
+     "affected_components": [
+      {
+       "code": "999zpz7s4z44",
+       "name": "Build Pipeline",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1460571693626232835
+    }
+   ],
+   "components": [
+    {
+     "id": "999zpz7s4z44",
+     "name": "Build Pipeline",
+     "status": "operational",
+     "created_at": "2016-08-26T19:06:12.274Z",
+     "updated_at": "2026-12-08T17:22:10.926Z",
+     "position": 4,
+     "description": "The system that builds your source code into websites (for git-backed deployments)",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2021-11-16T12:00:00.000Z",
+   "scheduled_until": "2021-11-16T12:15:00.000Z"
+  },
+  {
+   "id": "lsybzj77f6t5",
+   "name": "Billing API scheduled maintenance",
+   "status": "completed",
+   "created_at": "2021-11-12T17:56:03.380Z",
+   "updated_at": "2021-11-14T04:37:17.266Z",
+   "monitoring_at": "2021-11-14T04:31:04.274Z",
+   "resolved_at": "2021-11-14T04:37:16.700Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/bf5dtlxr5hdl",
+   "started_at": "2021-11-12T17:56:03.376Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "1zgyd8mry2jc",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "lsybzj77f6t5",
+     "created_at": "2021-11-14T04:37:16.700Z",
+     "updated_at": "2021-11-14T04:37:17.259Z",
+     "display_at": "2021-11-14T04:37:16.700Z",
+     "affected_components": [
+      {
+       "code": "42cdn8lcw3pr",
+       "name": "API",
+       "old_status": "under_maintenance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1459742205539938304
+    },
+    {
+     "id": "zn0xj39rm7s7",
+     "status": "verifying",
+     "body": "Verification is currently underway for the maintenance items.",
+     "incident_id": "lsybzj77f6t5",
+     "created_at": "2021-11-14T04:31:04.274Z",
+     "updated_at": "2021-11-14T04:31:06.430Z",
+     "display_at": "2021-11-14T04:31:04.274Z",
+     "affected_components": [
+      {
+       "code": "42cdn8lcw3pr",
+       "name": "API",
+       "old_status": "under_maintenance",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1459740648144130049
+    },
+    {
+     "id": "h619yrqygvcq",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. We will provide updates as necessary.",
+     "incident_id": "lsybzj77f6t5",
+     "created_at": "2021-11-14T03:01:09.803Z",
+     "updated_at": "2021-11-14T03:01:10.330Z",
+     "display_at": "2021-11-14T03:01:09.803Z",
+     "affected_components": [
+      {
+       "code": "42cdn8lcw3pr",
+       "name": "API",
+       "old_status": "operational",
+       "new_status": "under_maintenance"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1459718017282023432
+    }
+   ],
+   "components": [
+    {
+     "id": "42cdn8lcw3pr",
+     "name": "API",
+     "status": "operational",
+     "created_at": "2016-08-26T19:05:49.535Z",
+     "updated_at": "2026-05-12T15:38:29.741Z",
+     "position": 6,
+     "description": "Netlify API configures sites and is needed to receive and process Deploys",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "83dz7syz0j3x",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2021-11-14T03:00:00.000Z",
+   "scheduled_until": "2021-11-14T05:00:00.000Z"
+  },
+  {
+   "id": "y50126p25pxk",
+   "name": "Potential downtime for Large Media",
+   "status": "completed",
+   "created_at": "2021-03-11T18:31:27.948Z",
+   "updated_at": "2021-03-15T08:16:26.045Z",
+   "monitoring_at": null,
+   "resolved_at": "2021-03-15T08:15:35.937Z",
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/1m2z0bz068sv",
+   "started_at": "2021-03-15T09:00:35.937Z",
+   "page_id": "83dz7syz0j3x",
+   "incident_updates": [
+    {
+     "id": "ym7lwv1jtbjt",
+     "status": "completed",
+     "body": "The scheduled maintenance has been completed.",
+     "incident_id": "y50126p25pxk",
+     "created_at": "2021-03-15T08:00:35.937Z",
+     "updated_at": "2021-03-15T08:16:25.950Z",
+     "display_at": "2021-03-15T08:15:35.937Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1371370733314527238
+    },
+    {
+     "id": "t0lvw1zk863z",
+     "status": "in_progress",
+     "body": "Scheduled maintenance is currently in progress. We will provide updates as necessary.",
+     "incident_id": "y50126p25pxk",
+     "created_at": "2021-03-15T07:00:37.050Z",
+     "updated_at": "2021-03-15T07:00:37.435Z",
+     "display_at": "2021-03-15T07:00:37.050Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1371355638027091974
+    },
+    {
+     "id": "chd8q1s6gf9r",
+     "status": "scheduled",
+     "body": "We will have maintenance including possible downtime to Large Media. We will update our status page should the conditions change and when the maintenance is completed. More details about this work can be found here – https://answers.netlify.com/t/scheduled-maintenance-brief-downtime-mar-12th-and-15th-for-large-media-identity-and-git-gateway/33635 – in our Forums post.",
+     "incident_id": "y50126p25pxk",
+     "created_at": "2021-03-11T18:31:27.989Z",
+     "updated_at": "2021-03-11T18:31:28.398Z",
+     "display_at": "2021-03-11T18:31:27.989Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 1370079944508727299
+    }
+   ],
+   "components": [],
+   "scheduled_for": "2021-03-15T07:00:00.000Z",
+   "scheduled_until": "2021-03-15T08:00:00.000Z"
+  }
+ ]
+}

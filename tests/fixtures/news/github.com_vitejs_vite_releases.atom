@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/vitejs/vite/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/vitejs/vite/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/vitejs/vite/releases.atom"/>
+  <title>Release notes from vite</title>
+  <updated>2026-12-14T09:16:46Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/257485422/v8.4.3</id>
+    <updated>2026-12-14T09:25:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vitejs/vite/releases/tag/v8.4.3"/>
+    <title>v8.4.3</title>
+    <content type="html">&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;build:&lt;/strong&gt; support &lt;code&gt;chunkImportMap.include&lt;/code&gt; of Rolldown (&lt;a href=&quot;https://github.com/vitejs/vite/issues/24124&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vitejs/vite/pull/24124/hovercard&quot;&gt;#24124&lt;/a&gt;) (&lt;a href=&quot;https://github.com/vitejs/vite/commit/24d9285cf0efc6ec3a73eb3a47b64616acc3c1a9&quot;&gt;24d9285&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/257485422/create-vite@9.4.1</id>
+    <updated>2026-12-14T09:25:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vitejs/vite/releases/tag/create-vite%409.4.1"/>
+    <title>create-vite@9.4.1</title>
+    <content type="html">&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;create-vite:&lt;/strong&gt; type the Svelte JS mount target (&lt;a href=&quot;https://github.com/vitejs/vite/issues/24351&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vitejs/vite/pull/24351/hovercard&quot;&gt;#24351&lt;/a&gt;) (&lt;a href=&quot;https://github.com/vitejs/vite/commit/2b68154375ca367c85166c3d4c7b6f36e10c2cc9&quot;&gt;2b68154&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;deps:&lt;/stron</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/257485422/plugin-legacy@8.2.5</id>
+    <updated>2026-12-10T10:31:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.5"/>
+    <title>plugin-legacy@8.2.5</title>
+    <content type="html">&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;deps:&lt;/strong&gt; update all non-major dependencies (&lt;a href=&quot;https://github.com/vitejs/vite/issues/24027&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vitejs/vite/pull/24027/hovercard&quot;&gt;#24027&lt;/a&gt;) (&lt;a href=&quot;https://github.com/vitejs/vite/commit/a13aa045d1cf2a28e9a5dd2bcb008236f4eaf19a&quot;&gt;a13aa04&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;deps:&lt;/strong&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/257485422/v8.4.2</id>
+    <updated>2026-12-10T10:40:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vitejs/vite/releases/tag/v8.4.2"/>
+    <title>v8.4.2</title>
+    <content type="html">&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;allow &lt;code&gt;@vitejs/devtools&lt;/code&gt; 0.9 as peer deps (&lt;a href=&quot;https://github.com/vitejs/vite/issues/24289&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/vitejs/vite/pull/24289/hovercard&quot;&gt;#24289&lt;/a&gt;) (&lt;a href=&quot;https://github.com/vitejs/vite/commit/54307dd110ffbeb56efd1738ef6afef0184836f1&quot;&gt;54307dd&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;cli:&lt;/strong&gt; plugi</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+</feed>

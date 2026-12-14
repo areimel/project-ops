@@ -33,7 +33,7 @@ export function lastScanAt(projects: readonly ProjectView[]): number | null {
 
 export const STALE_DAYS = 30;
 
-export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks" | "usage";
+export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks" | "usage" | "news";
 
 /** The kinds that name a project (the status line counts these only). */
 const PROJECT_KINDS: readonly AttentionKind[] = ["missing", "dirty", "stale"];
@@ -76,6 +76,9 @@ export function withTaskAttention(items: readonly AttentionItem[], taskRows: rea
   const cut = at < 0 ? items.length : at;
   return [...items.slice(0, cut), ...taskRows, ...items.slice(cut)];
 }
+
+/** News rows (open incidents, danger) go in the same place: after the task rows, before the first lesser row. */
+export const withNewsAttention = withTaskAttention;
 
 /** A renewal this close (in days, today included) gets a row. */
 export const RENEWAL_ROW_DAYS = 7;

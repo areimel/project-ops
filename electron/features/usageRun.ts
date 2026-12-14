@@ -13,9 +13,10 @@ import { getToken, tokenIds } from "../store/tokens";
 import { log } from "./logger";
 import { initServices } from "./usage";
 import {
-  CHECK_INTERVAL_MS, FETCH_TIMEOUT_MS, FIRST_RUN_DELAY_MS, applyReading, cloudflareRequest, githubRequest, isRunDue,
-  nextRunAt, parseCloudflareUsage, parseGithubUsage, type UsageRequest,
+  CHECK_INTERVAL_MS, FETCH_TIMEOUT_MS, FIRST_RUN_DELAY_MS, applyReading, cloudflareRequest, githubRequest,
+  parseCloudflareUsage, parseGithubUsage, usageIntervalMs, type UsageRequest,
 } from "./usageCore";
+import { isRunDue, nextRunAt } from "./scheduleCore";
 import { UsageError, fetchJson } from "./usageFetch";
 
 const CONCURRENCY = 2;
@@ -36,7 +37,7 @@ function setState(patch: Partial<UsageRefreshState>): void {
   emit("usage:refresh-state-changed", refreshState());
 }
 
-const schedule = (): number | null => nextRunAt(state.lastRunAt, getSettings().usageRefreshHours, Date.now());
+const schedule = (): number | null => nextRunAt(state.lastRunAt, usageIntervalMs(getSettings().usageRefreshHours), Date.now(), FIRST_RUN_DELAY_MS);
 
 /** Supersedes a running refresh and aborts its requests. */
 export function invalidateUsage(): void {
@@ -165,7 +166,7 @@ export function refresh(id: string | null): Promise<void> {
 
 function tick(): void {
   const hours = getSettings().usageRefreshHours;
-  if (fullRun || !isRunDue(state.lastRunAt, hours, Date.now())) return;
+  if (fullRun || !isRunDue(state.lastRunAt, usageIntervalMs(hours), Date.now())) return;
   let due: Promise<void>;
   try { due = refresh(null); } catch (e) {   // e.g. a database saved by a newer version cannot be listed
     log.warn("usage", "A scheduled refresh could not start.", e instanceof Error ? e.message : String(e));
@@ -178,13 +179,13 @@ function tick(): void {
 export function initUsage(): void {
   if (tickTimer || firstTimer) return;
   initServices();
-  state = { ...state, nextRunAt: nextRunAt(null, getSettings().usageRefreshHours, Date.now()) };
+  state = { ...state, nextRunAt: nextRunAt(null, usageIntervalMs(getSettings().usageRefreshHours), Date.now(), FIRST_RUN_DELAY_MS) };
   firstTimer = setTimeout(tick, FIRST_RUN_DELAY_MS);
   tickTimer = setInterval(tick, CHECK_INTERVAL_MS);
   firstTimer.unref();
   tickTimer.unref();
   unsubSettings = onSettingsChanged((s) => {
-    const next = nextRunAt(state.lastRunAt, s.usageRefreshHours, Date.now());
+    const next = nextRunAt(state.lastRunAt, usageIntervalMs(s.usageRefreshHours), Date.now(), FIRST_RUN_DELAY_MS);
     if (next !== state.nextRunAt) setState({ nextRunAt: next });
   });
 }

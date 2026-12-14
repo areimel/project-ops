@@ -54,6 +54,14 @@ Used by Floating UI. MIT licensed, Copyright (c) 2015 David Clark.
 
 Date maths in the activity calendar. MIT licensed, Copyright (c) 2021 Sasha Koss and Lesha Koss.
 
+## fast-xml-parser
+
+Reads the RSS and Atom feeds of the News section. MIT licensed, Copyright (c) 2017 Amit Kumar Gupta.
+
+## node-html-parser
+
+Reads the web pages of the News section's scraped sources. MIT licensed, Copyright 2019 Tao Qiufeng.
+
 ## Gruvbox colour palette
 
 The Gruvbox theme's colours come from the Gruvbox palette (https://github.com/morhetz/gruvbox). MIT licensed, Copyright (c) 2012 Pavel Pertsev.

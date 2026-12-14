@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/microsoft/TypeScript/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/microsoft/TypeScript/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/microsoft/TypeScript/releases.atom"/>
+  <title>Release notes from TypeScript</title>
+  <updated>2026-12-03T23:48:19Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/20929025/v7.1-rc</id>
+    <updated>2026-12-08T23:59:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/TypeScript/releases/tag/v7.1-rc"/>
+    <title>TypeScript 7.1.1 RC</title>
+    <content type="html">&lt;p&gt;Release notes: &lt;a href=&quot;https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/&quot; rel=&quot;nofollow&quot;&gt;https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Downloads are available on &lt;a href=&quot;https://www.npmjs.com/package/typescript/v/7.1.1-rc&quot; rel=&quot;nofollow&quot;&gt;npm&lt;/a&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>typescript-automation[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/3946201?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/20929025/vscode-typescript/v1.0.2</id>
+    <updated>2026-11-06T16:43:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/TypeScript/releases/tag/vscode-typescript%2Fv1.0.2"/>
+    <title>vscode-typescript/v1.0.2</title>
+    <content type="html">&lt;p&gt;Bundles TypeScript 7.0.2 from commit &lt;a class=&quot;commit-link&quot; data-hovercard-type=&quot;commit&quot; data-hovercard-url=&quot;https://github.com/microsoft/TypeScript/commit/b37cbdc6886df3c2a34cbde8d20fbb4637a35503/hovercard&quot; href=&quot;https://github.com/microsoft/TypeScript/commit/b37cbdc6886df3c2a34cbde8d20fbb4637a35503&quot;&gt;&lt;tt&gt;b37cbdc&lt;/tt&gt;&lt;/a&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>typescript-automation[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/3946201?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/20929025/v7.1-beta</id>
+    <updated>2026-10-20T18:00:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/TypeScript/releases/tag/v7.1-beta"/>
+    <title>TypeScript 7.1 Beta</title>
+    <content type="html">&lt;p&gt;&lt;a href=&quot;https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/&quot; rel=&quot;nofollow&quot;&gt;https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Downloads are available on &lt;a href=&quot;https://www.npmjs.com/package/typescript/v/7.1.0-beta&quot; rel=&quot;nofollow&quot;&gt;npm&lt;/a&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>jakebailey</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5341706?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/20929025/vscode-typescript/v1.0.1</id>
+    <updated>2026-09-30T19:10:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/TypeScript/releases/tag/vscode-typescript%2Fv1.0.1"/>
+    <title>vscode-typescript/v1.0.1</title>
+    <content type="html">&lt;p&gt;Bundles TypeScript 7.0.2 from commit &lt;a class=&quot;commit-link&quot; data-hovercard-type=&quot;commit&quot; data-hovercard-url=&quot;https://github.com/microsoft/TypeScript/commit/b6eaace9d7cfd63c018ab25340ba463baae07fb5/hovercard&quot; href=&quot;https://github.com/microsoft/TypeScript/commit/b6eaace9d7cfd63c018ab25340ba463baae07fb5&quot;&gt;&lt;tt&gt;b6eaace&lt;/tt&gt;&lt;/a&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>typescript-automation[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/3946201?s=60&amp;v=4"/>
+  </entry>
+</feed>

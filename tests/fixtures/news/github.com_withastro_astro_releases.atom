@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/withastro/astro/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/withastro/astro/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/withastro/astro/releases.atom"/>
+  <title>Release notes from astro</title>
+  <updated>2026-12-11T17:04:45Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/348060227/@astrojs/vite-plugin-astro@0.1.6</id>
+    <updated>2026-12-11T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/withastro/astro/releases/tag/%40astrojs%2Fvite-plugin-astro%400.1.6"/>
+    <title>@astrojs/vite-plugin-astro@0.1.6</title>
+    <content type="html">&lt;h3&gt;Patch Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/withastro/astro/pull/19034&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/withastro/astro/pull/19034/hovercard&quot;&gt;#19034&lt;/a&gt; &lt;a href=&quot;https://github.com/withastro/astro/commit/df3048d113dc8d8e617c527d8ad1de916ac46f9b&quot;&gt;&lt;code&gt;df3048d&lt;/code&gt;&lt;/a&gt; Thanks &lt;a href=&quot;https://github.com/apps/astro-factory&quot;&gt;@astro-factory&lt;</content>
+    <author>
+      <name>astrobot-houston</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/108291165?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/348060227/@astrojs/sitemap@3.7.8</id>
+    <updated>2026-12-11T17:07:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/withastro/astro/releases/tag/%40astrojs%2Fsitemap%403.7.8"/>
+    <title>@astrojs/sitemap@3.7.8</title>
+    <content type="html">&lt;h3&gt;Patch Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/withastro/astro/pull/19017&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/withastro/astro/pull/19017/hovercard&quot;&gt;#19017&lt;/a&gt; &lt;a href=&quot;https://github.com/withastro/astro/commit/db7c788fba659d8fe57c48782ecce56d1f616aa5&quot;&gt;&lt;code&gt;db7c788&lt;/code&gt;&lt;/a&gt; Thanks &lt;a href=&quot;https://github.com/apps/astro-factory&quot;&gt;@astro-factory&lt;</content>
+    <author>
+      <name>astrobot-houston</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/108291165?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/348060227/@astrojs/cloudflare@15.0.0</id>
+    <updated>2026-12-11T17:07:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/withastro/astro/releases/tag/%40astrojs%2Fcloudflare%4015.0.0"/>
+    <title>@astrojs/cloudflare@15.0.0</title>
+    <content type="html">&lt;h3&gt;Major Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/withastro/astro/pull/18119&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/withastro/astro/pull/18119/hovercard&quot;&gt;#18119&lt;/a&gt; &lt;a href=&quot;https://github.com/withastro/astro/commit/b02f43602dd3b81ea4716aea484622c3dd26e17f&quot;&gt;&lt;code&gt;b02f436&lt;/code&gt;&lt;/a&gt; Thanks &lt;a href=&quot;https://github.com/jamesopstad&quot;&gt;@jamesopstad</content>
+    <author>
+      <name>astrobot-houston</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/108291165?s=60&amp;v=4"/>
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/348060227/astro@7.5.1</id>
+    <updated>2026-12-11T17:07:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/withastro/astro/releases/tag/astro%407.5.1"/>
+    <title>astro@7.5.1</title>
+    <content type="html">&lt;h3&gt;Patch Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/withastro/astro/pull/18969&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/withastro/astro/pull/18969/hovercard&quot;&gt;#18969&lt;/a&gt; &lt;a href=&quot;https://github.com/withastro/astro/commit/9a70050340f4190e355a1cc86fe86f4c1e34d963&quot;&gt;&lt;code&gt;9a70050&lt;/code&gt;&lt;/a&gt; Thanks &lt;a href=&quot;https://github.com/apps/astro-factory&quot;&gt;@astro-f</content>
+    <author>
+      <name>astrobot-houston</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/108291165?s=60&amp;v=4"/>
+  </entry>
+</feed>

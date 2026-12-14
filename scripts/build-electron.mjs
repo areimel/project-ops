@@ -1,7 +1,8 @@
 import { build, context } from "esbuild";
 
 const options = {
-  entryPoints: { main: "electron/main.ts", preload: "electron/preload.ts" },
+  // newsParseWorker is loaded by path at run time (electron/features/news/newsParse.ts), so it is its own bundle.
+  entryPoints: { main: "electron/main.ts", preload: "electron/preload.ts", newsParseWorker: "electron/features/news/newsParseWorker.ts" },
   outdir: "dist-electron",
   bundle: true,
   platform: "node",
