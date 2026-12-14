@@ -33,7 +33,7 @@ export function lastScanAt(projects: readonly ProjectView[]): number | null {
 
 export const STALE_DAYS = 30;
 
-export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks" | "usage";
+export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks" | "usage" | "news";
 
 /** The kinds that name a project (the status line counts these only). */
 const PROJECT_KINDS: readonly AttentionKind[] = ["missing", "dirty", "stale"];
