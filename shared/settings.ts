@@ -17,6 +17,8 @@ export interface Settings {
   terminal: TerminalId | null;
   usageRefreshHours: number; // integer 0..168, hours between usage refreshes; 0 = off
   categoryCodes: Record<string, string>; // per-category serial code overrides keyed by categoryKey; {} = all auto
+  newsRefreshMinutes: number; // integer 0..1440, minutes between news refreshes; 0 = off
+  newsStrip: boolean;        // the scrolling news strip under the title bar; default true
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -35,6 +37,7 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     editor: null, terminal: null,
     usageRefreshHours: 6,
     categoryCodes: {},
+    newsRefreshMinutes: 30, newsStrip: true,
   };
 }
 
@@ -59,6 +62,10 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
     out.usageRefreshHours = raw.usageRefreshHours;
   }
   if (isObject(raw.categoryCodes)) out.categoryCodes = healCategoryCodes(raw.categoryCodes);
+  if (typeof raw.newsRefreshMinutes === "number" && Number.isInteger(raw.newsRefreshMinutes) && raw.newsRefreshMinutes >= 0 && raw.newsRefreshMinutes <= 1440) {
+    out.newsRefreshMinutes = raw.newsRefreshMinutes;
+  }
+  if (typeof raw.newsStrip === "boolean") out.newsStrip = raw.newsStrip;
   return out;
 }
 
