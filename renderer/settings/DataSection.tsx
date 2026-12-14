@@ -25,7 +25,7 @@ export function DataSection() {
   const importData = () => run(async () => {
     const ok = await confirm({
       title: "Import data", confirmLabel: "Choose file",
-      body: "Importing replaces the projects, scan folders, resource links, tasks and settings with what the file contains. Anything the file does not contain stays as it is. Export first if you want a copy of what you have now.",
+      body: "Importing replaces the projects, scan folders, resource links, tasks, news sources and settings with what the file contains. Anything the file does not contain stays as it is. Export first if you want a copy of what you have now.",
     });
     if (!ok) return;
     const r = await window.app.invoke("data:import");
@@ -40,7 +40,7 @@ export function DataSection() {
   const reset = () => run(async () => {
     const ok = await confirm({
       title: "Reset all data", confirmLabel: "Reset all data", danger: true,
-      body: "This permanently deletes your projects, scan folders, resource links, tasks and settings. The folders of your projects on disk are not touched, and the window size and position and the log files are kept. It cannot be undone. Export your data first if you may want it back.",
+      body: "This permanently deletes your projects, scan folders, resource links, tasks, news sources, the fetched news and your settings. The folders of your projects on disk are not touched, and the window size and position and the log files are kept. It cannot be undone. Export your data first if you may want it back.",
     });
     if (!ok) return;
     await window.app.invoke("data:reset");
@@ -49,14 +49,14 @@ export function DataSection() {
 
   return (
     <SettingsSection id="set-data" title="Data">
-      <Field label="Backup" hint="Projects, scan folders and settings go into one file you can move to another computer. The file contains folder paths from this computer.">
+      <Field label="Backup" hint="Projects, scan folders, resource links, tasks, services, news sources and settings go into one file you can move to another computer. Fetched news items are not exported; they load again after the next refresh. The file contains folder paths from this computer.">
         <Button variant="quiet" icon="save" disabled={busy} onClick={exportData}>Export data</Button>
         <Button variant="quiet" icon="folder" disabled={busy} onClick={importData}>Import data</Button>
       </Field>
       <Field label="Data folder" hint="Where this app keeps its files on this computer.">
         <Button variant="quiet" icon="external" disabled={busy} onClick={showFolder}>Show data folder</Button>
       </Field>
-      <Field label="Reset" hint="Deletes your projects, scan folders, resource links, tasks and settings. Folders on disk are not touched.">
+      <Field label="Reset" hint="Deletes your projects, scan folders, resource links, tasks, news sources, the fetched news and settings. Folders on disk are not touched.">
         <Button variant="danger" icon="trash" disabled={busy} onClick={reset}>Reset all data</Button>
       </Field>
     </SettingsSection>

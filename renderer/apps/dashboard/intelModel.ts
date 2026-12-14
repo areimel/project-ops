@@ -77,6 +77,9 @@ export function withTaskAttention(items: readonly AttentionItem[], taskRows: rea
   return [...items.slice(0, cut), ...taskRows, ...items.slice(cut)];
 }
 
+/** News rows (open incidents, danger) go in the same place: after the task rows, before the first lesser row. */
+export const withNewsAttention = withTaskAttention;
+
 /** A renewal this close (in days, today included) gets a row. */
 export const RENEWAL_ROW_DAYS = 7;
 

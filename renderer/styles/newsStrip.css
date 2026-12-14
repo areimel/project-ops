@@ -46,17 +46,18 @@ button.news-strip-lead:focus-visible { outline-offset: -3px; outline-color: curr
 .news-strip-reduced .news-strip-viewport { overflow-x: auto; overflow-y: hidden; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
 .news-strip-reduced .news-strip-track { animation: none; }
 
-.news-strip-list { display: flex; align-items: center; flex: none; margin: 0; padding: 0; list-style: none; width: max-content; }
+/* The inset keeps the first item clear of the left fade; both copies carry it, so the loop stays seamless. */
+.news-strip-list { display: flex; align-items: center; flex: none; margin: 0; padding: 0 0 0 var(--sp-4); list-style: none; width: max-content; }
 .news-strip-li { display: flex; align-items: center; flex: none; }
 .news-strip-item {
-  display: inline-flex; align-items: baseline; gap: var(--sp-2); height: var(--news-strip-h); padding: 0 var(--sp-1);
+  display: inline-flex; align-items: center; gap: var(--sp-2); height: var(--news-strip-h); padding: 0 var(--sp-1);
   border: 0; border-radius: var(--r); background: none; color: var(--text); cursor: pointer; white-space: nowrap;
   font-size: var(--fs-sm); line-height: 1;
 }
 .news-strip-item:hover .news-strip-text { text-decoration: underline; text-underline-offset: 3px; }
 .news-strip-item:focus-visible { outline-offset: -2px; background: var(--hover); }
 .news-strip-label {
-  align-self: center; font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight);
+  font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight);
   letter-spacing: var(--label-track); text-transform: uppercase; color: var(--tone-text, var(--text-muted));
 }
 .news-strip-meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }

@@ -35,6 +35,8 @@ const PATHS = {
   minimize: "M6 17h12",
   maximize: "M6 6h12v12H6z",
   restore: "M5 9h10v10H5z M9 9V5h10v10h-4",
+  pause: "M8 5v14 M16 5v14",
+  play: "M7 5l12 7-12 7z",
 
   // Actions
   plus: "M12 4v16 M4 12h16",

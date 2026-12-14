@@ -14,6 +14,7 @@ import { ShellProvider, type ShellApi, type ShellInternals, type TitleInfo } fro
 import { ShortcutHelp } from "./ShortcutHelp";
 import { AppMenu } from "./AppMenu";
 import { Sidebar } from "./Sidebar";
+import { ShellNewsStrip, useNewsStripModel } from "./ShellNewsStrip";
 import { SidebarActions } from "./SidebarActions";
 import { useNavBadges } from "./useNavBadges";
 import { isCollapsed, loadSidebarState, saveSidebarState } from "./sidebarState";
@@ -50,6 +51,7 @@ export function AppShell() {
   }, []);
 
   const badges = useNavBadges();
+  const newsStrip = useNewsStripModel();
 
   const app = route.view === "app" ? APPS.find((a) => a.id === route.appId) ?? null : null;
   const commands = useMemo(() => activeCommands(app, APPS), [app]);
@@ -92,7 +94,7 @@ export function AppShell() {
 
   return (
     <ShellProvider api={api} internals={internals}>
-      <div className="shell" data-view={route.view} data-window-focused={win.focused} data-platform={window.app.platform} data-sidebar={collapsed ? "folded" : "open"}>
+      <div className="shell" data-view={route.view} data-window-focused={win.focused} data-platform={window.app.platform} data-sidebar={collapsed ? "folded" : "open"} data-news={newsStrip ? "on" : "off"}>
         <TitleBar
           name={name} mode={mode} hintOf={hintOf} paletteKey={keyFor(commands, "shell.palette")} onPalette={togglePalette}
           onSettings={() => navigate({ type: route.view === "settings" ? "home" : "settings" })}
@@ -100,6 +102,7 @@ export function AppShell() {
           menu={<AppMenu registry={registry} activeApp={app} maximized={win.maximized} onAbout={() => navigate({ type: "settings" })} />}
           windowControls={<WindowControls state={win} />}
         />
+        {newsStrip && <ShellNewsStrip model={newsStrip} />}
         <Sidebar
           apps={APPS} activeApp={app?.id ?? null} onOpenApp={openApp}
           hintOf={hintOf} collapsed={collapsed} onToggle={toggleSidebar} badges={badges}

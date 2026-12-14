@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cx } from "../../utils/cx";
 import { isHeld, stripDuration, stripMode, toggleLabel } from "./newsStripModel";
+import { IconButton } from "./IconButton";
 import type { StatusTone } from "./StatusDot";
 
 export interface NewsStripItem { id: string; label: string; text: string; meta?: string; tone?: StatusTone }
@@ -105,13 +106,8 @@ export function NewsStrip({ items, lead, onOpen, onLead, ariaLabel = "News" }: P
         </div>
       </div>
       {mode === "reduced" ? null : (
-        <button type="button" className="icon-btn news-strip-toggle" title={toggleLabel(userPaused)} aria-label={toggleLabel(userPaused)}
-          aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75}
-            strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
-            <path d={userPaused ? "M7 5l12 7-12 7z" : "M8 5v14 M16 5v14"} />
-          </svg>
-        </button>
+        <IconButton icon={userPaused ? "play" : "pause"} label={toggleLabel(userPaused)} className="news-strip-toggle"
+          aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)} />
       )}
     </section>
   );

@@ -8,6 +8,8 @@ import type { tasksIntel } from "../apps/tasks/tasksModel";
 import { RESOURCES_APP_ID, serviceLevel } from "../apps/resources/resourcesModel";
 import type { ProjectView } from "../../shared/projects/view";
 import type { ServiceView } from "../../shared/usage/services";
+import type { NewsItemView } from "../../shared/news/items";
+import { openIncidentCount } from "../apps/resources/news/newsModel";
 import { plural } from "../utils/plural";
 
 export interface NavBadge { count: number; tone: StatusTone; title: string }
@@ -20,14 +22,16 @@ export interface NavBadgeInput {
   projects: readonly ProjectView[];
   tasks: ReturnType<typeof tasksIntel>;
   services: readonly ServiceView[];
+  news: readonly NewsItemView[];
 }
 
 /** One badge per app id; null when the app has nothing to show. */
 export function navBadges(input: NavBadgeInput): Record<string, NavBadge | null> {
-  const { attention, projects, tasks, services } = input;
+  const { attention, projects, tasks, services, news } = input;
 
   const missing = projects.filter((p) => p.missing).length;
   const over = services.filter((s) => serviceLevel(s) === "over").length;
+  const incidents = openIncidentCount(news);
   const near = services.filter((s) => serviceLevel(s) === "warn").length;
 
   return {
@@ -46,8 +50,11 @@ export function navBadges(input: NavBadgeInput): Record<string, NavBadge | null>
       : tasks.open > 0
         ? { count: tasks.open, tone: "muted", title: `${tasks.open} open` }
         : null,
-    [RESOURCES_APP_ID]: over > 0
-      ? { count: over, tone: "danger", title: `${over} over limit` }
+    [RESOURCES_APP_ID]: over + incidents > 0
+      ? {
+        count: over + incidents, tone: "danger",
+        title: [over > 0 ? `${over} over limit` : "", incidents > 0 ? plural(incidents, "incident", "incidents") : ""].filter(Boolean).join(", "),
+      }
       : near > 0
         ? { count: near, tone: "accent", title: `${near} near limit` }
         : null,
