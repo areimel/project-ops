@@ -149,3 +149,24 @@ The primary agent fixes review findings, adds an e2e spec (`e2e/news.spec.ts`, f
 - One live check per source type against a real preset (run by hand in a capture, not in tests), and one refused address (`https://127.0.0.1/`, a host resolving to a private range) to confirm the owner-readable error.
 - `pnpm test:e2e` including the new spec, and `pnpm build:release` to confirm the release check still passes.
 - Not verifiable here, to be listed under Known gaps: the strip with a real pointer, long-running schedule behaviour, sites that block automated requests, and selector drift on scraped pages.
+
+## As built
+
+Where the build differs from the design above. The code wins.
+
+- **Redirects are refused, not followed.** Electron 45's `net.fetch` rejects a redirect under `redirect: "manual"` and never shows the target, so a hand-checked hop is not possible through it. The owner reads "This address redirects; use the final address." `NEWS_MAX_REDIRECTS` is unused.
+- **Parsing runs in a worker thread** (`newsParse.ts`, `newsParseWorker.ts`), with a 5 s deadline and a memory limit. The design had the adapters called directly; a review showed the HTML parser taking minutes on a few hundred KB of unclosed tags, which would have frozen the main process.
+- **No `news:presets` channel.** The page imports `NEWS_PRESETS` from `shared/news/presets.ts`.
+- **An adapter makes one to three requests** (`requests()` and `parse(bodies)`), because a Statuspage source reads incidents and maintenance. Only the first has to succeed.
+- **The guard is stricter than listed**: more refused name endings (`localdomain`, `home`, `arpa`, `corp`, `intranet`, `private`, `test`, `invalid`, `example`, `onion`), every numeric host form, and IPv6 as an allowlist of `2000::/3` less its special ranges. The request goes to the parsed address, not the text as written.
+- **`newsRefreshMinutes` is 0 or 5 to 1440**, not 0 to 1440.
+- **Open incidents.** Only an adapter that knows the state (Statuspage) can report an open incident; a keyword match on a plain feed sets the kind and no state. An open item missing from a later answer becomes resolved. Open items are kept past the 90 days.
+- **The feed shows enabled sources only**, so an incident on a source that was switched off stops raising attention.
+- **The seen time** is set after the News section has been at least half visible for 1.5 s with something new, not on opening the screen.
+- **Attention order.** News rows sit with the danger rows, after missing folders and the overdue-task row.
+- **The catalogue has 20 presets.** Cloudflare's changelog feed (10 MB) is over the 2 MB cap and was left out; Stripe, Railway, Fly.io, Supabase and OpenAI did not meet the Statuspage rules at build time.
+- **`node-html-parser` is pinned to 9.0.10**, the newest release that met pnpm's release-age policy.
+- **Settings has its own News section** (strip switch, refresh interval); the usage refresh interval has no settings UI to sit beside.
+- **Import** empties the item cache when the file holds news sources. Editing a preset source's address, API or field map clears its preset id.
+- **A new API or kind needs a migration**, because migration 005 names the kinds and APIs in CHECK constraints (`docs/guides/add-a-news-source-type.md`).
+- **The team** was 13 subagents in three waves as planned; the e2e spec and the review fixes were done by the coordinating session.
