@@ -168,7 +168,7 @@ All from building Gruvbox, plus one from Kojima. Ratios are from `pnpm theme:che
 
 The report proves the numbers. It does not show whether the theme looks right.
 
-1. The Palettes sheet. `pnpm dev`, click Styleguide in the title bar, then Foundations > Palettes. It shows one card per variant of every theme at once, with swatches and a contrast readout. This is the quickest check for all four variants.
+1. The Palettes sheet. `pnpm dev`, click Styleguide in the sidebar, then Foundations > Palettes. It shows one card per variant of every theme at once, with swatches and a contrast readout. This is the quickest check for all four variants.
 2. The header Appearance menu. Hover the mode button in the title bar (or click it), then pick the theme in Light theme and Dark theme. Settings > Appearance has the same controls.
 3. A capture, for a check without a person at the keyboard. Always go through `scripts/capture.mjs`, which runs Electron inside the nested Xephyr display; never launch Electron on the desktop. Build first, seed a profile, write the settings, then capture:
 

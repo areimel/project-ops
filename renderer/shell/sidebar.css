@@ -1,0 +1,72 @@
+/* The global sidebar: the screen switch. Open about 220 px, folded to a 48 px icon rail. Tokens only. */
+.shell-sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  background: var(--bg);
+  border-right: var(--line-w) solid var(--line);
+}
+.shell-sidebar-head { display: flex; justify-content: flex-end; align-items: center; min-height: var(--control-h); padding: var(--sp-2); }
+.shell-sidebar[data-collapsed="true"] .shell-sidebar-head { justify-content: center; padding-inline: 0; }
+.shell-sidebar-nav { display: flex; flex-direction: column; border-top: var(--line-w) solid var(--line); }
+
+.shell-sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-bottom: var(--line-w) solid var(--line);
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.shell-sidebar-link > svg { flex: none; }
+.shell-sidebar-link:hover { background: var(--hover); color: var(--text); }
+.shell-sidebar-link:focus-visible { outline-offset: -2px; }
+.shell-sidebar-link[aria-current="page"] { background: var(--selected); color: var(--text); box-shadow: inset var(--select-bar) 0 0 var(--accent); }
+.shell-sidebar-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Count badge: a tone-coloured box, as the dashboard rail's count was. */
+.shell-sidebar-badge {
+  flex: none;
+  min-width: 22px;
+  padding: 1px var(--sp-1);
+  border: var(--line-w) solid var(--tone);
+  color: var(--tone-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Folded: icon centred, the badge pinned to its corner. */
+.shell-sidebar[data-collapsed="true"] .shell-sidebar-link { justify-content: center; padding: 0; }
+.shell-sidebar[data-collapsed="true"] .shell-sidebar-badge {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 16px;
+  padding: 0 2px;
+  background: var(--bg);
+  font-size: 10px;
+}
+
+.shell-sidebar-extra { padding: var(--sp-3); }
+.shell-sidebar-extra:empty { display: none; }
+
+/* Quick actions: buttons stacked when open, icon buttons stacked when folded. */
+.shell-quick { display: flex; flex-direction: column; gap: var(--sp-2); }
+.shell-quick-kicker { color: var(--text-muted); }
+.shell-quick-list { display: flex; flex-direction: column; gap: var(--sp-1); }
+.shell-quick-list .btn { justify-content: flex-start; width: 100%; }
+.shell-quick-scan { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
+.shell-sidebar[data-collapsed="true"] .shell-quick-list { align-items: center; }
+.shell-sidebar[data-collapsed="true"] .shell-sidebar-extra { padding-inline: 0; }

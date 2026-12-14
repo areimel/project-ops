@@ -1,8 +1,8 @@
-// The dashboard sidebar's open or folded state, kept in localStorage. Every read is healed; storage that is off
-// or full just means the choice is not remembered. The pure parts are tested in tests/apps/sidebarState.test.ts.
-import { loadStored, saveStored } from "../../utils/storedState";
+// The global sidebar's open or folded state, kept in localStorage. Every read is healed; storage that is off
+// or full just means the choice is not remembered. The pure parts are tested in tests/sidebarState.test.ts.
+import { loadStored, saveStored } from "../utils/storedState";
 
-export const SIDEBAR_KEY = "dashboard.sidebar.v1";
+export const SIDEBAR_KEY = "shell.sidebar.v1";
 /** Under this window width the sidebar starts folded, until the owner picks. */
 export const SIDEBAR_FOLD_BELOW = 1000;
 

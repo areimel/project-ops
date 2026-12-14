@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 - 2026-12-09
+- A sidebar on every screen lists the screens (Dashboard, Projects, Tasks, Resources); the screen buttons leave the title bar
+- Fold the sidebar to an icon rail to get more room; the choice is remembered, and a narrow window starts folded
+- The sidebar's counts show what needs you: attention items on the Dashboard, missing folders on Projects, overdue or open tasks on Tasks, and services at or near their limit on Resources
+- Quick actions in the sidebar: New task and Add folder open their screen with the dialog or folder picker, and Rescan runs where you are, with the last scan time below
+- The dashboard has no left column: Needs attention sits beside Launches, and Recent beside the Resources links, in the main body
+
 ## 0.11.0 - 2026-12-09
 - Every project has a serial such as DT-0023, shown on its card, in the table and on its page; the letters follow the project's category
 - Click a serial to copy it; search finds a project by its serial or its number alone

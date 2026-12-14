@@ -23,11 +23,6 @@ interface Props {
   onHome(): void;
   /** True while Settings is open, so the settings button reads as "back". */
   inSettings: boolean;
-  /** Every screen, in registry order. With two or more the bar shows a switch in place of the name. */
-  apps: readonly { id: string; name: string }[];
-  /** The screen on show; null in Settings. */
-  activeApp: string | null;
-  onOpenApp(id: string): void;
   /** The menu button, between Appearance and Settings. */
   menu: ReactNode;
   /** The window buttons (render nothing on macOS or in fullscreen). */
@@ -35,23 +30,14 @@ interface Props {
 }
 
 /** The window's title bar (the window has no OS frame): the wordmark, where you are, the command palette, mode, the menu, settings and the window buttons. */
-export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings, onHome, inSettings, apps, activeApp, onOpenApp, menu, windowControls }: Props) {
-  const switcher = apps.length > 1;
+export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings, onHome, inSettings, menu, windowControls }: Props) {
   return (
     <header className="titlebar">
       <div className="titlebar-start">
         <button type="button" className="titlebar-wordmark" onClick={onHome} aria-label="Go home" title={hintOf("shell.home")}>
           {brand.name}<span className="titlebar-wordmark-stop" aria-hidden="true">.</span>
         </button>
-        {switcher && (
-          <nav className="titlebar-nav" aria-label="Screens">
-            {apps.map((a) => (
-              <button key={a.id} type="button" className="titlebar-nav-item label" aria-current={a.id === activeApp ? "page" : undefined}
-                title={hintOf(`go.${a.id}`)} onClick={() => onOpenApp(a.id)}>{a.name}</button>
-            ))}
-          </nav>
-        )}
-        {(!switcher || inSettings) && <span className="titlebar-name label">{name}</span>}
+        <span className="titlebar-name label">{name}</span>
       </div>
       <div className="titlebar-actions">
         <button type="button" className="titlebar-palette label" onClick={onPalette} title={hintOf("shell.palette")}>

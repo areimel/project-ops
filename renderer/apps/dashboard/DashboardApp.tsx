@@ -1,19 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Button } from "../../components/common/Button";
 import { Mosaic } from "../../components/common/Mosaic";
 import { EmptyState } from "../../components/common/EmptyState";
 import { SectionHead } from "../../components/common/SectionHead";
-import { SplitPane } from "../../components/common/SplitPane";
 import { Spinner } from "../../components/common/Spinner";
 import { useAttempt } from "../../hooks/useAttempt";
-import { useServices } from "../../hooks/useServices";
 import { useRoots, useScanState } from "../../hooks/useProjectRoots";
 import { useProjects } from "../../hooks/useProjects";
 import { useTasks } from "../../hooks/useTasks";
+import { useNow } from "../../hooks/useNow";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useShell, useTitleInfo } from "../../shell/ShellContext";
-import { localDayKey } from "../../../shared/projects/record";
-import { openTaskCounts, tasksIntel } from "../tasks/tasksModel";
+import { openTaskCounts } from "../tasks/tasksModel";
 import { openTasksBoard } from "../tasks/tasksViewStore";
 import { ProjectGrid } from "../projects/ProjectGrid";
 import { useProjectActions } from "../projects/useProjectActions";
@@ -22,46 +20,35 @@ import { updateStoredFilters } from "../projects/viewStore";
 import { scanMessage } from "../../utils/projectText";
 import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
-import { DashboardSidebar, SIDEBAR_ID } from "./DashboardSidebar";
 import { pinnedTiles } from "./dashboardModel";
-import { attentionItems, breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, taskAttention, UNSORTED_FILTER, usageAttention, withTaskAttention } from "./intelModel";
+import { breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, UNSORTED_FILTER } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
 import { RecentLedger } from "./RecentLedger";
 import { ResourcesTeaser } from "./ResourcesTeaser";
 import { RESOURCES_APP_ID } from "../resources/resourcesModel";
-import { isCollapsed, loadSidebarState, saveSidebarState } from "./sidebarState";
+import { useAttention } from "./useAttention";
 import { SituationBoard } from "./plate/SituationBoard";
 import { TaskFeed } from "./plate/TaskFeed";
 import "./dashboard.css";
 
 const PROJECTS_APP = "projects";
 
-/** The home screen: the situation board and pinned projects, beside a sidebar of attention, recent, launches and links. */
+/** The home screen: the situation board, attention and launches, pinned projects, recent projects and links, then breakdowns. */
 export default function DashboardApp() {
   const api = useProjects();
   const res = useResourceLinks();
   const { navigate } = useShell();
   const attempt = useAttempt();
   const { tasks } = useTasks();
-  const { services } = useServices();
   const { roots } = useRoots();
   const scanning = useScanState();
-  const [collapsed, setCollapsed] = useState(() => isCollapsed(loadSidebarState(), window.innerWidth));
-  const toggleSidebar = () => setCollapsed((c) => { saveSidebarState({ collapsed: !c }); return !c; });
   const { projects, status } = api;
-  // "As of", relative times and week buckets follow the clock as well as the data: a tick each minute.
-  const [tick, setTick] = useState(0);
-  useEffect(() => { const t = setInterval(() => setTick((n) => n + 1), 60_000); return () => clearInterval(t); }, []);
-  const now = useMemo(() => Date.now(), [projects, tick]);
+  const now = useNow([projects]);
   const pinned = useMemo(() => pinnedTiles(projects), [projects]);
   const openTasks = useMemo(() => openTaskCounts(tasks), [tasks]);
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
-  const taskStats = useMemo(() => tasksIntel(tasks, localDayKey(now)), [tasks, now]);
-  const attention = useMemo(() => [
-    ...withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)),
-    ...usageAttention(services, now),
-  ], [projects, now, taskStats, services]);
+  const { attention, taskStats } = useAttention(now);
   const calendar = useMemo(() => commitCalendar(projects, now), [projects, now]);
   const events = useMemo(() => latestEvents(projects, now), [projects, now]);
   const schedule = useMemo(() => launchSchedule(projects, now), [projects, now]);
@@ -95,21 +82,9 @@ export default function DashboardApp() {
 
   const hasProjects = status === "ready" && projects.length > 0;
   const resources = (
-    <ResourcesTeaser links={res.links} onOpen={(id) => void attempt(() => res.open(id))} onOpenResources={onResources}
+    <ResourcesTeaser span={6} narrowSpan={12} links={res.links} onOpen={(id) => void attempt(() => res.open(id))} onOpenResources={onResources}
       error={res.status === "error" ? <>Your links could not be loaded: {res.error} <Button variant="link" onClick={() => void res.reload()}>Try again</Button></> : undefined} />
   );
-  const sidebar = (
-    <DashboardSidebar collapsed={collapsed} onToggle={toggleSidebar}
-      attention={hasProjects ? { count: attention.length, tone: attention[0]?.tone ?? "success" } : null}>
-      {hasProjects && <>
-        <AttentionPanel items={attention} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} />
-        <RecentLedger projects={projects} now={now} actions={actions} />
-        <LaunchesPanel schedule={schedule} onShow={show} />
-      </>}
-      {resources}
-    </DashboardSidebar>
-  );
-
   const main = status === "error" ? (
     <EmptyState icon="warning" title="Projects could not be loaded" body={api.error ?? undefined}
       action={<Button variant="quiet" icon="refresh" onClick={() => void api.reload()}>Try again</Button>} />
@@ -117,16 +92,27 @@ export default function DashboardApp() {
     <EmptyState icon="folder" title="No projects yet"
       body="Add a folder of projects on the Projects screen. The ones you pin and the ones you open will show up here."
       action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
-    <Mosaic aria-label="Tasks"><TaskFeed narrowSpan={12} /></Mosaic>
+    <Mosaic aria-label="Tasks and resources">
+      <TaskFeed span={6} narrowSpan={12} />
+      {resources}
+    </Mosaic>
   </>) : (<>
     <SituationBoard counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={taskStats}
       line={statusLine(attention, schedule.upcoming)} calendar={calendar} events={events} onShow={show} />
+    <Mosaic aria-label="Attention and launches">
+      <AttentionPanel items={attention} span={6} narrowSpan={12} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} />
+      <LaunchesPanel schedule={schedule} span={6} narrowSpan={12} onShow={show} />
+    </Mosaic>
     <section className="dashboard-section" aria-label="Pinned">
       <SectionHead title="Pinned" end={<Button variant="link" onClick={allProjects}>All projects</Button>} />
       {pinned.length > 0
         ? <ProjectGrid projects={pinned} size="lg" label="Pinned projects" now={now} actions={actions} openTasks={openTasks} />
         : <p className="hint dashboard-hint">Nothing is pinned. Pin a project on the Projects screen to keep it here.</p>}
     </section>
+    <Mosaic aria-label="Recent and resources">
+      <RecentLedger projects={projects} now={now} actions={actions} span={6} narrowSpan={12} />
+      {resources}
+    </Mosaic>
     <Mosaic aria-label="Breakdowns">
       <BreakdownPanel kind="stack" span={6} narrowSpan={6} rows={stacks} onSelect={onSelect("stack")} />
       <BreakdownPanel kind="category" span={6} narrowSpan={6} rows={categories} onSelect={onSelect("category")} />
@@ -135,10 +121,7 @@ export default function DashboardApp() {
 
   return (
     <div className="app-root dashboard">
-      <SplitPane className="dashboard-split" label="Dashboard" startAs="aside" startId={SIDEBAR_ID} startLabel="Sidebar"
-        startWidth={collapsed ? "var(--rail-w)" : "var(--sidebar-w)"} start={sidebar}
-        end={<div className="dashboard-page">{main}</div>} />
-
+      <div className="dashboard-page">{main}</div>
       {editor.dialog}
     </div>
   );

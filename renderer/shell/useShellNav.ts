@@ -17,11 +17,12 @@ export function useShellNav(confirm: (o: ConfirmOptions) => Promise<boolean>) {
   const routeRef = useLatest(route);
   const guard = useRef<string | null>(null);
 
-  const navigate = useCallback((action: RouterAction) => {
+  /** Resolves true once the move is made, false when the owner chose to stay. */
+  const navigate = useCallback((action: RouterAction): Promise<boolean> => {
     const message = guard.current;
-    if (!message || !leavesScreen(routeRef.current, reducer(routeRef.current, action))) { dispatch(action); return; }
-    void confirm({ title: "Leave this screen?", body: message, confirmLabel: "Leave", cancelLabel: "Stay here", danger: true })
-      .then((ok) => { if (ok) dispatch(action); });
+    if (!message || !leavesScreen(routeRef.current, reducer(routeRef.current, action))) { dispatch(action); return Promise.resolve(true); }
+    return confirm({ title: "Leave this screen?", body: message, confirmLabel: "Leave", cancelLabel: "Stay here", danger: true })
+      .then((ok) => { if (ok) dispatch(action); return ok; });
   }, [confirm, routeRef]);
 
   const setGuard = useCallback((message: string | null) => {

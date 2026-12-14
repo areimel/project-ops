@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { healSidebarState, isCollapsed, SIDEBAR_FOLD_BELOW } from "../../renderer/apps/dashboard/sidebarState";
+import { healSidebarState, isCollapsed, SIDEBAR_FOLD_BELOW } from "../renderer/shell/sidebarState";
 
 describe("healSidebarState", () => {
   it("keeps a boolean choice", () => {

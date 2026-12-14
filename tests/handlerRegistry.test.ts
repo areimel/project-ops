@@ -31,4 +31,45 @@ describe("handler registry", () => {
     off();
     expect(Object.keys(t)).toEqual([]);
   });
+  it("runs a pending id once, after a later register adds it", () => {
+    const r = createHandlerRegistry();
+    const a = vi.fn();
+    r.runWhenReady("x.a");
+    expect(a).not.toHaveBeenCalled();
+    r.register({ "x.b": () => {} });
+    expect(a).not.toHaveBeenCalled();
+    r.register({ "x.a": a });
+    expect(a).toHaveBeenCalledOnce();
+    r.register({ "x.c": () => {} });
+    expect(a).toHaveBeenCalledOnce();
+  });
+  it("runs at once when the id is already registered", () => {
+    const r = createHandlerRegistry();
+    const a = vi.fn();
+    r.register({ "x.a": a });
+    r.runWhenReady("x.a");
+    expect(a).toHaveBeenCalledOnce();
+    r.register({ "x.b": () => {} });
+    expect(a).toHaveBeenCalledOnce();
+  });
+  it("keeps only the latest pending id", () => {
+    const r = createHandlerRegistry();
+    const a = vi.fn(), b = vi.fn();
+    r.runWhenReady("x.a");
+    r.runWhenReady("x.b");
+    r.register({ "x.a": a });
+    expect(a).not.toHaveBeenCalled();
+    expect(b).not.toHaveBeenCalled();
+    r.register({ "x.b": b });
+    expect(b).toHaveBeenCalledOnce();
+    expect(a).not.toHaveBeenCalled();
+  });
+  it("clearPending cancels a pending id", () => {
+    const r = createHandlerRegistry();
+    const a = vi.fn();
+    r.runWhenReady("x.a");
+    r.clearPending();
+    r.register({ "x.a": a });
+    expect(a).not.toHaveBeenCalled();
+  });
 });

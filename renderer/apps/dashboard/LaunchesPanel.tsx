@@ -1,14 +1,12 @@
 import { Ledger, LedgerRow } from "../../components/common/Ledger";
 import { MosaicCell } from "../../components/common/Mosaic";
 import type { Launch } from "./intelModel";
-import { PanelCount, PanelHint } from "./PanelParts";
+import { PanelCount, PanelHint, type PanelSpan } from "./PanelParts";
 import "./panels.css";
 
-interface Props {
+interface Props extends PanelSpan {
   schedule: { upcoming: Launch[]; recent: Launch[] };
   onShow(id: string): void;
-  span?: number;
-  narrowSpan?: 6 | 12;
 }
 
 const SOON_DAYS = 14;

@@ -7,13 +7,12 @@ import type { CardActions } from "../projects/ProjectCard";
 import { OpenActions } from "../projects/ProjectParts";
 import { relativeTime } from "../projects/projectsModel";
 import { recentTiles } from "./dashboardModel";
+import type { PanelSpan } from "./PanelParts";
 
-interface Props {
+interface Props extends PanelSpan {
   projects: readonly ProjectView[];
   now: number;
   actions: CardActions;
-  span?: number;
-  narrowSpan?: 6 | 12;
 }
 
 /** The projects opened most recently from the app, one line each. */
