@@ -1,0 +1,248 @@
+{
+ "page": {
+  "id": "8dn0wstr1chc",
+  "name": "Linode",
+  "url": "https://status.linode.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T15:20:36.794Z"
+ },
+ "scheduled_maintenances": [
+  {
+   "id": "qkw5dkz4r7p1",
+   "name": "Scheduled Maintenance for Managed Databases",
+   "status": "scheduled",
+   "created_at": "2026-12-04T15:20:12.314Z",
+   "updated_at": "2026-12-04T15:20:13.100Z",
+   "monitoring_at": null,
+   "resolved_at": null,
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/jb2qj565vyz6",
+   "started_at": "2026-12-04T15:20:12.304Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "hpyrgv6br49v",
+     "status": "scheduled",
+     "body": "Our Managed Databases will undergo scheduled maintenance between 01:30 UTC and 03:00 UTC on January 7, 2027. \n\nDuring this window, running Linodes and existing database workloads will not be disrupted, but database management and provisioning operations via the Cloud Manager, API, and CLI may be temporarily unavailable.\n\nPlease ensure that you complete critical or important database management jobs in the Cloud Manager or API before the maintenance window.\n\nWe will update this status page once t…",
+     "incident_id": "qkw5dkz4r7p1",
+     "created_at": "2026-12-04T15:20:12.435Z",
+     "updated_at": "2026-12-04T15:20:13.092Z",
+     "display_at": "2026-12-04T15:20:12.435Z",
+     "affected_components": [
+      {
+       "code": "lylg9wnjn2lm",
+       "name": "Managed Databases",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2128872003935551919
+    }
+   ],
+   "components": [
+    {
+     "id": "lylg9wnjn2lm",
+     "name": "Managed Databases",
+     "status": "operational",
+     "created_at": "2022-02-23T05:01:53.191Z",
+     "updated_at": "2026-10-07T14:00:09.375Z",
+     "position": 5,
+     "description": null,
+     "showcase": false,
+     "start_date": "2022-02-23",
+     "group_id": null,
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2027-01-07T01:30:00.000Z",
+   "scheduled_until": "2027-01-07T03:00:00.000Z"
+  },
+  {
+   "id": "shmf7srg288p",
+   "name": "Scheduled Maintenance for Linode Cloud Manager, API, CLI",
+   "status": "scheduled",
+   "created_at": "2026-11-12T19:02:44.628Z",
+   "updated_at": "2026-12-04T13:18:26.016Z",
+   "monitoring_at": null,
+   "resolved_at": null,
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/s6p0wrsy8wsh",
+   "started_at": "2026-11-12T19:02:44.620Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "cznw31z7wc7d",
+     "status": "scheduled",
+     "body": "The Linode Cloud Manager, API, and CLI will be offline for scheduled maintenance between 05:00 UTC and 06:30 UTC on January 6th, 2027. During this window, running Linodes and related services will not be disrupted, but account management access and Support tickets will be unavailable.\n\nPlease ensure that you complete critical or important jobs in the Cloud Manager or API before the maintenance window. We will update this status page once this event is complete and Linode customers have full acce…",
+     "incident_id": "shmf7srg288p",
+     "created_at": "2026-11-12T19:02:44.727Z",
+     "updated_at": "2026-12-04T13:17:47.161Z",
+     "display_at": "2026-11-12T19:02:44.727Z",
+     "affected_components": [
+      {
+       "code": "61mfhwczrxzt",
+       "name": "Cloud Manager and API",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2120955474338328582
+    }
+   ],
+   "components": [
+    {
+     "id": "61mfhwczrxzt",
+     "name": "Cloud Manager and API",
+     "status": "operational",
+     "created_at": "2014-03-13T15:38:54.572Z",
+     "updated_at": "2026-11-17T22:39:52.369Z",
+     "position": 2,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2027-01-06T05:00:00.000Z",
+   "scheduled_until": "2027-01-06T06:30:00.000Z"
+  },
+  {
+   "id": "mygkr0j9rv4d",
+   "name": "Scheduled Maintenance for Linode Cloud Manager, API",
+   "status": "scheduled",
+   "created_at": "2026-12-04T15:08:50.143Z",
+   "updated_at": "2026-12-04T15:11:59.713Z",
+   "monitoring_at": null,
+   "resolved_at": null,
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/6mf6ysxnzk15",
+   "started_at": "2026-12-04T15:08:50.135Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "6rls1bhjp9z4",
+     "status": "scheduled",
+     "body": "The Linode Cloud Manager and API will undergo scheduled maintenance between 00:30 UTC and 03:30 UTC on January 4, 2027. During this window, running Linodes and related services will not be disrupted.\n\nPlease ensure that you complete critical or important jobs in the Cloud Manager or API before the maintenance window. We will update this status page once this event is complete and Linode customers have full access to all Linode services.\n\nCustomers who need assistance from Linode Support during t…",
+     "incident_id": "mygkr0j9rv4d",
+     "created_at": "2026-12-04T15:08:50.257Z",
+     "updated_at": "2026-12-04T15:11:59.707Z",
+     "display_at": "2026-12-04T15:08:50.257Z",
+     "affected_components": [
+      {
+       "code": "61mfhwczrxzt",
+       "name": "Cloud Manager and API",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "qx710vq78w73",
+       "name": "Linode.com",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2128869142573064633
+    }
+   ],
+   "components": [
+    {
+     "id": "qx710vq78w73",
+     "name": "Linode.com",
+     "status": "operational",
+     "created_at": "2018-09-12T17:50:34.088Z",
+     "updated_at": "2026-11-05T17:23:16.094Z",
+     "position": 1,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "61mfhwczrxzt",
+     "name": "Cloud Manager and API",
+     "status": "operational",
+     "created_at": "2014-03-13T15:38:54.572Z",
+     "updated_at": "2026-11-17T22:39:52.369Z",
+     "position": 2,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2027-01-04T00:30:00.000Z",
+   "scheduled_until": "2027-01-04T03:30:00.000Z"
+  },
+  {
+   "id": "86v27h7367t4",
+   "name": "Scheduled Emergency Network maintenance for Database switches - US-Southeast (Atlanta)",
+   "status": "scheduled",
+   "created_at": "2026-12-14T15:03:40.980Z",
+   "updated_at": "2026-12-14T15:05:31.151Z",
+   "monitoring_at": null,
+   "resolved_at": null,
+   "impact": "maintenance",
+   "shortlink": "https://stspg.io/p2ztykpxnks4",
+   "started_at": "2026-12-14T15:03:40.968Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "wpyl3xkps921",
+     "status": "scheduled",
+     "body": "We will be performing maintenance on Database switches in Atlanta (ATL1) on Tuesday, December 15 at 14:30 UTC for a duration of 6 hours. Because of our redundant DB infrastructure, we do not expect any downtime during this maintenance.",
+     "incident_id": "86v27h7367t4",
+     "created_at": "2026-12-14T15:03:41.085Z",
+     "updated_at": "2026-12-14T15:05:31.146Z",
+     "display_at": "2026-12-14T15:03:41.085Z",
+     "affected_components": [
+      {
+       "code": "ss2n92gy5xkk",
+       "name": "Regions - US-Southeast (Atlanta)",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2132491724606095705
+    }
+   ],
+   "components": [
+    {
+     "id": "ss2n92gy5xkk",
+     "name": "US-Southeast (Atlanta)",
+     "status": "operational",
+     "created_at": "2014-03-13T15:48:00.249Z",
+     "updated_at": "2026-11-02T17:59:40.105Z",
+     "position": 4,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": "kb0cf2d0rryb",
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "scheduled_for": "2026-12-15T14:30:00.000Z",
+   "scheduled_until": "2026-12-15T20:30:00.000Z"
+  }
+ ]
+}

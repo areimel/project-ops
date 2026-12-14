@@ -1,0 +1,681 @@
+{
+ "page": {
+  "id": "bqlf8qjztdtr",
+  "name": "Atlassian Bitbucket",
+  "url": "https://bitbucket.status.atlassian.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T14:55:07.878Z"
+ },
+ "incidents": [
+  {
+   "id": "gfys2v5nhjfv",
+   "name": "Teams and users fields not populating for Bitbucket, Confluence, Jira, and JSM",
+   "status": "resolved",
+   "created_at": "2026-12-09T17:43:58.564Z",
+   "updated_at": "2026-12-10T17:09:08.478Z",
+   "monitoring_at": "2026-12-09T17:43:58.634Z",
+   "resolved_at": "2026-12-10T17:09:08.444Z",
+   "impact": "none",
+   "shortlink": "https://stspg.io/fxrp1228cjh4",
+   "started_at": "2026-12-09T17:43:58.555Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "4fmjnx64l421",
+     "status": "resolved",
+     "body": "On December 9, 2026, Bitbucket, Confluence, Jira, and JSM users may have experienced errors when attempting to select the 'Users' and 'Teams' Field. The issue has now been resolved, and the service is operating normally for all affected customers.",
+     "incident_id": "gfys2v5nhjfv",
+     "created_at": "2026-12-10T17:09:08.444Z",
+     "updated_at": "2026-12-10T17:09:08.444Z",
+     "display_at": "2026-12-10T17:09:08.444Z",
+     "affected_components": [
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "dnn3p6bfdwxd",
+     "status": "monitoring",
+     "body": "The issue impacting Bitbucket, Confluence, Jira, and JSM users ability to select the Teams field has been resolved and we are seeing signs of improvement. We'll continue to monitor closely to confirm stability.",
+     "incident_id": "gfys2v5nhjfv",
+     "created_at": "2026-12-09T17:43:58.634Z",
+     "updated_at": "2026-12-09T17:43:58.634Z",
+     "display_at": "2026-12-09T17:43:58.634Z",
+     "affected_components": [
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "g0lfj4sv2fhf",
+     "name": "Website",
+     "status": "operational",
+     "created_at": "2013-09-26T03:34:27.377Z",
+     "updated_at": "2026-11-16T12:53:20.723Z",
+     "position": 1,
+     "description": "Access to bitbucket.org",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "s1l5qlhvlplh",
+   "name": "Authentication service degraded.",
+   "status": "postmortem",
+   "created_at": "2026-11-23T15:19:37.126Z",
+   "updated_at": "2026-12-08T18:04:22.559Z",
+   "monitoring_at": "2026-11-23T16:33:17.919Z",
+   "resolved_at": "2026-11-23T20:44:04.477Z",
+   "impact": "major",
+   "shortlink": "https://stspg.io/g5n7l5qhw4qn",
+   "started_at": "2026-11-23T15:19:37.118Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "dzt3j5bj58fg",
+     "status": "postmortem",
+     "body": "### Summary\n\nOn November 23, 2026, between 14:23 and 18:20 UTC, Atlassian customers experienced OAuth2-related failures and degraded service across multiple Atlassian Cloud products. A core identity service in the us-east region became unavailable due to a change which resulted in increased load against a dependency. This coincided with an increase in overall incoming request load. This combined load exceeded the allocated capacity for the dependency, resulting in the core identity service becom…",
+     "incident_id": "s1l5qlhvlplh",
+     "created_at": "2026-12-03T10:35:25.803Z",
+     "updated_at": "2026-12-03T10:46:36.553Z",
+     "display_at": null,
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "lwkhq44cv3r6",
+     "status": "resolved",
+     "body": "On November 23rd,15:19 UTC, affected users may have experienced some OAuth token requests failing or timing out, and related services were unavailable or degraded. The issue has now been resolved, and the service is operating normally for all affected customers.",
+     "incident_id": "s1l5qlhvlplh",
+     "created_at": "2026-11-23T20:44:04.477Z",
+     "updated_at": "2026-11-23T20:44:05.754Z",
+     "display_at": "2026-11-23T20:44:04.477Z",
+     "affected_components": [
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "partial_outage",
+       "new_status": "operational"
+      },
+      {
+       "code": "qfsxh5mgnyyn",
+       "name": "Authentication and user management",
+       "old_status": "partial_outage",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2124967243914326180
+    },
+    {
+     "id": "4dwqwzpzlv22",
+     "status": "monitoring",
+     "body": "We have applied a mitigation and are seeing signs of recovery across affected services. Some users may continue to experience authentication errors, failed requests, or timeouts while recovery continues.\n\nOur teams are monitoring service recovery. We will provide the next update in one hour, or sooner if there is material progress.",
+     "incident_id": "s1l5qlhvlplh",
+     "created_at": "2026-11-23T16:57:33.589Z",
+     "updated_at": "2026-11-23T16:57:34.305Z",
+     "display_at": "2026-11-23T16:57:33.589Z",
+     "affected_components": [
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "partial_outage",
+       "new_status": "partial_outage"
+      },
+      {
+       "code": "qfsxh5mgnyyn",
+       "name": "Authentication and user management",
+       "old_status": "partial_outage",
+       "new_status": "partial_outage"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2124910237257978246
+    }
+   ],
+   "components": [
+    {
+     "id": "qfsxh5mgnyyn",
+     "name": "Authentication and user management",
+     "status": "operational",
+     "created_at": "2019-05-02T04:19:58.553Z",
+     "updated_at": "2026-11-23T20:44:04.419Z",
+     "position": 4,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "rzh2n85q7vtt",
+     "name": "Pipelines",
+     "status": "operational",
+     "created_at": "2016-08-23T20:04:54.469Z",
+     "updated_at": "2026-11-29T04:30:07.211Z",
+     "position": 9,
+     "description": "Continuous integration and delivery for Bitbucket repos",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "926f6yhmdjgr",
+   "name": "Bitbucket Cloud website and API slowness and intermittent errors",
+   "status": "resolved",
+   "created_at": "2026-11-16T11:07:13.970Z",
+   "updated_at": "2026-11-16T12:53:20.890Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-11-16T12:53:20.863Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/hv1z0tk9dyxw",
+   "started_at": "2026-11-16T11:07:13.963Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "h97gs87dn0qq",
+     "status": "resolved",
+     "body": "Between 09:00 UTC and 12:15 UTC, some users experienced slowness and intermittent errors when accessing the Bitbucket Cloud website and API.\n\nThe issue has now been resolved, and the affected services are operating normally.",
+     "incident_id": "926f6yhmdjgr",
+     "created_at": "2026-11-16T12:53:20.863Z",
+     "updated_at": "2026-11-16T12:53:20.863Z",
+     "display_at": "2026-11-16T12:53:20.863Z",
+     "affected_components": [
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "rfzky0v13fbp",
+       "name": "Webhooks",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "pg13x3sjk4dx",
+     "status": "investigating",
+     "body": "We continue to investigate increased response times and intermittent errors affecting the Bitbucket Cloud website and API. Affected users may continue to experience slow page loads, timeouts, or failed requests.\n\nOur teams are actively investigating and taking steps to mitigate the impact. Full service recovery has not yet been confirmed.\n\nWe will provide our next update within 1 hour or sooner.",
+     "incident_id": "926f6yhmdjgr",
+     "created_at": "2026-11-16T12:05:53.066Z",
+     "updated_at": "2026-11-16T12:05:53.066Z",
+     "display_at": "2026-11-16T12:05:53.066Z",
+     "affected_components": [
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "rfzky0v13fbp",
+       "name": "Webhooks",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "dhd99vnnz1ng",
+     "status": "investigating",
+     "body": "We are investigating an issue causing increased response times and intermittent errors on the Bitbucket Cloud website and API. Affected users may experience slow page loads or failures when accessing these services.\n\nOur teams are actively investigating and working to restore normal operation.\n\nWe will provide our next update within 60 minutes, or sooner.",
+     "incident_id": "926f6yhmdjgr",
+     "created_at": "2026-11-16T11:07:14.154Z",
+     "updated_at": "2026-11-16T11:07:14.154Z",
+     "display_at": "2026-11-16T11:07:14.154Z",
+     "affected_components": [
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "rfzky0v13fbp",
+       "name": "Webhooks",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "g0lfj4sv2fhf",
+     "name": "Website",
+     "status": "operational",
+     "created_at": "2013-09-26T03:34:27.377Z",
+     "updated_at": "2026-11-16T12:53:20.723Z",
+     "position": 1,
+     "description": "Access to bitbucket.org",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "k0x2yw1435v7",
+     "name": "API",
+     "status": "operational",
+     "created_at": "2015-06-05T19:34:43.541Z",
+     "updated_at": "2026-11-16T12:53:20.753Z",
+     "position": 2,
+     "description": "Access to api.bitbucket.org",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "qmh4tj8h5kbn",
+     "name": "Git via SSH",
+     "status": "operational",
+     "created_at": "2013-10-10T17:45:00.679Z",
+     "updated_at": "2026-11-16T12:53:20.776Z",
+     "position": 3,
+     "description": "Access to Git over SSH.",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "rfzky0v13fbp",
+     "name": "Webhooks",
+     "status": "operational",
+     "created_at": "2015-07-29T01:37:04.511Z",
+     "updated_at": "2026-11-16T12:53:20.824Z",
+     "position": 7,
+     "description": "The Bitbucket webhooks service",
+     "showcase": false,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "bqlf8qjztdtr",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "ldlx0fdgls28",
+   "name": "Disrupted Bitbucket availability",
+   "status": "resolved",
+   "created_at": "2026-10-21T17:22:02.059Z",
+   "updated_at": "2026-10-21T18:01:48.430Z",
+   "monitoring_at": "2026-10-21T17:51:45.265Z",
+   "resolved_at": "2026-10-21T18:01:48.404Z",
+   "impact": "critical",
+   "shortlink": "https://stspg.io/183y7sf31jcs",
+   "started_at": "2026-10-21T17:22:02.046Z",
+   "page_id": "bqlf8qjztdtr",
+   "incident_updates": [
+    {
+     "id": "cnzfhjhxhfln",
+     "status": "resolved",
+     "body": "On October 21, 2026, Bitbucket experienced a disruption, and services were unavailable to affected users. The issue has now been resolved, and the service is operating normally for all affected customers.",
+     "incident_id": "ldlx0fdgls28",
+     "created_at": "2026-10-21T18:01:48.404Z",
+     "updated_at": "2026-10-21T18:01:48.404Z",
+     "display_at": "2026-10-21T18:01:48.404Z",
+     "affected_components": [
+      {
+       "code": "c1qmcrcbc5zy",
+       "name": "Git via HTTPS",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "28h8dvv2qfzw",
+       "name": "Source downloads",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "rfzky0v13fbp",
+       "name": "Webhooks",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "vc7m6mtqmxf9",
+       "name": "Email delivery",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "g0c8l3nn2vr1",
+       "name": "Git LFS",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "qfsxh5mgnyyn",
+       "name": "Authentication and user management",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "3hz4wpmhhqxx",
+       "name": "Purchasing & Licensing",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "tmjhkbvskftr",
+       "name": "Signup",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "fwjr473vzj2z",
+       "name": "Packages",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "hcq2bk4gtjfk",
+     "status": "monitoring",
+     "body": "The issue has been resolved, and services are now operating normally for all affected customers. We will continue to monitor closely to confirm stability.",
+     "incident_id": "ldlx0fdgls28",
+     "created_at": "2026-10-21T17:51:45.265Z",
+     "updated_at": "2026-10-21T17:51:45.265Z",
+     "display_at": "2026-10-21T17:51:45.265Z",
+     "affected_components": [
+      {
+       "code": "c1qmcrcbc5zy",
+       "name": "Git via HTTPS",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "28h8dvv2qfzw",
+       "name": "Source downloads",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "rfzky0v13fbp",
+       "name": "Webhooks",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "vc7m6mtqmxf9",
+       "name": "Email delivery",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "g0c8l3nn2vr1",
+       "name": "Git LFS",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "qfsxh5mgnyyn",
+       "name": "Authentication and user management",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "3hz4wpmhhqxx",
+       "name": "Purchasing & Licensing",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "tmjhkbvskftr",
+       "name": "Signup",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "fwjr473vzj2z",
+       "name": "Packages",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "5xqst9vp91ty",
+     "status": "investigating",
+     "body": "We have identified the likely cause of the issue, and our teams are diligently working on a mitigation. We are seeing some recovery, and will continue to share additional updates here as more information is available.",
+     "incident_id": "ldlx0fdgls28",
+     "created_at": "2026-10-21T17:39:47.828Z",
+     "updated_at": "2026-10-21T17:39:47.828Z",
+     "display_at": "2026-10-21T17:39:47.828Z",
+     "affected_components": [
+      {
+       "code": "c1qmcrcbc5zy",
+       "name": "Git via HTTPS",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "g0lfj4sv2fhf",
+       "name": "Website",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "28h8dvv2qfzw",
+       "name": "Source downloads",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "qmh4tj8h5kbn",
+       "name": "Git via SSH",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "k0x2yw1435v7",
+       "name": "API",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "rfzky0v13fbp",
+       "name": "Webhooks",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "rzh2n85q7vtt",
+       "name": "Pipelines",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "vc7m6mtqmxf9",
+       "name": "Email delivery",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "g0c8l3nn2vr1",
+       "name": "Git LFS",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "qfsxh5mgnyyn",
+       "name": "Authentication and user management",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "3hz4wpmhhqxx",
+       "name": "Purchasing & Licensing",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "tmjhkbvskftr",
+       "name": "Signup",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "fwjr473vzj2z",
+       "name": "Packages",
+       "old_status": "major_outage",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "reminder_intervals": null
+  }
+ ]
+}

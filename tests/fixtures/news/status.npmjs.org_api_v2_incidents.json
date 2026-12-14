@@ -1,0 +1,449 @@
+{
+ "page": {
+  "id": "wyvgptkd90hm",
+  "name": "npm",
+  "url": "https://status.npmjs.org",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T14:55:10.609Z"
+ },
+ "incidents": [
+  {
+   "id": "mt54q6hdbt5g",
+   "name": "Delays in package publish with provenance",
+   "status": "resolved",
+   "created_at": "2026-12-11T09:04:59.929Z",
+   "updated_at": "2026-12-11T15:47:48.727Z",
+   "monitoring_at": "2026-12-11T15:00:03.513Z",
+   "resolved_at": "2026-12-11T15:47:44.884Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/f171ft06yffh",
+   "started_at": "2026-12-11T09:04:59.923Z",
+   "page_id": "wyvgptkd90hm",
+   "incident_updates": [
+    {
+     "id": "q75zxg2276v4",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "mt54q6hdbt5g",
+     "created_at": "2026-12-11T15:47:44.884Z",
+     "updated_at": "2026-12-11T15:47:48.027Z",
+     "display_at": "2026-12-11T15:47:44.884Z",
+     "affected_components": [
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2131415659678691425
+    },
+    {
+     "id": "384zskmrhvlp",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "mt54q6hdbt5g",
+     "created_at": "2026-12-11T15:00:03.513Z",
+     "updated_at": "2026-12-11T15:00:04.143Z",
+     "display_at": "2026-12-11T15:00:03.513Z",
+     "affected_components": [
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2131403648379039796
+    },
+    {
+     "id": "35gpqd43dw5h",
+     "status": "identified",
+     "body": "We are continuing to work on a fix for this issue.",
+     "incident_id": "mt54q6hdbt5g",
+     "created_at": "2026-12-11T09:21:41.333Z",
+     "updated_at": "2026-12-11T09:21:41.333Z",
+     "display_at": "2026-12-11T09:21:41.333Z",
+     "affected_components": [
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "fvjvqll59f1x",
+     "name": "Package publishing",
+     "status": "operational",
+     "created_at": "2018-08-07T15:53:49.979Z",
+     "updated_at": "2026-12-11T15:00:03.471Z",
+     "position": 3,
+     "description": null,
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "wyvgptkd90hm",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "cc0t2r4403sy",
+   "name": "Minor issues impacting package publish",
+   "status": "resolved",
+   "created_at": "2026-11-07T14:28:25.152Z",
+   "updated_at": "2026-11-07T15:05:05.127Z",
+   "monitoring_at": "2026-11-07T14:37:37.608Z",
+   "resolved_at": "2026-11-07T15:05:04.230Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/tf64mpt4xjfv",
+   "started_at": "2026-11-07T14:28:25.140Z",
+   "page_id": "wyvgptkd90hm",
+   "incident_updates": [
+    {
+     "id": "3mrstzkrqvtk",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "cc0t2r4403sy",
+     "created_at": "2026-11-07T15:05:04.230Z",
+     "updated_at": "2026-11-07T15:05:05.120Z",
+     "display_at": "2026-11-07T15:05:04.230Z",
+     "affected_components": [
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2119083723325120654
+    },
+    {
+     "id": "lv1rvl7d5fh7",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "cc0t2r4403sy",
+     "created_at": "2026-11-07T14:37:37.608Z",
+     "updated_at": "2026-11-07T14:37:38.125Z",
+     "display_at": "2026-11-07T14:37:37.608Z",
+     "affected_components": [
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2119076815394509238
+    },
+    {
+     "id": "n7b854xjvv7f",
+     "status": "investigating",
+     "body": "We are currently investigating this issue.",
+     "incident_id": "cc0t2r4403sy",
+     "created_at": "2026-11-07T14:28:25.288Z",
+     "updated_at": "2026-11-07T14:28:28.003Z",
+     "display_at": "2026-11-07T14:28:25.288Z",
+     "affected_components": [
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2119074507533283693
+    }
+   ],
+   "components": [
+    {
+     "id": "fvjvqll59f1x",
+     "name": "Package publishing",
+     "status": "operational",
+     "created_at": "2018-08-07T15:53:49.979Z",
+     "updated_at": "2026-12-11T15:00:03.471Z",
+     "position": 3,
+     "description": null,
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "wyvgptkd90hm",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "hf0q2nhdk5cp",
+   "name": "View package and auth outage on npmjs.com",
+   "status": "resolved",
+   "created_at": "2026-10-26T05:54:32.531Z",
+   "updated_at": "2026-10-26T06:30:19.136Z",
+   "monitoring_at": "2026-10-26T06:21:27.554Z",
+   "resolved_at": "2026-10-26T06:30:18.628Z",
+   "impact": "major",
+   "shortlink": "https://stspg.io/5rh64dpfcvqz",
+   "started_at": "2026-10-26T05:54:32.523Z",
+   "page_id": "wyvgptkd90hm",
+   "incident_updates": [
+    {
+     "id": "vmdkwgr5wsxg",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "hf0q2nhdk5cp",
+     "created_at": "2026-10-26T06:30:18.628Z",
+     "updated_at": "2026-10-26T06:30:19.131Z",
+     "display_at": "2026-10-26T06:30:18.628Z",
+     "affected_components": [
+      {
+       "code": "mvm98gtxvb9b",
+       "name": "www.npmjs.com website",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2114605523740053782
+    },
+    {
+     "id": "w4tw44gtg0kb",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "hf0q2nhdk5cp",
+     "created_at": "2026-10-26T06:21:27.554Z",
+     "updated_at": "2026-10-26T06:21:30.213Z",
+     "display_at": "2026-10-26T06:21:27.554Z",
+     "affected_components": [
+      {
+       "code": "mvm98gtxvb9b",
+       "name": "www.npmjs.com website",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2114603304902910187
+    },
+    {
+     "id": "7lsqj3vwtlm2",
+     "status": "identified",
+     "body": "The issue has been identified and a fix is being implemented.",
+     "incident_id": "hf0q2nhdk5cp",
+     "created_at": "2026-10-26T06:11:33.721Z",
+     "updated_at": "2026-10-26T06:11:34.644Z",
+     "display_at": "2026-10-26T06:11:33.721Z",
+     "affected_components": [
+      {
+       "code": "mvm98gtxvb9b",
+       "name": "www.npmjs.com website",
+       "old_status": "partial_outage",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2114600806645424429
+    }
+   ],
+   "components": [
+    {
+     "id": "mvm98gtxvb9b",
+     "name": "www.npmjs.com website",
+     "status": "operational",
+     "created_at": "2014-04-16T22:27:20.497Z",
+     "updated_at": "2026-10-26T06:21:27.517Z",
+     "position": 1,
+     "description": "The ability for users to navigate to or interact with the npm website.",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "wyvgptkd90hm",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "56x3sh4qhr9s",
+   "name": "Degraded Publish, Install, and View Package",
+   "status": "resolved",
+   "created_at": "2026-10-22T06:43:54.961Z",
+   "updated_at": "2026-10-22T11:59:57.769Z",
+   "monitoring_at": "2026-10-22T09:00:47.160Z",
+   "resolved_at": "2026-10-22T11:59:57.053Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/tskn6kv96vs9",
+   "started_at": "2026-10-22T06:43:54.953Z",
+   "page_id": "wyvgptkd90hm",
+   "incident_updates": [
+    {
+     "id": "x0259kcp9ntd",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "56x3sh4qhr9s",
+     "created_at": "2026-10-22T11:59:57.053Z",
+     "updated_at": "2026-10-22T11:59:57.763Z",
+     "display_at": "2026-10-22T11:59:57.053Z",
+     "affected_components": [
+      {
+       "code": "k1wj10x6gmph",
+       "name": "Package installation",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "mvm98gtxvb9b",
+       "name": "www.npmjs.com website",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2113238929902330186
+    },
+    {
+     "id": "jp74s9mz2fs3",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "56x3sh4qhr9s",
+     "created_at": "2026-10-22T09:00:47.160Z",
+     "updated_at": "2026-10-22T09:00:47.733Z",
+     "display_at": "2026-10-22T09:00:47.160Z",
+     "affected_components": [
+      {
+       "code": "k1wj10x6gmph",
+       "name": "Package installation",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "mvm98gtxvb9b",
+       "name": "www.npmjs.com website",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2113193841025257632
+    },
+    {
+     "id": "xck0zgzw1b19",
+     "status": "investigating",
+     "body": "We are currently investigating this issue.",
+     "incident_id": "56x3sh4qhr9s",
+     "created_at": "2026-10-22T06:43:55.109Z",
+     "updated_at": "2026-10-22T06:43:55.792Z",
+     "display_at": "2026-10-22T06:43:55.109Z",
+     "affected_components": [
+      {
+       "code": "k1wj10x6gmph",
+       "name": "Package installation",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "mvm98gtxvb9b",
+       "name": "www.npmjs.com website",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "fvjvqll59f1x",
+       "name": "Package publishing",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2113159397690187782
+    }
+   ],
+   "components": [
+    {
+     "id": "mvm98gtxvb9b",
+     "name": "www.npmjs.com website",
+     "status": "operational",
+     "created_at": "2014-04-16T22:27:20.497Z",
+     "updated_at": "2026-10-26T06:21:27.517Z",
+     "position": 1,
+     "description": "The ability for users to navigate to or interact with the npm website.",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "wyvgptkd90hm",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "k1wj10x6gmph",
+     "name": "Package installation",
+     "status": "operational",
+     "created_at": "2014-04-16T22:26:49.443Z",
+     "updated_at": "2026-10-22T11:59:56.995Z",
+     "position": 2,
+     "description": "The ability for users to read from the registry so that they can install packages.",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "wyvgptkd90hm",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "fvjvqll59f1x",
+     "name": "Package publishing",
+     "status": "operational",
+     "created_at": "2018-08-07T15:53:49.979Z",
+     "updated_at": "2026-12-11T15:00:03.471Z",
+     "position": 3,
+     "description": null,
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "wyvgptkd90hm",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  }
+ ]
+}

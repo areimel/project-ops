@@ -1,0 +1,346 @@
+{
+ "page": {
+  "id": "8dn0wstr1chc",
+  "name": "Linode",
+  "url": "https://status.linode.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T15:20:36.794Z"
+ },
+ "incidents": [
+  {
+   "id": "2b90b7pz3hqc",
+   "name": "Emerging Service Issue - Images",
+   "status": "resolved",
+   "created_at": "2026-12-10T23:05:59.514Z",
+   "updated_at": "2026-12-11T00:27:03.767Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-11T00:27:03.216Z",
+   "impact": "none",
+   "shortlink": "https://stspg.io/b8r5ww3clc7n",
+   "started_at": "2026-12-10T23:05:59.507Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "77m9844zlrfq",
+     "status": "resolved",
+     "body": "We haven’t observed any additional issues with the Images service, and will now consider this incident resolved. If you continue to experience problems, please <a href=\"https://cloud.linode.com/support/tickets\">open a Support ticket</a> for assistance.",
+     "incident_id": "2b90b7pz3hqc",
+     "created_at": "2026-12-11T00:27:03.216Z",
+     "updated_at": "2026-12-11T00:27:03.763Z",
+     "display_at": "2026-12-11T00:27:03.216Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 2131183949095530975
+    },
+    {
+     "id": "fy4k2kd0mhf9",
+     "status": "identified",
+     "body": "Our team has identified an emerging service issue affecting the Images service. At this time, Image creation and deployment may fail. We are working to resolve this and will share additional updates as we have more information.",
+     "incident_id": "2b90b7pz3hqc",
+     "created_at": "2026-12-10T23:05:59.575Z",
+     "updated_at": "2026-12-10T23:06:00.180Z",
+     "display_at": "2026-12-10T23:05:59.575Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 2131163549796106296
+    }
+   ],
+   "components": [],
+   "reminder_intervals": null
+  },
+  {
+   "id": "bvqhymrdbdc0",
+   "name": "Connectivity Issue - ORD & IAD: 1",
+   "status": "postmortem",
+   "created_at": "2026-12-07T22:46:17.000Z",
+   "updated_at": "2026-12-11T18:27:06.231Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-08T00:49:42.124Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/wpx33tv3hwdy",
+   "started_at": "2026-12-07T22:46:17.000Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "qlvy133kzpyp",
+     "status": "postmortem",
+     "body": "On December 7, 2026, Akamai began investigating an issue where customers reported that newly created Linodes in us-iad \\(Washington DC\\) and us-ord \\(Chicago\\) were unable to access the public internet. The issue began at approximately 18:00 UTC in us-ord and 20:00 UTC in us-iad. The impact was limited to newly provisioned VMs; LKE autoscaling operations in these locations would have also been affected during this time. \n\nOur investigation determined that an overlay routing configuration change,…",
+     "incident_id": "bvqhymrdbdc0",
+     "created_at": "2026-12-09T22:51:24.922Z",
+     "updated_at": "2026-12-11T18:27:06.228Z",
+     "display_at": null,
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": "We published a postmortem on our December 7th incident: https://stspg.io/wpx33tv3hwdy",
+     "tweet_id": null
+    },
+    {
+     "id": "yxktb0rjv2rj",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "bvqhymrdbdc0",
+     "created_at": "2026-12-08T00:49:42.124Z",
+     "updated_at": "2026-12-08T00:49:42.814Z",
+     "display_at": "2026-12-08T00:49:42.124Z",
+     "affected_components": [
+      {
+       "code": "h9sk1q74fyb6",
+       "name": "Regions - US-IAD (Washington)",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "43zk807gj6fx",
+       "name": "Regions - US-ORD (Chicago)",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2130102485838880770
+    },
+    {
+     "id": "xlz22v323246",
+     "status": "identified",
+     "body": "The issue has been identified and a fix is being implemented.",
+     "incident_id": "bvqhymrdbdc0",
+     "created_at": "2026-12-08T00:25:20.861Z",
+     "updated_at": "2026-12-08T00:25:21.358Z",
+     "display_at": "2026-12-08T00:25:20.861Z",
+     "affected_components": [
+      {
+       "code": "h9sk1q74fyb6",
+       "name": "Regions - US-IAD (Washington)",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "43zk807gj6fx",
+       "name": "Regions - US-ORD (Chicago)",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2130096356039795013
+    }
+   ],
+   "components": [
+    {
+     "id": "h9sk1q74fyb6",
+     "name": "US-IAD (Washington)",
+     "status": "operational",
+     "created_at": "2023-07-05T17:50:17.524Z",
+     "updated_at": "2026-12-08T00:49:42.051Z",
+     "position": 5,
+     "description": null,
+     "showcase": false,
+     "start_date": "2023-07-05",
+     "group_id": "kb0cf2d0rryb",
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "43zk807gj6fx",
+     "name": "US-ORD (Chicago)",
+     "status": "operational",
+     "created_at": "2023-07-05T17:56:28.135Z",
+     "updated_at": "2026-12-08T00:49:42.080Z",
+     "position": 6,
+     "description": null,
+     "showcase": false,
+     "start_date": "2023-07-05",
+     "group_id": "kb0cf2d0rryb",
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "fd9t7l1vkp2z",
+   "name": "Service Issue - Block Storage US-ORD",
+   "status": "postmortem",
+   "created_at": "2026-12-02T19:45:39.714Z",
+   "updated_at": "2026-12-08T20:52:07.002Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-02T20:45:21.000Z",
+   "impact": "none",
+   "shortlink": "https://stspg.io/4q5v7zkmnyby",
+   "started_at": "2026-12-02T19:45:39.705Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "kf6wzc3y49l5",
+     "status": "postmortem",
+     "body": "Between 18:14 UTC and 19:50 UTC on December 2, 2026, internal alerts fired indicating that we were experiencing an issue affecting the Block Storage service in our US-ORD \\(Chicago\\) data center. During this time, users may have experienced elevated storage latency, connection timeouts, and errors with this service. \n\n‌\n\nInvestigation revealed that the degradation was caused by an isolated hardware issue where a single solid-state drive within a storage cluster became saturated, leading to high…",
+     "incident_id": "fd9t7l1vkp2z",
+     "created_at": "2026-12-08T20:52:01.399Z",
+     "updated_at": "2026-12-08T20:52:06.996Z",
+     "display_at": null,
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": "We published a postmortem on our December 2nd incident: https://stspg.io/4q5v7zkmnyby",
+     "tweet_id": null
+    },
+    {
+     "id": "sqxyz03948jd",
+     "status": "resolved",
+     "body": "We haven’t observed any additional issues with the Block Storage service in US-ORD (Chicago), and will now consider this incident resolved. If you continue to experience problems, please <a href=\"https://cloud.linode.com/support/tickets\">open a Support ticket</a> for assistance.",
+     "incident_id": "fd9t7l1vkp2z",
+     "created_at": "2026-12-02T20:45:21.619Z",
+     "updated_at": "2026-12-03T13:40:17.301Z",
+     "display_at": "2026-12-02T20:45:21.000Z",
+     "affected_components": [
+      {
+       "code": "tgk4jk5sxt1k",
+       "name": "Block Storage - US-ORD (Chicago) Block Storage",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2128229055153774799
+    },
+    {
+     "id": "q52jc1j43yhz",
+     "status": "investigating",
+     "body": "Our team is investigating an issue affecting the Block Storage service in our US-ORD (Chicago) data center. During this time, users may experience connection timeouts and errors with this service. We will share additional updates as we have more information.",
+     "incident_id": "fd9t7l1vkp2z",
+     "created_at": "2026-12-02T19:45:39.783Z",
+     "updated_at": "2026-12-02T19:45:40.343Z",
+     "display_at": "2026-12-02T19:45:39.783Z",
+     "affected_components": [
+      {
+       "code": "tgk4jk5sxt1k",
+       "name": "Block Storage - US-ORD (Chicago) Block Storage",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2128214032004124932
+    }
+   ],
+   "components": [
+    {
+     "id": "tgk4jk5sxt1k",
+     "name": "US-ORD (Chicago) Block Storage",
+     "status": "operational",
+     "created_at": "2023-07-05T17:57:04.252Z",
+     "updated_at": "2025-12-08T09:00:21.581Z",
+     "position": 6,
+     "description": null,
+     "showcase": false,
+     "start_date": "2023-07-05",
+     "group_id": "m5wrr6m00mvh",
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "qmwj3pny6r6t",
+   "name": "Connectivity Issue - US-East (Newark)",
+   "status": "resolved",
+   "created_at": "2026-11-25T03:40:27.884Z",
+   "updated_at": "2026-11-25T18:49:44.081Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-11-25T18:49:43.354Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/spwyr1807mtt",
+   "started_at": "2026-11-25T03:40:27.874Z",
+   "page_id": "8dn0wstr1chc",
+   "incident_updates": [
+    {
+     "id": "nby87f0xm059",
+     "status": "resolved",
+     "body": "We haven’t observed any additional connectivity issues in our US-East (Newark) data center and will now consider this incident resolved. If you continue to experience problems, please <a href=\"https://cloud.linode.com/support/tickets\">open a Support ticket</a> for assistance.",
+     "incident_id": "qmwj3pny6r6t",
+     "created_at": "2026-11-25T18:49:43.354Z",
+     "updated_at": "2026-11-25T18:49:44.074Z",
+     "display_at": "2026-11-25T18:49:43.354Z",
+     "affected_components": [
+      {
+       "code": "v8zpnn61fcdm",
+       "name": "Regions - US-East (Newark)",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2125663239623340441
+    },
+    {
+     "id": "l37257bfhdvh",
+     "status": "investigating",
+     "body": "Our investigation has identified that the intermittent connectivity issues in the Newark data center are caused by recurring, high-volume traffic surges targeting specific workloads hosted in this data center. Our network operations team is actively applying mitigations to reduce impact and closely monitoring network stability as we work toward a full resolution. If you are experiencing issues and are unable to <a href=\"https://cloud.linode.com/support/tickets\">open a Support ticket</a>, please…",
+     "incident_id": "qmwj3pny6r6t",
+     "created_at": "2026-11-25T04:41:49.621Z",
+     "updated_at": "2026-11-25T04:41:50.092Z",
+     "display_at": "2026-11-25T04:41:49.621Z",
+     "affected_components": [
+      {
+       "code": "v8zpnn61fcdm",
+       "name": "Regions - US-East (Newark)",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2125449858769445303
+    },
+    {
+     "id": "72ffcdvggqkf",
+     "status": "investigating",
+     "body": "Our team is investigating an issue affecting connectivity in our Newark data center. During this time, users may experience intermittent connection timeouts and errors for all services deployed in this data center. We will share additional updates as we have more information.",
+     "incident_id": "qmwj3pny6r6t",
+     "created_at": "2026-11-25T03:40:28.009Z",
+     "updated_at": "2026-11-25T03:40:30.705Z",
+     "display_at": "2026-11-25T03:40:28.009Z",
+     "affected_components": [
+      {
+       "code": "v8zpnn61fcdm",
+       "name": "Regions - US-East (Newark)",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2125434425337074160
+    }
+   ],
+   "components": [
+    {
+     "id": "v8zpnn61fcdm",
+     "name": "US-East (Newark)",
+     "status": "operational",
+     "created_at": "2014-03-13T15:47:50.476Z",
+     "updated_at": "2026-11-25T18:49:43.313Z",
+     "position": 1,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": "kb0cf2d0rryb",
+     "page_id": "8dn0wstr1chc",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  }
+ ]
+}

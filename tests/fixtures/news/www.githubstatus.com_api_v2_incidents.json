@@ -1,0 +1,346 @@
+{
+ "page": {
+  "id": "kctbh9vrtdwd",
+  "name": "GitHub",
+  "url": "https://www.githubstatus.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T14:55:20.852Z"
+ },
+ "incidents": [
+  {
+   "id": "3frb6d8ttxj6",
+   "name": "Incident with Webhooks",
+   "status": "investigating",
+   "created_at": "2026-12-14T08:30:00.000Z",
+   "updated_at": "2026-12-14T08:30:00.000Z",
+   "monitoring_at": null,
+   "resolved_at": null,
+   "impact": "minor",
+   "shortlink": "https://stspg.io/33nzwkgs8tkx",
+   "started_at": "2026-12-14T08:30:00.000Z",
+   "page_id": "kctbh9vrtdwd",
+   "incident_updates": [
+    {
+     "id": "ygrkycvc2j09",
+     "status": "investigating",
+     "body": "We are investigating reports of degraded performance for Webhooks.",
+     "incident_id": "3frb6d8ttxj6",
+     "created_at": "2026-12-14T08:30:00.000Z",
+     "updated_at": "2026-12-14T08:30:00.000Z",
+     "display_at": "2026-12-14T08:30:00.000Z",
+     "affected_components": [
+      {
+       "code": "4230lsnqdsld",
+       "name": "Webhooks",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "4230lsnqdsld",
+     "name": "Webhooks",
+     "status": "operational",
+     "created_at": "2019-11-13T18:00:24.256Z",
+     "updated_at": "2026-12-13T19:30:35.050Z",
+     "position": 2,
+     "description": "Real time HTTP callbacks of user-generated and system events",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "kctbh9vrtdwd",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "t1q0vzcsl87y",
+   "name": "Incident with Copilot",
+   "status": "resolved",
+   "created_at": "2026-12-10T18:01:50.840Z",
+   "updated_at": "2026-12-11T19:07:08.735Z",
+   "monitoring_at": "2026-12-10T19:00:32.185Z",
+   "resolved_at": "2026-12-10T19:00:35.538Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/1c77lncpsvrs",
+   "started_at": "2026-12-10T18:01:50.831Z",
+   "page_id": "kctbh9vrtdwd",
+   "incident_updates": [
+    {
+     "id": "7hm041dftxft",
+     "status": "resolved",
+     "body": "On December 10, 2026, beginning at 16:50 UTC, some GitHub Copilot users could not see or select models normally available in their editors, Copilot CLI, and Copilot apps. A problem loading the settings that determine model availability caused Copilot to show incomplete model lists. Between 16:50 and 18:04 UTC, the Copilot API error rate averaged 0.62% and peaked at 1.75%. Copilot editors and apps depend on successful Copilot API calls to get their model list and failure to do so will result in r…",
+     "incident_id": "t1q0vzcsl87y",
+     "created_at": "2026-12-10T19:00:35.538Z",
+     "updated_at": "2026-12-11T19:07:08.730Z",
+     "display_at": "2026-12-10T19:00:35.538Z",
+     "affected_components": [
+      {
+       "code": "pjmpxvq2cmr2",
+       "name": "Copilot",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "9sj61jhgqjkl",
+     "status": "monitoring",
+     "body": "Copilot is operating normally.",
+     "incident_id": "t1q0vzcsl87y",
+     "created_at": "2026-12-10T19:00:32.185Z",
+     "updated_at": "2026-12-10T19:00:32.185Z",
+     "display_at": "2026-12-10T19:00:32.185Z",
+     "affected_components": [
+      {
+       "code": "pjmpxvq2cmr2",
+       "name": "Copilot",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "n08cpzwfwttt",
+     "status": "investigating",
+     "body": "This issue is resolved. If you’re still seeing issues, fully restart your editor, CLI or Copilot app and try again.",
+     "incident_id": "t1q0vzcsl87y",
+     "created_at": "2026-12-10T19:00:17.422Z",
+     "updated_at": "2026-12-10T19:00:17.422Z",
+     "display_at": "2026-12-10T19:00:17.422Z",
+     "affected_components": [
+      {
+       "code": "pjmpxvq2cmr2",
+       "name": "Copilot",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "pjmpxvq2cmr2",
+     "name": "Copilot",
+     "status": "operational",
+     "created_at": "2022-06-21T16:04:33.017Z",
+     "updated_at": "2026-12-10T19:00:32.123Z",
+     "position": 10,
+     "description": null,
+     "showcase": true,
+     "start_date": "2022-06-21",
+     "group_id": null,
+     "page_id": "kctbh9vrtdwd",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "07jlls0lbzmr",
+   "name": "Disruption with some GitHub services",
+   "status": "resolved",
+   "created_at": "2026-12-10T17:16:56.537Z",
+   "updated_at": "2026-12-11T21:08:25.346Z",
+   "monitoring_at": "2026-12-10T17:28:16.221Z",
+   "resolved_at": "2026-12-10T17:32:26.784Z",
+   "impact": "critical",
+   "shortlink": "https://stspg.io/63dlnl09zxzw",
+   "started_at": "2026-12-10T17:16:56.528Z",
+   "page_id": "kctbh9vrtdwd",
+   "incident_updates": [
+    {
+     "id": "g0jdlwt23287",
+     "status": "resolved",
+     "body": "On December 10, 2026, between 17:04 and 17:17 UTC, some requests to GitHub.com and the GitHub API failed. During this time, nearly all attempts to submit pull request reviews and comments on GitHub.com failed, and about half of Git LFS API requests and OAuth token requests failed. 5.8% of pull request API requests, 4.3% of GitHub Actions API requests and 0.2% of Issues requests returned errors. Overall, 1.7% of requests to GitHub.com returned errors. Git operations were not affected.<br /><br />…",
+     "incident_id": "07jlls0lbzmr",
+     "created_at": "2026-12-10T17:32:26.784Z",
+     "updated_at": "2026-12-11T21:08:25.341Z",
+     "display_at": "2026-12-10T17:32:26.784Z",
+     "affected_components": [
+      {
+       "code": "kr09ddfgbfsf",
+       "name": "Issues",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "br0l2tvcx85d",
+       "name": "Actions",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "hhtssxt0f5v2",
+       "name": "Pull Requests",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "781pt99r3lfx",
+     "status": "monitoring",
+     "body": "A database failover resolved the issue, the issue is resolved. The RCA will contain more details.",
+     "incident_id": "07jlls0lbzmr",
+     "created_at": "2026-12-10T17:31:41.627Z",
+     "updated_at": "2026-12-10T17:31:41.627Z",
+     "display_at": "2026-12-10T17:31:41.627Z",
+     "affected_components": [
+      {
+       "code": "kr09ddfgbfsf",
+       "name": "Issues",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "br0l2tvcx85d",
+       "name": "Actions",
+       "old_status": "operational",
+       "new_status": "operational"
+      },
+      {
+       "code": "hhtssxt0f5v2",
+       "name": "Pull Requests",
+       "old_status": "operational",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "9sr39gdz1sf6",
+     "status": "monitoring",
+     "body": "The degradation affecting Actions, Issues and Pull Requests has been mitigated. We are monitoring to ensure stability.",
+     "incident_id": "07jlls0lbzmr",
+     "created_at": "2026-12-10T17:28:16.221Z",
+     "updated_at": "2026-12-10T17:28:16.221Z",
+     "display_at": "2026-12-10T17:28:16.221Z",
+     "affected_components": [
+      {
+       "code": "kr09ddfgbfsf",
+       "name": "Issues",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "br0l2tvcx85d",
+       "name": "Actions",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "hhtssxt0f5v2",
+       "name": "Pull Requests",
+       "old_status": "major_outage",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "kr09ddfgbfsf",
+     "name": "Issues",
+     "status": "operational",
+     "created_at": "2017-01-31T20:01:46.638Z",
+     "updated_at": "2026-12-10T17:28:16.098Z",
+     "position": 5,
+     "description": "Requests for Issues on GitHub.com",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "kctbh9vrtdwd",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "hhtssxt0f5v2",
+     "name": "Pull Requests",
+     "status": "operational",
+     "created_at": "2020-09-02T15:39:06.329Z",
+     "updated_at": "2026-12-10T17:28:16.135Z",
+     "position": 6,
+     "description": "Requests for Pull Requests on GitHub.com",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "kctbh9vrtdwd",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "br0l2tvcx85d",
+     "name": "Actions",
+     "status": "operational",
+     "created_at": "2019-11-13T18:02:19.432Z",
+     "updated_at": "2026-12-10T17:28:16.168Z",
+     "position": 7,
+     "description": "Workflows, Compute and Orchestration for GitHub Actions",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "kctbh9vrtdwd",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "b88q5hs9vljn",
+   "name": "Incident with Multiple GitHub Services",
+   "status": "resolved",
+   "created_at": "2026-12-10T16:00:00.000Z",
+   "updated_at": "2026-12-10T16:44:29.495Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-10T16:00:00.000Z",
+   "impact": "none",
+   "shortlink": "https://stspg.io/hq5y3z9g58bs",
+   "started_at": "2026-12-10T16:44:29.426Z",
+   "page_id": "kctbh9vrtdwd",
+   "incident_updates": [
+    {
+     "id": "x7ddd2z4v79m",
+     "status": "resolved",
+     "body": "Between 15:47-15:50 UTC, user may have experienced errors across many of our services including GitHub.com, Actions, APIs. A detailed root cause analysis will be shared as soon as it is available.",
+     "incident_id": "b88q5hs9vljn",
+     "created_at": "2026-12-10T16:44:29.486Z",
+     "updated_at": "2026-12-10T16:44:29.486Z",
+     "display_at": "2026-12-10T16:00:00.000Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [],
+   "reminder_intervals": null
+  }
+ ]
+}

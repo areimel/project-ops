@@ -1,0 +1,365 @@
+{
+ "page": {
+  "id": "yh6f0r4529hb",
+  "name": "Cloudflare Status",
+  "url": "https://www.cloudflarestatus.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T15:44:56.425Z"
+ },
+ "incidents": [
+  {
+   "id": "7ylz2503s1lg",
+   "name": "Network Performance Issues in Luoyang Beijiao, China",
+   "status": "resolved",
+   "created_at": "2026-12-14T08:15:41.577Z",
+   "updated_at": "2026-12-14T08:50:14.794Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-14T08:50:14.794Z",
+   "impact": "minor",
+   "shortlink": "https://www.cloudflarestatus.com/incidents/7ylz2503s1lg",
+   "started_at": "2026-12-14T08:15:41.577Z",
+   "page_id": "yh6f0r4529hb",
+   "incident_updates": [
+    {
+     "id": "i66g9z926afu",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "7ylz2503s1lg",
+     "created_at": "2026-12-14T08:50:14.794Z",
+     "updated_at": "2026-12-14T08:50:14.794Z",
+     "display_at": "2026-12-14T08:50:14.794Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "90w086wvoflb",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "7ylz2503s1lg",
+     "created_at": "2026-12-14T08:36:23.445Z",
+     "updated_at": "2026-12-14T08:36:23.445Z",
+     "display_at": "2026-12-14T08:36:23.445Z",
+     "affected_components": [
+      {
+       "code": "4n0gb0kh02gf",
+       "name": "Network Services - Network",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "ex05x7r2rs00",
+     "status": "identified",
+     "body": "Cloudflare has identified issues with network performance in Luoyang Beijiao, China. We are working to mitigate this problem. More updates to follow shortly.",
+     "incident_id": "7ylz2503s1lg",
+     "created_at": "2026-12-14T08:15:41.577Z",
+     "updated_at": "2026-12-14T08:15:41.577Z",
+     "display_at": "2026-12-14T08:15:41.577Z",
+     "affected_components": [
+      {
+       "code": "4n0gb0kh02gf",
+       "name": "Network Services - Network",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "dflqb7d1csg7",
+       "name": "Asia - Luoyang, China - (LYA)",
+       "old_status": "partial_outage",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "4n0gb0kh02gf",
+     "name": "Network",
+     "status": "operational",
+     "created_at": "2023-01-13T13:39:19.000Z",
+     "updated_at": "2026-12-14T08:50:14.794Z",
+     "position": 1,
+     "description": null,
+     "showcase": false,
+     "start_date": "2023-01-13",
+     "group_id": "1km35smx8p41",
+     "page_id": "yh6f0r4529hb",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "21nr44vfl9we",
+   "name": "Network Performance Issues in Paris, France",
+   "status": "resolved",
+   "created_at": "2026-12-13T11:16:20.391Z",
+   "updated_at": "2026-12-13T11:16:33.335Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-13T11:00:00.000Z",
+   "impact": "minor",
+   "shortlink": "https://www.cloudflarestatus.com/incidents/21nr44vfl9we",
+   "started_at": "2026-12-13T10:56:00.000Z",
+   "page_id": "yh6f0r4529hb",
+   "incident_updates": [
+    {
+     "id": "nz7i4h9rsre3",
+     "status": "resolved",
+     "body": "Cloudflare is aware that between 10:56 and 11:00 UTC, there were Network Performance issues in Paris, France (CDG) datacenter. Users may have seen an increase in HTTP errors.  This has since been recovered.",
+     "incident_id": "21nr44vfl9we",
+     "created_at": "2026-12-13T11:16:20.391Z",
+     "updated_at": "2026-12-13T11:16:20.391Z",
+     "display_at": "2026-12-13T11:00:00.000Z",
+     "affected_components": [
+      {
+       "code": "4n0gb0kh02gf",
+       "name": "Network Services - Network",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "4n0gb0kh02gf",
+     "name": "Network",
+     "status": "operational",
+     "created_at": "2023-01-13T13:39:19.000Z",
+     "updated_at": "2026-12-14T08:50:14.794Z",
+     "position": 1,
+     "description": null,
+     "showcase": false,
+     "start_date": "2023-01-13",
+     "group_id": "1km35smx8p41",
+     "page_id": "yh6f0r4529hb",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "j1mkfnyzehvm",
+   "name": "Elevated R2 error rates in Eastern North America region",
+   "status": "resolved",
+   "created_at": "2026-12-11T16:15:03.308Z",
+   "updated_at": "2026-12-11T16:30:12.366Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-11T16:30:12.366Z",
+   "impact": "minor",
+   "shortlink": "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm",
+   "started_at": "2026-12-11T16:15:03.308Z",
+   "page_id": "yh6f0r4529hb",
+   "incident_updates": [
+    {
+     "id": "5np8nikvrszk",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "j1mkfnyzehvm",
+     "created_at": "2026-12-11T16:30:12.366Z",
+     "updated_at": "2026-12-11T16:30:12.366Z",
+     "display_at": "2026-12-11T16:30:12.366Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "7hey2ms5qlco",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "j1mkfnyzehvm",
+     "created_at": "2026-12-11T16:23:23.091Z",
+     "updated_at": "2026-12-11T16:23:23.091Z",
+     "display_at": "2026-12-11T16:23:23.091Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "w5w5v6cgu9xj",
+     "status": "investigating",
+     "body": "Cloudflare is investigating elevated error rates affecting requests to buckets in Eastern North America (ENAM). \nWe are working to mitigate the issue and will provide further updates shortly.",
+     "incident_id": "j1mkfnyzehvm",
+     "created_at": "2026-12-11T16:15:03.308Z",
+     "updated_at": "2026-12-11T16:21:54.016Z",
+     "display_at": "2026-12-11T16:15:03.308Z",
+     "affected_components": [
+      {
+       "code": "hb7g5sq2zz0h",
+       "name": "Developer Services - R2",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "hb7g5sq2zz0h",
+     "name": "R2",
+     "status": "operational",
+     "created_at": "2022-07-05T10:55:24.000Z",
+     "updated_at": "2026-12-11T16:30:12.366Z",
+     "position": 14,
+     "description": "High-performance storage for files and objects with zero egress charges",
+     "showcase": false,
+     "start_date": "2022-07-05",
+     "group_id": "1km35smx8p41",
+     "page_id": "yh6f0r4529hb",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "fcxza02y1yhq",
+   "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
+   "status": "resolved",
+   "created_at": "2026-12-10T14:57:27.599Z",
+   "updated_at": "2026-12-11T01:06:19.875Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-12-11T01:06:19.875Z",
+   "impact": "minor",
+   "shortlink": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq",
+   "started_at": "2026-12-10T14:57:27.599Z",
+   "page_id": "yh6f0r4529hb",
+   "incident_updates": [
+    {
+     "id": "ila3pkcusl81",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "fcxza02y1yhq",
+     "created_at": "2026-12-11T01:06:19.875Z",
+     "updated_at": "2026-12-11T01:06:19.875Z",
+     "display_at": "2026-12-11T01:06:19.875Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "2t75422expbd",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "fcxza02y1yhq",
+     "created_at": "2026-12-10T21:49:14.727Z",
+     "updated_at": "2026-12-10T21:49:14.727Z",
+     "display_at": "2026-12-10T21:49:14.727Z",
+     "affected_components": null,
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    },
+    {
+     "id": "5wb25f4vnuc2",
+     "status": "identified",
+     "body": "We are continuing to work on a fix for the issue.",
+     "incident_id": "fcxza02y1yhq",
+     "created_at": "2026-12-10T16:48:03.356Z",
+     "updated_at": "2026-12-10T16:48:03.356Z",
+     "display_at": "2026-12-10T16:48:03.356Z",
+     "affected_components": [
+      {
+       "code": "rq86nd41r4t4",
+       "name": "Africa - Lagos, Nigeria - (LOS)",
+       "old_status": "under_maintenance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "nxdg2bbkf525",
+       "name": "Africa - Abidjan, Côte d’Ivoire - (ABJ)",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": null
+    }
+   ],
+   "components": [
+    {
+     "id": "xpjxwz2x742k",
+     "name": "Beirut, Lebanon - (BEY)",
+     "status": "operational",
+     "created_at": "2018-02-08T11:33:14.000Z",
+     "updated_at": "2026-12-12T21:05:20.451Z",
+     "position": 6,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": "m3639x4txd08",
+     "page_id": "yh6f0r4529hb",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "rq86nd41r4t4",
+     "name": "Lagos, Nigeria - (LOS)",
+     "status": "under_maintenance",
+     "created_at": "2018-10-31T23:12:02.000Z",
+     "updated_at": "2026-12-11T01:06:19.875Z",
+     "position": 15,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": "00gpj4s37mz4",
+     "page_id": "yh6f0r4529hb",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "fs644clrg00l",
+     "name": "Luanda, Angola - (LAD)",
+     "status": "operational",
+     "created_at": "2016-09-19T04:46:37.000Z",
+     "updated_at": "2026-12-14T03:48:50.433Z",
+     "position": 16,
+     "description": null,
+     "showcase": false,
+     "start_date": null,
+     "group_id": "00gpj4s37mz4",
+     "page_id": "yh6f0r4529hb",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "nxdg2bbkf525",
+     "name": "Abidjan, Côte d’Ivoire - (ABJ)",
+     "status": "operational",
+     "created_at": "2024-06-20T16:45:08.000Z",
+     "updated_at": "2026-12-14T05:46:26.776Z",
+     "position": 29,
+     "description": null,
+     "showcase": false,
+     "start_date": "2024-06-20",
+     "group_id": "00gpj4s37mz4",
+     "page_id": "yh6f0r4529hb",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Releases &#124; WordPress News</title>
+	<atom:link href="https://wordpress.org/news/category/releases/feed/" rel="self" type="application/rss+xml" />
+	<link>https://wordpress.org/news</link>
+	<description>The latest news about WordPress and the WordPress community</description>
+	<lastBuildDate>Tue, 08 Dec 2026 17:39:38 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.3-alpha-66015</generator>
+
+<image>
+	<url>https://s.w.org/favicon.ico?2</url>
+	<title>Releases &#124; WordPress News</title>
+	<link>https://wordpress.org/news</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+<site xmlns="com-wordpress:feed-additions:1">14607090</site>	<item>
+		<title>WordPress 7.2 &#8220;Vince&#8221;</title>
+		<link>https://wordpress.org/news/2026/12/vince/</link>
+		
+		<dc:creator><![CDATA[Matt Mullenweg]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 16:03:52 +0000</pubDate>
+				<category><![CDATA[Releases]]></category>
+		<category><![CDATA[7.2]]></category>
+		<category><![CDATA[releases]]></category>
+		<guid isPermaLink="false">https://wordpress.org/news/?p=22128</guid>
+
+					<description><![CDATA[WordPress releases are named after jazz musicians who left a lasting mark on music. WordPress 7.2, code-named “Vince,” honors Vince Guaraldi, the gifted San Francisco pianist and composer whose warm, joyful music is still loved around the world. Guaraldi spent the 1950s playing in San Francisco’s jazz clubs. In 1962 his tune “Cast Your Fate [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<figure class="wp-block-image size-large"><img data-recalc-dims="1" fetchpriority="high" decoding="async" width="1024" height="535" alt="" class="wp-image-22174" role="none" src="https://i0.wp.com/wordpress.org/news/files/2026/12/Release-Edition-Featured-Image-7.2-1.webp?resize=1024%2C535&#038;ssl=1" srcset="https://i0.wp.com/wordpress.org/news/files/2026/12/Release-Edition-Featured-Image-7.2-1-scaled.webp?resize=1024%2C535&amp;ssl=1 1024w, https://i0.wp.com/wordpress.org/news/files/2026/12/Rel]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">22128</post-id>	</item>
+<item>
+		<title>WordPress 7.2 Release Candidate 4</title>
+		<link>https://wordpress.org/news/2026/12/wordpress-7-2-release-candidate-4/</link>
+		
+		<dc:creator><![CDATA[David Baumwald]]></dc:creator>
+		<pubDate>Tue, 01 Dec 2026 15:32:06 +0000</pubDate>
+				<category><![CDATA[General]]></category>
+		<category><![CDATA[Releases]]></category>
+		<category><![CDATA[7.2]]></category>
+		<category><![CDATA[development]]></category>
+		<guid isPermaLink="false">https://wordpress.org/news/?p=22122</guid>
+
+					<description><![CDATA[This version of the WordPress software is still under development. Please do not install, run, or test this version of WordPress on production or mission-critical websites. Instead, it’s recommended to evaluate RC4 on a test server and site. WordPress testing methods Plugin Install and activate the WordPress Beta Tester plugin on a WordPress install. (Select [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>This version of the WordPress software is still under development</strong>. Please do not install, run, or test this version of WordPress on production or mission-critical websites. Instead, it’s recommended to evaluate RC4 on a test server and site.</p>
+
+
+
+<h2 class="wp-block-heading">WordPress testing methods</h2>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>Plugin</strong></td><td>Install and activate the <a hr]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">22122</post-id>	</item>
+<item>
+		<title>WordPress 7.2 Release Candidate 3</title>
+		<link>https://wordpress.org/news/2026/11/wordpress-7-2-release-candidate-3/</link>
+		
+		<dc:creator><![CDATA[David Baumwald]]></dc:creator>
+		<pubDate>Tue, 24 Nov 2026 15:53:15 +0000</pubDate>
+				<category><![CDATA[Development]]></category>
+		<category><![CDATA[Releases]]></category>
+		<category><![CDATA[7.2]]></category>
+		<category><![CDATA[development]]></category>
+		<category><![CDATA[releases]]></category>
+		<guid isPermaLink="false">https://wordpress.org/news/?p=22114</guid>
+
+					<description><![CDATA[Release Candidate 3 (“RC3”) for WordPress 7.2 is ready for download and testing! This version of the WordPress software is still under development. Please do not install, run, or test this version of WordPress on production or mission-critical websites. Instead, it’s recommended to evaluate RC3 on a test server and site. Wait, what happened to [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Release Candidate 3 (“RC3”) for WordPress 7.2 is ready for download and testing!</p>
+
+
+
+<p class="wp-block-paragraph"><strong>This version of the WordPress software is still under development</strong>. Please do not install, run, or test this version of WordPress on production or mission-critical websites. Instead, it’s recommended to evaluate RC3 on a test server and site.</p>
+
+
+
+<p class="wp-block-paragraph">Wait, what happened to 7.2 RC2? Changes in <a href="htt]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">22114</post-id>	</item>
+<item>
+		<title>WordPress 7.1.5 Release</title>
+		<link>https://wordpress.org/news/2026/11/wordpress-7-1-5-release/</link>
+		
+		<dc:creator><![CDATA[Jeremy Felt]]></dc:creator>
+		<pubDate>Wed, 18 Nov 2026 17:08:59 +0000</pubDate>
+				<category><![CDATA[Releases]]></category>
+		<category><![CDATA[Security]]></category>
+		<guid isPermaLink="false">https://wordpress.org/news/?p=22035</guid>
+
+					<description><![CDATA[This security release features fixes for multiple issues. Because this is a security release, it is recommended that you update your sites immediately. You can download WordPress 7.1.5 from WordPress.org, or visit your WordPress Dashboard, click “Updates,” and then click “Update Now.” If you have sites that support automatic background updates, the update process will [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This security release features fixes for multiple issues.</p>
+
+
+
+<p class="wp-block-paragraph">Because this is a security release, it is recommended that you update your sites immediately.</p>
+
+
+
+<p class="wp-block-paragraph">You can <a href="https://wordpress.org/download/">download WordPress 7.1.5 from WordPress.org</a>, or visit your WordPress Dashboard, click “Updates,” and then click “Update Now.” If you have sites that support automatic background updates, th]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">22035</post-id>	</item>
+	</channel>
+</rss>

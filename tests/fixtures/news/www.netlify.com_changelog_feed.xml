@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Netlify Changelog</title><description>Resources for developers building with and expanding the Netlify platform</description><link>https://www.netlify.com/</link><item><title>GPT-6.3 Astra now available in AI Gateway and Agent Runners</title><link>https://www.netlify.com/changelog/gpt-6-3-astra-ai-gateway-agent-runners/</link><guid isPermaLink="true">https://www.netlify.com/changelog/gpt-6-3-astra-ai-gateway-agent-runners/</guid><description>OpenAI’s GPT-6.3 Astra model is now available through Netlify’s AI Gateway and Agent Runners with zero configuration required.
+
+Use the OpenAI SDK directly in your Netlify Functions without managing API keys or authentication. AI Gateway handles everything automatically. Here’s an example using GPT-6.3 Astra with the Responses API:
+
+import OpenAI from &amp;#39;openai&amp;#39;;
+
+export default async () =&amp;gt; {
+    const openai = new OpenAI();
+
+    const response = await openai.responses.creat</description><pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>Remix and reference projects in your Agent Runners prompts</title><link>https://www.netlify.com/changelog/2026-12-10-agent-runners-tag-projects/</link><guid isPermaLink="true">https://www.netlify.com/changelog/2026-12-10-agent-runners-tag-projects/</guid><description>You can now tag other projects on your team in your Agent Runners prompts. Type @ followed by a project’s name, pick it from the list, and the agent uses that project as context for the run.
+
+An Agent Runners prompt that reads “create a copy of @sam”, with a list of matching apps on the team to choose from
+
+Tagging a project means you don’t have to explain what you’ve already built, and the agent works from something your team has already approved. A few ways to use it:
+
+&lt;ul&gt;
+&lt;li&gt;Sta</description><pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>New `netlify curl` CLI command</title><link>https://www.netlify.com/changelog/2026-12-09-netlify-curl-cli-command/</link><guid isPermaLink="true">https://www.netlify.com/changelog/2026-12-09-netlify-curl-cli-command/</guid><description>The Netlify CLI now includes a netlify curl command, a wrapper around curl that automatically handles Netlify’s authentication gate. You can request projects behind team protection, such as password- or SSO-protected projects, straight from your terminal, as long as your account has access to the project.
+
+Interacting with Netlify apps behind team protection used to be awkward, especially for agents and scripts that need to hit a protected deploy without going through a browser login. Now a sing</description><pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>Observability in the Netlify MCP</title><link>https://www.netlify.com/changelog/2026-12-09-observability-in-netlify-mcp/</link><guid isPermaLink="true">https://www.netlify.com/changelog/2026-12-09-observability-in-netlify-mcp/</guid><description>The Netlify MCP server now gives agents read-only access to your project’s Observability data. You can debug production traffic from Claude, ChatGPT, Cursor, or any other MCP client without leaving the conversation.
+
+Ask questions like “Why did my site start returning 500s this morning?”, “Which URLs are slowest over the last 24 hours?”, or “Who is sending the most traffic to my site right now?” and your agent pulls the answer straight from your project’s traffic data.
+
+Agents can now:
+
+&lt;ul</description><pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>

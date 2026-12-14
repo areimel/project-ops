@@ -2,6 +2,47 @@
 // these fields into a source record, so a later change here does not rewrite a source that is already on.
 import type { NewsPreset } from "./sources";
 
-export const NEWS_PRESETS: readonly NewsPreset[] = [];
+export const NEWS_PRESETS: readonly NewsPreset[] = [
+  { id: "github-status", group: "Status", name: "GitHub status", about: "Incidents and maintenance on GitHub.", kind: "api", url: "https://www.githubstatus.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "cloudflare-status", group: "Status", name: "Cloudflare status", about: "Incidents and maintenance on Cloudflare.", kind: "api", url: "https://www.cloudflarestatus.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "netlify-status", group: "Status", name: "Netlify status", about: "Incidents and maintenance on Netlify.", kind: "api", url: "https://www.netlifystatus.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "vercel-status", group: "Status", name: "Vercel status", about: "Incidents and maintenance on Vercel.", kind: "api", url: "https://www.vercel-status.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "npm-status", group: "Status", name: "npm status", about: "Incidents and maintenance on the npm registry.", kind: "api", url: "https://status.npmjs.org/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "digitalocean-status", group: "Status", name: "DigitalOcean status", about: "Incidents and maintenance on DigitalOcean.", kind: "api", url: "https://status.digitalocean.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "render-status", group: "Status", name: "Render status", about: "Incidents and maintenance on Render.", kind: "api", url: "https://status.render.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "linode-status", group: "Status", name: "Linode status", about: "Incidents and maintenance on Linode (Akamai cloud).", kind: "api", url: "https://status.linode.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "bitbucket-status", group: "Status", name: "Bitbucket status", about: "Incidents and maintenance on Bitbucket.", kind: "api", url: "https://bitbucket.status.atlassian.com/", itemKind: "auto", api: "statuspage",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "node-releases", group: "Releases", name: "Node.js releases", about: "New Node.js versions.", kind: "rss", url: "https://nodejs.org/en/feed/releases.xml", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "php-releases", group: "Releases", name: "PHP releases", about: "New PHP versions.", kind: "rss", url: "https://www.php.net/releases/feed.php", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "wordpress-releases", group: "Releases", name: "WordPress releases", about: "WordPress release announcements.", kind: "rss", url: "https://wordpress.org/news/category/releases/feed/", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "electron-releases", group: "Releases", name: "Electron releases", about: "New Electron versions.", kind: "api", url: "https://github.com/electron/electron", itemKind: "release", api: "github-releases",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "laravel-releases", group: "Releases", name: "Laravel releases", about: "New releases of the Laravel framework.", kind: "api", url: "https://github.com/laravel/framework", itemKind: "release", api: "github-releases",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "astro-releases", group: "Releases", name: "Astro releases", about: "New Astro versions.", kind: "rss", url: "https://github.com/withastro/astro/releases.atom", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "vite-releases", group: "Releases", name: "Vite releases", about: "New Vite versions.", kind: "rss", url: "https://github.com/vitejs/vite/releases.atom", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "nextjs-releases", group: "Releases", name: "Next.js releases", about: "New Next.js versions.", kind: "rss", url: "https://github.com/vercel/next.js/releases.atom", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "pnpm-releases", group: "Releases", name: "pnpm releases", about: "New pnpm versions.", kind: "rss", url: "https://github.com/pnpm/pnpm/releases.atom", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "typescript-releases", group: "Releases", name: "TypeScript releases", about: "New TypeScript versions.", kind: "rss", url: "https://github.com/microsoft/TypeScript/releases.atom", itemKind: "release", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+  { id: "netlify-changelog", group: "Releases", name: "Netlify changelog", about: "Product updates from Netlify.", kind: "rss", url: "https://www.netlify.com/changelog/feed.xml", itemKind: "announcement", api: "",
+    itemsAt: "", titleAt: "", linkAt: "", dateAt: "", summaryAt: "" },
+];
 
 export const findPreset = (id: string): NewsPreset | null => NEWS_PRESETS.find((p) => p.id === id) ?? null;

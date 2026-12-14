@@ -1,0 +1,539 @@
+{
+ "page": {
+  "id": "tyfhm2rrt1tl",
+  "name": "Render",
+  "url": "https://status.render.com",
+  "time_zone": "Etc/UTC",
+  "updated_at": "2026-12-14T14:55:28.947Z"
+ },
+ "incidents": [
+  {
+   "id": "hdcv6vm9zw11",
+   "name": "API Performance Issues",
+   "status": "resolved",
+   "created_at": "2026-11-11T13:17:28.221Z",
+   "updated_at": "2026-11-11T13:35:43.536Z",
+   "monitoring_at": "2026-11-11T13:24:25.540Z",
+   "resolved_at": "2026-11-11T13:35:42.856Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/pqn6dk6w8xbj",
+   "started_at": "2026-11-11T13:17:28.212Z",
+   "page_id": "tyfhm2rrt1tl",
+   "incident_updates": [
+    {
+     "id": "z8h7s660hppw",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "hdcv6vm9zw11",
+     "created_at": "2026-11-11T13:35:42.856Z",
+     "updated_at": "2026-11-11T13:35:43.530Z",
+     "display_at": "2026-11-11T13:35:42.856Z",
+     "affected_components": [
+      {
+       "code": "j45c7rjc3n51",
+       "name": "Render Dashboard",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "24yptvmdc90x",
+       "name": "Render Platform API",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "5jn1qhp446cw",
+       "name": "Render REST API",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2120510786569429402
+    },
+    {
+     "id": "pmv6vg2h1y4g",
+     "status": "monitoring",
+     "body": "API performance is returning to normal levels. We are continuing to monitor.",
+     "incident_id": "hdcv6vm9zw11",
+     "created_at": "2026-11-11T13:24:25.540Z",
+     "updated_at": "2026-11-11T13:24:26.126Z",
+     "display_at": "2026-11-11T13:24:25.540Z",
+     "affected_components": [
+      {
+       "code": "j45c7rjc3n51",
+       "name": "Render Dashboard",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "24yptvmdc90x",
+       "name": "Render Platform API",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "5jn1qhp446cw",
+       "name": "Render REST API",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2120507945456963717
+    },
+    {
+     "id": "0j4cczmwhxsl",
+     "status": "investigating",
+     "body": "We are currently investigating issues related to API performance. The dashboard and API requests are affected.",
+     "incident_id": "hdcv6vm9zw11",
+     "created_at": "2026-11-11T13:17:28.378Z",
+     "updated_at": "2026-11-11T13:17:29.108Z",
+     "display_at": "2026-11-11T13:17:28.378Z",
+     "affected_components": [
+      {
+       "code": "j45c7rjc3n51",
+       "name": "Render Dashboard",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "24yptvmdc90x",
+       "name": "Render Platform API",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "5jn1qhp446cw",
+       "name": "Render REST API",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2120506196285382813
+    }
+   ],
+   "components": [
+    {
+     "id": "j45c7rjc3n51",
+     "name": "Render Dashboard",
+     "status": "operational",
+     "created_at": "2019-02-08T22:32:29.843Z",
+     "updated_at": "2026-11-18T02:38:32.050Z",
+     "position": 1,
+     "description": "dashboard.render.com",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "24yptvmdc90x",
+     "name": "Render Platform API",
+     "status": "operational",
+     "created_at": "2019-11-19T00:34:50.035Z",
+     "updated_at": "2026-11-18T02:38:32.097Z",
+     "position": 3,
+     "description": "Blueprints, Dashboard, REST API, Notifications, Webhooks, Auto-Deploys",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "5jn1qhp446cw",
+     "name": "Render REST API",
+     "status": "operational",
+     "created_at": "2025-06-10T21:04:58.627Z",
+     "updated_at": "2026-11-18T02:38:32.135Z",
+     "position": 4,
+     "description": "api.render.com",
+     "showcase": true,
+     "start_date": "2025-06-10",
+     "group_id": null,
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "0wyp8l2z055n",
+   "name": "Issues affecting connections to a subset of Postgres Databases",
+   "status": "resolved",
+   "created_at": "2026-11-05T20:12:20.000Z",
+   "updated_at": "2026-11-05T23:56:11.027Z",
+   "monitoring_at": null,
+   "resolved_at": "2026-11-05T23:56:10.305Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/nqfmqybn05d5",
+   "started_at": "2026-11-05T20:12:20.000Z",
+   "page_id": "tyfhm2rrt1tl",
+   "incident_updates": [
+    {
+     "id": "gfjhnr5xlg3z",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "0wyp8l2z055n",
+     "created_at": "2026-11-05T23:56:10.305Z",
+     "updated_at": "2026-11-05T23:56:11.022Z",
+     "display_at": "2026-11-05T23:56:10.305Z",
+     "affected_components": [
+      {
+       "code": "y2phrhdzkv83",
+       "name": "Oregon - PostgreSQL",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "h8ft3w5z1qt9",
+       "name": "Frankfurt - PostgreSQL",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "plw236rb3xm8",
+       "name": "Ohio - PostgreSQL",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "x867ws9sfpqc",
+       "name": "Singapore - PostgreSQL",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2118492602886734183
+    },
+    {
+     "id": "yg1q3t9lbsz1",
+     "status": "identified",
+     "body": "A configuration change was rolled out to a small subset of Postgres instances. The change causes connection failures for some databases that route traffic through a self managed PgBouncer instance. Updating your self managed PgBouncer to use scram-sha-256 encryption will remediate the connection failures. If you do not see any issues in your connections, no corrective action is needed. If you need help remediating, please reach out to Render support and we can take corrective action.",
+     "incident_id": "0wyp8l2z055n",
+     "created_at": "2026-11-05T20:12:20.964Z",
+     "updated_at": "2026-11-05T20:57:36.029Z",
+     "display_at": "2026-11-05T20:12:20.000Z",
+     "affected_components": [
+      {
+       "code": "y2phrhdzkv83",
+       "name": "Oregon - PostgreSQL",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "h8ft3w5z1qt9",
+       "name": "Frankfurt - PostgreSQL",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "plw236rb3xm8",
+       "name": "Ohio - PostgreSQL",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "x867ws9sfpqc",
+       "name": "Singapore - PostgreSQL",
+       "old_status": "operational",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2118436276613640567
+    }
+   ],
+   "components": [
+    {
+     "id": "y2phrhdzkv83",
+     "name": "PostgreSQL",
+     "status": "operational",
+     "created_at": "2022-05-06T00:20:09.764Z",
+     "updated_at": "2026-11-05T23:56:10.189Z",
+     "position": 5,
+     "description": null,
+     "showcase": true,
+     "start_date": "2022-01-01",
+     "group_id": "4r7rv784cclm",
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "h8ft3w5z1qt9",
+     "name": "PostgreSQL",
+     "status": "operational",
+     "created_at": "2022-05-06T00:20:31.427Z",
+     "updated_at": "2026-11-05T23:56:10.216Z",
+     "position": 5,
+     "description": null,
+     "showcase": true,
+     "start_date": "2022-01-01",
+     "group_id": "wtb4wdj1f07v",
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "plw236rb3xm8",
+     "name": "PostgreSQL",
+     "status": "operational",
+     "created_at": "2022-05-06T00:20:54.503Z",
+     "updated_at": "2026-11-05T23:56:10.240Z",
+     "position": 5,
+     "description": null,
+     "showcase": true,
+     "start_date": "2022-01-01",
+     "group_id": "kvx5yy599tcf",
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "x867ws9sfpqc",
+     "name": "PostgreSQL",
+     "status": "operational",
+     "created_at": "2022-05-06T00:21:36.680Z",
+     "updated_at": "2026-11-05T23:56:10.264Z",
+     "position": 5,
+     "description": null,
+     "showcase": true,
+     "start_date": "2022-01-01",
+     "group_id": "p33qq70rxmjr",
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  },
+  {
+   "id": "sf6d2w4mpc83",
+   "name": "Platform emails not being sent",
+   "status": "resolved",
+   "created_at": "2026-10-24T07:11:30.704Z",
+   "updated_at": "2026-10-24T07:41:10.448Z",
+   "monitoring_at": "2026-10-24T07:30:48.558Z",
+   "resolved_at": "2026-10-24T07:41:09.278Z",
+   "impact": "none",
+   "shortlink": "https://stspg.io/rv8myh3m7ggl",
+   "started_at": "2026-10-24T07:11:30.695Z",
+   "page_id": "tyfhm2rrt1tl",
+   "incident_updates": [
+    {
+     "id": "hchm747pgf35",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "sf6d2w4mpc83",
+     "created_at": "2026-10-24T07:41:09.278Z",
+     "updated_at": "2026-10-24T07:41:10.433Z",
+     "display_at": "2026-10-24T07:41:09.278Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 2113898579278630943
+    },
+    {
+     "id": "5ghlwkqlkhry",
+     "status": "monitoring",
+     "body": "We have applied a fix and see messages successfully delivering. We are monitoring for any further issues.",
+     "incident_id": "sf6d2w4mpc83",
+     "created_at": "2026-10-24T07:30:48.558Z",
+     "updated_at": "2026-10-24T07:30:50.433Z",
+     "display_at": "2026-10-24T07:30:48.558Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 2113895977782538386
+    },
+    {
+     "id": "kk25s7n4z7gx",
+     "status": "identified",
+     "body": "Transactional emails for platform events, including but not limited to new account sign-up email confirmations, service build/deploy failure notifications, password resets, etc. are currently failing to send. We are currently addressing the issue.",
+     "incident_id": "sf6d2w4mpc83",
+     "created_at": "2026-10-24T07:11:30.785Z",
+     "updated_at": "2026-10-24T07:11:31.256Z",
+     "display_at": "2026-10-24T07:11:30.785Z",
+     "affected_components": null,
+     "deliver_notifications": false,
+     "custom_tweet": null,
+     "tweet_id": 2113891116848464027
+    }
+   ],
+   "components": [],
+   "reminder_intervals": null
+  },
+  {
+   "id": "2stsw5l7hpnl",
+   "name": "Degraded network performance",
+   "status": "resolved",
+   "created_at": "2026-10-23T16:05:50.000Z",
+   "updated_at": "2026-10-23T17:34:12.960Z",
+   "monitoring_at": "2026-10-23T16:14:25.641Z",
+   "resolved_at": "2026-10-23T17:34:12.291Z",
+   "impact": "minor",
+   "shortlink": "https://stspg.io/l28bk0x4h90n",
+   "started_at": "2026-10-23T16:05:50.000Z",
+   "page_id": "tyfhm2rrt1tl",
+   "incident_updates": [
+    {
+     "id": "slfpf9k0r5c0",
+     "status": "resolved",
+     "body": "This incident has been resolved.",
+     "incident_id": "2stsw5l7hpnl",
+     "created_at": "2026-10-23T17:34:12.291Z",
+     "updated_at": "2026-10-23T17:34:12.948Z",
+     "display_at": "2026-10-23T17:34:12.291Z",
+     "affected_components": [
+      {
+       "code": "hnrs7hr1ty53",
+       "name": "Static Sites",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "wzkhw3jz2g2c",
+       "name": "Ohio - Web Services",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      },
+      {
+       "code": "t7sr2dgnr4gv",
+       "name": "Virginia - Web Services",
+       "old_status": "degraded_performance",
+       "new_status": "operational"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2113685435272843622
+    },
+    {
+     "id": "82xgwf78wlvk",
+     "status": "monitoring",
+     "body": "A fix has been implemented and we are monitoring the results.",
+     "incident_id": "2stsw5l7hpnl",
+     "created_at": "2026-10-23T16:14:25.641Z",
+     "updated_at": "2026-10-23T16:14:26.243Z",
+     "display_at": "2026-10-23T16:14:25.641Z",
+     "affected_components": [
+      {
+       "code": "hnrs7hr1ty53",
+       "name": "Static Sites",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "wzkhw3jz2g2c",
+       "name": "Ohio - Web Services",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "t7sr2dgnr4gv",
+       "name": "Virginia - Web Services",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2113665358368534974
+    },
+    {
+     "id": "cbybcw703c7r",
+     "status": "identified",
+     "body": "We are continuing to work on a fix for this issue.",
+     "incident_id": "2stsw5l7hpnl",
+     "created_at": "2026-10-23T16:10:18.524Z",
+     "updated_at": "2026-10-23T16:10:19.106Z",
+     "display_at": "2026-10-23T16:10:18.524Z",
+     "affected_components": [
+      {
+       "code": "hnrs7hr1ty53",
+       "name": "Static Sites",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "wzkhw3jz2g2c",
+       "name": "Ohio - Web Services",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      },
+      {
+       "code": "t7sr2dgnr4gv",
+       "name": "Virginia - Web Services",
+       "old_status": "degraded_performance",
+       "new_status": "degraded_performance"
+      }
+     ],
+     "deliver_notifications": true,
+     "custom_tweet": null,
+     "tweet_id": 2113664321788293152
+    }
+   ],
+   "components": [
+    {
+     "id": "wzkhw3jz2g2c",
+     "name": "Web Services",
+     "status": "operational",
+     "created_at": "2022-05-06T00:09:22.435Z",
+     "updated_at": "2026-10-23T17:34:12.106Z",
+     "position": 1,
+     "description": "All public HTTP services hosted on Render.",
+     "showcase": true,
+     "start_date": "2022-01-01",
+     "group_id": "kvx5yy599tcf",
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "t7sr2dgnr4gv",
+     "name": "Web Services",
+     "status": "operational",
+     "created_at": "2024-05-08T17:05:40.826Z",
+     "updated_at": "2026-10-23T17:34:12.130Z",
+     "position": 1,
+     "description": "All public HTTP services hosted on Render.",
+     "showcase": true,
+     "start_date": "2024-04-19",
+     "group_id": "zzg2x8rs797p",
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    },
+    {
+     "id": "hnrs7hr1ty53",
+     "name": "Static Sites",
+     "status": "operational",
+     "created_at": "2019-02-08T22:32:29.834Z",
+     "updated_at": "2026-10-23T17:34:12.146Z",
+     "position": 5,
+     "description": "Static sites hosted on our global anycast CDN.",
+     "showcase": true,
+     "start_date": null,
+     "group_id": null,
+     "page_id": "tyfhm2rrt1tl",
+     "group": false,
+     "only_show_if_degraded": false
+    }
+   ],
+   "reminder_intervals": null
+  }
+ ]
+}
