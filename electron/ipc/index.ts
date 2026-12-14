@@ -1,5 +1,6 @@
 import { register as app } from "./app";
 import { register as data } from "./data";
+import { register as news } from "./news";
 import { register as projects } from "./projects";
 import { register as resources } from "./resources";
 import { register as settings } from "./settings";
@@ -7,5 +8,5 @@ import { register as tasks } from "./tasks";
 import { register as usage } from "./usage";
 
 export function registerIpc(): void {
-  for (const register of [app, data, settings, projects, resources, tasks, usage]) register();
+  for (const register of [app, data, settings, projects, resources, tasks, usage, news]) register();
 }

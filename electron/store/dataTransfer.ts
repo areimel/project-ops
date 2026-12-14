@@ -5,6 +5,11 @@ import { pickOpenFile, pickSaveFile } from "../features/files";
 import { getWindow } from "../window";
 import { invalidateScan } from "../features/projectsScanRun";
 import { invalidateUsage } from "../features/usageRun";
+import { invalidateNews } from "../features/news/newsRun";
+import { pushAll } from "../features/news/newsFeed";
+import { newsSourceSpec } from "../../shared/news/sources";
+import { newsSourcesStore } from "./newsSources";
+import { clearItems, clearSeenAt } from "./newsItems";
 import { applyCollections, buildBundle, clearCollections, exportCollections, healBundle, type BundleCollection } from "./bundle";
 import { projectsStore, rootsStore } from "./projects";
 import { projectSpec, rootSpec } from "../../shared/projects";
@@ -23,6 +28,7 @@ import { resetLegacyNewer } from "./legacyImport";
 const targets = (): Record<string, BundleCollection> => ({
   [projectSpec.name]: projectsStore(), [rootSpec.name]: rootsStore(), [resourceLinkSpec.name]: resourceLinksStore(),
   [taskSpec.name]: tasksStore(), [serviceSpec.name]: servicesStore(),
+  [newsSourceSpec.name]: newsSourcesStore(),
 });
 
 const MAX_IMPORT_BYTES = 50 * 1024 * 1024;
@@ -50,10 +56,12 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
   if (!bundle) throw new Error(`That file is not an export from ${brand.name}.`);
   invalidateScan();   // a running scan must not write over what is imported
   invalidateUsage();
+  invalidateNews();
   forgetRemovedTask();   // an Undo for a task must not outlive the data it came from
   // All or nothing: a newer-version collection refuses before any write; a failed write (or settings update)
   // puts back the collections already replaced, then throws.
   const counts = applyCollections(bundle, targets(), () => updateSettings(bundle.settings));
+  pushAll();   // items of replaced sources are gone with them
   return { imported: true, counts };
 }
 
@@ -63,10 +71,14 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
 export function resetData(): void {
   invalidateScan();
   invalidateUsage();
+  invalidateNews();
   forgetRemovedTask();
   if (isDbNewer()) resetNewerDb();   // a database from a newer version is moved aside whole, never edited
   resetLegacyNewer(getDb(), Date.now());   // legacy files from a newer version are moved aside, not imported later
   clearCollections(targets());
   clearTokens();
+  clearItems();
+  clearSeenAt();
   resetSettings();
+  pushAll();
 }

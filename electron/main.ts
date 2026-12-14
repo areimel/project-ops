@@ -9,6 +9,7 @@ import { initProjects, shutdownProjects } from "./features/projects";
 import { closeDb } from "./store/db";
 import { initTasks } from "./features/tasks";
 import { initResources } from "./features/resources";
+import { initNews, shutdownNews } from "./features/news/newsRun";
 import { initUsage, shutdownUsage } from "./features/usageRun";
 import { createTray, hasTray } from "./features/tray";
 import { registerIpc } from "./ipc/index";
@@ -23,6 +24,7 @@ import { createWindow, getWindow, handleBeforeQuit, lockDownContents, lockDownSe
 function shutdown(): void {
   shutdownProjects();
   shutdownUsage();
+  shutdownNews();
   closeDb();
 }
 
@@ -69,6 +71,7 @@ if (!app.requestSingleInstanceLock()) {
     initProjects();        // pushes only; no scan at startup (scans run when a root is added and on demand)
     initResources();
     initUsage();
+    initNews();
     initTasks();
     openMainWindow();
     applySettingsToNative();
