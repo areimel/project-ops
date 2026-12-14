@@ -16,6 +16,7 @@ import type { NewsRequest } from "./adapters/types";
 import { fetchNewsText } from "./newsFetch";
 import { newsHost } from "./newsGuard";
 import { newsErrorText, toItems } from "./newsCore";
+import { parseInWorker } from "./newsParse";
 import { initNewsSources, pushFeed } from "./newsFeed";
 import {
   CHECK_INTERVAL_MS, CONCURRENCY, FIRST_RUN_DELAY_MS, SOURCE_DEADLINE_MS, newsIntervalMs, refreshTargets, sameFeed, shouldRunNews,
@@ -24,6 +25,7 @@ import {
 let latest = 0;
 let active = 0;                               // refreshes running, full or single
 let fullRun: Promise<void> | null = null;
+const singleRuns = new Map<string, Promise<void>>();   // one refresh per source at a time; a second call joins it
 let state: NewsRefreshState = { running: false, lastRunAt: null, nextRunAt: null };
 const inflight = new Set<AbortController>();
 let firstTimer: ReturnType<typeof setTimeout> | null = null;
@@ -106,7 +108,8 @@ async function refreshOne(first: NewsSourceRecord, current: () => boolean): Prom
     const adapter = ADAPTERS[first.kind];
     const bodies = await fetchBodies(adapter.requests(first), ctl.signal, check);
     const now = Date.now();
-    const raw = adapter.parse(bodies, first, now);
+    const raw = await parseInWorker(bodies, first, now, ctl.signal);
+    check();
     const rec = newsSourcesStore().get(first.id);
     if (!rec || !sameFeed(rec, first)) return false;   // gone, or pointed at another feed while the request ran
     const changed = replaceSourceItems(rec.id, toItems(raw, { id: rec.id, itemKind: rec.itemKind }, itemsOf(rec.id), now));
@@ -136,7 +139,10 @@ async function run(list: NewsSourceRecord[], full: boolean): Promise<void> {
         if (fresh && await refreshOne(fresh, current) && current()) pushFeed();
       }
     };
-    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, list.length) }, worker));
+    // Every worker has unwound before the run is over, so "running" never clears while a request is still being aborted.
+    const ends = await Promise.allSettled(Array.from({ length: Math.min(CONCURRENCY, list.length) }, worker));
+    const failed = ends.find((r): r is PromiseRejectedResult => r.status === "rejected");
+    if (failed) throw failed.reason;
     if (full && current()) { state = { ...state, lastRunAt: Date.now() }; setState({ nextRunAt: schedule() }); }
   } catch (e) {
     if (!isSuperseded(e)) throw e;
@@ -151,7 +157,15 @@ export function refresh(id: string | null): Promise<void> {
   const list = refreshTargets(newsSourcesStore().list(), id);
   if (list === null) throw new Error("Not found");
   if (list.length === 0) return Promise.resolve();
-  if (id !== null) return run(list, false);
+  if (id !== null) {
+    const going = singleRuns.get(id);
+    if (going) return going;
+    const one = run(list, false);
+    singleRuns.set(id, one);
+    const forget = (): void => { if (singleRuns.get(id) === one) singleRuns.delete(id); };
+    one.then(forget, forget);
+    return one;
+  }
   if (fullRun) return fullRun;
   const p = run(list, true);
   fullRun = p;

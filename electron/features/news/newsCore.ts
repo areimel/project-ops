@@ -25,7 +25,7 @@ const ENTITIES: Record<string, string> = {
 function dropBlocks(s: string, tag: string): string {
   const open = `<${tag}`, close = `</${tag}`;
   let out = "", i = 0;
-  const lower = s.toLowerCase();
+  const lower = s.replace(/[A-Z]/g, (c) => c.toLowerCase());   // ASCII only, so the indices still fit `s`
   for (;;) {
     const a = lower.indexOf(open, i);
     if (a < 0) return out + s.slice(i);
@@ -50,6 +50,7 @@ function stripTags(s: string): string {
     const a = s.indexOf("<", i);
     if (a < 0) return out + s.slice(i);
     out += s.slice(i, a);
+    if (!/[a-zA-Z/!?]/.test(s.charAt(a + 1))) { out += "<"; i = a + 1; continue; }   // "a < b" is text, not a tag
     const gt = s.indexOf(">", a);
     if (gt < 0) return out;   // an unclosed tag swallows the rest
     const m = /^\/?[a-z0-9]+/i.exec(s.slice(a + 1, Math.min(gt, a + 40)).trimStart());

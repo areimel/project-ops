@@ -7,6 +7,13 @@ export const FIRST_RUN_DELAY_MS = 30_000;
 export const CHECK_INTERVAL_MS = 60_000;
 export const SOURCE_DEADLINE_MS = 45_000;   // one source: up to three requests of 15 s each
 export const CONCURRENCY = 3;
+/** One parse may take this long and this much memory before its worker is stopped. */
+export const PARSE_TIMEOUT_MS = 5_000;
+export const PARSE_MEMORY_MB = 256;
+export const SLOW_PARSE_TEXT = "This source took too long to read, so it was stopped.";
+/** Test runs the page may have going at once. */
+export const MAX_TESTS = 2;
+export const BUSY_TEXT = "A test is already running. Try again in a moment.";
 
 export const newsIntervalMs = (minutes: number): number => minutes * 60_000;
 

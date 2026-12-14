@@ -90,5 +90,8 @@ describe("news settings", () => {
     expect(healSettingsPatch({ newsRefreshMinutes: 15, newsStrip: false })).toEqual({ newsRefreshMinutes: 15, newsStrip: false });
     expect(healSettingsPatch({ newsRefreshMinutes: 1441, newsStrip: "yes" })).toEqual({});
     expect(healSettingsPatch({ newsRefreshMinutes: 2.5 })).toEqual({});
+    expect(healSettingsPatch({ newsRefreshMinutes: 1 })).toEqual({});
+    expect(healSettingsPatch({ newsRefreshMinutes: 0 })).toEqual({ newsRefreshMinutes: 0 });
+    expect(healSettingsPatch({ newsRefreshMinutes: 5 })).toEqual({ newsRefreshMinutes: 5 });
   });
 });

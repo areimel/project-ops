@@ -61,7 +61,9 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
   // All or nothing: a newer-version collection refuses before any write; a failed write (or settings update)
   // puts back the collections already replaced, then throws.
   const counts = applyCollections(bundle, targets(), () => updateSettings(bundle.settings));
-  pushAll();   // items of replaced sources are gone with them
+  // A source that kept its id may point at another feed now, and the cache cannot tell: it is refetched instead.
+  if (newsSourceSpec.name in counts) clearItems();
+  pushAll();
   return { imported: true, counts };
 }
 

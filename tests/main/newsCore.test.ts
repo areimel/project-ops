@@ -162,3 +162,13 @@ describe("newsErrorText", () => {
     expect(newsErrorText(new NewsParseError("x".repeat(500))).length).toBe(NEWS_LIMITS.error);
   });
 });
+
+describe("cleanText, found in review", () => {
+  it("keeps text around a lone less-than sign", () => {
+    expect(cleanText("a < b and c > d", 100)).toBe("a < b and c > d");
+    expect(cleanText("p95 <200 ms, <b>good</b>", 100)).toBe("p95 <200 ms, good");
+  });
+  it("drops a script block when a character before it changes length in lower case", () => {
+    expect(cleanText("İİİ <SCRIPT>evil()</SCRIPT>after", 100)).toBe("İİİ after");
+  });
+});

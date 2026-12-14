@@ -78,10 +78,13 @@ async function checkResolved(host: string): Promise<void> {
 export async function fetchNewsText(req: NewsRequest, signal: AbortSignal): Promise<string> {
   const problem = checkNewsUrl(req.url);
   if (problem) throw new NewsFetchError(problem);
-  const host = newsHost(req.url);
+  // What is requested is the address as the guard parsed it, never the text as written, so the host that was checked
+  // and the host that is fetched cannot differ by a parser's reading.
+  const url = new URL(req.url).href;
+  const host = newsHost(url);
 
   const dir = fixtureDir();
-  if (dir) return readFixture(dir, req.url, host);   // never the network in this mode
+  if (dir) return readFixture(dir, url, host);   // never the network in this mode
 
   await checkResolved(host);
   if (signal.aborted) throw new DOMException("aborted", "AbortError");
@@ -90,7 +93,7 @@ export async function fetchNewsText(req: NewsRequest, signal: AbortSignal): Prom
   const both = AbortSignal.any([signal, timeout]);
   let res: Response;
   try {
-    res = await net.fetch(req.url, {
+    res = await net.fetch(url, {
       method: "GET", headers: newsHeaders(req.headers), signal: both,
       redirect: "error", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer",
     });

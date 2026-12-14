@@ -15,13 +15,15 @@ import { ADAPTERS } from "./adapters";
 import { feed, listSources, pushFeed } from "./newsFeed";
 import { checkNewsUrl, NEWS_FETCH_TIMEOUT_MS } from "./newsGuard";
 import { newsErrorText, toTestItems } from "./newsCore";
-import { feedEdited } from "./newsRunCore";
+import { BUSY_TEXT, MAX_TESTS, feedEdited } from "./newsRunCore";
+import { parseInWorker } from "./newsParse";
 import { fetchBodies, generation, isCurrent, refresh, trackedAbort } from "./newsRun";
 import { supersededError } from "../../../shared/superseded";
 
 export { feed, initNewsSources, listSources, pushFeed } from "./newsFeed";
 
 const fail = (text: string): never => { throw new Error(text); };
+let tests = 0;   // test runs going now
 
 /** Starts a refresh of one source without waiting for it; a failure is logged, never thrown. */
 function kick(id: string): void {
@@ -65,7 +67,8 @@ export function updateSource(id: string, raw: unknown): NewsSourceView {
     if (bad) fail(bad);
   }
   const moved = feedEdited(old, patch);
-  const next: Partial<NewsSourceFields> = moved ? { ...patch, lastError: null, lastFetchedAt: null } : patch;   // a reading belongs to the feed it came from
+  // A reading belongs to the feed it came from, and a preset pointed elsewhere is the owner's own source now.
+  const next: Partial<NewsSourceFields> = moved ? { ...patch, preset: "", lastError: null, lastFetchedAt: null } : patch;
   const rec = store.update(id, next);
   if (moved) replaceSourceItems(id, []);
   pushFeed();   // items of a source switched off or re-pointed leave the feed
@@ -88,17 +91,20 @@ export async function testSource(raw: unknown): Promise<NewsTestItem[]> {
     kind, url: patch.url ?? "", api: patch.api ?? "", itemsAt: patch.itemsAt ?? "", titleAt: patch.titleAt ?? "",
     linkAt: patch.linkAt ?? "", dateAt: patch.dateAt ?? "", summaryAt: patch.summaryAt ?? "",
   } as const;
+  if (tests >= MAX_TESTS) fail(BUSY_TEXT);
   const gen = generation();
   const check = (): void => { if (!isCurrent(gen)) throw supersededError(); };
   const { ctl, done } = trackedAbort(NEWS_FETCH_TIMEOUT_MS * 3);
+  tests++;
   try {
     const adapter = ADAPTERS[kind];
     const bodies = await fetchBodies(adapter.requests(source), ctl.signal, check);
     const now = Date.now();
-    return toTestItems(adapter.parse(bodies, source, now), patch.itemKind ?? "auto", now);
+    return toTestItems(await parseInWorker(bodies, source, now, ctl.signal), patch.itemKind ?? "auto", now);
   } catch (e) {
     throw new Error(newsErrorText(e));
   } finally {
+    tests--;
     done();
   }
 }
