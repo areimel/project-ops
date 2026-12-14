@@ -10,6 +10,10 @@ import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useServices, useUsageRefreshState } from "../../hooks/useServices";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
 import { LinkDialog } from "./LinkDialog";
+import { NewsSection } from "./news/NewsSection";
+import { NewsSourceDialog } from "./news/NewsSourceDialog";
+import { NewsSourcesDialog } from "./news/NewsSourcesDialog";
+import { useNewsWiring } from "./news/useNewsWiring";
 import { knownGroups } from "./linksModel";
 import { RenewalsPanel } from "./RenewalsPanel";
 import { ResourceLinks } from "./ResourceLinks";
@@ -26,6 +30,7 @@ export default function ResourcesApp() {
   const refresh = useUsageRefreshState();
   const { confirm, toast } = useShell();
   const attempt = useAttempt();
+  const news = useNewsWiring();
   /** Each dialog: null = closed, "new", or the id being edited. */
   const [serviceDialog, setServiceDialog] = useState<string | null>(null);
   const [linkDialog, setLinkDialog] = useState<string | null>(null);
@@ -107,12 +112,21 @@ export default function ResourcesApp() {
               onOpen={(id) => void attempt(() => api.open(id))} onRefresh={(id) => void attempt(() => api.refresh(id), "Usage refreshed")} />
             <RenewalsPanel rows={renewals} span={4} narrowSpan={12} onEdit={setServiceDialog} />
           </>)}
+          <NewsSection onOpenSources={() => news.setCatalogue(true)} />
           <ResourceLinks links={links.links} full={linksFull} onAdd={() => setLinkDialog("new")} onEdit={setLinkDialog}
             onOpen={(id) => void attempt(() => links.open(id))}
             error={links.status === "error" ? <>Your links could not be loaded: {links.error} <Button variant="link" onClick={() => void links.reload()}>Try again</Button></> : undefined} />
         </Mosaic>
       </div>
 
+      {news.catalogue && news.editing === null && (
+        <NewsSourcesDialog sources={news.api.sources} create={news.api.create} update={news.api.update}
+          onEdit={news.setEditing} onAdd={() => news.setEditing("new")} onClose={() => news.setCatalogue(false)} />
+      )}
+      {(news.editing === "new" || news.source) && (
+        <NewsSourceDialog key={news.editing} source={news.source} onSave={news.save} test={news.api.test}
+          onRemove={() => void news.remove()} onClose={() => news.setEditing(null)} />
+      )}
       {(serviceDialog === "new" || editingService) && (
         <ServiceDialog key={serviceDialog} service={editingService} onSave={saveService} onClose={() => setServiceDialog(null)}
           onRemove={() => { if (editingService) void removeService(editingService.id, editingService.name); }} />

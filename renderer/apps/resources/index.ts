@@ -12,5 +12,7 @@ export const resources: AppDefinition = {
     { id: "resources.refresh", label: "Refresh usage", group: "Resources", keys: ["r"] },
     { id: "resources.add-service", label: "Add service", group: "Resources" },
     { id: "resources.add-link", label: "Add link", group: "Resources" },
+    { id: "resources.refresh-news", label: "Refresh news", group: "Resources" },
+    { id: "resources.add-news-source", label: "Add news source", group: "Resources" },
   ],
 };
