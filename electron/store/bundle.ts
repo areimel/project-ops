@@ -41,13 +41,17 @@ export function exportCollections(targets: Record<string, BundleCollection>): Re
  * so one from a newer version (list() throws) refuses the whole import before anything is replaced. When a later
  * write or `andThen` fails, the collections already replaced are put back from those lists and the error is
  * rethrown, so a failed import leaves the data as it was (as far as the put-back writes succeed). Nothing is
- * stat'ed or opened: paths are only data.
+ * stat'ed or opened: paths are only data. `snapshot` (called once before any write, after the reads) captures state the
+ * collections do not carry (the service tokens, which a service delete cascades away) and returns the function that
+ * puts it back; it runs after the collections are put back.
  */
 export function applyCollections(
   bundle: ImportBundle, targets: Record<string, BundleCollection>, andThen: () => void = () => undefined,
+  snapshot: () => () => void = () => () => undefined,
 ): Record<string, number> {
   const todo = Object.entries(bundle.collections).filter((e): e is [string, unknown[]] => Array.isArray(e[1]) && Object.hasOwn(targets, e[0]));
   const before = todo.map(([name]) => [name, targets[name].list()] as const);
+  const restoreExtra = snapshot();
   const replaced: string[] = [];
   const counts: Record<string, number> = {};
   try {
@@ -62,6 +66,7 @@ export function applyCollections(
       if (!replaced.includes(name)) continue;
       try { targets[name].replaceAll(items); } catch { /* the original error is the one to report */ }
     }
+    try { restoreExtra(); } catch { /* the original error is the one to report */ }
     throw e;
   }
   return counts;

@@ -20,7 +20,7 @@ import { resourceLinkSpec } from "../../shared/resources/links";
 import { resourceLinksStore } from "./resources";
 import { serviceSpec } from "../../shared/usage/services";
 import { servicesStore } from "./services";
-import { clearTokens } from "./tokens";
+import { clearTokens, snapshotTokens } from "./tokens";
 import { getSettings, resetSettings, updateSettings } from "./settings";
 import { getDb, isDbNewer, resetNewerDb } from "./db";
 import { resetLegacyNewer } from "./legacyImport";
@@ -59,8 +59,8 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
   invalidateNews();
   forgetRemovedTask();   // an Undo for a task must not outlive the data it came from
   // All or nothing: a newer-version collection refuses before any write; a failed write (or settings update)
-  // puts back the collections already replaced, then throws.
-  const counts = applyCollections(bundle, targets(), () => updateSettings(bundle.settings));
+  // puts back the collections already replaced (and the service tokens their delete cascaded away), then throws.
+  const counts = applyCollections(bundle, targets(), () => updateSettings(bundle.settings), snapshotTokens);
   // A source that kept its id may point at another feed now, and the cache cannot tell: it is refetched instead.
   if (newsSourceSpec.name in counts) clearItems();
   pushAll();
