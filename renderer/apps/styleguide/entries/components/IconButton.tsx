@@ -44,8 +44,8 @@ export const entry = {
       label: "Pressed (aria-pressed)",
       render: () => (
         <div className="styleguide-row">
-          <IconButton icon="pin" label="Pin to the top" aria-pressed={false} onClick={() => {}} />
-          <IconButton icon="pin" label="Unpin" aria-pressed={true} onClick={() => {}} />
+          <IconButton icon="bookmark" label="Pin to the top" aria-pressed={false} onClick={() => {}} />
+          <IconButton icon="bookmark" label="Unpin" aria-pressed={true} onClick={() => {}} />
         </div>
       ),
     },
@@ -63,7 +63,7 @@ export const entry = {
       render: () => (
         <Live initial={false}>
           {(pinned, set) => (
-            <IconButton icon="pin" label={pinned ? "Unpin" : "Pin to the top"} aria-pressed={pinned} onClick={() => set(!pinned)} />
+            <IconButton icon="bookmark" label={pinned ? "Unpin" : "Pin to the top"} aria-pressed={pinned} onClick={() => set(!pinned)} />
           )}
         </Live>
       ),
@@ -77,7 +77,7 @@ export const entry = {
               <IconButton icon="folder" label="Open folder" onClick={() => {}} />
               <IconButton icon="terminal" label="Open terminal here" onClick={() => {}} />
               <IconButton icon="copy" label="Copy path" onClick={() => {}} />
-              <IconButton icon="pin" label="Pin to the top" aria-pressed={pinned} onClick={() => set(!pinned)} />
+              <IconButton icon="bookmark" label="Pin to the top" aria-pressed={pinned} onClick={() => set(!pinned)} />
               <IconButton icon="edit" label="Edit project" onClick={() => {}} />
             </div>
           )}

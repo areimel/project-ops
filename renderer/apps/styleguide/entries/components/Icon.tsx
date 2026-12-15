@@ -25,9 +25,9 @@ export const entry = {
       label: "Sizes",
       render: () => (
         <div className="styleguide-row">
-          <span className="styleguide-small styleguide-inline"><Icon name="pin" size={16} /> 16</span>
-          <span className="styleguide-small styleguide-inline"><Icon name="pin" /> 20 (default)</span>
-          <span className="styleguide-small styleguide-inline"><Icon name="pin" size={28} /> 28</span>
+          <span className="styleguide-small styleguide-inline"><Icon name="bookmark" size={16} /> 16</span>
+          <span className="styleguide-small styleguide-inline"><Icon name="bookmark" /> 20 (default)</span>
+          <span className="styleguide-small styleguide-inline"><Icon name="bookmark" size={28} /> 28</span>
         </div>
       ),
     },
@@ -49,7 +49,7 @@ export const entry = {
           <Icon name="folder" />
           <Icon name="terminal" />
           <Icon name="code" />
-          <Icon name="pin" />
+          <Icon name="bookmark" />
           <Icon name="edit" />
           <Icon name="copy" />
           <Icon name="plus" />
@@ -65,7 +65,7 @@ export const entry = {
       label: "With text", wide: true,
       render: () => (
         <p>
-          <span className="styleguide-inline"><Icon name="pin" size={14} /> Pinned</span>, and{" "}
+          <span className="styleguide-inline"><Icon name="bookmark" size={14} /> Pinned</span>, and{" "}
           <span className="styleguide-inline">a link that opens outside the app <Icon name="external-link" size={12} /></span>
         </p>
       ),

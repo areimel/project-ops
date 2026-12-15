@@ -29,7 +29,7 @@ function page(p: ProjectView) {
         {p.description && <p className="projects-dossier-desc">{p.description}</p>}
         {(p.tags.length > 0 || p.pinned) && (
           <div className="chip-row projects-dossier-chips">
-            {p.pinned && <span className="projects-dossier-pin"><Icon name="pin" size={14} /> Pinned</span>}
+            {p.pinned && <span className="projects-dossier-pin"><Icon name="bookmark" size={14} /> Pinned</span>}
             {p.tags.map((t) => <Badge key={t} variant="tag">{t}</Badge>)}
           </div>
         )}

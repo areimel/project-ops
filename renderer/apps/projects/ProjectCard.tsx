@@ -52,7 +52,7 @@ function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", o
   const identity = (
     <>
       <h3 className="projects-card-name" title={p.name}>
-        {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="pin" size={14} /><span className="visually-hidden">Pinned: </span></span>}
+        {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="bookmark" size={14} /><span className="visually-hidden">Pinned: </span></span>}
         <button type="button" className="projects-card-name-text" title="Open project page" onClick={() => a.show(p.id)}>{p.name}</button>
       </h3>
       {p.description && <p className="projects-card-desc" title={p.description}>{p.description}</p>}
@@ -111,7 +111,7 @@ function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", o
         <OpenActions project={p} labels={sec.allOpenButtons ? "all" : "editor"} editorClassName="projects-card-open" onOpen={(t) => a.open(p.id, t)} />
         <IconButton icon="copy" label="Copy path" onClick={() => a.copyPath(p.id)} />
         <span className="projects-card-foot-end">
-          <IconButton icon="pin" label="Pin to the top" aria-pressed={p.pinned}
+          <IconButton icon="bookmark" label="Pin to the top" aria-pressed={p.pinned}
             onClick={() => a.togglePin(p.id)} />
           <IconButton icon="edit" label="Edit project" onClick={() => a.edit(p.id)} />
         </span>

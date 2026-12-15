@@ -1,4 +1,6 @@
 {
+  "bookmark": "pin a project (pinned mark and pin button)",
+  "bug": "error boundary (something broke)",
   "calendar": "launch dates (dashboard Launches rows)",
   "calendar-alert": "overdue tasks (attention row)",
   "check": "done, confirm, check box",
@@ -45,7 +47,6 @@
   "npm": "npm logo (news preset)",
   "package": "news kind: release",
   "pause": "pause the news strip",
-  "pin": "pin a project",
   "play": "play the news strip",
   "plus": "add, new",
   "pnpm": "pnpm logo (news preset)",
@@ -66,6 +67,5 @@
   "tools": "news kind: maintenance",
   "trash": "remove",
   "vercel": "Vercel logo (news preset)",
-  "warning-box": "warnings, errors",
-  "bug": "error boundary (something broke)"
+  "warning-box": "warnings, errors"
 }

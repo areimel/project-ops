@@ -48,7 +48,7 @@ export const entry = {
           <Button variant="quiet">All projects</Button>
           <span className="btn-row">
             <Button variant="quiet" icon="reload">Refresh</Button>
-            <IconButton icon="pin" label="Pin to the top" />
+            <IconButton icon="bookmark" label="Pin to the top" />
             <Button variant="quiet" icon="edit">Edit</Button>
           </span>
         </Toolbar>

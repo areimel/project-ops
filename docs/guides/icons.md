@@ -6,7 +6,7 @@ The app has one icon set: [Pixelarticons](https://icon-sets.iconify.design/pixel
 
 `scripts/pixel-icons.json` lists every icon the app ships, each with what it is used for. It is the list to read before picking an icon: a name in it works; a name not in it fails `pnpm typecheck`, because `IconName` is the union of these names.
 
-Common ones: `plus` (add), `edit`, `trash` (remove), `reload` (refresh, rescan), `copy`, `save`, `check`, `close`, `search`, `filter`, `sort`, `folder`, `code` (editor), `terminal`, `link`, `external-link`, `pin`, `sliders` (settings), `menu`, `chevron-up/down/left/right`, `warning-box`, `circle-info`, `kanban` (tasks), `dashboard`, `server` (resources).
+Common ones: `plus` (add), `edit`, `trash` (remove), `reload` (refresh, rescan), `copy`, `save`, `check`, `close`, `search`, `filter`, `sort`, `folder`, `code` (editor), `terminal`, `link`, `external-link`, `bookmark` (pin a project), `sliders` (settings), `menu`, `chevron-up/down/left/right`, `warning-box`, `circle-info`, `kanban` (tasks), `dashboard`, `server` (resources).
 
 ## Add an icon
 

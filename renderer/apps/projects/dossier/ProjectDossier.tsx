@@ -45,7 +45,7 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
         <Button variant="quiet" onClick={onBack}>All projects</Button>
         <span className="btn-row">
           <Button variant="quiet" icon="reload" onClick={() => a.refresh(p.id)}>Refresh</Button>
-          <IconButton icon="pin" label={p.pinned ? "Unpin" : "Pin to the top"} aria-pressed={p.pinned} onClick={() => a.togglePin(p.id)} />
+          <IconButton icon="bookmark" label={p.pinned ? "Unpin" : "Pin to the top"} aria-pressed={p.pinned} onClick={() => a.togglePin(p.id)} />
           <Button variant="quiet" icon="edit" onClick={() => a.edit(p.id)}>Edit</Button>
         </span>
       </Toolbar>
@@ -60,7 +60,7 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
             {p.description && <p className="projects-dossier-desc">{p.description}</p>}
             {(p.tags.length > 0 || p.pinned) && (
               <div className="chip-row projects-dossier-chips">
-                {p.pinned && <span className="projects-dossier-pin"><Icon name="pin" size={14} /> Pinned</span>}
+                {p.pinned && <span className="projects-dossier-pin"><Icon name="bookmark" size={14} /> Pinned</span>}
                 {p.tags.map((t) => <Badge key={t} variant="tag">{t}</Badge>)}
               </div>
             )}

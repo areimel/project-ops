@@ -53,7 +53,7 @@ function RowImpl({ project: p, selected, now, actions: a }: RowProps) {
       <td className="projects-table-status"><StatusDot tone={status.tone} hideLabel>{status.label}</StatusDot></td>
       <td className="projects-table-serial"><SerialTag serial={p.serial} onCopy={() => a.copySerial(p.id)} /></td>
       <td className="projects-table-name-cell">
-        {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="pin" size={14} /><span className="visually-hidden">Pinned: </span></span>}
+        {p.pinned && <span className="projects-card-pin" title="Pinned"><Icon name="bookmark" size={14} /><span className="visually-hidden">Pinned: </span></span>}
         <button type="button" className="projects-card-name-text projects-table-name" title={p.description ? `${p.name}: ${p.description}` : p.name}
           onClick={() => a.show(p.id)}>{p.name}</button>
       </td>
@@ -74,7 +74,7 @@ function RowImpl({ project: p, selected, now, actions: a }: RowProps) {
       </td>
       <td className="projects-table-actions">
         <OpenActions project={p} labels="none" onOpen={(t) => a.open(p.id, t)} />
-        <IconButton icon="pin" label="Pin to the top" aria-pressed={p.pinned} onClick={() => a.togglePin(p.id)} />
+        <IconButton icon="bookmark" label="Pin to the top" aria-pressed={p.pinned} onClick={() => a.togglePin(p.id)} />
         <IconButton icon="edit" label="Edit project" onClick={() => a.edit(p.id)} />
       </td>
     </tr>
