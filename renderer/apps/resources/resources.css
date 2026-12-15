@@ -68,3 +68,4 @@
 .resources-token-saved { font-family: var(--font-mono); font-size: var(--fs-sm); }
 .resources-token-field { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .resources-token-field .text-field { align-self: stretch; }
+.resources-service-provider { display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; color: var(--text-muted); }

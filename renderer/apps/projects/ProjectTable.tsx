@@ -75,7 +75,7 @@ function RowImpl({ project: p, selected, now, actions: a }: RowProps) {
       <td className="projects-table-actions">
         <OpenActions project={p} labels="none" onOpen={(t) => a.open(p.id, t)} />
         <IconButton icon="pin" label="Pin to the top" aria-pressed={p.pinned} onClick={() => a.togglePin(p.id)} />
-        <IconButton icon="pencil" label="Edit project" onClick={() => a.edit(p.id)} />
+        <IconButton icon="edit" label="Edit project" onClick={() => a.edit(p.id)} />
       </td>
     </tr>
   );

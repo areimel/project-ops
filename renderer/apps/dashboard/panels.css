@@ -15,4 +15,6 @@
   box-shadow: var(--shadow-float); pointer-events: none;
 }
 .dashboard-code { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); min-width: 4ch; }
+.dashboard-lead { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.dashboard-lead-icon { display: inline-flex; color: var(--tone-text, var(--text-muted)); }
 .dashboard-launch-code { min-width: 5ch; font-variant-numeric: tabular-nums; }

@@ -17,7 +17,8 @@
     "build:release": "pnpm typecheck && vite build --configLoader runner --mode release && pnpm build:electron && node scripts/check-release.mjs",
     "dist": "pnpm build:release && electron-builder --linux deb --x64",
     "dist:win": "pnpm build:release && electron-builder --win nsis --x64",
-    "dist:mac": "pnpm build:release && electron-builder --mac dmg"
+    "dist:mac": "pnpm build:release && electron-builder --mac dmg",
+    "icons": "node scripts/make-pixel-icons.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -33,6 +34,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@iconify-json/pixelarticons": "~1.2.10",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",

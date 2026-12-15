@@ -1,3 +1,4 @@
+import type { IconName } from "../../components/common/Icon";
 // What the dashboard's situation board shows, computed from the project list. Pure: no React, no DOM, no clock
 // (every function takes `now`).
 import { localDayKey } from "../../../shared/projects/record";
@@ -37,6 +38,12 @@ export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks"
 
 /** The kinds that name a project (the status line counts these only). */
 const PROJECT_KINDS: readonly AttentionKind[] = ["missing", "dirty", "stale"];
+/** The mark before an attention row, by what it is about. */
+export const ATTENTION_ICONS: Record<AttentionKind, IconName> = {
+  missing: "folder-x", dirty: "git-commit", stale: "hourglass", unsorted: "label", tasks: "calendar-alert", usage: "speed-fast", news: "siren",
+};
+export const attentionIcon = (item: Pick<AttentionItem, "kind">): IconName => ATTENTION_ICONS[item.kind];
+
 export interface AttentionItem { kind: AttentionKind; projectId: string | null; name: string; detail: string; tone: StatusTone }
 
 /** The stored-filter update that shows the uncategorised projects (the other filters are cleared). */

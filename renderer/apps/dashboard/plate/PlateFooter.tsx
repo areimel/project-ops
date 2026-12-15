@@ -21,7 +21,7 @@ export function PlateFooter({ roots, lastScan, now, scanning, onRescan }: Props)
     <footer className="dashboard-plate-foot">
       <span className="dashboard-plate-foot-text">{text}</span>
       {scanning && <span className="dashboard-plate-scanning"><Spinner label="Scanning" /><Stamp>Scanning</Stamp></span>}
-      <Button variant="quiet" icon="refresh" disabled={scanning} onClick={onRescan}>Rescan</Button>
+      <Button variant="quiet" icon="reload" disabled={scanning} onClick={onRescan}>Rescan</Button>
     </footer>
   );
 }

@@ -4,6 +4,7 @@ import type { NewsItemView } from "../../../../shared/news/items";
 import {
   NEWS_ITEM_KINDS, NEWS_ITEM_KIND_LABELS, type NewsItemKind, type NewsPreset, type NewsSourceView,
 } from "../../../../shared/news/sources";
+import type { IconName } from "../../../components/common/Icon";
 import type { StatusTone } from "../../../components/common/StatusDot";
 import { plural } from "../../../utils/plural";
 import { byName } from "../../../utils/byName";
@@ -36,6 +37,24 @@ export function orderNews(items: readonly NewsItemView[]): NewsItemView[] {
 }
 
 export const openIncidentCount = (items: readonly NewsItemView[]): number => items.filter(isOpenIncident).length;
+
+// ---- icons
+
+const KIND_ICONS: Record<NewsItemKind, IconName> = { incident: "siren", maintenance: "tools", release: "package", announcement: "megaphone" };
+
+/** The mark before an item's kind label. */
+export const kindIcon = (kind: NewsItemKind): IconName => KIND_ICONS[kind];
+
+const PRESET_ICONS: Readonly<Record<string, IconName>> = {
+  "github-status": "github", "cloudflare-status": "cloud", "netlify-status": "netlify", "netlify-changelog": "netlify",
+  "vercel-status": "vercel", "npm-status": "npm", "pnpm-releases": "pnpm",
+};
+
+/** A brand mark for a catalogue preset id, or null when it has none. */
+export const presetIcon = (preset: string): IconName | null => PRESET_ICONS[preset] ?? null;
+
+/** The mark for a source: its preset's logo, or the feed mark for the owner's own sources (and presets with no logo). */
+export const sourceIcon = (preset: string): IconName => presetIcon(preset) ?? "rss";
 
 // ---- filters
 
@@ -93,7 +112,7 @@ export const moreCount = (items: readonly NewsItemView[], cap: number = PREVIEW_
 // ---- the strip (the shape of NewsStripItem in components/common/NewsStrip.tsx, declared here structurally)
 
 export interface StripItem { id: string; label: string; text: string; meta: string; tone: StatusTone }
-export interface StripLead { text: string; tone?: StatusTone; alert?: boolean }
+export interface StripLead { text: string; tone?: StatusTone; alert?: boolean; icon?: IconName }
 
 const startsWith = (title: string, name: string): boolean => title.toLowerCase().startsWith(name.toLowerCase());
 
@@ -111,8 +130,8 @@ export function stripItems(items: readonly NewsItemView[], now: number): StripIt
 
 export function stripLead(items: readonly NewsItemView[]): StripLead {
   const n = openIncidentCount(items);
-  if (n === 0) return { text: "News" };
-  return { text: n === 1 ? "Incident" : plural(n, "incident", "incidents"), tone: "danger", alert: true };
+  if (n === 0) return { text: "News", icon: "rss" };
+  return { text: n === 1 ? "Incident" : plural(n, "incident", "incidents"), tone: "danger", alert: true, icon: kindIcon("incident") };
 }
 
 // ---- the catalogue

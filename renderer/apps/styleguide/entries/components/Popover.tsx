@@ -22,11 +22,11 @@ export const entry = {
   ],
   snippet: "<Popover icon=\"settings\" label=\"Appearance\" openOnHover>\n  <Field label=\"Dark\">...</Field>\n</Popover>",
   specimens: [
-    { label: "Closed", render: () => <Popover icon="settings" label="Appearance">Content</Popover> },
+    { label: "Closed", render: () => <Popover icon="sliders" label="Appearance">Content</Popover> },
     {
       label: "Opens on hover (live: rest the mouse on it)", minHeight: 150,
       render: () => (
-        <Popover icon="settings" label="Appearance" align="start" openOnHover>
+        <Popover icon="sliders" label="Appearance" align="start" openOnHover>
           <Live initial={true}>{(on, set) => <Field label="Follow the system"><Switch checked={on} label="Follow the system" onChange={set} /></Field>}</Live>
         </Popover>
       ),
@@ -35,7 +35,7 @@ export const entry = {
       label: "Open, aligned to the end", minHeight: 150,
       render: () => (
         <div style={{ display: "flex", justifyContent: "flex-end", minWidth: 288 }}>
-          <Popover icon="settings" label="Appearance" defaultOpen>
+          <Popover icon="sliders" label="Appearance" defaultOpen>
             <Live initial={true}>{(on, set) => <Field label="Follow the system"><Switch checked={on} label="Follow the system" onChange={set} /></Field>}</Live>
             <Live initial={false}>{(on, set) => <Field label="Soft contrast"><Switch checked={on} label="Soft contrast" onChange={set} /></Field>}</Live>
           </Popover>
@@ -45,7 +45,7 @@ export const entry = {
     {
       label: "Open, aligned to the start", notInUse: true, minHeight: 150,
       render: () => (
-        <Popover icon="settings" label="Appearance" align="start" defaultOpen>
+        <Popover icon="sliders" label="Appearance" align="start" defaultOpen>
           <Live initial={true}>{(on, set) => <Field label="Follow the system"><Switch checked={on} label="Follow the system" onChange={set} /></Field>}</Live>
         </Popover>
       ),

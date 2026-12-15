@@ -90,10 +90,10 @@ export default function DashboardApp() {
       error={res.status === "error" ? <>Your links could not be loaded: {res.error} <Button variant="link" onClick={() => void res.reload()}>Try again</Button></> : undefined} />
   );
   const main = status === "error" ? (
-    <EmptyState icon="warning" title="Projects could not be loaded" body={api.error ?? undefined}
-      action={<Button variant="quiet" icon="refresh" onClick={() => void api.reload()}>Try again</Button>} />
+    <EmptyState icon="warning-box" title="Projects could not be loaded" body={api.error ?? undefined}
+      action={<Button variant="quiet" icon="reload" onClick={() => void api.reload()}>Try again</Button>} />
   ) : !hasProjects ? (<>
-    <EmptyState icon="folder" title="No projects yet"
+    <EmptyState icon="dashboard" title="No projects yet"
       body="Add a folder of projects on the Projects screen. The ones you pin and the ones you open will show up here."
       action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
     <Mosaic aria-label="Tasks and resources">

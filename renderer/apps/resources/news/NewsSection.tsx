@@ -49,7 +49,7 @@ export function NewsSection({ onOpenSources }: Props) {
     content = null;
   } else if (body === "no-sources") {
     content = (
-      <EmptyState icon="gauge" title="No news sources yet"
+      <EmptyState icon="rss" title="No news sources yet"
         body="Follow the status pages and release feeds of the services your projects depend on. An outage, a maintenance window or a new version shows here and in the strip at the top."
         action={<Button variant="primary" onClick={onOpenSources}>Choose sources</Button>} />
     );
@@ -77,7 +77,7 @@ export function NewsSection({ onOpenSources }: Props) {
         <>
           {fresh > 0 && <span className="resources-count resources-news-count">{newLabel(fresh)}</span>}
           {hasSources && (
-            <Button variant="quiet" icon="refresh" disabled={!canRefreshNews(sources, running)} onClick={doRefresh}>
+            <Button variant="quiet" icon="reload" disabled={!canRefreshNews(sources, running)} onClick={doRefresh}>
               {running ? "Refreshing" : "Refresh"}
             </Button>
           )}

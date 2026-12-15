@@ -66,3 +66,5 @@ button.resources-news-title:hover { color: var(--accent-text); }
 .resources-news-testlist { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
 .resources-news-testlist li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .resources-news-test-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); }
+.resources-news-source-name { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.resources-news-kind { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--tone-text); }

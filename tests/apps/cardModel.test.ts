@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { localDayKey, type CommitDay } from "../../shared/projects/record";
-import { activityLabel, cardSections, commitWeeks } from "../../renderer/apps/projects/cardModel";
+import { stackIcon, activityLabel, cardSections, commitWeeks } from "../../renderer/apps/projects/cardModel";
 
 const NOW = new Date(2027, 0, 12, 15, 0).getTime();
 const day = (n: number): string => localDayKey(new Date(2027, 0, 12 - n).getTime());
@@ -49,5 +49,15 @@ describe("activityLabel", () => {
   });
   it("handles no weeks", () => {
     expect(activityLabel([])).toBe("Commits per week, last 0 weeks: 0 commits in all, 0 commits this week");
+  });
+});
+
+describe("stackIcon", () => {
+  it("gives a logo for react, docker and deno only", () => {
+    expect(stackIcon("react")).toBe("react");
+    expect(stackIcon("docker")).toBe("docker");
+    expect(stackIcon("deno")).toBe("deno");
+    expect(stackIcon("vue")).toBeNull();
+    expect(stackIcon("constructor")).toBeNull();
   });
 });

@@ -34,7 +34,7 @@ export const entry = {
               <span className="label projects-count">{query ? "1 / 6" : "6 / 6"}</span>
               <div className="projects-toolbar-end">
                 <Button variant="quiet" icon="plus">Add folder</Button>
-                <Button variant="quiet" icon="refresh">Rescan</Button>
+                <Button variant="quiet" icon="reload">Rescan</Button>
               </div>
             </Toolbar>
           )}
@@ -47,9 +47,9 @@ export const entry = {
         <Toolbar label="Project" inset="page" className="projects-dossier-bar">
           <Button variant="quiet">All projects</Button>
           <span className="btn-row">
-            <Button variant="quiet" icon="refresh">Refresh</Button>
+            <Button variant="quiet" icon="reload">Refresh</Button>
             <IconButton icon="pin" label="Pin to the top" />
-            <Button variant="quiet" icon="pencil">Edit</Button>
+            <Button variant="quiet" icon="edit">Edit</Button>
           </span>
         </Toolbar>
       ),

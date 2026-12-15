@@ -5,7 +5,7 @@ import { TASKS_APP_ID } from "./tasksModel";
 export const tasks: AppDefinition = {
   id: TASKS_APP_ID,
   name: "Tasks",
-  icon: "board",
+  icon: "kanban",
   summary: "A kanban board for the work on your projects.",
   component: lazy(() => import("./TasksApp")),
   commands: [

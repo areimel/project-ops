@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { NewsItemView } from "../../shared/news/items";
 import type { NewsPreset, NewsSourceView } from "../../shared/news/sources";
 import {
-  EMPTY_NEWS_FILTERS, filterNews, isNew, isOpenIncident, kindOptions, kindTone, moreCount, newCount, newsAttention,
+  EMPTY_NEWS_FILTERS, filterNews, isNew, isOpenIncident, kindIcon, kindOptions, kindTone, presetIcon, sourceIcon, moreCount, newCount, newsAttention,
   newsFiltersActive, openIncidentCount, orderNews, ownSources, presetRows, previewItems, relativeTime, sourceOptions,
   stripItems, stripLead,
 } from "../../renderer/apps/resources/news/newsModel";
@@ -121,10 +121,10 @@ describe("strip", () => {
     expect(stripItems(items, NOW)).toHaveLength(12);
   });
   it("leads with News or the incident count", () => {
-    expect(stripLead([])).toEqual({ text: "News" });
+    expect(stripLead([])).toEqual({ text: "News", icon: "rss" });
     const inc = (id: string) => item({ id, kind: "incident", state: "open" });
-    expect(stripLead([inc("a")])).toEqual({ text: "Incident", tone: "danger", alert: true });
-    expect(stripLead([inc("a"), inc("b")])).toEqual({ text: "2 incidents", tone: "danger", alert: true });
+    expect(stripLead([inc("a")])).toEqual({ text: "Incident", tone: "danger", alert: true, icon: "siren" });
+    expect(stripLead([inc("a"), inc("b")])).toEqual({ text: "2 incidents", tone: "danger", alert: true, icon: "siren" });
   });
 });
 
@@ -160,5 +160,30 @@ describe("newsAttention", () => {
       { kind: "news", projectId: null, name: "GitHub", detail: "Newer (+1 more)", tone: "danger" },
     ]);
     expect(newsAttention([])).toEqual([]);
+  });
+});
+
+describe("news icons", () => {
+  it("maps each kind to its mark", () => {
+    expect(kindIcon("incident")).toBe("siren");
+    expect(kindIcon("maintenance")).toBe("tools");
+    expect(kindIcon("release")).toBe("package");
+    expect(kindIcon("announcement")).toBe("megaphone");
+  });
+  it("maps presets to brand marks and others to null", () => {
+    expect(presetIcon("github-status")).toBe("github");
+    expect(presetIcon("cloudflare-status")).toBe("cloud");
+    expect(presetIcon("netlify-status")).toBe("netlify");
+    expect(presetIcon("netlify-changelog")).toBe("netlify");
+    expect(presetIcon("vercel-status")).toBe("vercel");
+    expect(presetIcon("npm-status")).toBe("npm");
+    expect(presetIcon("pnpm-releases")).toBe("pnpm");
+    expect(presetIcon("vite-releases")).toBeNull();
+    expect(presetIcon("")).toBeNull();
+  });
+  it("falls back to the feed mark for sources without a logo", () => {
+    expect(sourceIcon("")).toBe("rss");
+    expect(sourceIcon("vite-releases")).toBe("rss");
+    expect(sourceIcon("npm-status")).toBe("npm");
   });
 });

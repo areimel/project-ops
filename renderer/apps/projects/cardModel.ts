@@ -1,6 +1,7 @@
 // What a project card shows, decided once: status light, tag cap, stack labels, trait rows, folder split.
 // Pure: no React, no DOM.
 import { PROJECT_LINK_KEYS, localDayKey, type CommitDay, type ProjectLinkKey } from "../../../shared/projects/record";
+import type { IconName } from "../../components/common/Icon";
 import type { BarStripValue } from "../../components/common/BarStrip";
 import type { StatusTone } from "../../components/common/StatusDot";
 import type { ProjectView } from "../../../shared/projects/view";
@@ -32,6 +33,10 @@ const STACK_LABELS: Record<string, string> = {
 };
 
 /** Display name for a stack id from the scan table; an unknown id is shown as it is. */
+const STACK_ICONS: Record<string, IconName> = { react: "react", docker: "docker", deno: "deno" };
+/** The logo for a stack id that has one in the icon set, else null. */
+export const stackIcon = (id: string): IconName | null => (Object.hasOwn(STACK_ICONS, id) ? STACK_ICONS[id] : null);
+
 export const stackLabel = (id: string): string => STACK_LABELS[id] ?? id;
 
 export type GitInfo = "none" | "unread" | "read";

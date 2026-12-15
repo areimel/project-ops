@@ -67,7 +67,7 @@ export function Dropdown<T extends string | number>(p: Props<T>) {
         onKeyDown={(e) => { if (!open && e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation(); show(); } }}>
         {p.icon && <Icon name={p.icon} />}
         {p.buttonText && <span className="dropdown-text">{p.buttonText}</span>}
-        {p.buttonText && <Icon name="chevronDown" size={14} />}
+        {p.buttonText && <Icon name="chevron-down" size={14} />}
       </button>
       {open && !unavailable && (
         <ul className={`dropdown-menu ${p.placement === "above" ? "is-above" : ""}`.trim()} role="listbox" aria-label={p.label} ref={menu} onKeyDown={onMenuKey}>

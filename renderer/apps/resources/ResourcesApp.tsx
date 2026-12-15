@@ -102,7 +102,7 @@ export default function ResourcesApp() {
         <Mosaic aria-label="Resources">
           {empty ? (
             <MosaicCell label="Usage">
-              <EmptyState icon="gauge" title="No services yet"
+              <EmptyState icon="speed-medium" title="No services yet"
                 body="Add GitHub or Cloudflare to watch Actions minutes or Workers requests against your plan, or a custom service to track a limit by hand. Renewal dates show here too."
                 action={<Button variant="primary" icon="plus" onClick={() => setServiceDialog("new")}>Add service</Button>} />
             </MosaicCell>

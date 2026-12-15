@@ -41,3 +41,4 @@
   .toolbar.projects-dossier-bar, .scroll-area.projects-dossier-scroll { padding-left: var(--sp-4); padding-right: var(--sp-4); }
   .projects-dossier-name { font-size: var(--fs-3xl); }
 }
+.projects-dossier-chip { display: inline-flex; align-items: center; gap: var(--sp-1); }

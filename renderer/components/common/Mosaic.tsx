@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { cx } from "../../utils/cx";
+import { Icon, type IconName } from "./Icon";
 
 export function Mosaic({ className, children, "aria-label": ariaLabel }: { className?: string; children: ReactNode; "aria-label"?: string }) {
   return <div className={cx("mosaic", className)} aria-label={ariaLabel} role={ariaLabel ? "group" : undefined}>{children}</div>;
@@ -7,6 +8,8 @@ export function Mosaic({ className, children, "aria-label": ariaLabel }: { class
 
 interface CellProps {
   label?: string;
+  /** A small mark before the label (decorative). */
+  icon?: IconName;
   end?: ReactNode;
   span?: number;
   rowSpan?: number;
@@ -20,7 +23,7 @@ interface CellProps {
 
 type CellStyle = CSSProperties & { "--span": number; "--row-span"?: number; "--narrow-span"?: number };
 
-export function MosaicCell({ label, end, span = 12, rowSpan, narrowSpan, as: Tag = "section", className, tone, children }: CellProps) {
+export function MosaicCell({ label, icon, end, span = 12, rowSpan, narrowSpan, as: Tag = "section", className, tone, children }: CellProps) {
   const labelId = useId();
   const style: CellStyle = { "--span": span };
   if (rowSpan) style["--row-span"] = rowSpan;
@@ -30,7 +33,7 @@ export function MosaicCell({ label, end, span = 12, rowSpan, narrowSpan, as: Tag
     <Tag className={cx("mosaic-cell", tone && `mosaic-cell-${tone}`, className)} style={style} aria-labelledby={labelled ? labelId : undefined}>
       {(label || end) && (
         <div className="mosaic-cell-head">
-          {label ? <span className="kicker" id={labelId}>{label}</span> : <span />}
+          {label ? <span className="kicker" id={labelId}>{icon && <Icon name={icon} size={14} />}{label}</span> : <span />}
           {end ? <div className="mosaic-cell-end">{end}</div> : null}
         </div>
       )}

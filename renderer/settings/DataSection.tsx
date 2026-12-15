@@ -54,7 +54,7 @@ export function DataSection() {
         <Button variant="quiet" icon="folder" disabled={busy} onClick={importData}>Import data</Button>
       </Field>
       <Field label="Data folder" hint="Where this app keeps its files on this computer.">
-        <Button variant="quiet" icon="external" disabled={busy} onClick={showFolder}>Show data folder</Button>
+        <Button variant="quiet" icon="external-link" disabled={busy} onClick={showFolder}>Show data folder</Button>
       </Field>
       <Field label="Reset" hint="Deletes your projects, scan folders, resource links, tasks, news sources, the fetched news and settings. Folders on disk are not touched.">
         <Button variant="danger" icon="trash" disabled={busy} onClick={reset}>Reset all data</Button>

@@ -1,3 +1,4 @@
+import { Icon } from "../../components/common/Icon";
 import { Ledger, LedgerRow } from "../../components/common/Ledger";
 import { MosaicCell } from "../../components/common/Mosaic";
 import type { Launch } from "./intelModel";
@@ -23,7 +24,7 @@ export function LaunchesPanel({ schedule, onShow, span, narrowSpan }: Props) {
           {upcoming.map((l) => (
             <LedgerRow
               key={`up-${l.projectId}`}
-              lead={<span className={`dashboard-launch-code${l.days <= SOON_DAYS ? " tone-accent" : ""}`}>{l.days === 0 ? "Today" : `T-${l.days}`}</span>}
+              lead={<span className="dashboard-lead"><Icon name="calendar" size={14} /><span className={`dashboard-launch-code${l.days <= SOON_DAYS ? " tone-accent" : ""}`}>{l.days === 0 ? "Today" : `T-${l.days}`}</span></span>}
               title={l.name}
               onTitle={() => onShow(l.projectId)}
               meta={l.date}
@@ -33,7 +34,7 @@ export function LaunchesPanel({ schedule, onShow, span, narrowSpan }: Props) {
             <LedgerRow
               key={`past-${l.projectId}`}
               muted
-              lead={<span className="dashboard-launch-code">{`T+${-l.days}`}</span>}
+              lead={<span className="dashboard-lead"><Icon name="calendar" size={14} /><span className="dashboard-launch-code">{`T+${-l.days}`}</span></span>}
               title={l.name}
               onTitle={() => onShow(l.projectId)}
               meta={l.date}

@@ -2,6 +2,7 @@ import { Fragment, useMemo } from "react";
 import { localDayKey } from "../../../shared/projects/record";
 import { STATUS_LABELS } from "../../../shared/tasks/tasks";
 import { Button } from "../../components/common/Button";
+import { cellIcon } from "../projects/dossier/dossierModel";
 import { MosaicCell } from "../../components/common/Mosaic";
 import { useNow } from "../../hooks/useNow";
 import { useAttempt } from "../../hooks/useAttempt";
@@ -32,7 +33,7 @@ export function ProjectTasksCell({ projectId }: { projectId: string }) {
   const shown = open.slice(0, MAX_SHOWN);
   const openBoard = () => openTasksBoard(navigate, { ...DEFAULT_FILTERS, project: projectId });
   return (
-    <MosaicCell label="Tasks" span={12} className="tasks-cell">
+    <MosaicCell label="Tasks" icon={cellIcon("tasks")} span={12} className="tasks-cell">
       {shown.length === 0 ? (
         <p className="hint tasks-cell-empty">{done > 0 ? "No open tasks" : "No tasks for this project yet"}</p>
       ) : (
@@ -49,7 +50,7 @@ export function ProjectTasksCell({ projectId }: { projectId: string }) {
       {done > 0 && <p className="hint">{plural(done, "task", "tasks")} done</p>}
       <div className="btn-row tasks-cell-actions">
         <Button variant="quiet" icon="plus" onClick={() => editor.create({ projectId, status: "todo" })}>Add task</Button>
-        <Button variant="quiet" icon="board" onClick={openBoard}>Open board</Button>
+        <Button variant="quiet" icon="kanban" onClick={openBoard}>Open board</Button>
       </div>
       {editor.dialog}
     </MosaicCell>

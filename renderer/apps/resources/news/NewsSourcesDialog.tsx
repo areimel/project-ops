@@ -5,7 +5,8 @@ import { Dialog } from "../../../components/common/Dialog";
 import { SectionHead } from "../../../components/common/SectionHead";
 import { Switch } from "../../../components/common/Switch";
 import { useAttempt } from "../../../hooks/useAttempt";
-import { ownSources, presetRows } from "./newsModel";
+import { Icon } from "../../../components/common/Icon";
+import { ownSources, presetRows, sourceIcon } from "./newsModel";
 import { canAddNewsSource } from "./newsSectionModel";
 import "./news.css";
 
@@ -37,7 +38,7 @@ export function NewsSourcesDialog({ sources, create, update, onEdit, onAdd, onCl
               {g.rows.map((r) => (
                 <li key={r.preset.id} className="resources-news-source-row">
                   <div className="resources-news-source-text">
-                    <span className="resources-news-source-name">{r.preset.name}</span>
+                    <span className="resources-news-source-name"><Icon name={sourceIcon(r.preset.id)} size={14} />{r.preset.name}</span>
                     <span className="hint">{r.preset.about}</span>
                     {r.lastError && r.enabled && <span className="resources-news-source-error">{r.lastError}</span>}
                   </div>
@@ -59,11 +60,11 @@ export function NewsSourcesDialog({ sources, create, update, onEdit, onAdd, onCl
               {own.map((s) => (
                 <li key={s.id} className="resources-news-source-row">
                   <div className="resources-news-source-text">
-                    <span className="resources-news-source-name">{s.name}</span>
+                    <span className="resources-news-source-name"><Icon name={sourceIcon(s.preset)} size={14} />{s.name}</span>
                     <span className="hint">{NEWS_SOURCE_KIND_LABELS[s.kind]}</span>
                     {s.lastError && s.enabled && <span className="resources-news-source-error">{s.lastError}</span>}
                   </div>
-                  <Button variant="quiet" icon="pencil" onClick={() => onEdit(s.id)} aria-label={`Edit ${s.name}`}>Edit</Button>
+                  <Button variant="quiet" icon="edit" onClick={() => onEdit(s.id)} aria-label={`Edit ${s.name}`}>Edit</Button>
                   <Switch label={`Follow ${s.name}`} checked={s.enabled} onChange={(on) => void attempt(() => update(s.id, { enabled: on }))} />
                 </li>
               ))}

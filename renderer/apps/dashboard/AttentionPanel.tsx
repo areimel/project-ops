@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { Icon } from "../../components/common/Icon";
 import { Button } from "../../components/common/Button";
 import { Ledger, LedgerRow } from "../../components/common/Ledger";
 import { MosaicCell } from "../../components/common/Mosaic";
 import { StatusDot } from "../../components/common/StatusDot";
-import type { AttentionItem } from "./intelModel";
+import { attentionIcon, type AttentionItem } from "./intelModel";
 import { PanelCount, PanelHint, type PanelSpan } from "./PanelParts";
 import "./panels.css";
 
@@ -40,7 +41,7 @@ export function AttentionPanel({ items, onShow, onUnsorted, onTasks, onResources
             {shown.map((i, n) => (
               <LedgerRow
                 key={`${i.kind}-${i.projectId ?? "none"}-${n}`}
-                lead={<StatusDot hideLabel tone={i.tone}>{TONE_LABEL[i.tone]}</StatusDot>}
+                lead={<span className="dashboard-lead"><StatusDot hideLabel tone={i.tone}>{TONE_LABEL[i.tone]}</StatusDot><span className={`dashboard-lead-icon tone-${i.tone}`}><Icon name={attentionIcon(i)} size={14} /></span></span>}
                 title={i.name}
                 onTitle={() => openItem(i)}
                 meta={i.detail}

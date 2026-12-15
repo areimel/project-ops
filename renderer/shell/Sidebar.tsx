@@ -27,7 +27,7 @@ export function Sidebar({ apps, activeApp, onOpenApp, hintOf, collapsed, onToggl
   return (
     <aside className="shell-sidebar" id={SIDEBAR_ID} data-collapsed={collapsed}>
       <div className="shell-sidebar-head">
-        <IconButton icon={collapsed ? "chevronRight" : "chevronLeft"} label={collapsed ? "Show the sidebar" : "Fold the sidebar"}
+        <IconButton icon={collapsed ? "chevron-right" : "chevron-left"} label={collapsed ? "Show the sidebar" : "Fold the sidebar"}
           aria-expanded={!collapsed} aria-controls={SIDEBAR_ID} onClick={onToggle} />
       </div>
       <nav className="shell-sidebar-nav" aria-label="Screens">

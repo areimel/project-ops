@@ -8,7 +8,7 @@ export const entry = {
   family: "display",
   source: "renderer/components/common/Icon.tsx",
   exports: ["Icon", "IconName", "ICON_NAMES"],
-  purpose: "One line glyph from the project's own set, drawn in currentColor so it takes the colour of the text or control around it. It is decorative (aria-hidden): the words next to it or the label of its button carry the meaning.",
+  purpose: "One pixel glyph from Pixelarticons (24 by 24 grid, crisp at 12, 24 and 48 px), drawn in currentColor so it takes the colour of the text or control around it. It is decorative (aria-hidden): the words next to it or the label of its button carry the meaning.",
   useFor: [
     "A leading mark in a Button: the icon prop passes a name and sizes it to 16.",
     "A small mark beside text: the pinned mark on a card, the arrow on a link that opens outside the app.",
@@ -17,7 +17,7 @@ export const entry = {
   notFor: [
     "A control with no visible text: use IconButton, which requires a label.",
     "A coloured status or a count: use Badge or StatusDot.",
-    "An illustration or a logo: the set is one 24-pixel line glyph per name, with no colour of its own.",
+    "An illustration or a logo: the set is one filled pixel glyph per name, with no colour of its own.",
   ],
   snippet: "<Icon name=\"folder\" />\n<Icon name=\"pin\" size={14} />",
   specimens: [
@@ -35,9 +35,9 @@ export const entry = {
       label: "Inherits colour",
       render: () => (
         <div className="styleguide-row">
-          <Icon name="info" />
-          <span className="styleguide-muted styleguide-inline"><Icon name="info" /> Muted text colour</span>
-          <Button variant="primary" icon="warning">Accent ink</Button>
+          <Icon name="circle-info" />
+          <span className="styleguide-muted styleguide-inline"><Icon name="circle-info" /> Muted text colour</span>
+          <Button variant="primary" icon="warning-box">Accent ink</Button>
           <Button variant="danger" icon="trash">Danger ink</Button>
         </div>
       ),
@@ -50,14 +50,14 @@ export const entry = {
           <Icon name="terminal" />
           <Icon name="code" />
           <Icon name="pin" />
-          <Icon name="pencil" />
+          <Icon name="edit" />
           <Icon name="copy" />
           <Icon name="plus" />
-          <Icon name="refresh" />
+          <Icon name="reload" />
           <Icon name="trash" />
           <Icon name="check" />
-          <Icon name="warning" />
-          <Icon name="arrowUpRight" />
+          <Icon name="warning-box" />
+          <Icon name="external-link" />
         </div>
       ),
     },
@@ -66,7 +66,7 @@ export const entry = {
       render: () => (
         <p>
           <span className="styleguide-inline"><Icon name="pin" size={14} /> Pinned</span>, and{" "}
-          <span className="styleguide-inline">a link that opens outside the app <Icon name="arrowUpRight" size={12} /></span>
+          <span className="styleguide-inline">a link that opens outside the app <Icon name="external-link" size={12} /></span>
         </p>
       ),
     },

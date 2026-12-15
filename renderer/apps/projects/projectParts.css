@@ -8,3 +8,4 @@
 .projects-link + .projects-link { margin-left: var(--sp-3); }
 .projects-link:hover { color: var(--accent-text); text-decoration-color: currentColor; }
 .card.is-muted .projects-link { color: var(--text-muted); }
+.projects-stack-name { display: inline-flex; align-items: center; gap: var(--sp-1); vertical-align: middle; }

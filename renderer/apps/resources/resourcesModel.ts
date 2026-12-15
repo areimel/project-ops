@@ -1,5 +1,6 @@
 // What the Resources screen shows: meter levels, reset and renewal times, the plate's readouts. Pure: no React,
 // no DOM, and nothing reads the clock (`now` is a parameter).
+import type { IconName } from "../../components/common/Icon";
 import type { Meter, MeterPeriod, ServiceView } from "../../../shared/usage/services";
 import { plural } from "../../utils/plural";
 import { timeAgo } from "../../utils/timeAgo";
@@ -150,3 +151,8 @@ export function nextRefreshLabel(nextRunAt: number | null, now: number): string 
   if (min < 90) return `in ${min} min`;
   return `in ${Math.round(min / 60)} h`;
 }
+
+const PROVIDER_ICONS: Record<ServiceView["provider"], IconName> = { github: "github", cloudflare: "cloud", custom: "server" };
+
+/** The mark beside a service's provider badge. */
+export const providerIcon = (provider: ServiceView["provider"]): IconName => PROVIDER_ICONS[provider];

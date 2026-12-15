@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  statusLine,
-  STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, calendarDayText, commitCalendar, lastScanAt, latestEvents,
+  statusLine, attentionIcon,  STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, calendarDayText, commitCalendar, lastScanAt, latestEvents,
   launchSchedule, statusCounts, taskAttention, withTaskAttention,
 } from "../../renderer/apps/dashboard/intelModel";
 import type { AttentionItem, AttentionKind, Launch } from "../../renderer/apps/dashboard/intelModel";
@@ -244,5 +243,12 @@ describe("withTaskAttention", () => {
   });
   it("changes nothing without task rows", () => {
     expect(withTaskAttention([row("dirty", "accent")], [])).toEqual([row("dirty", "accent")]);
+  });
+});
+
+describe("attentionIcon", () => {
+  it("picks a mark by kind", () => {
+    const icons = { missing: "folder-x", dirty: "git-commit", stale: "hourglass", unsorted: "label", tasks: "calendar-alert", usage: "speed-fast", news: "siren" };
+    for (const [kind, icon] of Object.entries(icons)) expect(attentionIcon({ kind: kind as AttentionKind })).toBe(icon);
   });
 });

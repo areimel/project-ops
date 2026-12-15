@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ResourceLinkView } from "../../../shared/resources/links";
 import { Button } from "../../components/common/Button";
+import { EmptyState } from "../../components/common/EmptyState";
 import { Icon } from "../../components/common/Icon";
 import { IconButton } from "../../components/common/IconButton";
 import { MosaicCell } from "../../components/common/Mosaic";
@@ -27,7 +28,7 @@ export function ResourceLinks({ links, error, full, onOpen, onEdit, onAdd }: Pro
       {error ? (
         <p className="hint resources-hint">{error}</p>
       ) : groups.length === 0 ? (
-        <p className="hint resources-hint">Keep the tools you open all the time here: hosting, domains, analytics. They open in your browser.</p>
+        <EmptyState icon="link" title="No links yet" body="Keep the tools you open all the time here: hosting, domains, analytics. They open in your browser." />
       ) : (
         <div className="card-grid resources-links">
           {groups.map((g) => (
@@ -37,9 +38,9 @@ export function ResourceLinks({ links, error, full, onOpen, onEdit, onAdd }: Pro
                 {g.links.map((l) => (
                   <li key={l.id} className="resources-link">
                     <button type="button" className="resources-link-open" title={l.url} onClick={() => onOpen(l.id)}>
-                      <span className="resources-link-name">{l.name}</span><Icon name="arrowUpRight" size={12} />
+                      <span className="resources-link-name">{l.name}</span><Icon name="external-link" size={12} />
                     </button>
-                    <IconButton icon="pencil" label={`Edit ${l.name}`} className="resources-link-edit" onClick={() => onEdit(l.id)} />
+                    <IconButton icon="edit" label={`Edit ${l.name}`} className="resources-link-edit" onClick={() => onEdit(l.id)} />
                   </li>
                 ))}
               </ul>

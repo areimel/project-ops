@@ -17,7 +17,7 @@ function Fallback({ error, onReload }: { error: Error; onReload(): void }) {
   return (
     <div className="app-root error-screen">
       <EmptyState
-        icon="warning" title="This screen stopped working"
+        icon="bug" title="This screen stopped working"
         body={`Something went wrong while drawing it: ${error.message || "unknown error"}. Your saved data is not affected.`}
         action={(
           <div className="btn-row error-screen-actions">
