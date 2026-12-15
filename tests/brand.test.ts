@@ -39,7 +39,7 @@ describe("brand matches electron-builder.yml", () => {
     expect(builder).toMatch(new RegExp(`^\\s+executableName: ${brand.packageName}$`, "m"));
     expect(yamlTop("artifactName")).toMatch(new RegExp(`^${brand.packageName}_`));
   });
-  it("ships the tray icon as a resource", () => {
-    expect(builder).toMatch(/from: build\/tray\.png\s*\n\s+to: tray\.png/);
+  it("ships every app icon variant (window, tray, dock) as a resource", () => {
+    expect(builder).toMatch(/from: build\/app-icons\s*\n\s+to: app-icons/);
   });
 });

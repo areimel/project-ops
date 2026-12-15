@@ -14,8 +14,9 @@ files:
 extraResources:
   - from: THIRD_PARTY_NOTICES.md
     to: THIRD_PARTY_NOTICES.md
-  - from: build/tray.png
-    to: tray.png
+  # Every app icon variant (shared/appIcon.ts), for the window, the tray and the dock overrides (electron/features/appIcon.ts).
+  - from: build/app-icons
+    to: app-icons
 # Deep links: project-ops://open/projects/<id>
 protocols:
   - name: Project Ops

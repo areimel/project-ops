@@ -4,7 +4,7 @@ import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, 
 describe("defaultSettings", () => {
   it("matches the contract defaults", () => {
     expect(defaultSettings()).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15, appIcon: "charcoal",
     });
   });
 });
@@ -26,6 +26,17 @@ describe("auto-scan settings", () => {
   });
 });
 
+describe("app icon setting", () => {
+  it("keeps a known icon id and drops anything else", () => {
+    expect(healSettingsPatch({ appIcon: "light" })).toEqual({ appIcon: "light" });
+    expect(healSettingsPatch({ appIcon: "blue" })).toEqual({});
+    expect(healSettingsPatch({ appIcon: 2 })).toEqual({});
+  });
+  it("an old file without the key heals to charcoal", () => {
+    expect(healSettings({ version: 1, values: {} }).appIcon).toBe("charcoal");
+  });
+});
+
 describe("healSettings", () => {
   it("keeps valid contrasts and heals others to hard", () => {
     expect(healSettings({ lightContrast: "soft", darkContrast: "medium" }))
@@ -38,7 +49,7 @@ describe("healSettings", () => {
   it("reads the stored envelope", () => {
     const raw = { version: SETTINGS_VERSION, values: { theme: "kojima", mode: "light", accent: "#AABBCC", closeToTray: true } };
     expect(healSettings(raw)).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15, appIcon: "charcoal",
     });
   });
   it("heals each key on its own and fills the rest", () => {

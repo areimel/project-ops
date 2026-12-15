@@ -5,6 +5,7 @@ import { actionAllowed, type WindowAction, type WindowState as WinState } from "
 import type { Settings } from "../shared/settings";
 import { WINDOW_BG, resolveVariant } from "../shared/theme";
 import { appUrl } from "./features/appProtocol";
+import { windowIcon } from "./features/appIcon";
 import { emit } from "./ipc/handle";
 import { log } from "./features/logger";
 import { getSettings, onSettingsChanged } from "./store/settings";
@@ -64,6 +65,7 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
     ...(placed ? { x: b.x, y: b.y } : {}),
     minWidth: MIN.width, minHeight: MIN.height,
     title: brand.name,
+    icon: windowIcon(settings.appIcon),           // Windows taskbar, X11; the GNOME dock reads the desktop entry (appIcon.ts)
     show: false,                                   // shown on ready-to-show: no white flash
     backgroundColor: backgroundFor(settings),
     // The app header is the title bar: no OS frame (macOS keeps its traffic lights, inset into the 44 px header).
