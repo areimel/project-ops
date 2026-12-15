@@ -1,5 +1,6 @@
 import { Field } from "../../../../components/common/Field";
 import { Segmented } from "../../../../components/common/Segmented";
+import { APP_ICON_OPTIONS } from "../../../../settings/appIconOptions";
 import { Live } from "../../Live";
 import type { CatalogueEntry } from "../../types";
 
@@ -59,6 +60,12 @@ export const entry = {
       ),
     },
     {
+      label: "With media", wide: true,
+      render: () => (
+        <Live initial={"charcoal"}>{(v, set) => <Segmented label="App icon" options={APP_ICON_OPTIONS} value={v} onChange={set} />}</Live>
+      ),
+    },
+    {
       label: "In a field", wide: true,
       render: () => (
         <Field label="Mode">
@@ -67,5 +74,8 @@ export const entry = {
       ),
     },
   ],
-  notes: ["Arrow keys move the choice and select it at once. Tab leaves the group."],
+  notes: [
+    "Arrow keys move the choice and select it at once. Tab leaves the group.",
+    "An option's `media` (a small picture, such as the app icon previews in Appearance) sits above its label and makes every option a taller tile. The picture is decorative; the label is the option's name.",
+  ],
 } satisfies CatalogueEntry;

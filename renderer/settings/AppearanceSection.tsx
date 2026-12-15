@@ -8,6 +8,7 @@ import { TextField } from "../components/common/TextField";
 import { useSettings } from "../hooks/useSettings";
 import { useSystemDark } from "../theme/useTheme";
 import { accentIsHardToRead, normalizeHex } from "./themeTokens";
+import { AppIconField } from "./AppIconField";
 import { SettingsSection } from "./SettingsSection";
 import { ThemeControls } from "./ThemeControls";
 
@@ -61,6 +62,7 @@ export function AppearanceSection() {
           )}
         </div>
       </Field>
+      <AppIconField value={settings.appIcon} onChange={(appIcon) => save({ appIcon })} />
     </SettingsSection>
   );
 }
