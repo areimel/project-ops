@@ -82,6 +82,15 @@
 .segmented > button:hover:not(.is-selected) { background: var(--hover); color: var(--text); }
 .segmented > button.is-selected { background: var(--surface-raised); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
 .segmented > button:focus-visible { outline-offset: -4px; }
+/* With media (an icon preview): a taller tile, the picture above the label. */
+.segmented-with-media > button {
+  display: inline-flex; flex-direction: column; align-items: center; gap: var(--sp-2);
+  height: auto; padding: var(--sp-3) var(--sp-4);
+}
+.segmented-media { display: flex; }
+/* The ring keeps a picture that matches the ground (a charcoal icon in dark mode, a white one in light) visible;
+   its radius follows the app icon's own corner (9 % of the side, shared/appIcon.ts). */
+.segmented-media > img { display: block; width: 40px; height: 40px; border-radius: 4px; box-shadow: 0 0 0 var(--line-w) var(--line); }
 
 /* Key cap */
 kbd {

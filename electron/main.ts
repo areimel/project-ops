@@ -13,9 +13,10 @@ import { initResources } from "./features/resources";
 import { initNews, shutdownNews } from "./features/news/newsRun";
 import { initUsage, shutdownUsage } from "./features/usageRun";
 import { createTray, hasTray } from "./features/tray";
+import { initAppIcon } from "./features/appIcon";
 import { registerIpc } from "./ipc/index";
 import { buildMenu } from "./menu";
-import { applySettingsToNative } from "./store/settings";
+import { applySettingsToNative, getSettings } from "./store/settings";
 import { createWindow, getWindow, handleBeforeQuit, lockDownContents, lockDownSession, showWindow } from "./window";
 
 /**
@@ -79,7 +80,8 @@ if (!app.requestSingleInstanceLock()) {
     applySettingsToNative();
     const win = getWindow();
     if (win) setupDevCapture(win);
-    createTray();
+    createTray(getSettings().appIcon);
+    initAppIcon();         // the window, tray and (packaged Linux) dock icon, and again on every change
     buildMenu();
   });
 }

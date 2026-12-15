@@ -1,3 +1,4 @@
+import { DEFAULT_APP_ICON, isAppIconId, type AppIconId } from "./appIcon";
 import { brand } from "./brand";
 import { isObject } from "./collections/heal";
 import { healCategoryCodes } from "./projects/serial";
@@ -21,6 +22,7 @@ export interface Settings {
   newsStrip: boolean;        // the scrolling news strip in the footer; default true
   autoScan: boolean;         // rescan the scan folders on a schedule; default true
   autoScanMinutes: number;   // integer 1..1440, minutes between automatic scans; kept while autoScan is off
+  appIcon: AppIconId;        // shared/appIcon.ts: the window, tray and (packaged Linux) dock icon; default charcoal
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -41,6 +43,7 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     categoryCodes: {},
     newsRefreshMinutes: 30, newsStrip: true,
     autoScan: true, autoScanMinutes: 15,
+    appIcon: DEFAULT_APP_ICON,
   };
 }
 
@@ -73,6 +76,7 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
   if (typeof raw.autoScanMinutes === "number" && Number.isInteger(raw.autoScanMinutes) && raw.autoScanMinutes >= 1 && raw.autoScanMinutes <= 1440) {
     out.autoScanMinutes = raw.autoScanMinutes;
   }
+  if (isAppIconId(raw.appIcon)) out.appIcon = raw.appIcon;
   return out;
 }
 
