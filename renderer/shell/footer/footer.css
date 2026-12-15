@@ -33,7 +33,14 @@
   white-space: nowrap;
 }
 .shell-footer-cells > :first-child { border-left: 0; }
-.shell-footer-count { color: var(--text-muted); }
+.shell-footer-count, .shell-footer-refreshed { color: var(--text-muted); }
+/* The global refresh: a square at the footer's height, ruled like the cells (the news strip's toggle is its twin). */
+.shell-footer-refresh {
+  flex: none; width: calc(var(--footer-h) - var(--line-w)); height: auto; border-radius: 0;
+  border: 0; border-left: var(--line-w) solid var(--line);
+}
+.shell-footer-refresh:hover:not(:disabled) { border-color: var(--line); }
+.shell-footer-refresh:focus-visible { outline-offset: -3px; }
 .shell-footer-state { color: var(--tone-text); }
 .shell-footer-state.is-unsaved { --tone-text: var(--text); }
-@media (max-width: 760px) { .shell-footer-count { display: none; } }
+@media (max-width: 760px) { .shell-footer-count, .shell-footer-refreshed { display: none; } }

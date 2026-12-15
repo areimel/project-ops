@@ -5,7 +5,8 @@ import { Readout, ReadoutRow } from "../../components/common/Readout";
 import { Spinner } from "../../components/common/Spinner";
 import type { UsageRefreshState } from "../../../shared/usage/services";
 import { stamp } from "../../utils/format";
-import { freshnessLabel, nextRefreshLabel, type PlateCounts } from "./resourcesModel";
+import { timeAgo } from "../../utils/timeAgo";
+import { nextRefreshLabel, type PlateCounts } from "./resourcesModel";
 
 interface Props {
   counts: PlateCounts;
@@ -37,7 +38,7 @@ export function ResourcesPlate({ counts, refresh, now, canRefresh, onRefresh }: 
       </ReadoutRow>
       <footer className="resources-plate-foot">
         <span className="resources-plate-foot-text">
-          {refresh.lastRunAt === null ? "Not refreshed yet" : freshnessLabel(refresh.lastRunAt, now).replace("Updated", "Last refresh")}
+          {refresh.lastRunAt === null ? "Not refreshed yet" : `Last refresh ${timeAgo(refresh.lastRunAt, now)}`}
           {" · next "}{nextRefreshLabel(refresh.nextRunAt, now)}
         </span>
         {refresh.running && <span className="resources-plate-running"><Spinner label="Refreshing" />Refreshing</span>}
