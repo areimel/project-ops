@@ -14,17 +14,17 @@ import { ShellProvider, type ShellApi, type ShellInternals, type TitleInfo } fro
 import { ShortcutHelp } from "./ShortcutHelp";
 import { AppMenu } from "./AppMenu";
 import { Sidebar } from "./Sidebar";
-import { ShellNewsStrip, useNewsStripModel } from "./ShellNewsStrip";
+import { useNewsStripModel } from "./ShellNewsStrip";
+import { ShellFooter } from "./footer/ShellFooter";
+import { footerModel } from "./footer/footerModel";
 import { SidebarActions } from "./SidebarActions";
 import { useNavBadges } from "./useNavBadges";
 import { isCollapsed, loadSidebarState, saveSidebarState } from "./sidebarState";
 import { WindowControls } from "./WindowControls";
 import { TitleBar } from "./TitleBar";
-import { TitleBlock } from "./TitleBlock";
 import { activeCommands, hintFor, keyFor } from "./commandTable";
 import { createHandlerRegistry } from "./handlerRegistry";
 import { fire } from "./ipcSafe";
-import { titleBlockModel } from "./shellModel";
 import { useConfirm } from "./useConfirm";
 import { useShellCommands } from "./useShellCommands";
 import { useShellEvents } from "./useShellEvents";
@@ -33,7 +33,7 @@ import { useShellNav } from "./useShellNav";
 
 const SettingsScreen = lazy(() => import("../settings/SettingsScreen").then((m) => ({ default: m.SettingsScreen })));
 
-/** The frame: title bar, the app or Settings, and the footer with the news strip and the title block. */
+/** The frame: title bar, the app or Settings, and the footer with the news strip and the status cells. */
 export function AppShell() {
   useTheme();
   const toasts = useToasts();
@@ -109,10 +109,7 @@ export function AppShell() {
           <SidebarActions collapsed={collapsed} hintOf={hintOf} onRun={runQuick} />
         </Sidebar>
         <main className="shell-content" id="content">{content}</main>
-        <footer className="shell-footer">
-          {newsStrip && <ShellNewsStrip model={newsStrip} />}
-          <TitleBlock model={titleBlockModel(route, brand.name, name, titleInfo ?? {}, CREDITS.version)} />
-        </footer>
+        <ShellFooter news={newsStrip} model={footerModel(route, titleInfo ?? {}, CREDITS.version)} />
         {paletteOpen && <CommandPalette commands={runnable} onRun={(id) => registry.run(id)} onClose={() => setPaletteOpen(false)} />}
         {helpOpen && <ShortcutHelp commands={commands} onClose={() => setHelpOpen(false)} />}
         {confirm.node}
