@@ -5,7 +5,7 @@ import { isSuperseded } from "../../shared/superseded";
 import { rootsStore } from "../store/projects";
 import { getSettings } from "../store/settings";
 import { log } from "./logger";
-import { isScanning, lastScanStartedAt, scan } from "./projectsScanRun";
+import { isScanning, lastScanFinishedAt, scan } from "./projectsScanRun";
 import { CHECK_INTERVAL_MS, shouldAutoScan } from "./scanScheduleCore";
 
 let timer: ReturnType<typeof setInterval> | null = null;
@@ -17,7 +17,7 @@ function rootCount(): number {
 
 function tick(): void {
   const due = shouldAutoScan({
-    settings: getSettings(), lastStartedAt: lastScanStartedAt(), startedUpAt, now: Date.now(),
+    settings: getSettings(), lastFinishedAt: lastScanFinishedAt(), startedUpAt, now: Date.now(),
     rootCount: rootCount(), scanning: isScanning(),
   });
   if (!due) return;

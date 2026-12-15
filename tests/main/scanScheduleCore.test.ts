@@ -5,7 +5,7 @@ const BOOT = Date.UTC(2026, 11, 15, 9, 0);
 const MIN = 60_000;
 const base: AutoScanInput = {
   settings: { autoScan: true, autoScanMinutes: 15 },
-  lastStartedAt: null, startedUpAt: BOOT, now: BOOT + FIRST_RUN_DELAY_MS, rootCount: 2, scanning: false,
+  lastFinishedAt: null, startedUpAt: BOOT, now: BOOT + FIRST_RUN_DELAY_MS, rootCount: 2, scanning: false,
 };
 
 describe("scanIntervalMs", () => {
@@ -21,21 +21,25 @@ describe("shouldAutoScan", () => {
     expect(shouldAutoScan(base)).toBe(true);
     expect(shouldAutoScan({ ...base, now: BOOT + FIRST_RUN_DELAY_MS - 1 })).toBe(false);
   });
-  it("then waits a full interval after the last start, manual or automatic", () => {
+  it("then waits a full interval after the last finished scan, manual or automatic", () => {
     const last = BOOT + 5 * MIN;
-    expect(shouldAutoScan({ ...base, lastStartedAt: last, now: last + 15 * MIN - 1 })).toBe(false);
-    expect(shouldAutoScan({ ...base, lastStartedAt: last, now: last + 15 * MIN })).toBe(true);
-    expect(shouldAutoScan({ ...base, settings: { autoScan: true, autoScanMinutes: 1 }, lastStartedAt: last, now: last + MIN })).toBe(true);
+    expect(shouldAutoScan({ ...base, lastFinishedAt: last, now: last + 15 * MIN - 1 })).toBe(false);
+    expect(shouldAutoScan({ ...base, lastFinishedAt: last, now: last + 15 * MIN })).toBe(true);
+    expect(shouldAutoScan({ ...base, settings: { autoScan: true, autoScanMinutes: 1 }, lastFinishedAt: last, now: last + MIN })).toBe(true);
   });
   it("a manual scan before the start delay counts as the first one", () => {
-    expect(shouldAutoScan({ ...base, lastStartedAt: BOOT + 1_000 })).toBe(false);
+    expect(shouldAutoScan({ ...base, lastFinishedAt: BOOT + 1_000 })).toBe(false);
   });
   it("never runs when off, with no scan folders, or while a scan runs", () => {
     expect(shouldAutoScan({ ...base, settings: { autoScan: false, autoScanMinutes: 15 } })).toBe(false);
     expect(shouldAutoScan({ ...base, rootCount: 0 })).toBe(false);
     expect(shouldAutoScan({ ...base, scanning: true })).toBe(false);
   });
+  it("a last scan time in the future (clock set back) counts as due", () => {
+    expect(shouldAutoScan({ ...base, lastFinishedAt: base.now + 60 * MIN })).toBe(true);
+    expect(shouldAutoScan({ ...base, lastFinishedAt: base.now + 60 * MIN, scanning: true })).toBe(false);
+  });
   it("catches up after a sleep: one scan, not one per missed interval", () => {
-    expect(shouldAutoScan({ ...base, lastStartedAt: BOOT, now: BOOT + 10 * 60 * MIN })).toBe(true);
+    expect(shouldAutoScan({ ...base, lastFinishedAt: BOOT, now: BOOT + 10 * 60 * MIN })).toBe(true);
   });
 });

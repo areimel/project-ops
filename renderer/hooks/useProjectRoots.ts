@@ -23,9 +23,9 @@ export function useRoots(): {
   };
 }
 
-// No query channel exists for the scan flag, so it starts false and follows the push.
+// Loaded once from main (a scan may already be running), then follows the push.
 const scanStore = createPushStore<boolean>({
-  load: () => Promise.resolve(false),
+  load: () => window.app.invoke("projects:scanning"),
   subscribe: (onPush) => window.app.on("projects:scan-state", (p) => onPush(p.scanning)),
   initial: false,
 });

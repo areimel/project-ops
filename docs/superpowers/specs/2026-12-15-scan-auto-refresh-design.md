@@ -17,7 +17,7 @@ Project data (git state, new and missing folders) only changed when the owner pr
 
 ## How it works
 - Settings `autoScan` (boolean, default true) and `autoScanMinutes` (whole minutes 1..1440, default 15) in `shared/settings.ts`.
-- `electron/features/scanScheduleCore.ts` (pure, tested): `shouldAutoScan` — on, at least one root, no scan running, 20 s after start for the first, then a full interval after the start of the last scan of any kind (a manual Rescan restarts the wait; a failed scan does not retry every tick).
+- `electron/features/scanScheduleCore.ts` (pure, tested): `shouldAutoScan` — on, at least one root, no scan running, 20 s after start for the first, then a full interval after the last scan of any kind finished without being superseded (a manual Rescan restarts the wait; a failed scan does not retry every tick; a clock set back counts as due). The page reads the running state on load through `projects:scanning`.
 - `electron/features/scanSchedule.ts`: a 15 s `unref`'d interval; a due tick calls `scan()`; superseded runs are ignored, failures logged, never toasted. Stopped from `shutdownProjects()` on the real shutdown path.
 - An automatic scan never supersedes a running one, so the owner's Rescan always wins; Rescan may supersede an automatic scan, as before.
 

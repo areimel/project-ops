@@ -3,6 +3,7 @@ import {
   addFolder, addRoot, copyPath, copySerial, launchers, listViews, open, openLink, refresh, remove, removeRoot, restore,
   rootViews, scan, update,
 } from "../features/projects";
+import { isScanning } from "../features/projectsScanRun";
 import { handle, type Check } from "./handle";
 import { v } from "./validate";
 
@@ -20,6 +21,7 @@ export function register(): void {
   handle("projects:roots-add", v.none, () => addRoot());
   handle("projects:roots-remove", v.args(v.recordId), (id) => removeRoot(id));
   handle("projects:scan", v.none, () => scan());
+  handle("projects:scanning", v.none, () => isScanning());
   handle("projects:refresh", v.args(v.recordId), (id) => refresh(id));
   handle("projects:open", v.args(v.recordId, v.oneOf(OPEN_TARGETS)), (id, target) => open(id, target));
   handle("projects:open-link", v.args(v.recordId, v.oneOf(PROJECT_LINK_KEYS)), (id, key) => openLink(id, key));

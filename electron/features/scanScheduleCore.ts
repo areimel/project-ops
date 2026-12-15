@@ -12,7 +12,7 @@ export function scanIntervalMs(s: Pick<Settings, "autoScan" | "autoScanMinutes">
 
 export interface AutoScanInput {
   settings: Pick<Settings, "autoScan" | "autoScanMinutes">;
-  lastStartedAt: number | null;   // the start of the last scan of any kind (a manual Rescan resets the clock)
+  lastFinishedAt: number | null;  // when the last scan of any kind finished unsuperseded (a manual Rescan resets the clock)
   startedUpAt: number;            // when the schedule began; no scan before FIRST_RUN_DELAY_MS after it
   now: number;
   rootCount: number;
@@ -23,6 +23,6 @@ export interface AutoScanInput {
 export function shouldAutoScan(i: AutoScanInput): boolean {
   const ms = scanIntervalMs(i.settings);
   if (!(ms > 0) || i.rootCount === 0 || i.scanning) return false;
-  if (i.lastStartedAt === null) return i.now >= i.startedUpAt + FIRST_RUN_DELAY_MS;
-  return isRunDue(i.lastStartedAt, ms, i.now);
+  if (i.lastFinishedAt === null) return i.now >= i.startedUpAt + FIRST_RUN_DELAY_MS;
+  return i.lastFinishedAt > i.now || isRunDue(i.lastFinishedAt, ms, i.now);   // a time in the future: the clock was set back
 }
