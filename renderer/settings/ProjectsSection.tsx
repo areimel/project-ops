@@ -9,6 +9,7 @@ import { Field } from "../components/common/Field";
 import { IconButton } from "../components/common/IconButton";
 import { List, ListRow } from "../components/common/List";
 import { Spinner } from "../components/common/Spinner";
+import { Switch } from "../components/common/Switch";
 import { useLaunchers, useRoots, useScanState, reloadLaunchers } from "../hooks/useProjectRoots";
 import { useProjects } from "../hooks/useProjects";
 import { useSetting } from "../hooks/useSettings";
@@ -16,6 +17,7 @@ import { useAttempt } from "../hooks/useAttempt";
 import { useShell } from "../shell/ShellContext";
 import { projectCount, scanMessage } from "../utils/projectText";
 import { launcherChoices, settingFromValue } from "./projectsSettingsModel";
+import { scanIntervalLabel, scanIntervalOptions } from "./scanSettingsModel";
 import { SerialCodesField } from "./SerialCodesField";
 import { SettingsSection } from "./SettingsSection";
 
@@ -76,6 +78,23 @@ function ScanFolders() {
   );
 }
 
+/** The automatic rescan: a switch and how often. The interval is kept while the switch is off. */
+function AutoScanFields() {
+  const [on, setOn] = useSetting("autoScan");
+  const [minutes, setMinutes] = useSetting("autoScanMinutes");
+  return (
+    <>
+      <Field label="Rescan automatically" hint="Project Ops rescans your scan folders on its own. Off scans only when you press Rescan.">
+        <Switch label="Rescan automatically" checked={on} onChange={setOn} />
+      </Field>
+      <Field label="Rescan every" hint="How long Project Ops waits between automatic scans. Rescan restarts the wait.">
+        <Dropdown label="Rescan every" options={scanIntervalOptions(minutes)} selected={minutes} buttonText={scanIntervalLabel(minutes)}
+          className="settings-picker" disabled={!on} onSelect={setMinutes} />
+      </Field>
+    </>
+  );
+}
+
 export function ProjectsSection() {
   const [checking, setChecking] = useState(false);
   const check = () => {
@@ -85,6 +104,7 @@ export function ProjectsSection() {
   return (
     <SettingsSection id="set-projects" title="Projects">
       <ScanFolders />
+      <AutoScanFields />
       <LauncherField kind="editor" settingKey="editor" label="Code editor" hint="Used by Open in editor." />
       <LauncherField kind="terminal" settingKey="terminal" label="Terminal" hint="Used by Open in terminal." />
       <SerialCodesField />

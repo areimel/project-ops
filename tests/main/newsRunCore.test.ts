@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { NewsItem } from "../../shared/news/items";
-import { buildFeed, feedEdited, refreshTargets, sameFeed, shouldRunNews, type FeedTarget } from "../../electron/features/news/newsRunCore";
+import { buildFeed, canJoinRun, feedEdited, refreshTargets, sameFeed, shouldRunNews, type FeedTarget } from "../../electron/features/news/newsRunCore";
 
 const base: FeedTarget = { kind: "json", url: "https://a.example.org/x", api: "", itemsAt: "d", titleAt: "t", linkAt: "", dateAt: "", summaryAt: "" };
 const item = (id: string, sourceId: string, publishedAt: number): NewsItem => ({
@@ -53,5 +53,14 @@ describe("buildFeed", () => {
   it("caps at the limit after filtering", () => {
     const many = [item("x", "s2", 10), item("a", "s1", 3), item("b", "s1", 2), item("c", "s1", 1)];
     expect(buildFeed(many, sources, null, 2).items.map((i) => i.id)).toEqual(["a", "b"]);
+  });
+});
+
+describe("canJoinRun", () => {
+  it("joins only a run on the same feed", () => {
+    expect(canJoinRun(undefined, base)).toBe(false);
+    expect(canJoinRun(base, { ...base })).toBe(true);
+    expect(canJoinRun(base, { ...base, url: "https://b.example.org/" })).toBe(false);
+    expect(canJoinRun(base, { ...base, titleAt: "x" })).toBe(false);
   });
 });

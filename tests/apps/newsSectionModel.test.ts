@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  canRefreshNews, capRows, errorLine, kindLabel, newLabel, newsBody, NEWS_LIST_CAP, refreshLabel, shouldMarkSeen,
+  canRefreshNews, capRows, errorLine, kindLabel, markedAfterCount, newLabel, newsBody, NEWS_LIST_CAP, refreshLabel, shouldMarkSeen,
 } from "../../renderer/apps/resources/news/newsSectionModel";
 import { EMPTY_NEWS_FILTERS } from "../../renderer/apps/resources/news/newsModel";
 import type { NewsSourceView } from "../../shared/news/sources";
@@ -71,5 +71,14 @@ describe("small labels", () => {
     expect(shouldMarkSeen(0, false)).toBe(false);
     expect(shouldMarkSeen(2, true)).toBe(false);
     expect(shouldMarkSeen(2, false)).toBe(true);
+  });
+});
+
+describe("markedAfterCount", () => {
+  it("forgets a mark once nothing is new, so a later batch can be marked", () => {
+    expect(markedAfterCount(0, true)).toBe(false);
+    expect(shouldMarkSeen(2, markedAfterCount(0, true))).toBe(true);
+    expect(markedAfterCount(2, true)).toBe(true);
+    expect(markedAfterCount(2, false)).toBe(false);
   });
 });

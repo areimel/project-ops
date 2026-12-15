@@ -4,8 +4,25 @@ import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, 
 describe("defaultSettings", () => {
   it("matches the contract defaults", () => {
     expect(defaultSettings()).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15,
     });
+  });
+});
+
+describe("auto-scan settings", () => {
+  it("keeps a boolean switch and an interval of 1 to 1440 whole minutes", () => {
+    expect(healSettingsPatch({ autoScan: false, autoScanMinutes: 1 })).toEqual({ autoScan: false, autoScanMinutes: 1 });
+    expect(healSettingsPatch({ autoScanMinutes: 1440 })).toEqual({ autoScanMinutes: 1440 });
+    expect(healSettingsPatch({ autoScanMinutes: 45 })).toEqual({ autoScanMinutes: 45 });
+  });
+  it("drops a bad switch or interval", () => {
+    expect(healSettingsPatch({ autoScan: "yes", autoScanMinutes: 0 })).toEqual({});
+    expect(healSettingsPatch({ autoScanMinutes: 1441 })).toEqual({});
+    expect(healSettingsPatch({ autoScanMinutes: 2.5 })).toEqual({});
+    expect(healSettingsPatch({ autoScanMinutes: "15" })).toEqual({});
+  });
+  it("an old file without the keys heals to on, every 15 minutes", () => {
+    expect(healSettings({ version: 1, values: { mode: "light" } })).toMatchObject({ autoScan: true, autoScanMinutes: 15 });
   });
 });
 
@@ -21,7 +38,7 @@ describe("healSettings", () => {
   it("reads the stored envelope", () => {
     const raw = { version: SETTINGS_VERSION, values: { theme: "kojima", mode: "light", accent: "#AABBCC", closeToTray: true } };
     expect(healSettings(raw)).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true,
+      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15,
     });
   });
   it("heals each key on its own and fills the rest", () => {

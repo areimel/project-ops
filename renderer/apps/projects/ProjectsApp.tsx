@@ -3,6 +3,7 @@ import { Button } from "../../components/common/Button";
 import { EmptyState } from "../../components/common/EmptyState";
 import { SectionHead } from "../../components/common/SectionHead";
 import { Spinner } from "../../components/common/Spinner";
+import { useNow } from "../../hooks/useNow";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useLatest } from "../../hooks/useLatest";
 import { useTasks } from "../../hooks/useTasks";
@@ -37,7 +38,7 @@ export default function ProjectsApp() {
   const [profile, setProfile] = useState<string | null>(null);
   const [pendingFocus, setPendingFocus] = useState<string | null>(null);
   const scrolledTo = useRef<string | null>(null);
-  const now = useMemo(() => Date.now(), [projects]);
+  const now = useNow();
   const { tasks } = useTasks();
   const openTasks = useMemo(() => openTaskCounts(tasks), [tasks]);
 

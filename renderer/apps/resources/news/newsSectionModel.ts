@@ -49,5 +49,8 @@ export const refreshLabel = (lastRunAt: number | null, now: number): string =>
 /** The "N new" count shown in the head, or "" for none. */
 export const newLabel = (n: number): string => (n > 0 ? `${n} new` : "");
 
-/** Mark seen once per visit, and only when something is new. */
+/** The "already marked" flag after the new count changed: nothing new means the last batch was taken in, so a later batch may be marked. */
+export const markedAfterCount = (newItems: number, alreadyMarked: boolean): boolean => newItems > 0 && alreadyMarked;
+
+/** Mark seen once per batch of new items, and only when something is new. */
 export const shouldMarkSeen = (newItems: number, alreadyMarked: boolean): boolean => newItems > 0 && !alreadyMarked;

@@ -1,11 +1,12 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { buildBundle, exportCollections } from "../../electron/store/bundle";
+import { applyCollections, buildBundle, exportCollections } from "../../electron/store/bundle";
 import { createCollection } from "../../electron/store/collectionCore";
 import { TABLE_DEFS } from "../../electron/store/mappers";
 import { configure, migrate, userVersion } from "../../electron/store/sql/dbCore";
 import { createSqlIo } from "../../electron/store/sql/sqlIo";
-import { keyringUsable } from "../../electron/store/tokensCore";
+import { brand } from "../../shared/brand";
+import { keyringUsable, snapshotTokenRows } from "../../electron/store/tokensCore";
 import { defaultSettings, healSettingsPatch } from "../../shared/settings";
 import { serviceSpec } from "../../shared/usage/services";
 
@@ -94,5 +95,36 @@ describe("usageRefreshHours setting", () => {
     expect(healSettingsPatch({ usageRefreshHours: 0 })).toEqual({ usageRefreshHours: 0 });
     expect(healSettingsPatch({ usageRefreshHours: 168 })).toEqual({ usageRefreshHours: 168 });
     for (const bad of [169, -1, 1.5, "6", null]) expect(healSettingsPatch({ usageRefreshHours: bad })).toEqual({});
+  });
+});
+
+describe("failed import keeps service tokens", () => {
+  const cipher = (n: number) => new Uint8Array([n, n + 1, n + 2]);
+  const rows = (db: DatabaseSync) => db.prepare("SELECT service_id, cipher FROM service_tokens ORDER BY service_id").all().map((r) => ({ id: r.service_id, c: [...(r.cipher as Uint8Array)] }));
+
+  function seeded() {
+    const { db, open } = setup();
+    const store = open();
+    const a = store.create({ name: "A", meters: [] });
+    const b = store.create({ name: "B", meters: [] });
+    db.prepare("INSERT INTO service_tokens (service_id, cipher) VALUES (?, ?)").run(a.id, cipher(1));
+    db.prepare("INSERT INTO service_tokens (service_id, cipher) VALUES (?, ?)").run(b.id, cipher(10));
+    return { db, store, a, b };
+  }
+  const file = (items: unknown[]) => ({ format: brand.packageName, version: 1, exportedAt: "", settings: {}, collections: { services: items } });
+
+  it("a failing settings step restores the tokens of services the file lacked", () => {
+    const { db, store, a, b } = seeded();
+    const before = rows(db);
+    expect(() => applyCollections(file([{ id: b.id, name: "B" }]), { services: store }, () => { throw new Error("settings failed"); }, () => snapshotTokenRows(db)))
+      .toThrow("settings failed");
+    expect(store.list().map((s) => s.id)).toEqual([a.id, b.id]);
+    expect(rows(db)).toEqual(before);
+  });
+
+  it("a successful import keeps tokens of services that remain and drops the others", () => {
+    const { db, store, b } = seeded();
+    applyCollections(file([{ id: b.id, name: "B2" }]), { services: store }, undefined, () => snapshotTokenRows(db));
+    expect(rows(db)).toEqual([{ id: b.id, c: [10, 11, 12] }]);
   });
 });

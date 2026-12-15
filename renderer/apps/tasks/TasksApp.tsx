@@ -4,6 +4,7 @@ import { localDayKey } from "../../../shared/projects/record";
 import { Button } from "../../components/common/Button";
 import { EmptyState } from "../../components/common/EmptyState";
 import { Spinner } from "../../components/common/Spinner";
+import { useNow } from "../../hooks/useNow";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useProjects } from "../../hooks/useProjects";
 import { useTasks } from "../../hooks/useTasks";
@@ -27,7 +28,7 @@ export default function TasksApp() {
   const [filters, setFilters] = useState<TaskFilters>(() => loadTaskView().filters);
   const [showAllDone, setShowAllDone] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const todayKey = localDayKey(Date.now());
+  const todayKey = localDayKey(useNow());
 
   useEffect(() => saveTaskView({ filters }), [filters]);
 

@@ -1,5 +1,6 @@
 // The news refresh interval choices for Settings. Pure.
 import type { Option } from "../components/common/Dropdown";
+import { intervalLabel, intervalOptions } from "./intervalOptions";
 
 export const NEWS_REFRESH_CHOICES: readonly Option<number>[] = [
   { value: 0, label: "Off" },
@@ -11,11 +12,6 @@ export const NEWS_REFRESH_CHOICES: readonly Option<number>[] = [
 ];
 
 /** A stored value outside the list (an imported file) gets its own entry, so the dropdown never shows a wrong choice. */
-export function newsRefreshOptions(current: number): Option<number>[] {
-  if (NEWS_REFRESH_CHOICES.some((o) => o.value === current)) return [...NEWS_REFRESH_CHOICES];
-  const own = { value: current, label: current % 60 === 0 ? `${current / 60} hours` : `${current} minutes` };
-  return [...NEWS_REFRESH_CHOICES, own].sort((a, b) => a.value - b.value);
-}
+export const newsRefreshOptions = (current: number): Option<number>[] => intervalOptions(NEWS_REFRESH_CHOICES, current);
 
-export const newsRefreshLabel = (current: number): string =>
-  newsRefreshOptions(current).find((o) => o.value === current)?.label ?? "Off";
+export const newsRefreshLabel = (current: number): string => intervalLabel(NEWS_REFRESH_CHOICES, current, "Off");

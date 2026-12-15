@@ -26,6 +26,7 @@ import { log } from "./logger";
 import { inspectFolder } from "./projectScan";
 import { afterRootRemoved, codesChanged, newManualProject, scanFacts, toRootViews } from "./projectsCore";
 import { invalidateScan, scanInBackground } from "./projectsScanRun";
+import { shutdownScanSchedule } from "./scanSchedule";
 
 export { scan } from "./projectsScanRun";
 
@@ -203,8 +204,9 @@ export function copySerial(id: string): void {
 
 export const launchers = (): InstalledLaunchers => installedLaunchers();
 
-/** From the real shutdown path: stop any running scan and kill git children. */
+/** From the real shutdown path: stop the scan schedule and any running scan, and kill git children. */
 export function shutdownProjects(): void {
+  shutdownScanSchedule();
   invalidateScan();
   killGitChildren();
 }

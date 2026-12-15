@@ -12,6 +12,7 @@ interface Props {
 interface State { error: Error | null; attempt: number; key: string }
 
 function Fallback({ error, onReload }: { error: Error; onReload(): void }) {
+  // Going home from the home screen changes no route, so the boundary is reset too.
   const { navigate } = useShell();
   return (
     <div className="app-root error-screen">
@@ -21,7 +22,7 @@ function Fallback({ error, onReload }: { error: Error; onReload(): void }) {
         action={(
           <div className="btn-row error-screen-actions">
             <Button onClick={onReload}>Reload this screen</Button>
-            <Button variant="quiet" onClick={() => navigate({ type: "home" })}>Go home</Button>
+            <Button variant="quiet" onClick={() => { onReload(); navigate({ type: "home" }); }}>Go home</Button>
           </div>
         )}
       />
