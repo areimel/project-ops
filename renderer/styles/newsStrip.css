@@ -64,6 +64,6 @@ button.news-strip-lead:focus-visible { outline-offset: -3px; outline-color: curr
 /* The separator: a small solid square, like the kicker's mark. */
 .news-strip-sep { flex: none; width: 5px; height: 5px; margin: 0 var(--sp-4); background: var(--line); }
 
-.news-strip-toggle { flex: none; width: var(--news-strip-h); height: var(--news-strip-h); border-radius: 0; border-top: 0; border-bottom: 0; border-right: 0; border-left: var(--line-w) solid var(--line); }
+.news-strip-toggle { flex: none; width: var(--news-strip-h); height: var(--news-strip-h); border-radius: 0; border-top: 0; border-bottom: 0; border-left: 0; border-right: var(--line-w) solid var(--line); }
 .news-strip-toggle:hover:not(:disabled) { border-color: var(--line); }
 .news-strip-toggle:focus-visible { outline-offset: -3px; }

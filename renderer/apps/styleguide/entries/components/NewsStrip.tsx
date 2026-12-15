@@ -22,7 +22,7 @@ export const entry = {
   family: "feedback",
   source: "renderer/components/common/NewsStrip.tsx",
   exports: ["NewsStrip"],
-  purpose: "A one-line tape of service news: a fixed lead block, then items sliding right to left at a constant speed. With an open incident the lead turns danger with hazard stripes. It knows nothing about news sources.",
+  purpose: "A one-line tape of service news: a fixed lead block and its pause button, then items sliding right to left at a constant speed. With an open incident the lead turns danger with hazard stripes. It knows nothing about news sources.",
   useFor: [
     "The strip in the footer on every screen, left of the title block (the shell).",
     "A short run of one-line announcements the owner can open.",
