@@ -45,7 +45,7 @@ export function DataSection() {
     if (!ok) return;
     await window.app.invoke("data:reset");
     toast("success", "Data reset");
-  }, "Could not reset your data. Close the app and try again.");
+  }, "Could not finish the reset. Some of your data may already be deleted. Close the app, open it again and reset again.");
 
   return (
     <SettingsSection id="set-data" title="Data">
