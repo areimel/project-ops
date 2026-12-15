@@ -3,6 +3,7 @@ import { localDayKey } from "../../../shared/projects/record";
 import { STATUS_LABELS } from "../../../shared/tasks/tasks";
 import { Button } from "../../components/common/Button";
 import { MosaicCell } from "../../components/common/Mosaic";
+import { useNow } from "../../hooks/useNow";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useProjects } from "../../hooks/useProjects";
 import { useTasks } from "../../hooks/useTasks";
@@ -23,7 +24,7 @@ export function ProjectTasksCell({ projectId }: { projectId: string }) {
   const { navigate } = useShell();
   const attempt = useAttempt();
   const editor = useTaskEditor({ api, attempt, projects });
-  const todayKey = localDayKey(Date.now());
+  const todayKey = localDayKey(useNow());
   const { open, done } = useMemo(() => {
     const mine = projectTasks(api.tasks, projectId);
     return { open: mine.filter((t) => t.status !== "done"), done: mine.filter((t) => t.status === "done").length };
