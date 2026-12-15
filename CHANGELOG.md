@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- A real app icon: an orange QR-code mark on charcoal, in the dock, the taskbar, the tray and the installer
+- Settings > Appearance picks the app icon: Charcoal (orange on charcoal), Orange (charcoal on orange) or Light (orange on white); on Linux the dock may only show the change after a restart
 - A settings change that cannot be saved is no longer shown as made: the app says so, keeps the saved value, and an import whose settings cannot be saved is undone
 - The scan folders are rescanned on their own: on by default, every 15 minutes, with the first scan shortly after the app starts. Settings > Projects turns it off or sets the interval (1 minute to 2 hours); pressing Rescan restarts the wait
 - A News section on the Resources screen: status and release news from built-in sources (the status pages of GitHub, Cloudflare, Netlify, Vercel, npm and others, and the Node.js, PHP and Electron release feeds and more) or from your own https addresses
