@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The scan folders are rescanned on their own: on by default, every 15 minutes, with the first scan shortly after the app starts. Settings > Projects turns it off or sets the interval (1 minute to 2 hours); pressing Rescan restarts the wait
 - A News section on the Resources screen: status and release news from built-in sources (the status pages of GitHub, Cloudflare, Netlify, Vercel, npm and others, and the Node.js, PHP and Electron release feeds and more) or from your own https addresses
 - An incident on a status page stays open until the service says it is over; an open incident shows in red, leads the news strip, adds a row to Needs attention and counts on the Resources badge
 - A news strip in the footer on every screen scrolls the latest items: click an item to open it, or the lead to open the News section; it pauses on hover and focus, has a pause button and stays still when reduced motion is on, and Settings > News hides it
