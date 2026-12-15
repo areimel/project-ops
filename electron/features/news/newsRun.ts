@@ -19,13 +19,14 @@ import { newsErrorText, toItems } from "./newsCore";
 import { parseInWorker } from "./newsParse";
 import { initNewsSources, pushFeed } from "./newsFeed";
 import {
-  CHECK_INTERVAL_MS, CONCURRENCY, FIRST_RUN_DELAY_MS, SOURCE_DEADLINE_MS, newsIntervalMs, refreshTargets, sameFeed, shouldRunNews,
+  CHECK_INTERVAL_MS, CONCURRENCY, type FeedTarget, FIRST_RUN_DELAY_MS, SOURCE_DEADLINE_MS, newsIntervalMs, canJoinRun, refreshTargets, sameFeed, shouldRunNews,
 } from "./newsRunCore";
 
 let latest = 0;
 let active = 0;                               // refreshes running, full or single
 let fullRun: Promise<void> | null = null;
-const singleRuns = new Map<string, Promise<void>>();   // one refresh per source at a time; a second call joins it
+// One refresh per source and feed at a time; a second call for the same feed joins it, one for a re-pointed feed starts its own.
+const singleRuns = new Map<string, { target: FeedTarget; run: Promise<void> }>();
 let state: NewsRefreshState = { running: false, lastRunAt: null, nextRunAt: null };
 const inflight = new Set<AbortController>();
 let firstTimer: ReturnType<typeof setTimeout> | null = null;
@@ -50,6 +51,8 @@ export function invalidateNews(): void {
   latest++;
   for (const c of inflight) c.abort();
   inflight.clear();
+  fullRun = null;   // an aborted run does nothing; a refresh from now on must start its own
+  singleRuns.clear();
   if (state.running) setState({ running: false });
 }
 
@@ -159,10 +162,11 @@ export function refresh(id: string | null): Promise<void> {
   if (list.length === 0) return Promise.resolve();
   if (id !== null) {
     const going = singleRuns.get(id);
-    if (going) return going;
+    if (going && canJoinRun(going.target, list[0])) return going.run;
     const one = run(list, false);
-    singleRuns.set(id, one);
-    const forget = (): void => { if (singleRuns.get(id) === one) singleRuns.delete(id); };
+    const entry = { target: { ...list[0] } as FeedTarget, run: one };
+    singleRuns.set(id, entry);
+    const forget = (): void => { if (singleRuns.get(id) === entry) singleRuns.delete(id); };
     one.then(forget, forget);
     return one;
   }

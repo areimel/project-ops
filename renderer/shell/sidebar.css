@@ -67,6 +67,5 @@
 .shell-quick-kicker { color: var(--text-muted); }
 .shell-quick-list { display: flex; flex-direction: column; gap: var(--sp-1); }
 .shell-quick-list .btn { justify-content: flex-start; width: 100%; }
-.shell-quick-scan { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
 .shell-sidebar[data-collapsed="true"] .shell-quick-list { align-items: center; }
 .shell-sidebar[data-collapsed="true"] .shell-sidebar-extra { padding-inline: 0; }

@@ -18,7 +18,9 @@ export interface Settings {
   usageRefreshHours: number; // integer 0..168, hours between usage refreshes; 0 = off
   categoryCodes: Record<string, string>; // per-category serial code overrides keyed by categoryKey; {} = all auto
   newsRefreshMinutes: number; // integer 0 or 5..1440, minutes between news refreshes; 0 = off
-  newsStrip: boolean;        // the scrolling news strip under the title bar; default true
+  newsStrip: boolean;        // the scrolling news strip in the footer; default true
+  autoScan: boolean;         // rescan the scan folders on a schedule; default true
+  autoScanMinutes: number;   // integer 1..1440, minutes between automatic scans; kept while autoScan is off
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -38,6 +40,7 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     usageRefreshHours: 6,
     categoryCodes: {},
     newsRefreshMinutes: 30, newsStrip: true,
+    autoScan: true, autoScanMinutes: 15,
   };
 }
 
@@ -66,6 +69,10 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
     out.newsRefreshMinutes = raw.newsRefreshMinutes;
   }
   if (typeof raw.newsStrip === "boolean") out.newsStrip = raw.newsStrip;
+  if (typeof raw.autoScan === "boolean") out.autoScan = raw.autoScan;
+  if (typeof raw.autoScanMinutes === "number" && Number.isInteger(raw.autoScanMinutes) && raw.autoScanMinutes >= 1 && raw.autoScanMinutes <= 1440) {
+    out.autoScanMinutes = raw.autoScanMinutes;
+  }
   return out;
 }
 

@@ -2,6 +2,7 @@
 // no DOM, and nothing reads the clock (`now` is a parameter).
 import type { Meter, MeterPeriod, ServiceView } from "../../../shared/usage/services";
 import { plural } from "../../utils/plural";
+import { timeAgo } from "../../utils/timeAgo";
 
 export const RESOURCES_APP_ID = "resources";
 export const WARN_AT = 0.8;
@@ -82,13 +83,7 @@ export function resetLabel(period: MeterPeriod, now: number): string | null {
 
 /** "Updated 5 min ago"; "Not fetched yet" for null. */
 export function freshnessLabel(lastFetchedAt: number | null, now: number): string {
-  if (lastFetchedAt === null) return "Not fetched yet";
-  const min = Math.floor((now - lastFetchedAt) / 60_000);
-  if (min < 1) return "Updated just now";
-  if (min < 60) return `Updated ${min} min ago`;
-  const h = Math.floor(min / 60);
-  if (h < 48) return `Updated ${h} h ago`;
-  return `Updated ${Math.floor(h / 24)} d ago`;
+  return lastFetchedAt === null ? "Not fetched yet" : `Updated ${timeAgo(lastFetchedAt, now)}`;
 }
 
 // ---- renewals

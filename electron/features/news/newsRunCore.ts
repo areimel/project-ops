@@ -25,6 +25,9 @@ export function sameFeed(a: FeedTarget, b: FeedTarget): boolean {
   return a.kind === b.kind && a.url === b.url && a.api === b.api && AT_KEYS.every((k) => a[k] === b[k]);
 }
 
+/** A refresh may join a running one only when that one reads the same feed; otherwise it would be discarded and write nothing. */
+export const canJoinRun = (going: FeedTarget | undefined, wanted: FeedTarget): boolean => going !== undefined && sameFeed(going, wanted);
+
 /** The patch moves the source to another feed or reads it another way: stored items and errors belong to the old one. */
 export function feedEdited(old: FeedTarget, patch: NewsSourcePatch): boolean {
   if (patch.url !== undefined && patch.url !== old.url) return true;

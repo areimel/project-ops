@@ -1,7 +1,8 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { useAttempt } from "../../hooks/useAttempt";
 import type { useProjects } from "../../hooks/useProjects";
 import { useShell } from "../../shell/ShellContext";
+import { editTargetGone } from "../../utils/editTarget";
 import { ProjectDialog } from "./ProjectDialog";
 import { allCategories, allHosting, allServices, allTags } from "./projectsModel";
 
@@ -17,7 +18,9 @@ interface Inputs {
 export function useProjectEditor({ api, attempt }: Inputs): { edit(id: string | null): void; dialog: ReactNode } {
   const { toast } = useShell();
   const [editing, setEditing] = useState<string | null>(null);
-  const { projects } = api;
+  const { projects, status } = api;
+  const gone = editTargetGone(status, editing, projects.map((p) => p.id));
+  useEffect(() => { if (gone) setEditing(null); }, [gone]);
   const categories = useMemo(() => allCategories(projects), [projects]);
   const tags = useMemo(() => allTags(projects), [projects]);
   const hosting = useMemo(() => allHosting(projects), [projects]);

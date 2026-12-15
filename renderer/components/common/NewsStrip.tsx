@@ -52,7 +52,7 @@ function ItemList({ items, onOpen, hidden, listRef }: {
   );
 }
 
-/** A one-line chyron: a fixed lead block, then the items sliding right to left at a constant speed. Generic: no news sources, no IPC. */
+/** A one-line chyron: a fixed lead block, the pause button, then the items sliding right to left at a constant speed. Generic: no news sources, no IPC. */
 export function NewsStrip({ items, lead, onOpen, onLead, ariaLabel = "News" }: Props) {
   const reduced = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -91,6 +91,10 @@ export function NewsStrip({ items, lead, onOpen, onLead, ariaLabel = "News" }: P
       ) : (
         <span className={cx("news-strip-lead", `tone-${lead.tone ?? "accent"}`)}>{lead.text}</span>
       )}
+      {mode === "reduced" ? null : (
+        <IconButton icon={userPaused ? "play" : "pause"} label={toggleLabel(userPaused)} className="news-strip-toggle"
+          aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)} />
+      )}
       <div className="news-strip-viewport" ref={viewportRef}
         onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}
         onFocus={() => setFocus(true)}
@@ -105,10 +109,6 @@ export function NewsStrip({ items, lead, onOpen, onLead, ariaLabel = "News" }: P
           {mode === "scroll" ? <ItemList items={items} onOpen={onOpen} hidden /> : null}
         </div>
       </div>
-      {mode === "reduced" ? null : (
-        <IconButton icon={userPaused ? "play" : "pause"} label={toggleLabel(userPaused)} className="news-strip-toggle"
-          aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)} />
-      )}
     </section>
   );
 }

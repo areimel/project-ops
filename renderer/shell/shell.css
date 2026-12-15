@@ -1,4 +1,4 @@
-/* The frame: title bar, content, footer with the title block. Semantic tokens only. */
+/* The frame: title bar, content, footer with the news strip and the title block. Semantic tokens only. */
 
 html, body, #root { height: 100%; }
 
@@ -17,14 +17,6 @@ html, body, #root { height: 100%; }
   font-family: var(--font-text);
   font-variant-numeric: tabular-nums;
 }
-
-/* The news strip (ShellNewsStrip) takes its own row under the title bar, outside the drag region. With no strip the
-   grid is the three rows above, unchanged. */
-.shell[data-news="on"] {
-  grid-template-rows: var(--titlebar-h) auto minmax(0, 1fr) var(--footer-h);
-  grid-template-areas: "titlebar titlebar" "news news" "sidebar content" "footer footer";
-}
-.shell > .news-strip { grid-area: news; }
 
 /* The screen switch folds to an icon rail (the sidebar's own styles are in sidebar.css). */
 .shell[data-sidebar="folded"] { grid-template-columns: var(--nav-rail-w) minmax(0, 1fr); }
@@ -108,44 +100,6 @@ html, body, #root { height: 100%; }
 .app-root { width: 100%; height: 100%; }
 /* A lazy screen's loader, centred in the box. */
 .shell-loading { display: grid; place-items: center; }
-
-/* Footer and title block: hairline cells, mono labels, the name in heavy DM Sans. */
-.shell-footer {
-  grid-area: footer;
-  display: flex;
-  align-items: stretch;
-  justify-content: flex-end;
-  background: var(--bg);
-  border-top: var(--line-w) solid var(--line);
-  min-width: 0;
-}
-.title-block {
-  display: flex;
-  align-items: stretch;
-  border-left: var(--line-w) solid var(--line);
-  color: var(--text);
-}
-.title-block > span {
-  display: flex;
-  align-items: center;
-  padding: 0 var(--sp-4);
-  border-left: var(--line-w) solid var(--line);
-  white-space: nowrap;
-}
-.title-block > span:first-child { border-left: 0; }
-.title-block > .title-block-name {
-  gap: var(--sp-2);
-  font-family: var(--font-heading);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-heavy);
-  letter-spacing: var(--track-heading);
-  padding: 0 var(--sp-4);
-}
-.title-block > .title-block-name::before { content: ""; width: var(--bullet); height: var(--bullet); background: var(--accent); }
-.title-block-count { color: var(--text-muted); }
-.title-block-state { color: var(--tone-text); }
-.title-block-state.is-unsaved { --tone-text: var(--text); }
-@media (max-width: 760px) { .title-block-count { display: none; } }
 
 /* Command palette, shortcut help, confirm */
 .palette { display: flex; flex-direction: column; gap: var(--sp-3); min-height: 0; }

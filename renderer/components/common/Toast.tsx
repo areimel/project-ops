@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { IconButton } from "./IconButton";
 import type { StatusTone } from "./StatusDot";
+import { pushToast } from "./toastModel";
 
 export type ToastKind = "info" | "success" | "error";
 /** The tone each kind paints its left edge with. */
@@ -16,7 +17,7 @@ export function useToasts(): {
   const dismiss = useCallback((id: number) => setItems((l) => l.filter((t) => t.id !== id)), []);
   const push = useCallback((kind: ToastKind, message: string, action?: ToastAction) => {
     const id = nextId.current++;
-    setItems((l) => [...l.slice(-3), { id, kind, message, action }]);
+    setItems((l) => pushToast(l, { id, kind, message, action }));
     // A toast with an action (Undo) stays until it is used or dismissed: a timer is too short to reach it by keyboard.
     if (!action) setTimeout(() => dismiss(id), 4000);
   }, [dismiss]);

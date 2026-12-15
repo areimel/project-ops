@@ -5,7 +5,7 @@ import { safeStorage } from "electron";
 import { SERVICE_MESSAGES, isTokenShape } from "../../shared/usage/services";
 import { log } from "../features/logger";
 import { getDb, isDbNewer } from "./db";
-import { keyringUsable, type StorageBackend } from "./tokensCore";
+import { keyringUsable, snapshotTokenRows, type StorageBackend } from "./tokensCore";
 
 const NEWER = "These services were saved by a newer version of the app. Update the app to open them.";
 
@@ -61,4 +61,9 @@ export async function getToken(id: string): Promise<string | null> {
 export function clearTokens(): void {
   if (isDbNewer()) return;   // a newer file is moved aside whole by resetData
   getDb().prepare("DELETE FROM service_tokens").run();
+}
+
+/** For a failed import: the token rows as stored now, and the function that restores them. */
+export function snapshotTokens(): () => void {
+  return isDbNewer() ? () => undefined : snapshotTokenRows(getDb());
 }

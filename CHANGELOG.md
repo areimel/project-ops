@@ -1,13 +1,17 @@
 # Changelog
 
 ## Unreleased
+- The scan folders are rescanned on their own: on by default, every 15 minutes, with the first scan shortly after the app starts. Settings > Projects turns it off or sets the interval (1 minute to 2 hours); pressing Rescan restarts the wait
 - A News section on the Resources screen: status and release news from built-in sources (the status pages of GitHub, Cloudflare, Netlify, Vercel, npm and others, and the Node.js, PHP and Electron release feeds and more) or from your own https addresses
 - An incident on a status page stays open until the service says it is over; an open incident shows in red, leads the news strip, adds a row to Needs attention and counts on the Resources badge
-- A news strip under the title bar on every screen scrolls the latest items: click an item to open it, or the lead to open the News section; it pauses on hover and focus, has a pause button and stays still when reduced motion is on, and Settings > News hides it
+- A news strip in the footer on every screen scrolls the latest items: click an item to open it, or the lead to open the News section; it pauses on hover and focus, has a pause button and stays still when reduced motion is on, and Settings > News hides it
 - The dashboard shows the five most pressing news items beside Recent and the Resources links
 - Settings > News sets how often the sources are fetched (15 minutes to 6 hours, or off); "Refresh news" in the palette fetches them now
 - A source's Test button shows what it would read before you save it; an address on this computer or a private network is refused
 - News items are a cache: they are not exported, and reset clears them; the news sources are exported
+- The footer is a status bar: the screen's count, when the data was last refreshed, a refresh button and the short version (vX.X.X); the app name and screen name leave it
+- The footer's refresh button rescans your projects, refreshes the usage meters and fetches the news, all at once; Last refreshed shows the oldest of the three, with each in its tooltip
+- Rescan leaves the sidebar's quick actions (F5 still rescans); the news strip's pause button sits right after its lead
 
 ## 0.12.0 - 2026-12-09
 - A sidebar on every screen lists the screens (Dashboard, Projects, Tasks, Resources); the screen buttons leave the title bar

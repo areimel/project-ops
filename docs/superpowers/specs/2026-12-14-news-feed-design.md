@@ -166,6 +166,7 @@ Where the build differs from the design above. The code wins.
 - **Attention order.** News rows sit with the danger rows, after missing folders and the overdue-task row.
 - **The catalogue has 20 presets.** Cloudflare's changelog feed (10 MB) is over the 2 MB cap and was left out; Stripe, Railway, Fly.io, Supabase and OpenAI did not meet the Statuspage rules at build time.
 - **`node-html-parser` is pinned to 9.0.10**, the newest release that met pnpm's release-age policy.
+- **The strip lives in the footer**, filling the space left of the title block at the footer's height, not in a row between the title bar and the content (a later layout change; the shell's grid keeps three rows).
 - **Settings has its own News section** (strip switch, refresh interval); the usage refresh interval has no settings UI to sit beside.
 - **Import** empties the item cache when the file holds news sources. Editing a preset source's address, API or field map clears its preset id.
 - **A new API or kind needs a migration**, because migration 005 names the kinds and APIs in CHECK constraints (`docs/guides/add-a-news-source-type.md`).

@@ -17,6 +17,7 @@ export const projectsIpc = {
   "projects:roots-add": invoke<[], RootView | null>(),                            // directory dialog, then scans it
   "projects:roots-remove": invoke<[id: string], void>(),                          // keeps its projects (rootId -> null)
   "projects:scan": invoke<[], ScanResult>(),                                      // every root; superseded by a newer scan
+  "projects:scanning": invoke<[], boolean>(),                                    // is a scan running now
   "projects:refresh": invoke<[id: string], void>(),                               // re-reads one folder
   "projects:open": invoke<[id: string, target: OpenTarget], void>(),
   "projects:open-link": invoke<[id: string, key: ProjectLinkKey], void>(),        // URL looked up in the record
