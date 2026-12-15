@@ -2,6 +2,7 @@ import { Fragment, useMemo } from "react";
 import { localDayKey } from "../../../shared/projects/record";
 import { STATUS_LABELS } from "../../../shared/tasks/tasks";
 import { Button } from "../../components/common/Button";
+import { cellIcon } from "../projects/dossier/dossierModel";
 import { MosaicCell } from "../../components/common/Mosaic";
 import { useNow } from "../../hooks/useNow";
 import { useAttempt } from "../../hooks/useAttempt";
@@ -32,7 +33,7 @@ export function ProjectTasksCell({ projectId }: { projectId: string }) {
   const shown = open.slice(0, MAX_SHOWN);
   const openBoard = () => openTasksBoard(navigate, { ...DEFAULT_FILTERS, project: projectId });
   return (
-    <MosaicCell label="Tasks" span={12} className="tasks-cell">
+    <MosaicCell label="Tasks" icon={cellIcon("tasks")} span={12} className="tasks-cell">
       {shown.length === 0 ? (
         <p className="hint tasks-cell-empty">{done > 0 ? "No open tasks" : "No tasks for this project yet"}</p>
       ) : (

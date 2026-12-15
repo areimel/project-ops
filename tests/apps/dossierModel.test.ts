@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, hasSiteDetails, remoteLabel, siteDomain, siteRows, timeline } from "../../renderer/apps/projects/dossier/dossierModel";
+import { cellIcon, formatDate, hasSiteDetails, remoteLabel, siteDomain, siteRows, timeline } from "../../renderer/apps/projects/dossier/dossierModel";
 import type { ProjectSite } from "../../shared/projects/record";
 
 const site = (o: Partial<ProjectSite> = {}): ProjectSite => ({ client: "", hosting: "", launchDate: null, services: [], notes: "", ...o });
@@ -44,5 +44,18 @@ describe("remoteLabel", () => {
     expect(remoteLabel("https://github.com/a/b")).toBe("github.com/a/b");
     expect(remoteLabel("https://www.example.com/")).toBe("example.com");
     expect(remoteLabel(null)).toBeNull();
+  });
+});
+
+describe("cellIcon", () => {
+  it("names a mark for every dossier cell", () => {
+    expect(cellIcon("git")).toBe("git-branch");
+    expect(cellIcon("site")).toBe("globe");
+    expect(cellIcon("stack")).toBe("cpu");
+    expect(cellIcon("notes")).toBe("notes");
+    expect(cellIcon("links")).toBe("link");
+    expect(cellIcon("tasks")).toBe("kanban");
+    expect(cellIcon("timeline")).toBe("clock");
+    expect(cellIcon("location")).toBe("map-pin");
   });
 });

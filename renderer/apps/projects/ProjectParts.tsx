@@ -7,7 +7,7 @@ import { Button } from "../../components/common/Button";
 import { Icon } from "../../components/common/Icon";
 import { IconButton } from "../../components/common/IconButton";
 import { KeyValue } from "../../components/common/KeyValue";
-import { LINK_LABELS, branchTitle, gitInfo, lastCommitTitle, linkKeys } from "./cardModel";
+import { LINK_LABELS, branchTitle, gitInfo, lastCommitTitle, linkKeys, stackIcon, stackLabel } from "./cardModel";
 import { relativeTime } from "./projectsModel";
 import "./projectParts.css";
 
@@ -90,4 +90,10 @@ export function GitRows({ project: p, now }: { project: Pick<ProjectView, "branc
       </KeyValue>
     </>
   );
+}
+
+/** A stack's name, with its logo before it when the icon set has one. */
+export function StackName({ id }: { id: string }) {
+  const icon = stackIcon(id);
+  return icon ? <span className="projects-stack-name"><Icon name={icon} size={14} />{stackLabel(id)}</span> : <>{stackLabel(id)}</>;
 }

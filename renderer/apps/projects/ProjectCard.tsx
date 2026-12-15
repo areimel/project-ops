@@ -9,9 +9,9 @@ import { KeyValue, KeyValueList } from "../../components/common/KeyValue";
 import { StatusDot } from "../../components/common/StatusDot";
 import { HazardBand } from "../../components/common/Graphics";
 import { SerialTag } from "../../components/common/SerialTag";
-import { capList, cardCategory, cardMuted, cardSections, cardStatus, splitFolder, stackLabel, traitRows, type CardSize } from "./cardModel";
+import { capList, cardCategory, cardMuted, cardSections, cardStatus, splitFolder, traitRows, type CardSize } from "./cardModel";
 import { ProjectCardDetails, hasCardDetails } from "./ProjectCardDetails";
-import { GitRows, NoneText, OpenActions, ProjectLinks } from "./ProjectParts";
+import { GitRows, NoneText, OpenActions, ProjectLinks, StackName } from "./ProjectParts";
 import "./projectCard.css";
 
 /** Everything a card can ask for, addressed by project id so one stable object serves every card. */
@@ -92,7 +92,7 @@ function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", o
             <KeyValue label="Git" title="Not a git repository."><NoneText /></KeyValue>
           )}
           {rows.has("branch") && <GitRows project={p} now={now} />}
-          {rows.has("stack") && <KeyValue label="Stack">{p.stack.map(stackLabel).join(", ")}</KeyValue>}
+          {rows.has("stack") && <KeyValue label="Stack">{p.stack.map((id, i) => <span key={id}>{i > 0 && ", "}<StackName id={id} /></span>)}</KeyValue>}
           <KeyValue label="Folder" title={p.folder}>
             <span className="projects-path">
               {folder.head && <span className="projects-path-head">{folder.head}</span>}

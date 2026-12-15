@@ -1,3 +1,4 @@
+import type { IconName } from "../../../components/common/Icon";
 import type { ProjectView } from "../../../../shared/projects/view";
 
 /** Pure helpers for the project dossier page. */
@@ -66,3 +67,11 @@ export function remoteLabel(repo: string | null): string | null {
     return repo;
   }
 }
+
+export type CellId = "git" | "site" | "stack" | "notes" | "links" | "tasks" | "timeline" | "location";
+
+/** The mark before each dossier cell's heading. */
+export const CELL_ICONS: Record<CellId, IconName> = {
+  git: "git-branch", site: "globe", stack: "cpu", notes: "notes", links: "link", tasks: "kanban", timeline: "clock", location: "map-pin",
+};
+export const cellIcon = (id: CellId): IconName => CELL_ICONS[id];
