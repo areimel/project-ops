@@ -109,7 +109,7 @@
 .styleguide-fail { color: var(--danger-text); font-weight: var(--fw-medium); }
 
 /* ---- icons ---- */
-.styleguide-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.styleguide-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
 .styleguide-icon { display: grid; gap: var(--sp-2); min-width: 0; }
 .styleguide-icon-pair { display: flex; align-items: center; gap: var(--sp-3); }
 .styleguide-icon code { font-size: var(--fs-xs); color: var(--text-muted); overflow-wrap: anywhere; }
