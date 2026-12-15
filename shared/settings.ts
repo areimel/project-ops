@@ -18,7 +18,7 @@ export interface Settings {
   usageRefreshHours: number; // integer 0..168, hours between usage refreshes; 0 = off
   categoryCodes: Record<string, string>; // per-category serial code overrides keyed by categoryKey; {} = all auto
   newsRefreshMinutes: number; // integer 0 or 5..1440, minutes between news refreshes; 0 = off
-  newsStrip: boolean;        // the scrolling news strip under the title bar; default true
+  newsStrip: boolean;        // the scrolling news strip in the footer; default true
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.

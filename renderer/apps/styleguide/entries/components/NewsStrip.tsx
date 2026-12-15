@@ -24,7 +24,7 @@ export const entry = {
   exports: ["NewsStrip"],
   purpose: "A one-line tape of service news: a fixed lead block, then items sliding right to left at a constant speed. With an open incident the lead turns danger with hazard stripes. It knows nothing about news sources.",
   useFor: [
-    "The strip under the title bar on every screen (the shell).",
+    "The strip in the footer on every screen, left of the title block (the shell).",
     "A short run of one-line announcements the owner can open.",
   ],
   notFor: [

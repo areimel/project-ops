@@ -1,4 +1,4 @@
-/* The frame: title bar, content, footer with the title block. Semantic tokens only. */
+/* The frame: title bar, content, footer with the news strip and the title block. Semantic tokens only. */
 
 html, body, #root { height: 100%; }
 
@@ -17,14 +17,6 @@ html, body, #root { height: 100%; }
   font-family: var(--font-text);
   font-variant-numeric: tabular-nums;
 }
-
-/* The news strip (ShellNewsStrip) takes its own row under the title bar, outside the drag region. With no strip the
-   grid is the three rows above, unchanged. */
-.shell[data-news="on"] {
-  grid-template-rows: var(--titlebar-h) auto minmax(0, 1fr) var(--footer-h);
-  grid-template-areas: "titlebar titlebar" "news news" "sidebar content" "footer footer";
-}
-.shell > .news-strip { grid-area: news; }
 
 /* The screen switch folds to an icon rail (the sidebar's own styles are in sidebar.css). */
 .shell[data-sidebar="folded"] { grid-template-columns: var(--nav-rail-w) minmax(0, 1fr); }
@@ -119,6 +111,15 @@ html, body, #root { height: 100%; }
   border-top: var(--line-w) solid var(--line);
   min-width: 0;
 }
+/* The news strip (ShellNewsStrip) fills the footer left of the title block, at the footer's full height. The
+   footer's top rule replaces the strip's own bottom rule; an open incident turns that rule danger. */
+.shell-footer > .news-strip {
+  flex: 1 1 0;
+  min-width: 0;
+  --news-strip-h: calc(var(--footer-h) - var(--line-w));
+  border-bottom: 0;
+}
+.shell-footer > .news-strip-alert { box-shadow: inset 0 var(--line-w) 0 var(--danger); }
 .title-block {
   display: flex;
   align-items: stretch;

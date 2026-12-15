@@ -1,4 +1,4 @@
-/* NewsStrip: a one-line tape under the title bar. A solid lead block (hazard stripes when an incident is open),
+/* NewsStrip: a one-line tape (the shell puts it in the footer). A solid lead block (hazard stripes when an incident is open),
    a clipped track sliding right to left, a pause button. Tokens only. The one deliberate exception to
    "motion only in answer to an action": it holds on hover and focus, has a pause button, and does not move under
    prefers-reduced-motion. */

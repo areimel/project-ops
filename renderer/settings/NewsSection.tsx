@@ -11,7 +11,7 @@ export function NewsSection() {
   const [minutes, setMinutes] = useSetting("newsRefreshMinutes");
   return (
     <SettingsSection id="set-news" title="News">
-      <Field label="Show the news strip" hint="A line under the title bar on every screen with the latest items from your news sources. It is hidden when there is nothing to show.">
+      <Field label="Show the news strip" hint="A line in the footer on every screen with the latest items from your news sources. It is hidden when there is nothing to show.">
         <Switch label="Show the news strip" checked={strip} onChange={setStrip} />
       </Field>
       <Field label="Refresh news" hint="How often the app fetches your news sources. Off fetches only when you press Refresh on the Resources screen.">

@@ -33,7 +33,7 @@ import { useShellNav } from "./useShellNav";
 
 const SettingsScreen = lazy(() => import("../settings/SettingsScreen").then((m) => ({ default: m.SettingsScreen })));
 
-/** The frame: title bar, the app or Settings, and the footer with the title block. */
+/** The frame: title bar, the app or Settings, and the footer with the news strip and the title block. */
 export function AppShell() {
   useTheme();
   const toasts = useToasts();
@@ -102,7 +102,6 @@ export function AppShell() {
           menu={<AppMenu registry={registry} activeApp={app} maximized={win.maximized} onAbout={() => navigate({ type: "settings" })} />}
           windowControls={<WindowControls state={win} />}
         />
-        {newsStrip && <ShellNewsStrip model={newsStrip} />}
         <Sidebar
           apps={APPS} activeApp={app?.id ?? null} onOpenApp={openApp}
           hintOf={hintOf} collapsed={collapsed} onToggle={toggleSidebar} badges={badges}
@@ -111,6 +110,7 @@ export function AppShell() {
         </Sidebar>
         <main className="shell-content" id="content">{content}</main>
         <footer className="shell-footer">
+          {newsStrip && <ShellNewsStrip model={newsStrip} />}
           <TitleBlock model={titleBlockModel(route, brand.name, name, titleInfo ?? {}, CREDITS.version)} />
         </footer>
         {paletteOpen && <CommandPalette commands={runnable} onRun={(id) => registry.run(id)} onClose={() => setPaletteOpen(false)} />}
