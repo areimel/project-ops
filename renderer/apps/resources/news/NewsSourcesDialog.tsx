@@ -63,7 +63,7 @@ export function NewsSourcesDialog({ sources, create, update, onEdit, onAdd, onCl
                     <span className="hint">{NEWS_SOURCE_KIND_LABELS[s.kind]}</span>
                     {s.lastError && s.enabled && <span className="resources-news-source-error">{s.lastError}</span>}
                   </div>
-                  <Button variant="quiet" icon="pencil" onClick={() => onEdit(s.id)} aria-label={`Edit ${s.name}`}>Edit</Button>
+                  <Button variant="quiet" icon="edit" onClick={() => onEdit(s.id)} aria-label={`Edit ${s.name}`}>Edit</Button>
                   <Switch label={`Follow ${s.name}`} checked={s.enabled} onChange={(on) => void attempt(() => update(s.id, { enabled: on }))} />
                 </li>
               ))}

@@ -50,7 +50,7 @@ export function TitleBar({ name, mode, hintOf, paletteKey, onPalette, onSettings
           <ThemeControls compact />
         </Popover>
         {menu}
-        <IconButton icon="settings" label={inSettings ? "Close settings" : hintOf("shell.settings")} active={inSettings} onClick={onSettings} />
+        <IconButton icon="sliders" label={inSettings ? "Close settings" : hintOf("shell.settings")} active={inSettings} onClick={onSettings} />
         {windowControls}
       </div>
     </header>

@@ -40,9 +40,9 @@ export function ServiceCard({ service: s, now, refreshing, onOpen, onEdit, onRef
       <footer className="resources-service-foot">
         <span className="resources-service-fresh">{live ? freshnessLabel(s.lastFetchedAt, now) : "Entered by hand"}</span>
         <span className="btn-row">
-          {s.url && <Button variant="quiet" icon="external" onClick={onOpen}>Open</Button>}
-          <Button variant="quiet" icon="pencil" onClick={onEdit}>Edit</Button>
-          {live && s.hasToken && <Button variant="quiet" icon="refresh" disabled={refreshing} onClick={onRefresh}>Refresh</Button>}
+          {s.url && <Button variant="quiet" icon="external-link" onClick={onOpen}>Open</Button>}
+          <Button variant="quiet" icon="edit" onClick={onEdit}>Edit</Button>
+          {live && s.hasToken && <Button variant="quiet" icon="reload" disabled={refreshing} onClick={onRefresh}>Refresh</Button>}
         </span>
       </footer>
     </Card>

@@ -41,7 +41,7 @@ export function ProjectsToolbar(p: Props) {
       </span>
       <div className="projects-toolbar-end">
         <Button variant="quiet" icon="plus" title={hint("projects.add-folder")} onClick={p.onAddFolder}>Add folder</Button>
-        <Button variant="quiet" icon={p.scanning ? undefined : "refresh"} title={hint("projects.rescan")} disabled={p.scanning} aria-busy={p.scanning} onClick={p.onRescan}>
+        <Button variant="quiet" icon={p.scanning ? undefined : "reload"} title={hint("projects.rescan")} disabled={p.scanning} aria-busy={p.scanning} onClick={p.onRescan}>
           {p.scanning ? <Spinner label="Scanning" /> : null}
           {p.scanning ? "Scanning" : "Rescan"}
         </Button>

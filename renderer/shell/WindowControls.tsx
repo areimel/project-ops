@@ -12,10 +12,10 @@ export function WindowControls({ state }: { state: WindowState }) {
   return (
     <div className="titlebar-window">
       <button type="button" className="titlebar-window-btn" aria-label="Minimize" title="Minimize" onClick={() => run("minimize")}>
-        <Icon name="minimize" />
+        <Icon name="minus" />
       </button>
       <button type="button" className="titlebar-window-btn" aria-label={maxLabel} title={maxLabel} onClick={() => run("toggle-maximize")}>
-        <Icon name={state.maximized ? "restore" : "maximize"} />
+        <Icon name={state.maximized ? "flip-to-front" : "square"} />
       </button>
       <button type="button" className="titlebar-window-btn titlebar-window-close" aria-label="Close" title="Close" onClick={() => run("close")}>
         <Icon name="close" />

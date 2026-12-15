@@ -27,9 +27,9 @@ function dossierBar(pinned: boolean, set: (v: boolean) => void) {
     <Toolbar label="Project" inset="page" className="projects-dossier-bar">
       <Button variant="quiet" onClick={noop}>All projects</Button>
       <span className="btn-row">
-        <Button variant="quiet" icon="refresh" onClick={noop}>Refresh</Button>
+        <Button variant="quiet" icon="reload" onClick={noop}>Refresh</Button>
         <IconButton icon="pin" label={pinned ? "Unpin" : "Pin to the top"} aria-pressed={pinned} onClick={() => set(!pinned)} />
-        <Button variant="quiet" icon="pencil" onClick={noop}>Edit</Button>
+        <Button variant="quiet" icon="edit" onClick={noop}>Edit</Button>
       </span>
     </Toolbar>
   );

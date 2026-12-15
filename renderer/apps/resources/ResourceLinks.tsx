@@ -37,9 +37,9 @@ export function ResourceLinks({ links, error, full, onOpen, onEdit, onAdd }: Pro
                 {g.links.map((l) => (
                   <li key={l.id} className="resources-link">
                     <button type="button" className="resources-link-open" title={l.url} onClick={() => onOpen(l.id)}>
-                      <span className="resources-link-name">{l.name}</span><Icon name="arrowUpRight" size={12} />
+                      <span className="resources-link-name">{l.name}</span><Icon name="external-link" size={12} />
                     </button>
-                    <IconButton icon="pencil" label={`Edit ${l.name}`} className="resources-link-edit" onClick={() => onEdit(l.id)} />
+                    <IconButton icon="edit" label={`Edit ${l.name}`} className="resources-link-edit" onClick={() => onEdit(l.id)} />
                   </li>
                 ))}
               </ul>

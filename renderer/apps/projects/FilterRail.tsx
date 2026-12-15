@@ -66,7 +66,7 @@ export function FilterRail({ facets, filters, filtered, onChange, onClear }: Pro
     <aside className={`projects-rail ${open ? "is-open" : ""}`.trim()} aria-label="Filters">
       <button type="button" className="projects-rail-toggle label" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span>Filters{on > 0 ? ` (${on})` : ""}</span>
-        <Icon name={open ? "chevronUp" : "chevronDown"} size={14} />
+        <Icon name={open ? "chevron-up" : "chevron-down"} size={14} />
       </button>
       <div className="projects-rail-groups">
         <Group title="Category">

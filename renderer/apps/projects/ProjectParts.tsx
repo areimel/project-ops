@@ -59,7 +59,7 @@ export function ProjectLinks({ project: p, onOpen }: { project: Pick<ProjectView
     <>
       {linkKeys(p).map((k) => (
         <button key={k} type="button" className="projects-link" title={p.links[k] ?? undefined} onClick={() => onOpen(k)}>
-          {LINK_LABELS[k]}<Icon name="arrowUpRight" size={12} />
+          {LINK_LABELS[k]}<Icon name="external-link" size={12} />
         </button>
       ))}
     </>

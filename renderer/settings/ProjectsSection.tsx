@@ -69,7 +69,7 @@ function ScanFolders() {
           )}
         <div className="settings-actions">
           <Button variant="quiet" icon="plus" disabled={full} onClick={addRoot}>Add folder</Button>
-          <Button variant="quiet" icon="refresh" disabled={scanning || roots.length === 0} onClick={rescan}>Rescan</Button>
+          <Button variant="quiet" icon="reload" disabled={scanning || roots.length === 0} onClick={rescan}>Rescan</Button>
           {scanning && <Spinner label="Scanning" />}
           {full && <span className="settings-muted">You can add up to {ROOT_LIMIT} folders. Remove one to add another.</span>}
         </div>
@@ -109,7 +109,7 @@ export function ProjectsSection() {
       <LauncherField kind="terminal" settingKey="terminal" label="Terminal" hint="Used by Open in terminal." />
       <SerialCodesField />
       <Field label="Installed programs" hint="Looks for editors and terminals again, for example after you install one.">
-        <Button variant="quiet" icon="refresh" disabled={checking} onClick={check}>Check again</Button>
+        <Button variant="quiet" icon="reload" disabled={checking} onClick={check}>Check again</Button>
       </Field>
     </SettingsSection>
   );

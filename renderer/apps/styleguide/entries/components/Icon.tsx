@@ -35,9 +35,9 @@ export const entry = {
       label: "Inherits colour",
       render: () => (
         <div className="styleguide-row">
-          <Icon name="info" />
-          <span className="styleguide-muted styleguide-inline"><Icon name="info" /> Muted text colour</span>
-          <Button variant="primary" icon="warning">Accent ink</Button>
+          <Icon name="circle-info" />
+          <span className="styleguide-muted styleguide-inline"><Icon name="circle-info" /> Muted text colour</span>
+          <Button variant="primary" icon="warning-box">Accent ink</Button>
           <Button variant="danger" icon="trash">Danger ink</Button>
         </div>
       ),
@@ -50,14 +50,14 @@ export const entry = {
           <Icon name="terminal" />
           <Icon name="code" />
           <Icon name="pin" />
-          <Icon name="pencil" />
+          <Icon name="edit" />
           <Icon name="copy" />
           <Icon name="plus" />
-          <Icon name="refresh" />
+          <Icon name="reload" />
           <Icon name="trash" />
           <Icon name="check" />
-          <Icon name="warning" />
-          <Icon name="arrowUpRight" />
+          <Icon name="warning-box" />
+          <Icon name="external-link" />
         </div>
       ),
     },
@@ -66,7 +66,7 @@ export const entry = {
       render: () => (
         <p>
           <span className="styleguide-inline"><Icon name="pin" size={14} /> Pinned</span>, and{" "}
-          <span className="styleguide-inline">a link that opens outside the app <Icon name="arrowUpRight" size={12} /></span>
+          <span className="styleguide-inline">a link that opens outside the app <Icon name="external-link" size={12} /></span>
         </p>
       ),
     },

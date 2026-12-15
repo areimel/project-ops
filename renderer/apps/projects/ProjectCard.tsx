@@ -113,7 +113,7 @@ function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", o
         <span className="projects-card-foot-end">
           <IconButton icon="pin" label="Pin to the top" aria-pressed={p.pinned}
             onClick={() => a.togglePin(p.id)} />
-          <IconButton icon="pencil" label="Edit project" onClick={() => a.edit(p.id)} />
+          <IconButton icon="edit" label="Edit project" onClick={() => a.edit(p.id)} />
         </span>
       </CardFooter>
     </Card>

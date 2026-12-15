@@ -37,9 +37,9 @@ export const entry = {
     {
       label: "Long body", wide: true,
       render: () => (
-        <EmptyState icon="warning" title="This screen stopped working"
+        <EmptyState icon="warning-box" title="This screen stopped working"
           body="Something went wrong while drawing it: Cannot read properties of undefined (reading 'folder'). Your saved data is not affected."
-          action={<Button variant="quiet" icon="refresh">Try again</Button>} />
+          action={<Button variant="quiet" icon="reload">Try again</Button>} />
       ),
     },
   ],

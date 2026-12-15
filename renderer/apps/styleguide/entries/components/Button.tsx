@@ -44,8 +44,8 @@ export const entry = {
       render: () => (
         <div className="styleguide-row">
           <Button variant="primary" icon="plus">Add a scan folder</Button>
-          <Button variant="quiet" icon="refresh">Rescan</Button>
-          <Button variant="quiet" icon="refresh" disabled>Rescan</Button>
+          <Button variant="quiet" icon="reload">Rescan</Button>
+          <Button variant="quiet" icon="reload" disabled>Rescan</Button>
         </div>
       ),
     },

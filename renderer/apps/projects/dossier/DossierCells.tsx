@@ -21,7 +21,7 @@ export function SiteCell({ p, onEdit }: { p: ProjectView; onEdit(): void }) {
       ) : (
         <>
           <p className="hint">{hasSiteDetails(p) ? "No client, hosting or launch date" : "No site details yet"}</p>
-          <div><Button variant="quiet" icon="pencil" onClick={onEdit}>{hasSiteDetails(p) ? "Edit site details" : "Add site details"}</Button></div>
+          <div><Button variant="quiet" icon="edit" onClick={onEdit}>{hasSiteDetails(p) ? "Edit site details" : "Add site details"}</Button></div>
         </>
       )}
     </MosaicCell>

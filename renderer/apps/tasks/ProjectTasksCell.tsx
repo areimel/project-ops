@@ -49,7 +49,7 @@ export function ProjectTasksCell({ projectId }: { projectId: string }) {
       {done > 0 && <p className="hint">{plural(done, "task", "tasks")} done</p>}
       <div className="btn-row tasks-cell-actions">
         <Button variant="quiet" icon="plus" onClick={() => editor.create({ projectId, status: "todo" })}>Add task</Button>
-        <Button variant="quiet" icon="board" onClick={openBoard}>Open board</Button>
+        <Button variant="quiet" icon="kanban" onClick={openBoard}>Open board</Button>
       </div>
       {editor.dialog}
     </MosaicCell>

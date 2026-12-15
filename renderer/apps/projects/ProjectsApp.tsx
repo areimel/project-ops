@@ -103,8 +103,8 @@ export default function ProjectsApp() {
   if (status === "error") {
     return (
       <div className="app-root projects projects-center">
-        <EmptyState icon="warning" title="Projects could not be loaded" body={api.error ?? undefined}
-          action={<Button variant="quiet" icon="refresh" onClick={() => void api.reload()}>Try again</Button>} />
+        <EmptyState icon="warning-box" title="Projects could not be loaded" body={api.error ?? undefined}
+          action={<Button variant="quiet" icon="reload" onClick={() => void api.reload()}>Try again</Button>} />
       </div>
     );
   }

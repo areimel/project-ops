@@ -71,15 +71,15 @@ export default function TasksApp() {
   if (status === "error") {
     return (
       <div className="app-root tasks tasks-center">
-        <EmptyState icon="warning" title="Tasks could not be loaded" body={api.error ?? undefined}
-          action={<Button variant="quiet" icon="refresh" onClick={() => void api.reload()}>Try again</Button>} />
+        <EmptyState icon="warning-box" title="Tasks could not be loaded" body={api.error ?? undefined}
+          action={<Button variant="quiet" icon="reload" onClick={() => void api.reload()}>Try again</Button>} />
       </div>
     );
   }
   if (tasks.length === 0) {
     return (
       <div className="app-root tasks tasks-center">
-        <EmptyState icon="board" title="No tasks yet" body="Plan the work on your projects as cards on a board: backlog, to do, in progress and done."
+        <EmptyState icon="kanban" title="No tasks yet" body="Plan the work on your projects as cards on a board: backlog, to do, in progress and done."
           action={<Button variant="primary" icon="plus" onClick={() => add("todo")}>New task</Button>} />
         {editor.dialog}
       </div>

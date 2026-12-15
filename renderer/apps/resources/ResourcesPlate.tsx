@@ -42,7 +42,7 @@ export function ResourcesPlate({ counts, refresh, now, canRefresh, onRefresh }: 
           {" · next "}{nextRefreshLabel(refresh.nextRunAt, now)}
         </span>
         {refresh.running && <span className="resources-plate-running"><Spinner label="Refreshing" />Refreshing</span>}
-        <Button variant="quiet" icon="refresh" disabled={refresh.running || !canRefresh}
+        <Button variant="quiet" icon="reload" disabled={refresh.running || !canRefresh}
           title={canRefresh ? undefined : "Add a token to a GitHub or Cloudflare service first."} onClick={onRefresh}>Refresh</Button>
       </footer>
     </div>

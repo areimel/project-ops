@@ -59,7 +59,7 @@ export function TaskFeed({ span, narrowSpan }: { span?: number; narrowSpan?: 6 |
       {more > 0 && <p className="hint dashboard-feed-more">+{more} more open</p>}
       <div className="btn-row dashboard-feed-actions">
         <Button variant="quiet" icon="plus" onClick={() => editor.create({ status: "todo" })}>Add task</Button>
-        <Button variant="quiet" icon="board" onClick={() => openTasksBoard(navigate)}>Open board</Button>
+        <Button variant="quiet" icon="kanban" onClick={() => openTasksBoard(navigate)}>Open board</Button>
       </div>
       {editor.dialog}
     </MosaicCell>

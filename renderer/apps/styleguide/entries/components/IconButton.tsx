@@ -53,8 +53,8 @@ export const entry = {
       label: "Active (active prop)",
       render: () => (
         <div className="styleguide-row">
-          <IconButton icon="settings" label="Settings" active={false} onClick={() => {}} />
-          <IconButton icon="settings" label="Close settings" active onClick={() => {}} />
+          <IconButton icon="sliders" label="Settings" active={false} onClick={() => {}} />
+          <IconButton icon="sliders" label="Close settings" active onClick={() => {}} />
         </div>
       ),
     },
@@ -78,7 +78,7 @@ export const entry = {
               <IconButton icon="terminal" label="Open terminal here" onClick={() => {}} />
               <IconButton icon="copy" label="Copy path" onClick={() => {}} />
               <IconButton icon="pin" label="Pin to the top" aria-pressed={pinned} onClick={() => set(!pinned)} />
-              <IconButton icon="pencil" label="Edit project" onClick={() => {}} />
+              <IconButton icon="edit" label="Edit project" onClick={() => {}} />
             </div>
           )}
         </Live>

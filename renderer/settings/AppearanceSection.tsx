@@ -56,7 +56,7 @@ export function AppearanceSection() {
           {invalid && <p className="settings-note is-error" role="alert">Enter a hex colour such as #3366cc.</p>}
           {!invalid && settings.accent && accentIsHardToRead(settings.accent, themed.surface) && (
             <p className="settings-note is-warning" role="status">
-              <Icon name="warning" size={16} />
+              <Icon name="warning-box" size={16} />
               This accent is hard to read on the current background.
             </p>
           )}

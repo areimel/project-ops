@@ -44,9 +44,9 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
       <Toolbar label="Project" inset="page" className="projects-dossier-bar">
         <Button variant="quiet" onClick={onBack}>All projects</Button>
         <span className="btn-row">
-          <Button variant="quiet" icon="refresh" onClick={() => a.refresh(p.id)}>Refresh</Button>
+          <Button variant="quiet" icon="reload" onClick={() => a.refresh(p.id)}>Refresh</Button>
           <IconButton icon="pin" label={p.pinned ? "Unpin" : "Pin to the top"} aria-pressed={p.pinned} onClick={() => a.togglePin(p.id)} />
-          <Button variant="quiet" icon="pencil" onClick={() => a.edit(p.id)}>Edit</Button>
+          <Button variant="quiet" icon="edit" onClick={() => a.edit(p.id)}>Edit</Button>
         </span>
       </Toolbar>
       <div className="scroll-area projects-dossier-scroll">
