@@ -5,7 +5,7 @@ import { RESOURCES_APP_ID } from "./resourcesModel";
 export const resources: AppDefinition = {
   id: RESOURCES_APP_ID,
   name: "Resources",
-  icon: "speed-medium",
+  icon: "server",
   summary: "Usage meters, renewals and links for the services you pay for.",
   component: lazy(() => import("./ResourcesApp")),
   commands: [

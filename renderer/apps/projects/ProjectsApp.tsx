@@ -111,7 +111,7 @@ export default function ProjectsApp() {
   if (projects.length === 0) {
     return (
       <div className="app-root projects projects-center">
-        <EmptyState icon="folder" title="No projects yet"
+        <EmptyState icon="folder-plus" title="No projects yet"
           body="Add a folder that holds your projects and each one inside it is listed here. Or add a single project folder."
           action={<div className="btn-row projects-empty-actions">
             <Button variant="primary" icon="plus" onClick={addRoot}>Add a scan folder</Button>
@@ -140,7 +140,7 @@ export default function ProjectsApp() {
         <ActiveFilters filters={view.filters} onChange={view.setFilters} onClear={view.clear} />
         <div className="scroll-area projects-scroll">
           {view.results.length === 0 ? (
-            <EmptyState icon="filter" title="No projects match" body="Nothing fits the search and filters you have set."
+            <EmptyState icon="search" title="No projects match" body="Nothing fits the search and filters you have set."
               action={<Button variant="quiet" icon="close" onClick={view.clear}>Clear filters</Button>} />
           ) : pinned.length > 0 && others.length > 0 ? (<>
             <SectionHead title="Pinned" className="projects-group" />

@@ -5,7 +5,7 @@ import type { AppDefinition } from "../types";
 export const styleguide: AppDefinition = {
   id: "styleguide",
   name: "Styleguide",
-  icon: "notes",
+  icon: "colors-swatch",
   summary: "A catalogue of every token, component and pattern, in light and dark.",
   component: /* @__PURE__ */ lazy(() => (__STYLEGUIDE__ ? import("./StyleguideApp") : Promise.reject(new Error("Not in this build")))),
 };
