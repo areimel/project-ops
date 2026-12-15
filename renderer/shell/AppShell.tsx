@@ -4,7 +4,7 @@ import { APPS } from "../apps/registry";
 import { Spinner } from "../components/common/Spinner";
 import { ToastHost, useToasts } from "../components/common/Toast";
 import { useWindowState } from "../hooks/useWindowState";
-import { useSetting } from "../hooks/useSettings";
+import { onSettingsSaveFailed, useSetting } from "../hooks/useSettings";
 import { useTheme } from "../theme/useTheme";
 import { CREDITS } from "../utils/credits";
 import { IS_MAC } from "../utils/platform";
@@ -49,6 +49,9 @@ export function AppShell() {
   const toggleSidebar = useCallback(() => {
     setCollapsed((c) => { saveSidebarState({ collapsed: !c }); return !c; });
   }, []);
+
+  // A settings change that main could not save is not made; the owner is told here, whichever screen asked.
+  useEffect(() => onSettingsSaveFailed((message) => toasts.push("error", message)), [toasts.push]);
 
   const badges = useNavBadges();
   const newsStrip = useNewsStripModel();

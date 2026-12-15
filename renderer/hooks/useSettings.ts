@@ -1,5 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { defaultSettings, type Settings } from "../../shared/settings";
+import { errorMessage } from "../utils/errorMessage";
 import { createPushStore } from "./pushStore";
 
 /** Defaults until `settings:get` resolves; then follows `settings:changed`. */
@@ -9,8 +10,23 @@ const store = createPushStore<Settings>({
   initial: defaultSettings(),
 });
 
+// Who hears a failed save (the shell shows it as a toast). Main changes nothing when a save fails, so the
+// controls keep showing the saved value; the owner still has to be told the change did not happen.
+const saveFailedListeners = new Set<(message: string) => void>();
+
+export function onSettingsSaveFailed(cb: (message: string) => void): () => void {
+  saveFailedListeners.add(cb);
+  return () => { saveFailedListeners.delete(cb); };
+}
+
 async function patchSettings(patch: Partial<Settings>): Promise<void> {
-  store.set(await window.app.invoke("settings:set", patch));
+  try {
+    store.set(await window.app.invoke("settings:set", patch));
+  } catch (e) {
+    const message = errorMessage(e);
+    for (const cb of [...saveFailedListeners]) cb(message);
+    throw e;
+  }
 }
 
 export function useSettings(): [Settings, (patch: Partial<Settings>) => Promise<void>] {

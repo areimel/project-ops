@@ -81,6 +81,6 @@ export function resetData(): void {
   clearTokens();
   clearItems();
   clearSeenAt();
-  resetSettings();
-  pushAll();
+  // A failed settings clear throws (RESET_FAILED) after the data went, so the page is told either way.
+  try { resetSettings(); } finally { pushAll(); }
 }
