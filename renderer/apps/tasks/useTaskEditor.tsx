@@ -1,8 +1,9 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ProjectView } from "../../../shared/projects/view";
 import type { useAttempt } from "../../hooks/useAttempt";
 import type { useTasks } from "../../hooks/useTasks";
 import { useShell } from "../../shell/ShellContext";
+import { editTargetGone } from "../../utils/editTarget";
 import { TaskDialog } from "./TaskDialog";
 import type { TaskDefaults } from "./taskDraft";
 import { allTaskTags, projectOptions } from "./tasksModel";
@@ -22,8 +23,11 @@ type Editing = { kind: "edit"; id: string } | { kind: "new"; defaults?: TaskDefa
 export function useTaskEditor({ api, attempt, projects }: Inputs): { dialog: ReactNode; edit(id: string): void; create(defaults?: TaskDefaults): void } {
   const { toast } = useShell();
   const [editing, setEditing] = useState<Editing>(null);
-  const { tasks } = api;
-  const task = editing?.kind === "edit" ? tasks.find((t) => t.id === editing.id) ?? null : null;
+  const { tasks, status } = api;
+  const editingId = editing?.kind === "edit" ? editing.id : null;
+  const gone = editTargetGone(status, editingId, tasks.map((t) => t.id));
+  useEffect(() => { if (gone) setEditing(null); }, [gone]);
+  const task = editingId ? tasks.find((x) => x.id === editingId) ?? null : null;
   const tagSuggestions = useMemo(() => allTaskTags(tasks), [tasks]);
   const options = useMemo(() => projectOptions(projects, task?.projectId ?? null), [projects, task?.projectId]);
 
