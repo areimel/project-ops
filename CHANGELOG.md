@@ -8,6 +8,9 @@
 - Settings > News sets how often the sources are fetched (15 minutes to 6 hours, or off); "Refresh news" in the palette fetches them now
 - A source's Test button shows what it would read before you save it; an address on this computer or a private network is refused
 - News items are a cache: they are not exported, and reset clears them; the news sources are exported
+- The footer is a status bar: the screen's count, when the data was last refreshed, a refresh button and the short version (vX.X.X); the app name and screen name leave it
+- The footer's refresh button rescans your projects, refreshes the usage meters and fetches the news, all at once; Last refreshed shows the oldest of the three, with each in its tooltip
+- Rescan leaves the sidebar's quick actions (F5 still rescans); the news strip's pause button sits right after its lead
 
 ## 0.12.0 - 2026-12-09
 - A sidebar on every screen lists the screens (Dashboard, Projects, Tasks, Resources); the screen buttons leave the title bar
