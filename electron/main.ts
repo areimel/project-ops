@@ -6,6 +6,7 @@ import { argvTargets } from "./features/deepLinkParse";
 import { log } from "./features/logger";
 import { APP_SCHEME_ENTRY, applyDevCsp, registerAppProtocol } from "./features/appProtocol";
 import { initProjects, shutdownProjects } from "./features/projects";
+import { initScanSchedule } from "./features/scanSchedule";
 import { closeDb } from "./store/db";
 import { initTasks } from "./features/tasks";
 import { initResources } from "./features/resources";
@@ -68,7 +69,8 @@ if (!app.requestSingleInstanceLock()) {
     const dev = process.env.VITE_DEV_SERVER_URL;
     if (dev) applyDevCsp(dev); else registerAppProtocol();
     registerIpc();
-    initProjects();        // pushes only; no scan at startup (scans run when a root is added and on demand)
+    initProjects();        // pushes only; scans run when a root is added, on demand and on the schedule below
+    initScanSchedule();    // automatic rescans (Settings > Projects), the first 20 s after start
     initResources();
     initUsage();
     initNews();

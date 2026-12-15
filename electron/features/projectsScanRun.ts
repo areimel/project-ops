@@ -15,6 +15,12 @@ import { finishScan, gitTargets, statTargets, visibleCount, zipMap } from "./pro
 
 let latest = 0;
 let active = false;   // a current scan is in flight (the page has been told scanning: true)
+let startedAt: number | null = null;   // when the last scan of any kind started; the schedule counts from it
+
+/** A current (not superseded) scan is running. */
+export const isScanning = (): boolean => active;
+/** When the last scan started, manual or automatic; null before the first. */
+export const lastScanStartedAt = (): number | null => startedAt;
 
 function setScanning(scanning: boolean): void {
   active = scanning;
@@ -31,6 +37,7 @@ export async function scan(): Promise<ScanResult> {
   const mine = ++latest;
   const isCurrent = (): boolean => mine === latest;
   const check = (): void => { if (!isCurrent()) throw supersededError(); };
+  startedAt = Date.now();
   setScanning(true);
   try {
     const roots = rootsStore().list();
