@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cx } from "../../utils/cx";
 import { isHeld, stripDuration, stripMode, toggleLabel } from "./newsStripModel";
+import { Icon, type IconName } from "./Icon";
 import { IconButton } from "./IconButton";
 import type { StatusTone } from "./StatusDot";
 
@@ -14,6 +15,8 @@ interface Props {
   onOpen(id: string): void;
   /** The lead block was activated (the shell opens the News section). */
   onLead?(): void;
+  /** A mark before the lead text (the strip knows no kinds; the caller picks it). */
+  leadIcon?: IconName;
   ariaLabel?: string;
 }
 
@@ -53,7 +56,7 @@ function ItemList({ items, onOpen, hidden, listRef }: {
 }
 
 /** A one-line chyron: a fixed lead block, the pause button, then the items sliding right to left at a constant speed. Generic: no news sources, no IPC. */
-export function NewsStrip({ items, lead, onOpen, onLead, ariaLabel = "News" }: Props) {
+export function NewsStrip({ items, lead, onOpen, onLead, leadIcon, ariaLabel = "News" }: Props) {
   const reduced = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -82,14 +85,15 @@ export function NewsStrip({ items, lead, onOpen, onLead, ariaLabel = "News" }: P
 
   const mode = stripMode(reduced, sizes.track, sizes.viewport);
   const held = isHeld({ userPaused, hover, focus });
+  const leadMark = leadIcon ? <span className="news-strip-lead-icon"><Icon name={leadIcon} size={14} /></span> : null;
   const style = { "--news-strip-shift": `${sizes.track}px`, "--news-strip-time": `${stripDuration(sizes.track)}s` } as CSSProperties;
 
   return (
     <section className={cx("news-strip", `news-strip-${mode}`, lead.alert && "news-strip-alert", held && "is-held")} aria-label={ariaLabel}>
       {onLead ? (
-        <button type="button" className={cx("news-strip-lead", `tone-${lead.tone ?? "accent"}`)} onClick={onLead}>{lead.text}</button>
+        <button type="button" className={cx("news-strip-lead", `tone-${lead.tone ?? "accent"}`)} onClick={onLead}>{leadMark}{lead.text}</button>
       ) : (
-        <span className={cx("news-strip-lead", `tone-${lead.tone ?? "accent"}`)}>{lead.text}</span>
+        <span className={cx("news-strip-lead", `tone-${lead.tone ?? "accent"}`)}>{leadMark}{lead.text}</span>
       )}
       {mode === "reduced" ? null : (
         <IconButton icon={userPaused ? "play" : "pause"} label={toggleLabel(userPaused)} className="news-strip-toggle"

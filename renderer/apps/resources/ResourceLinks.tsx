@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ResourceLinkView } from "../../../shared/resources/links";
 import { Button } from "../../components/common/Button";
+import { EmptyState } from "../../components/common/EmptyState";
 import { Icon } from "../../components/common/Icon";
 import { IconButton } from "../../components/common/IconButton";
 import { MosaicCell } from "../../components/common/Mosaic";
@@ -27,7 +28,7 @@ export function ResourceLinks({ links, error, full, onOpen, onEdit, onAdd }: Pro
       {error ? (
         <p className="hint resources-hint">{error}</p>
       ) : groups.length === 0 ? (
-        <p className="hint resources-hint">Keep the tools you open all the time here: hosting, domains, analytics. They open in your browser.</p>
+        <EmptyState icon="link" title="No links yet" body="Keep the tools you open all the time here: hosting, domains, analytics. They open in your browser." />
       ) : (
         <div className="card-grid resources-links">
           {groups.map((g) => (

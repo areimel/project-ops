@@ -49,7 +49,7 @@ export function NewsSection({ onOpenSources }: Props) {
     content = null;
   } else if (body === "no-sources") {
     content = (
-      <EmptyState icon="speed-medium" title="No news sources yet"
+      <EmptyState icon="rss" title="No news sources yet"
         body="Follow the status pages and release feeds of the services your projects depend on. An outage, a maintenance window or a new version shows here and in the strip at the top."
         action={<Button variant="primary" onClick={onOpenSources}>Choose sources</Button>} />
     );

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  formatAmount, freshnessLabel, meterAmounts, meterLevel, meterPercent, nextRefreshLabel, plateReadouts, renewalCode,
+  formatAmount, freshnessLabel, meterAmounts, meterLevel, meterPercent, nextRefreshLabel, plateReadouts, providerIcon, renewalCode,
   renewalCountdown, renewalRows, resetLabel, resetsIn, serviceLevel, sortServices, titleCount,
 } from "../../renderer/apps/resources/resourcesModel";
 import type { Meter, ServiceView } from "../../shared/usage/services";
@@ -121,5 +121,13 @@ describe("plate, sort and title", () => {
     expect(titleCount({ services: 4, nearLimit: 1, over: 1, renewalsSoon: 0 })).toBe("2 services near a limit");
     expect(titleCount({ services: 1, nearLimit: 0, over: 0, renewalsSoon: 0 })).toBe("1 service");
     expect(titleCount({ services: 0, nearLimit: 0, over: 0, renewalsSoon: 0 })).toBeUndefined();
+  });
+});
+
+describe("providerIcon", () => {
+  it("names a mark per provider", () => {
+    expect(providerIcon("github")).toBe("github");
+    expect(providerIcon("cloudflare")).toBe("cloud");
+    expect(providerIcon("custom")).toBe("server");
   });
 });

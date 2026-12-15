@@ -1,10 +1,11 @@
 import { PROVIDER_LABELS, isLiveProvider, type ServiceView } from "../../../shared/usage/services";
 import { Badge } from "../../components/common/Badge";
 import { Button } from "../../components/common/Button";
+import { Icon } from "../../components/common/Icon";
 import { Card } from "../../components/common/Card";
 import { cx } from "../../utils/cx";
 import { MeterBar } from "./MeterBar";
-import { freshnessLabel, levelTone, serviceLevel } from "./resourcesModel";
+import { freshnessLabel, providerIcon, levelTone, serviceLevel } from "./resourcesModel";
 
 interface Props {
   service: ServiceView;
@@ -25,7 +26,7 @@ export function ServiceCard({ service: s, now, refreshing, onOpen, onEdit, onRef
     <Card className={cx("resources-service", tone && `tone-${tone}`)} aria-label={s.name}>
       <header className="resources-service-head">
         <h3 className="resources-service-name">{s.name}</h3>
-        <Badge variant="outline">{PROVIDER_LABELS[s.provider]}</Badge>
+        <span className="resources-service-provider"><Icon name={providerIcon(s.provider)} size={14} /><Badge variant="outline">{PROVIDER_LABELS[s.provider]}</Badge></span>
       </header>
       {(s.account !== "" || s.plan !== "") && (
         <p className="resources-service-meta">{[s.account, s.plan].filter((x) => x !== "").join(" · ")}</p>

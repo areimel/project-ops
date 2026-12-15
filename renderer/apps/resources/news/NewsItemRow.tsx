@@ -1,8 +1,9 @@
 import type { NewsItemView } from "../../../../shared/news/items";
+import { Icon } from "../../../components/common/Icon";
 import { Badge } from "../../../components/common/Badge";
 import { cx } from "../../../utils/cx";
 import { stamp } from "../../../utils/format";
-import { isNew, kindTone, relativeTime } from "./newsModel";
+import { isNew, kindIcon, kindTone, relativeTime } from "./newsModel";
 import { kindLabel } from "./newsSectionModel";
 
 interface Props {
@@ -20,7 +21,7 @@ export function NewsItemRow({ item, now, seenAt, compact, onOpen }: Props) {
   const fresh = isNew(item, seenAt);
   return (
     <li className={cx("resources-news-row", `tone-${tone}`, compact && "is-compact", tone === "muted" && "is-quiet")}>
-      <span className="resources-news-kind"><Badge variant="outline">{kindLabel(item)}</Badge></span>
+      <span className="resources-news-kind"><Icon name={kindIcon(item.kind)} size={12} /><Badge variant="outline">{kindLabel(item)}</Badge></span>
       <div className="resources-news-main">
         <div className="resources-news-line">
           {item.hasLink

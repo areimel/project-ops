@@ -28,7 +28,7 @@ export function ShellNewsStrip({ model }: { model: NewsStripModel }) {
   const { open } = useNewsFeed();
   const attempt = useAttempt();
   return (
-    <NewsStrip items={model.items} lead={model.lead} ariaLabel="News"
+    <NewsStrip items={model.items} lead={model.lead} leadIcon={model.lead.icon} ariaLabel="News"
       onOpen={(id) => void attempt(() => open(id))} onLead={() => openNewsSection(navigate)} />
   );
 }
