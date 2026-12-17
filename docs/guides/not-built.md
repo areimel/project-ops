@@ -2,10 +2,6 @@
 
 These are outlines of what each missing feature takes, written from reading this codebase and general knowledge of Electron. None of it has been built or tested here. Treat each as a starting point to check, not as instructions.
 
-## Auto-update
-
-Apps update themselves by downloading a newer build from a feed (usually GitHub Releases). With electron-builder the usual package is `electron-updater`, plus a `publish` entry in `electron-builder.yml`, an update check in main (`features/updater.ts`) and a "restart to update" prompt that goes through the shell (a new `app:` channel or event). Gotcha: updating needs signed builds on macOS and is far smoother signed on Windows, and Linux support depends on the package format (check which targets your `electron-updater` version can update; a plain `.deb` installed through `install.sh` is updated by installing a new one). Also decide what happens to the close guard when an update restarts the app.
-
 ## Multiple windows
 
 Today there is one window: `window.ts` keeps a single `win`, `getWindow()` returns it, `emit()` sends to it, `handle()` accepts calls only from its top frame, and window state, the close guard and `app:ready` are single values. Multiple windows means a registry of windows, `emit` and the sender check working per window, a guard and saved bounds per window, and the single-instance rule deciding which window a deep link goes to. Gotcha: every module that calls `getWindow()` (the folder dialogs and `addFolder` in `features/projects.ts`, export and import in `store/dataTransfer.ts`, deep links, `emit`) must say which window it means.
