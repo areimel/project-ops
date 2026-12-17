@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   statusLine, attentionIcon,  STALE_DAYS, UNSORTED_FILTER, attentionItems, breakdown, breakdownFilter, calendarDayText, commitCalendar, lastScanAt, latestEvents,
-  launchSchedule, statusCounts, taskAttention, withTaskAttention,
+  launchSchedule, statusCounts, taskAttention, updateAttention, withTaskAttention,
 } from "../../renderer/apps/dashboard/intelModel";
 import type { AttentionItem, AttentionKind, Launch } from "../../renderer/apps/dashboard/intelModel";
 import { UNCATEGORISED, defaultFilters } from "../../renderer/apps/projects/projectsModel";
 import { localDayKey } from "../../shared/projects/record";
 import type { ProjectView } from "../../shared/projects/view";
+import { IDLE_UPDATE, type UpdateState } from "../../shared/update";
 
 let n = 0;
 function project(o: Partial<ProjectView> = {}): ProjectView {
@@ -250,5 +251,34 @@ describe("attentionIcon", () => {
   it("picks a mark by kind", () => {
     const icons = { missing: "folder-x", dirty: "git-commit", stale: "hourglass", unsorted: "label", tasks: "calendar-alert", usage: "speed-fast", news: "siren" };
     for (const [kind, icon] of Object.entries(icons)) expect(attentionIcon({ kind: kind as AttentionKind })).toBe(icon);
+  });
+});
+
+describe("updateAttention", () => {
+  const release = { version: "0.2.0", date: null, notes: "" };
+  const state = (over: Partial<UpdateState> = {}): UpdateState =>
+    ({ ...IDLE_UPDATE, current: "0.1.0", enabled: true, phase: "available", release, canInstall: true, ...over });
+
+  it("gives one accent row for a release the page points at", () => {
+    expect(updateAttention(state(), "")).toEqual([
+      { kind: "update", projectId: null, name: "Project Ops 0.2.0", detail: "Update available", tone: "accent" },
+    ]);
+    expect(updateAttention(state({ phase: "ready" }), "")[0].detail).toBe("Ready to install");
+    expect(updateAttention(state({ phase: "downloading" }), "")[0].detail).toBe("Downloading the update");
+    expect(attentionIcon({ kind: "update" })).toBe("package");
+  });
+
+  it("gives none for a skipped release, a dev build or no release", () => {
+    expect(updateAttention(state(), "0.2.0")).toEqual([]);
+    expect(updateAttention(state({ enabled: false }), "")).toEqual([]);
+    expect(updateAttention(state({ phase: "current", release: null }), "")).toEqual([]);
+  });
+
+  it("goes after the danger rows, and the status line does not count it as a project", () => {
+    const danger: AttentionItem = { kind: "missing", projectId: "a", name: "a", detail: "", tone: "danger" };
+    const dirty: AttentionItem = { kind: "dirty", projectId: "b", name: "b", detail: "", tone: "accent" };
+    const rows = withTaskAttention([danger, dirty], updateAttention(state(), ""));
+    expect(rows.map((r) => r.kind)).toEqual(["missing", "update", "dirty"]);
+    expect(statusLine(updateAttention(state(), ""), []).clear).toBe(true);
   });
 });

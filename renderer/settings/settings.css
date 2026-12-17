@@ -45,6 +45,11 @@
 .settings-note.is-warning, .settings-note.is-error { color: var(--danger-text); }
 .settings-muted { color: var(--text-muted); font-size: var(--fs-md); }
 
+/* About > Updates: the switch with its words, the state, then the buttons. */
+.settings-updates { display: grid; gap: var(--sp-2); min-width: 0; }
+.settings-updates-switch { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-md); cursor: pointer; }
+.settings-updates-status { margin: 0; }
+
 /* About: trait rows, key in the mono label style, value in body text. */
 .settings-about-facts, .settings-about-facts dd, .settings-about-list { margin: 0; padding: 0; }
 .settings-about-facts { display: grid; grid-template-columns: max-content 1fr; font-size: var(--fs-md); border-bottom: var(--line-w) solid var(--line); }

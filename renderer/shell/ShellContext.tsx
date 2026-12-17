@@ -14,6 +14,8 @@ export interface ShellApi {
   confirm(o: ConfirmOptions): Promise<boolean>;
   /** Tooltip text for a command id of the active app or the shell ("Pin note (Ctrl+P)"), from the command table. */
   hint(id: string): string;
+  /** Opens the one update dialog (the dashboard's update row, Settings > About). */
+  openUpdate(): void;
 }
 
 /** What the hooks below need from the shell but apps never see. */

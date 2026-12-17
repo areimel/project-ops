@@ -43,4 +43,11 @@
 .shell-footer-refresh:focus-visible { outline-offset: -3px; }
 .shell-footer-state { color: var(--tone-text); }
 .shell-footer-state.is-unsaved { --tone-text: var(--text); }
+/* The footer cell: an accent button at the footer's height, ruled like the other cells. */
+.shell-footer-update {
+  border: 0; border-left: var(--line-w) solid var(--line); border-radius: 0; background: none; cursor: pointer;
+  color: var(--accent-text); font: inherit;
+}
+.shell-footer-update:hover { background: var(--hover); }
+.shell-footer-update:focus-visible { outline-offset: -3px; }
 @media (max-width: 760px) { .shell-footer-count, .shell-footer-refreshed { display: none; } }

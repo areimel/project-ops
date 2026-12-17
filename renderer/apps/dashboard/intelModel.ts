@@ -10,6 +10,8 @@ import type { ServiceView } from "../../../shared/usage/services";
 import { meterAmounts, meterLevel, meterPercent, renewalCountdown } from "../resources/resourcesModel";
 import { plural } from "../../utils/plural";
 import { byName } from "../../utils/byName";
+import { brand } from "../../../shared/brand";
+import { showsUpdateNotice, type UpdateState } from "../../../shared/update";
 
 export interface StatusCounts { total: number; active: number; paused: number; archived: number; dirty: number; missing: number }
 
@@ -34,13 +36,13 @@ export function lastScanAt(projects: readonly ProjectView[]): number | null {
 
 export const STALE_DAYS = 30;
 
-export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks" | "usage" | "news";
+export type AttentionKind = "missing" | "dirty" | "stale" | "unsorted" | "tasks" | "usage" | "news" | "update";
 
 /** The kinds that name a project (the status line counts these only). */
 const PROJECT_KINDS: readonly AttentionKind[] = ["missing", "dirty", "stale"];
 /** The mark before an attention row, by what it is about. */
 export const ATTENTION_ICONS: Record<AttentionKind, IconName> = {
-  missing: "folder-x", dirty: "git-commit", stale: "hourglass", unsorted: "label", tasks: "calendar-alert", usage: "speed-fast", news: "siren",
+  missing: "folder-x", dirty: "git-commit", stale: "hourglass", unsorted: "label", tasks: "calendar-alert", usage: "speed-fast", news: "siren", update: "package",
 };
 export const attentionIcon = (item: Pick<AttentionItem, "kind">): IconName => ATTENTION_ICONS[item.kind];
 
@@ -86,6 +88,18 @@ export function withTaskAttention(items: readonly AttentionItem[], taskRows: rea
 
 /** News rows (open incidents, danger) go in the same place: after the task rows, before the first lesser row. */
 export const withNewsAttention = withTaskAttention;
+
+/**
+ * The app's own update as one row (kind "update", accent, no project) while the page points at a release: the
+ * shell's footer cell shows on the same rule (`showsUpdateNotice`). It opens the update dialog.
+ */
+export function updateAttention(state: UpdateState, skipped: string): AttentionItem[] {
+  if (!state.release || !showsUpdateNotice(state, skipped)) return [];
+  const detail = state.phase === "ready" ? "Ready to install"
+    : state.phase === "downloading" ? "Downloading the update"
+      : state.phase === "installing" ? "Installing the update" : "Update available";
+  return [{ kind: "update", projectId: null, name: `${brand.name} ${state.release.version}`, detail, tone: "accent" }];
+}
 
 /** A renewal this close (in days, today included) gets a row. */
 export const RENEWAL_ROW_DAYS = 7;

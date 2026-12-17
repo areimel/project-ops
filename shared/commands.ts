@@ -21,6 +21,7 @@ export const SHELL_COMMANDS: readonly CommandSpec[] = [
   { id: "shell.fullscreen", label: "Fullscreen", group: "View", accelerator: "F11" },
   { id: "shell.home", label: "Go home", group: "Go", accelerator: "CmdOrCtrl+Shift+H" },
   { id: "shell.shortcuts", label: "Keyboard shortcuts", group: "Help", keys: ["?"] },
+  { id: "shell.check-updates", label: "Check for updates", group: "Help" },
 ];
 
 /** "go.<id>" commands, CmdOrCtrl+1..9 by registry order. None for a single app: shell.home already goes there. */
