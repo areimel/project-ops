@@ -1,7 +1,7 @@
 // Pure step between an adapter's raw items and the store (no electron): clean text, classify, merge, retain.
 // Tested in tests/main/newsCore.test.ts.
 import { createHash } from "node:crypto";
-import { line } from "../../../shared/collections/heal";
+import { line, text } from "../../../shared/collections/heal";
 import type { NewsItem, NewsItemState, NewsItemView, NewsTestItem, RawNewsItem } from "../../../shared/news/items";
 import { NEWS_LIMITS, type NewsItemKind, type NewsSourceItemKind } from "../../../shared/news/sources";
 import { healLink } from "../../../shared/projects/record";
@@ -44,7 +44,7 @@ function dropBlocks(s: string, tag: string): string {
 
 const BREAKS = new Set(["br", "/p", "/li", "/div", "p", "li", "div"]);
 
-function stripTags(s: string): string {
+function stripTags(s: string, brk = " "): string {
   let out = "", i = 0;
   while (i < s.length) {
     const a = s.indexOf("<", i);
@@ -54,7 +54,7 @@ function stripTags(s: string): string {
     const gt = s.indexOf(">", a);
     if (gt < 0) return out;   // an unclosed tag swallows the rest
     const m = /^\/?[a-z0-9]+/i.exec(s.slice(a + 1, Math.min(gt, a + 40)).trimStart());
-    out += m && BREAKS.has(m[0].toLowerCase()) ? " " : "";
+    out += m && BREAKS.has(m[0].toLowerCase()) ? brk : "";
     i = gt + 1;
   }
   return out;
@@ -74,6 +74,18 @@ export function cleanText(x: unknown, max: number): string {
   if (typeof x !== "string") return "";
   const bounded = x.length > 200_000 ? x.slice(0, 200_000) : x;
   return line(decodeEntities(stripTags(dropBlocks(dropBlocks(bounded, "script"), "style"))), max);
+}
+
+/**
+ * Like cleanText, but one line per paragraph or list item (release notes): a list item starts with "- ", spaces
+ * inside a line are collapsed and empty lines are dropped.
+ */
+export function cleanLines(x: unknown, max: number): string {
+  if (typeof x !== "string") return "";
+  const bounded = (x.length > 200_000 ? x.slice(0, 200_000) : x).replace(/<li\b[^>]{0,200}>/gi, "\n- ");
+  const plain = decodeEntities(stripTags(dropBlocks(dropBlocks(bounded, "script"), "style"), "\n"));
+  const lines = plain.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/[ \t\u00a0]+/g, " ").trim());
+  return text(lines.filter((l) => l !== "" && l !== "-").join("\n"), max);
 }
 
 export function classifyKind(title: string, summary: string): NewsItemKind {

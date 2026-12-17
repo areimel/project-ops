@@ -58,3 +58,11 @@ mac:
   category: public.app-category.developer-tools
   icon: build/icon.png
 artifactName: project-ops_${version}_${arch}.${ext}
+# Updates (electron/features/update/): the stable GitHub releases of the brand's source repository. `pnpm dist`
+# writes latest-linux.yml beside the .deb and never uploads (--publish never); attach both to the release by hand
+# (docs/guides/release.md). tests/brand.test.ts checks owner and repo against brand.links.source.
+publish:
+  provider: github
+  owner: areimel
+  repo: project-ops
+  releaseType: release

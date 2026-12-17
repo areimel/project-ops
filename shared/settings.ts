@@ -4,6 +4,7 @@ import { isObject } from "./collections/heal";
 import { healCategoryCodes } from "./projects/serial";
 import { isEditorId, isTerminalId, type EditorId, type TerminalId } from "./launchers";
 import { isContrast, isThemeId, type Contrast, type ThemeId } from "./theme";
+import { isVersion } from "./update";
 
 export type ModeSetting = "system" | "light" | "dark";
 export interface Settings {
@@ -23,6 +24,8 @@ export interface Settings {
   autoScan: boolean;         // rescan the scan folders on a schedule; default true
   autoScanMinutes: number;   // integer 1..1440, minutes between automatic scans; kept while autoScan is off
   appIcon: AppIconId;        // shared/appIcon.ts: the window, tray and (packaged Linux) dock icon; default charcoal
+  updateCheck: boolean;      // look for a newer release once a day; default true (Settings > About)
+  updateSkippedVersion: string;   // a release the owner chose to skip (isVersion), "" = none; a newer one shows again
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -44,6 +47,7 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     newsRefreshMinutes: 30, newsStrip: true,
     autoScan: true, autoScanMinutes: 15,
     appIcon: DEFAULT_APP_ICON,
+    updateCheck: true, updateSkippedVersion: "",
   };
 }
 
@@ -77,6 +81,8 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
     out.autoScanMinutes = raw.autoScanMinutes;
   }
   if (isAppIconId(raw.appIcon)) out.appIcon = raw.appIcon;
+  if (typeof raw.updateCheck === "boolean") out.updateCheck = raw.updateCheck;
+  if (raw.updateSkippedVersion === "" || isVersion(raw.updateSkippedVersion)) out.updateSkippedVersion = raw.updateSkippedVersion;
   return out;
 }
 
