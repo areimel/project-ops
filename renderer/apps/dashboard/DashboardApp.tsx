@@ -39,7 +39,7 @@ const PROJECTS_APP = "projects";
 export default function DashboardApp() {
   const api = useProjects();
   const res = useResourceLinks();
-  const { navigate } = useShell();
+  const { navigate, openUpdate } = useShell();
   const attempt = useAttempt();
   const { tasks } = useTasks();
   const { roots } = useRoots();
@@ -105,7 +105,7 @@ export default function DashboardApp() {
     <SituationBoard counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={taskStats}
       line={statusLine(attention, schedule.upcoming)} calendar={calendar} events={events} onShow={show} />
     <Mosaic aria-label="Attention and launches">
-      <AttentionPanel items={attention} span={6} narrowSpan={12} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} onNews={onNews} />
+      <AttentionPanel items={attention} span={6} narrowSpan={12} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} onNews={onNews} onUpdate={openUpdate} />
       <LaunchesPanel schedule={schedule} span={6} narrowSpan={12} onShow={show} />
     </Mosaic>
     <section className="dashboard-section" aria-label="Pinned">

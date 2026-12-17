@@ -17,24 +17,26 @@ interface Props extends PanelSpan {
   onTasks(): void;
   onResources(): void;
   onNews(): void;
+  onUpdate(): void;
 }
 
 const TONE_LABEL = { accent: "Notice", danger: "Problem", muted: "Note", success: "Fine" } as const;
 
-export function AttentionPanel({ items, onShow, onUnsorted, onTasks, onResources, onNews, span, narrowSpan }: Props) {
+export function AttentionPanel({ items, onShow, onUnsorted, onTasks, onResources, onNews, onUpdate, span, narrowSpan }: Props) {
   const [all, setAll] = useState(false);
   const shown = all ? items : items.slice(0, CAP);
   const openItem = (i: AttentionItem) => {
     if (i.kind === "tasks") onTasks();
     else if (i.kind === "usage") onResources();
     else if (i.kind === "news") onNews();
+    else if (i.kind === "update") onUpdate();
     else if (i.kind === "unsorted" || i.projectId === null) onUnsorted();
     else onShow(i.projectId);
   };
   return (
     <MosaicCell label="Needs attention" end={items.length > 0 ? <PanelCount>{items.length}</PanelCount> : undefined} span={span} narrowSpan={narrowSpan}>
       {items.length === 0 ? (
-        <PanelHint>Nothing needs attention. Uncommitted changes, missing folders, stale projects, overdue tasks, open incidents and service limits or renewals show up here.</PanelHint>
+        <PanelHint>Nothing needs attention. Uncommitted changes, missing folders, stale projects, overdue tasks, open incidents, service limits or renewals and app updates show up here.</PanelHint>
       ) : (
         <>
           <Ledger ariaLabel="Items that need attention">

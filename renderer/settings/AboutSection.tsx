@@ -6,6 +6,7 @@ import { Field } from "../components/common/Field";
 import { CHANGELOG } from "../utils/changelog";
 import { CREDITS } from "../utils/credits";
 import { SettingsSection } from "./SettingsSection";
+import { UpdatesField } from "./UpdatesField";
 
 const LINKS: { key: LinkKey; label: string }[] = [
   { key: "website", label: "Website" }, { key: "issues", label: "Report an issue" }, { key: "source", label: "Source code" },
@@ -27,6 +28,7 @@ export function AboutSection() {
           <dt className="label">Chrome</dt><dd>{info?.chrome ?? "Not available"}</dd>
         </dl>
       </Field>
+      <UpdatesField />
       <Field label="Links">
         {LINKS.map((l) => (
           <Button key={l.key} variant="link" onClick={() => { window.app.invoke("links:open", l.key).catch((e: unknown) => console.warn("links:open failed:", e)); }}>{l.label}</Button>

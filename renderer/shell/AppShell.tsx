@@ -30,6 +30,7 @@ import { useShellCommands } from "./useShellCommands";
 import { useShellEvents } from "./useShellEvents";
 import { useSettingsEscape } from "./useSettingsEscape";
 import { useShellNav } from "./useShellNav";
+import { useUpdateNotice } from "./update/useUpdateNotice";
 
 const SettingsScreen = lazy(() => import("../settings/SettingsScreen").then((m) => ({ default: m.SettingsScreen })));
 
@@ -58,14 +59,15 @@ export function AppShell() {
 
   const app = route.view === "app" ? APPS.find((a) => a.id === route.appId) ?? null : null;
   const commands = useMemo(() => activeCommands(app, APPS), [app]);
+  const update = useUpdateNotice({ registry, toast: toasts.push });
   const togglePalette = useCallback(() => setPaletteOpen((v) => !v), []);
   const toggleHelp = useCallback(() => setHelpOpen((v) => !v), []);
 
   useShellCommands({
     registry, commands, activeApp: app, navigate, togglePalette, toggleHelp,
-    commandsEnabled: !paletteOpen && !helpOpen && !confirm.open,
+    commandsEnabled: !paletteOpen && !helpOpen && !confirm.open && !update.open,
   });
-  useSettingsEscape(route.view === "settings" && !paletteOpen && !helpOpen && !confirm.open, () => navigate({ type: "home" }));
+  useSettingsEscape(route.view === "settings" && !paletteOpen && !helpOpen && !confirm.open && !update.open, () => navigate({ type: "home" }));
   useShellEvents({ navigate, confirm: confirm.confirm, guardMessage });
 
   const name = route.view === "settings" ? "Settings" : app?.name ?? brand.name;
@@ -81,8 +83,8 @@ export function AppShell() {
     void navigate({ type: "open", appId }).then((moved) => { if (moved) registry.runWhenReady(commandId); });
   }, [registry, navigate]);
   const api = useMemo<ShellApi>(() => ({
-    route, navigate, toast: toasts.push, confirm: confirm.confirm, hint: hintOf,
-  }), [route, navigate, toasts.push, confirm.confirm, hintOf]);
+    route, navigate, toast: toasts.push, confirm: confirm.confirm, hint: hintOf, openUpdate: update.openDialog,
+  }), [route, navigate, toasts.push, confirm.confirm, hintOf, update.openDialog]);
   const internals = useMemo<ShellInternals>(() => ({ registry, setTitleInfo, setGuard }), [registry, setGuard]);
 
   const logError = (e: Error) => fire(() => window.app.invoke("log:write", "error", `${name}: ${e.stack ?? e.message}`.slice(0, 2000)), "Writing the log");
@@ -112,9 +114,10 @@ export function AppShell() {
           <SidebarActions collapsed={collapsed} hintOf={hintOf} onRun={runQuick} />
         </Sidebar>
         <main className="shell-content" id="content">{content}</main>
-        <ShellFooter news={newsStrip} model={footerModel(route, titleInfo ?? {}, CREDITS.version)} />
+        <ShellFooter news={newsStrip} model={footerModel(route, titleInfo ?? {}, CREDITS.version)} update={update.cell} />
         {paletteOpen && <CommandPalette commands={runnable} onRun={(id) => registry.run(id)} onClose={() => setPaletteOpen(false)} />}
         {helpOpen && <ShortcutHelp commands={commands} onClose={() => setHelpOpen(false)} />}
+        {update.node}
         {confirm.node}
         <ToastHost items={toasts.items} onDismiss={toasts.dismiss} />
       </div>

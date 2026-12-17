@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- The app tells you when a new version is out: a notice in the footer, a row in Needs attention and a one-time message, all opening the update dialog with the release notes
+- On Linux, Install in the update dialog downloads the new version, checks it, asks for your password and restarts the app; Skip this version hides that release until a newer one
+- Where the app cannot install the update itself, the dialog shows the terminal commands to copy and a link to the release page
+- Settings > About shows the update state, checks now, and turns the daily check off; "Check for updates" is in the palette and the Help menu
 - A real app icon: an orange QR-code mark on charcoal, in the dock, the taskbar, the tray and the installer
 - Settings > Appearance picks the app icon: Charcoal (orange on charcoal), Orange (charcoal on orange) or Light (orange on white); on Linux the dock may only show the change after a restart
 - A settings change that cannot be saved is no longer shown as made: the app says so, keeps the saved value, and an import whose settings cannot be saved is undone

@@ -60,8 +60,13 @@ describe("shell commands", () => {
     expect(new Set(accels).size).toBe(accels.length);
     for (const c of SHELL_COMMANDS) expect(SHELL_GROUPS).toContain(c.group);
   });
-  it("each have a key or accelerator, so each shows in the help", () => {
-    for (const c of SHELL_COMMANDS) expect(keysOf(c).length).toBeGreaterThan(0);
+  it("each have a key or accelerator, so each shows in the help, or sit in both the menu and the palette", () => {
+    for (const c of SHELL_COMMANDS) {
+      if (keysOf(c).length > 0) continue;
+      expect(c.menu).not.toBe(false);
+      expect(c.palette).not.toBe(false);
+    }
+    expect(keysOf(SHELL_COMMANDS.find((c) => c.id === "shell.check-updates")!)).toEqual([]);
   });
   it("parse a trailing plus and map arrows to accelerators", () => {
     expect(parseKey("CmdOrCtrl++")).toEqual({ mods: ["CmdOrCtrl"], key: "+" });

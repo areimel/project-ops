@@ -31,6 +31,10 @@ describe("brand matches electron-builder.yml", () => {
     expect(yamlTop("productName")).toBe(brand.name);
     expect(yamlTop("copyright")).toBe(brand.copyright);
   });
+  it("publishes updates to the source repository", () => {
+    const [owner, repo] = new URL(brand.links.source).pathname.split("/").filter(Boolean);
+    expect(builder).toMatch(new RegExp(`^publish:\\s*\\n\\s+provider: github\\n\\s+owner: ${owner}\\n\\s+repo: ${repo}\\n\\s+releaseType: release$`, "m"));
+  });
   it("registers the deep-link scheme", () => {
     expect(builder).toMatch(new RegExp(`^protocols:[\\s\\S]*?schemes:\\s*\\n\\s*- ${brand.scheme}\\s*$`, "m"));
     expect(builder).toContain(`x-scheme-handler/${brand.scheme}`);

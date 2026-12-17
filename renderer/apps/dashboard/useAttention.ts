@@ -5,19 +5,27 @@ import { useServices } from "../../hooks/useServices";
 import { useTasks } from "../../hooks/useTasks";
 import { tasksIntel } from "../tasks/tasksModel";
 import { useNewsFeed } from "../../hooks/useNews";
+import { useSetting } from "../../hooks/useSettings";
+import { useUpdate } from "../../hooks/useUpdate";
 import { newsAttention } from "../resources/news/newsModel";
-import { attentionItems, taskAttention, usageAttention, withNewsAttention, withTaskAttention, type AttentionItem } from "./intelModel";
+import { attentionItems, taskAttention, updateAttention, usageAttention, withNewsAttention, withTaskAttention, type AttentionItem } from "./intelModel";
 
-/** What needs attention (projects, overdue tasks, service limits, open incidents) and the task counts behind it, at time `now`. */
+/** What needs attention (projects, overdue tasks, service limits, open incidents, the app's own update) and the task counts behind it, at time `now`. */
 export function useAttention(now: number): { attention: AttentionItem[]; taskStats: ReturnType<typeof tasksIntel> } {
   const { projects } = useProjects();
   const { tasks } = useTasks();
   const { services } = useServices();
   const { feed } = useNewsFeed();
+  const { state: update } = useUpdate();
+  const [skipped] = useSetting("updateSkippedVersion");
   const taskStats = useMemo(() => tasksIntel(tasks, localDayKey(now)), [tasks, now]);
+  // The update row goes after every danger row (missing folders, overdue tasks, open incidents), before the lesser ones.
   const attention = useMemo(() => [
-    ...withNewsAttention(withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)), newsAttention(feed.items)),
+    ...withTaskAttention(
+      withNewsAttention(withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)), newsAttention(feed.items)),
+      updateAttention(update, skipped),
+    ),
     ...usageAttention(services, now),
-  ], [projects, now, taskStats, services, feed.items]);
+  ], [projects, now, taskStats, services, feed.items, update, skipped]);
   return { attention, taskStats };
 }

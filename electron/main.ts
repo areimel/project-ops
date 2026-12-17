@@ -12,6 +12,7 @@ import { initTasks } from "./features/tasks";
 import { initResources } from "./features/resources";
 import { initNews, shutdownNews } from "./features/news/newsRun";
 import { initUsage, shutdownUsage } from "./features/usageRun";
+import { initUpdate, shutdownUpdate } from "./features/update/update";
 import { createTray, hasTray } from "./features/tray";
 import { initAppIcon } from "./features/appIcon";
 import { registerIpc } from "./ipc/index";
@@ -27,6 +28,7 @@ function shutdown(): void {
   shutdownProjects();
   shutdownUsage();
   shutdownNews();
+  shutdownUpdate();
   closeDb();
 }
 
@@ -76,6 +78,7 @@ if (!app.requestSingleInstanceLock()) {
     initUsage();
     initNews();
     initTasks();
+    initUpdate();          // the app's own updates: a daily check in a packaged build (Settings > About)
     openMainWindow();
     applySettingsToNative();
     const win = getWindow();

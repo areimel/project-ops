@@ -1,0 +1,39 @@
+/* The update dialog and the footer's update cell. Tokens only. */
+
+/* The dialog body: a file plate (hazard band over the version readouts), then status, progress, the way by hand and the notes. */
+.shell-update { display: flex; flex-direction: column; gap: var(--sp-4); }
+.shell-update-band { margin: calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) 0; }
+.shell-update-facts .readout-value { font-size: var(--fs-lg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-update-status, .shell-update-note, .shell-update-error { margin: 0; line-height: var(--lh-body); }
+.shell-update-note { color: var(--text-muted); }
+.shell-update-error { color: var(--danger-text); padding-left: var(--sp-3); border-left: var(--focus-w) solid var(--danger); }
+
+/* The download: a ticked track like the usage meters, the fill in accent, the percent in mono beside it. */
+.shell-update-progress { display: flex; align-items: center; gap: var(--sp-3); }
+.shell-update-bar { position: relative; flex: 1; height: 12px; background: var(--line); }
+.shell-update-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--fill, 0) * 100%); background: var(--accent); }
+.shell-update-bar::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.8;
+  background: repeating-linear-gradient(to right, transparent 0 calc(10% - var(--line-w)), var(--surface) calc(10% - var(--line-w)) 10%);
+}
+.shell-update-percent {
+  min-width: 5ch; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm); color: var(--accent-text); font-weight: var(--fw-bold);
+}
+
+/* The way by hand: the commands in a ruled mono block. */
+.shell-update-fallback { display: flex; flex-direction: column; gap: var(--sp-3); }
+.shell-update-commands {
+  margin: 0; padding: var(--sp-3); overflow-x: auto; background: var(--bg); border: var(--line-w) solid var(--line);
+  border-left: var(--focus-w) solid var(--accent); border-radius: var(--r);
+  font-family: var(--font-mono); font-size: var(--fs-sm); line-height: var(--lh-body); white-space: pre;
+}
+
+/* Release notes: plain text, one paragraph or item per line, in a capped scroll box. */
+.shell-update-notes-block { display: flex; flex-direction: column; gap: var(--sp-2); }
+.shell-update-kicker { margin: 0; color: var(--text-muted); font-size: var(--label-size); }
+.shell-update-notes {
+  max-height: 200px; overflow-y: auto; padding: var(--sp-3); white-space: pre-line; line-height: var(--lh-body);
+  font-size: var(--fs-md); border: var(--line-w) solid var(--line); border-radius: var(--r);
+}
+.shell-update-notes:focus-visible { outline-offset: -2px; }
