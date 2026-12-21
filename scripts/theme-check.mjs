@@ -1,4 +1,4 @@
-// node scripts/theme-check.mjs [theme-id]: checks every theme (or one) against the contrast rules in shared/theme/contrastRules.ts.
+// node scripts/theme-check.mjs [theme-id | plugin-folder]: checks every theme (or one, or every theme of a plugin folder such as plugins/theme-pack) against the contrast rules in shared/theme/contrastRules.ts.
 import { build } from "esbuild";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
