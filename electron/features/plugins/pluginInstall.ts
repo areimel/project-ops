@@ -6,7 +6,7 @@ import { shell } from "electron";
 import { PLUGIN_FILES, PLUGIN_LIMITS, healManifest } from "../../../shared/plugins/manifest";
 import { supersededError } from "../../../shared/superseded";
 import {
-  deletePluginRow, getPluginData, getPluginRow, listPluginRows, patchPluginRow, setPluginData, setPluginEnabled, setRestricted,
+  deletePluginRow, disableAllPlugins, getPluginData, getPluginRow, listPluginRows, patchPluginRow, setPluginData, setPluginEnabled, setRestricted,
 } from "../../store/plugins";
 import { getWindow } from "../../window";
 import { pickFolder } from "../files";
@@ -130,6 +130,13 @@ export function removePlugin(id: string): Promise<void> {
     deletePluginRow(id);
     await rescanPlugins();
   });
+}
+
+/** Allowed in safe mode (it reads no manifest) and outside it: no prompt, switching off never needs one. */
+export function disableAllPluginRows(): number {
+  const n = disableAllPlugins();
+  firePluginsChanged();
+  return n;
 }
 
 export async function openPluginsFolder(): Promise<void> {

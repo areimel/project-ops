@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CommunityPluginView, PluginsState, PluginView } from "../../shared/plugins/view";
-import { communityAction, pluginRowModel, sortPlugins, updatesText } from "../../renderer/settings/pluginsSectionModel";
+import { communityAction, pluginRowModel, sortPlugins, switchedOffText, updatesText } from "../../renderer/settings/pluginsSectionModel";
 
 const open: PluginsState = { restricted: false, safeMode: false };
 const restricted: PluginsState = { restricted: true, safeMode: false };
@@ -149,5 +149,13 @@ describe("sortPlugins", () => {
     const list = [plugin({ id: "c", name: "beta" }), plugin({ id: "b", name: "Alpha" }), plugin({ id: "a", name: "alpha" })];
     expect(sortPlugins(list).map((p) => p.id)).toEqual(["a", "b", "c"]);
     expect(list[0].id).toBe("c");
+  });
+});
+
+describe("switchedOffText", () => {
+  it("counts with the right plural, and says so when nothing was on", () => {
+    expect(switchedOffText(1)).toBe("1 plugin switched off. Restart without safe mode to use plugins again.");
+    expect(switchedOffText(3)).toBe("3 plugins switched off. Restart without safe mode to use plugins again.");
+    expect(switchedOffText(0)).toBe("No plugin was switched on.");
   });
 });

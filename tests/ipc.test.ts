@@ -33,7 +33,7 @@ describe("IPC channel map", () => {
   });
 
   it("the plugins part declares the contract's channels with the right kinds", () => {
-    const invokes = ["list", "themes", "state", "set-restricted", "set-enabled", "install-folder", "remove", "open-folder",
+    const invokes = ["list", "themes", "state", "set-restricted", "set-enabled", "disable-all", "install-folder", "remove", "open-folder",
       "open-author", "data-get", "data-set", "activation", "community", "community-install"];
     for (const v of invokes) expect(IPC[`plugins:${v}` as keyof typeof IPC]?.kind, `plugins:${v}`).toBe("invoke");
     expect(IPC["plugins:changed"].kind).toBe("event");

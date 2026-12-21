@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import {
-  clearPluginsIn, deletePluginRowIn, getPluginDataIn, getPluginRowIn, isRestrictedIn, listPluginRowsIn, patchPluginRowIn,
+  clearPluginsIn, deletePluginRowIn, disableAllPluginsIn, getPluginDataIn, getPluginRowIn, isRestrictedIn, listPluginRowsIn, patchPluginRowIn,
   setPluginDataIn, setRestrictedIn, upsertPluginRowIn, type PluginRow,
 } from "../../electron/store/pluginsCore";
 import { configure, getMeta, migrate, setMeta, userVersion } from "../../electron/store/sql/dbCore";
@@ -31,6 +31,20 @@ describe("plugin storage", () => {
     expect(getPluginRowIn(db, "code-one")?.codeOk).toBe(true);
     upsertPluginRowIn(db, row("code-one", { codeOk: false }));
     expect(listPluginRowsIn(db)[0]?.codeOk).toBe(false);
+  });
+
+  it("disable all switches enabled rows off, clears start marks, and keeps data, codeOk and errors", () => {
+    const db = setup();
+    upsertPluginRowIn(db, row("on-one", { enabled: true, codeOk: true, lastError: "kept", starting: true }));
+    upsertPluginRowIn(db, row("on-two", { enabled: true }));
+    upsertPluginRowIn(db, row("off-one"));
+    setPluginDataIn(db, "on-one", '{"a":1}', 5);
+    expect(disableAllPluginsIn(db)).toBe(2);
+    const rows = listPluginRowsIn(db);
+    expect(rows.every((r) => !r.enabled && !r.starting)).toBe(true);
+    expect(rows.find((r) => r.id === "on-one")).toMatchObject({ codeOk: true, lastError: "kept" });
+    expect(getPluginDataIn(db, "on-one")).toBe('{"a":1}');
+    expect(disableAllPluginsIn(db)).toBe(0);
   });
 
   it("restricted is on with no value, on with '1', off only with '0'", () => {

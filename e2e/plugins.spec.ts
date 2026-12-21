@@ -144,6 +144,27 @@ test.describe("plugins", () => {
     await expect(link(page, "Hello")).toHaveAttribute("aria-current", "page");
   });
 
+  test("safe mode can switch every plugin off and keeps their data", async ({ launch, relaunch }) => {
+    const first = await launch("project-ops://settings");
+    await stubMessageBoxes(first.app, "confirm");
+    await invokeIn(first.page, "plugins:set-restricted", false);
+    await invokeIn(first.page, "plugins:set-enabled", "hello", true);
+    await expect(link(first.page, "Hello")).toBeVisible();
+    await expectText(first.page, "Started in");
+    await invokeIn(first.page, "plugins:data-set", "hello", { greeting: "kept" });
+
+    const safe = await relaunch("project-ops://settings", { args: ["--safe-mode"] });
+    await expectText(safe.page, "You can switch every plugin off here");
+    await safe.page.getByRole("button", { name: "Switch every plugin off" }).click();
+    await expect(toast(safe.page)).toContainText("switched off");
+
+    const { page } = await relaunch("project-ops://settings");
+    const hello = (await invokeIn<PluginRow[]>(page, "plugins:list")).find((p) => p.id === "hello");
+    expect(hello?.enabled).toBe(false);
+    await expect(link(page, "Hello")).toHaveCount(0);
+    expect(await invokeIn(page, "plugins:data-get", "hello")).toEqual({ greeting: "kept" });
+  });
+
   test("safe mode loads nothing", async ({ launch, relaunch }) => {
     const first = await launch("project-ops://settings");
     await stubMessageBoxes(first.app, "confirm");

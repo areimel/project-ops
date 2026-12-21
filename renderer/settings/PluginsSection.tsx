@@ -10,7 +10,7 @@ import { pluginsApi, usePlugins, usePluginsState } from "../hooks/usePlugins";
 import { useRunStatus } from "../plugins/runtimeStore";
 import { CommunityPluginsDialog } from "./CommunityPluginsDialog";
 import { PluginRow } from "./PluginRow";
-import { sortPlugins, updatesText } from "./pluginsSectionModel";
+import { SAFE_NOTICE, sortPlugins, switchedOffText, updatesText } from "./pluginsSectionModel";
 import { SettingsSection } from "./SettingsSection";
 import "./plugins.css";
 
@@ -31,7 +31,12 @@ export function PluginsSection() {
           onChange={(on) => void attempt(() => pluginsApi.setRestricted(on))} />
       </Field>
       {state.safeMode && (
-        <p className="settings-note settings-plugins-safe">Safe mode is on for this run. No plugin is loaded and nothing here can be changed. Restart without it to use plugins again.</p>
+        <>
+          <p className="settings-note settings-plugins-safe">{SAFE_NOTICE}</p>
+          <div className="btn-row">
+            <Button variant="quiet" onClick={() => void attempt(() => pluginsApi.disableAll(), switchedOffText)}>Switch every plugin off</Button>
+          </div>
+        </>
       )}
       {status === "error" && error && <p className="settings-note is-error">{error}</p>}
       {list.length > 0 ? (

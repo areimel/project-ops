@@ -3,7 +3,7 @@
 // the owner asked for by name, which say why they cannot be saved.
 import { getDb, isDbNewer } from "./db";
 import {
-  clearPluginsIn, deletePluginRowIn, getPluginDataIn, getPluginRowIn, isRestrictedIn, listPluginRowsIn, patchPluginRowIn,
+  clearPluginsIn, deletePluginRowIn, disableAllPluginsIn, getPluginDataIn, getPluginRowIn, isRestrictedIn, listPluginRowsIn, patchPluginRowIn,
   setPluginDataIn, setRestrictedIn, upsertPluginRowIn, type PluginRow,
 } from "./pluginsCore";
 
@@ -52,4 +52,10 @@ export function setRestricted(on: boolean): void {
 export function clearPlugins(): void {
   if (isDbNewer()) return;
   clearPluginsIn(getDb());
+}
+
+/** The safe-mode way out: every enabled plugin off. Throws when the file is newer, because nothing could be saved. */
+export function disableAllPlugins(): number {
+  if (isDbNewer()) throw new Error(NEWER_PLUGINS_MESSAGE);
+  return disableAllPluginsIn(getDb());
 }

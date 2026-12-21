@@ -33,6 +33,7 @@ export const pluginsApi = {
   setEnabled: (id: string, on: boolean): Promise<void> => window.app.invoke("plugins:set-enabled", id, on),
   installFolder: (): Promise<{ id: string; name: string } | null> => window.app.invoke("plugins:install-folder"),
   remove: (id: string): Promise<void> => window.app.invoke("plugins:remove", id),
+  disableAll: (): Promise<number> => window.app.invoke("plugins:disable-all"),
   openFolder: (): Promise<void> => window.app.invoke("plugins:open-folder"),
   openAuthor: (id: string): Promise<void> => window.app.invoke("plugins:open-author", id),
   community: (): Promise<CommunityPluginView[]> => window.app.invoke("plugins:community"),

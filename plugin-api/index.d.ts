@@ -17,7 +17,7 @@ export interface PluginCommand { id: string; label: string; run(): void }
 
 export interface PluginScreen {
   name: string;
-  /** A Pixelarticons name from `ctx.ui.iconNames`; anything else shows a code icon. */
+  /** A Pixelarticons name from `ctx.ui.iconNames`; anything else shows the package icon. (The `icon` props of `ctx.ui` components fall back to the code icon instead.) */
   icon: string;
   summary: string;
   component: ComponentType;

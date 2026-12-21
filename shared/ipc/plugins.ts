@@ -11,6 +11,7 @@ export const pluginsIpc = {
   "plugins:set-enabled": invoke<[string, boolean], void>(),          // enabling a code plugin asks in main first
   "plugins:install-folder": invoke<[], { id: string; name: string } | null>(),   // null = dialog cancelled
   "plugins:remove": invoke<[string], void>(),
+  "plugins:disable-all": invoke<[], number>(),                       // switch every plugin off; the one write safe mode allows
   "plugins:open-folder": invoke<[], void>(),
   "plugins:open-author": invoke<[string], void>(),
   "plugins:data-get": invoke<[string], unknown>(),                   // null when nothing saved

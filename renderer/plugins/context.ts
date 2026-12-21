@@ -9,6 +9,7 @@ import { pluginsApi } from "../hooks/usePlugins";
 import { registerPluginCommand, registerPluginScreen, registerSettingsSection, droppedKeysOf } from "../shell/registry/appRegistry";
 import { CREDITS } from "../utils/credits";
 import { errorMessage } from "../utils/errorMessage";
+import { toPluginProject, toPluginTask } from "./apiModel";
 import { PluginBoundary } from "./PluginBoundary";
 import type { Disposers } from "./runtimeModel";
 import { uiKit } from "./uiKit";
@@ -40,14 +41,14 @@ export function createContextFactory(shell: ShellBridge) {
       return () => { forget(); undo(); };
     };
 
-    const listing = <T>(listChannel: "projects:list" | "tasks:list", pushChannel: "projects:changed" | "tasks:changed") => ({
-      list: async (): Promise<T[]> => (live() ? ((await window.app.invoke(listChannel)) as unknown as T[]) : []),
+    const listing = <V, T>(listChannel: "projects:list" | "tasks:list", pushChannel: "projects:changed" | "tasks:changed", map: (v: V) => T) => ({
+      list: async (): Promise<T[]> => (live() ? ((await window.app.invoke(listChannel)) as unknown as V[]).map(map) : []),
       onChange: (cb: (list: T[]) => void): (() => void) => {
         need(typeof cb === "function", "onChange needs a function.");
         if (!live()) return noop;
         const off = window.app.on(pushChannel, (list) => {
           if (!live()) return;
-          try { cb(list as unknown as T[]); } catch (e) { console.error(`${owner.id}: ${errorMessage(e)}`); }
+          try { cb((list as unknown as V[]).map(map)); } catch (e) { console.error(`${owner.id}: ${errorMessage(e)}`); }
         });
         return track(off);
       },
@@ -98,8 +99,8 @@ export function createContextFactory(shell: ShellBridge) {
           (live() ? shell.confirm(o) : Promise.resolve(false)),
         navigate: (to: ShellNavigateTarget): Promise<boolean> => (live() ? shell.navigate(to) : Promise.resolve(false)),
       },
-      projects: listing("projects:list", "projects:changed"),
-      tasks: listing("tasks:list", "tasks:changed"),
+      projects: listing("projects:list", "projects:changed", toPluginProject),
+      tasks: listing("tasks:list", "tasks:changed", toPluginTask),
       onDispose(fn: () => void): () => void {
         need(typeof fn === "function", "onDispose needs a function.");
         if (!live()) return noop;

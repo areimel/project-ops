@@ -76,6 +76,14 @@ export function updatesText(list: readonly CommunityPluginView[]): string {
   return n > 0 ? `Updates for ${plural(n, "plugin", "plugins")}` : "Every plugin is up to date";
 }
 
+export const SAFE_NOTICE =
+  "Safe mode is on for this run. No plugin is loaded. You can switch every plugin off here; restart without safe mode to change anything else.";
+
+/** The toast after "Switch every plugin off". */
+export function switchedOffText(n: number): string {
+  return n > 0 ? `${plural(n, "plugin", "plugins")} switched off. Restart without safe mode to use plugins again.` : "No plugin was switched on.";
+}
+
 export function sortPlugins(list: readonly PluginView[]): PluginView[] {
   return [...list].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()) || a.id.localeCompare(b.id));
 }

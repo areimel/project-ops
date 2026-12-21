@@ -56,6 +56,15 @@ export function patchPluginRowIn(db: DatabaseSync, id: string, patch: Partial<Om
   return Number(res.changes) > 0;
 }
 
+/** Switch every enabled plugin off and clear the start marks; the rest of each row, the data and the folders stay. Returns how many were enabled. */
+export function disableAllPluginsIn(db: DatabaseSync): number {
+  return transaction(db, () => {
+    const n = Number((db.prepare("SELECT COUNT(*) AS n FROM plugins WHERE enabled = 1").get() as { n: number }).n);
+    db.prepare("UPDATE plugins SET enabled = 0, starting = 0 WHERE enabled = 1 OR starting = 1").run();
+    return n;
+  });
+}
+
 export function deletePluginRowIn(db: DatabaseSync, id: string): void {
   db.prepare("DELETE FROM plugins WHERE id = ?").run(id);
 }

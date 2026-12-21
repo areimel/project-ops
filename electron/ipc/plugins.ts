@@ -1,6 +1,6 @@
 import { installCommunity, listCommunity } from "../features/plugins/community";
 import {
-  getData, installFromFolder, openAuthor, openPluginsFolder, removePlugin, reportActivation, setData, setEnabled, setRestrictedMode,
+  disableAllPluginRows, getData, installFromFolder, openAuthor, openPluginsFolder, removePlugin, reportActivation, setData, setEnabled, setRestrictedMode,
 } from "../features/plugins/pluginInstall";
 import { listPluginThemes, listPlugins, onPluginsChanged, pluginsState } from "../features/plugins/plugins";
 import { handle, emit } from "./handle";
@@ -15,6 +15,7 @@ export function register(): void {
   handle("plugins:state", v.none, () => pluginsState());
   handle("plugins:set-restricted", v.args(v.bool), (on) => setRestrictedMode(on));
   handle("plugins:set-enabled", v.args(v.pluginId, v.bool), (id, on) => setEnabled(id, on));
+  handle("plugins:disable-all", v.none, () => disableAllPluginRows());
   handle("plugins:install-folder", v.none, () => installFromFolder());
   handle("plugins:remove", v.args(v.pluginId), (id) => removePlugin(id));
   handle("plugins:open-folder", v.none, () => openPluginsFolder());
