@@ -34,23 +34,32 @@ export function judgeEntry(folder: string, manifestText: string | null, appVersi
   }
 }
 
-/** New folders get a disabled row, rows with no folder go, a changed manifest version is written to its row. */
+export const NOW_CODE_TEXT = "This plugin now includes code, so it was switched off. Switch it on again to let it run.";
+
+/**
+ * New folders get a disabled row; a row goes only when nothing by its name is left in the plugins folder (`present`
+ * lists every valid id name there, also a symlink or a folder past the cap; default: the scanned entries); a changed
+ * manifest version is written to its row; an enabled plugin that became a code plugin without the owner's code consent
+ * is switched off.
+ */
 export function reconcileRows(
-  rows: readonly PluginRow[], entries: readonly PluginEntry[], now: number,
-): { insert: PluginRow[]; remove: string[]; version: { id: string; version: string }[] } {
+  rows: readonly PluginRow[], entries: readonly PluginEntry[], now: number, presentNames?: readonly string[],
+): { insert: PluginRow[]; remove: string[]; version: { id: string; version: string }[]; disable: { id: string; lastError: string }[] } {
   const byId = new Map(rows.map((r) => [r.id, r]));
-  const present = new Set(entries.map((e) => e.id));
+  const present = new Set([...entries.map((e) => e.id), ...(presentNames ?? [])]);
   const insert: PluginRow[] = [];
   const version: { id: string; version: string }[] = [];
+  const disable: { id: string; lastError: string }[] = [];
   for (const e of entries) {
     const row = byId.get(e.id);
     if (!row) {
-      if (isPluginId(e.id)) insert.push({ id: e.id, enabled: false, source: "folder", version: e.manifest?.version ?? "", installedAt: now, lastError: "", starting: false });
-    } else if (e.manifest && row.version !== e.manifest.version) {
-      version.push({ id: e.id, version: e.manifest.version });
+      if (isPluginId(e.id)) insert.push({ id: e.id, enabled: false, source: "folder", version: e.manifest?.version ?? "", installedAt: now, lastError: "", starting: false, codeOk: false });
+    } else if (e.manifest) {
+      if (row.version !== e.manifest.version) version.push({ id: e.id, version: e.manifest.version });
+      if (e.manifest.renderer && row.enabled && !row.codeOk) disable.push({ id: e.id, lastError: NOW_CODE_TEXT });
     }
   }
-  return { insert, remove: rows.filter((r) => !present.has(r.id)).map((r) => r.id), version };
+  return { insert, remove: rows.filter((r) => !present.has(r.id)).map((r) => r.id), version, disable };
 }
 
 export function toPluginView(entry: PluginEntry, row: PluginRow | undefined): PluginView {
@@ -92,13 +101,13 @@ export function themePaletteFrom(
   return t ? paletteFor(t, mode, contrast) : null;
 }
 
-/** May this file be served now: an enabled, compatible code plugin, with Restricted mode and safe mode off. */
+/** May this file be served now: an enabled, compatible code plugin the owner agreed may run code, with Restricted mode and safe mode off. */
 export function canServe(
   entry: PluginEntry | undefined, row: PluginRow | undefined, o: { restricted: boolean; safeMode: boolean }, file: string,
 ): boolean {
   if (o.restricted || o.safeMode) return false;
   if (file !== PLUGIN_FILES.renderer && file !== PLUGIN_FILES.styles) return false;
-  return !!entry && entry.state === "ok" && entry.manifest !== null && entry.manifest.renderer && row?.enabled === true;
+  return !!entry && entry.state === "ok" && entry.manifest !== null && entry.manifest.renderer && row?.enabled === true && row.codeOk;
 }
 
 /** Split "<pluginId>.<themeId>"; null for anything else (a built-in id has no dot). */

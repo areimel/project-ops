@@ -9,18 +9,23 @@ const TEMP = /^\.(staging|old)-/;
 
 /**
  * Every plugin folder under `root` (at most 50, by name) with its manifest text (null when that file is unreadable).
- * `[]` when `root` does not exist (nothing is installed); `null` when it exists but cannot be read, so the caller
- * must keep what it knows instead of treating every plugin as gone. Never throws.
+ * `present` is every valid plugin id name in the root in any form (folder, symlink, file, past the cap): a row and its data
+ * go only when its id is not there. An empty result when `root` does not exist (nothing is installed); `null` when it
+ * exists but cannot be read, so the caller must keep what it knows instead of treating every plugin as gone. Never throws.
  */
-export async function scanPluginsFolder(root: string): Promise<{ folder: string; manifestText: string | null }[] | null> {
+export interface PluginScan { entries: { folder: string; manifestText: string | null }[]; present: string[] }
+
+export async function scanPluginsFolder(root: string): Promise<PluginScan | null> {
   let entries;
   try {
     entries = await readdir(root, { withFileTypes: true });
   } catch (e) {
-    return (e as NodeJS.ErrnoException).code === "ENOENT" ? [] : null;
+    return (e as NodeJS.ErrnoException).code === "ENOENT" ? { entries: [], present: [] } : null;
   }
   const names: string[] = [];
+  const present: string[] = [];
   for (const e of entries) {
+    if (!TEMP.test(e.name) && isPluginId(e.name)) present.push(e.name);
     if (!e.isDirectory()) continue; // false for symlinks, so a linked folder is skipped
     if (TEMP.test(e.name)) {
       await rm(join(root, e.name), { recursive: true, force: true }).catch(() => undefined);
@@ -30,12 +35,12 @@ export async function scanPluginsFolder(root: string): Promise<{ folder: string;
     names.push(e.name);
   }
   names.sort();
-  const out: { folder: string; manifestText: string | null }[] = [];
+  const out: PluginScan["entries"] = [];
   for (const folder of names.slice(0, PLUGIN_LIMITS.plugins)) {
     const bytes = await readSmallBytes(join(root, folder, PLUGIN_FILES.manifest), PLUGIN_LIMITS.manifestBytes);
     out.push({ folder, manifestText: bytes ? bytes.toString("utf8") : null });
   }
-  return out;
+  return { entries: out, present };
 }
 
 /** The files to install from `dir`: manifest.json, and for a code plugin main.js and (when present) styles.css. Throws owner text. */

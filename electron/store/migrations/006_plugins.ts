@@ -9,7 +9,8 @@ CREATE TABLE plugins (
   version TEXT NOT NULL DEFAULT '' CHECK (length(version) <= 64),
   installed_at INTEGER NOT NULL,
   last_error TEXT NOT NULL DEFAULT '' CHECK (length(last_error) <= 500),
-  starting INTEGER NOT NULL DEFAULT 0 CHECK (starting IN (0, 1))
+  starting INTEGER NOT NULL DEFAULT 0 CHECK (starting IN (0, 1)),
+  code_ok INTEGER NOT NULL DEFAULT 0 CHECK (code_ok IN (0, 1))   -- the owner agreed this plugin may run code
 );
 
 CREATE TABLE plugin_data (

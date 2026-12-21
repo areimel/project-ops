@@ -27,7 +27,7 @@ const man = (renderer: boolean) => ({ renderer }) as PluginManifest;
 
 describe("scanPluginsFolder", () => {
   it("is [] for a missing root", async () => {
-    expect(await scanPluginsFolder(join(root, "nope"))).toEqual([]);
+    expect(await scanPluginsFolder(join(root, "nope"))).toEqual({ entries: [], present: [] });
   });
   it("is null when the root exists but cannot be read (a regular file: ENOTDIR)", async () => {
     const file = join(root, "..", "not-a-folder");
@@ -42,7 +42,10 @@ describe("scanPluginsFolder", () => {
     mkdirSync(join(root, "Bad_Name"));
     symlinkSync(outside, join(root, "linked"));
     writeFileSync(join(root, "plain-file"), "x");
-    expect(await scanPluginsFolder(root)).toEqual([{ folder: "p-one", manifestText: "{}" }]);
+    const r = (await scanPluginsFolder(root))!;
+    expect(r.entries).toEqual([{ folder: "p-one", manifestText: "{}" }]);
+    expect(r.present).toEqual(expect.arrayContaining(["p-one", "linked"]));   // a symlinked plugin folder is present, not listed
+    expect(r.present).not.toContain("Bad_Name");
     expect(existsSync(join(root, ".staging-a-1"))).toBe(false);
     expect(existsSync(join(root, ".old-a-1"))).toBe(false);
   });
@@ -52,15 +55,16 @@ describe("scanPluginsFolder", () => {
     symlinkSync(join(outside, "m.json"), join(root, "p-link", "manifest.json"));
     plugin("p-big", "x".repeat(10 * 1024 * 1024));
     mkdirSync(join(root, "p-dir", "manifest.json"), { recursive: true });
-    const r = (await scanPluginsFolder(root))!;
+    const r = (await scanPluginsFolder(root))!.entries;
     expect(r.map((x) => x.manifestText)).toEqual([null, null, null]);
     expect(r.map((x) => x.folder)).toEqual(["p-big", "p-dir", "p-link"]);
   });
   it("lists at most 50 folders, by name", async () => {
     for (let i = 0; i < 60; i++) plugin(`pl-${String(i).padStart(2, "0")}`);
-    const r = (await scanPluginsFolder(root))!;
-    expect(r).toHaveLength(50);
-    expect(r[0].folder).toBe("pl-00");
+    const scan = (await scanPluginsFolder(root))!;
+    expect(scan.entries).toHaveLength(50);
+    expect(scan.entries[0].folder).toBe("pl-00");
+    expect(scan.present).toHaveLength(60);   // the ten past the cap keep their rows
   });
 });
 

@@ -12,7 +12,7 @@ function setup(): DatabaseSync {
   return db;
 }
 const row = (id: string, over: Partial<PluginRow> = {}): PluginRow => ({
-  id, enabled: false, source: "folder", version: "1.0.0", installedAt: 1000, lastError: "", starting: false, ...over,
+  id, enabled: false, source: "folder", version: "1.0.0", installedAt: 1000, lastError: "", starting: false, codeOk: false, ...over,
 });
 
 describe("plugin storage", () => {
@@ -21,6 +21,16 @@ describe("plugin storage", () => {
     expect(userVersion(db)).toBeGreaterThanOrEqual(6);
     const names = (db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).map((r) => r.name);
     expect(names).toEqual(expect.arrayContaining(["plugins", "plugin_data"]));
+  });
+
+  it("round-trips codeOk and patches it", () => {
+    const db = setup();
+    upsertPluginRowIn(db, row("code-one"));
+    expect(getPluginRowIn(db, "code-one")?.codeOk).toBe(false);
+    patchPluginRowIn(db, "code-one", { codeOk: true });
+    expect(getPluginRowIn(db, "code-one")?.codeOk).toBe(true);
+    upsertPluginRowIn(db, row("code-one", { codeOk: false }));
+    expect(listPluginRowsIn(db)[0]?.codeOk).toBe(false);
   });
 
   it("restricted is on with no value, on with '1', off only with '0'", () => {

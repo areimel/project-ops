@@ -7,7 +7,7 @@ import { BASE_TOKENS } from "../../shared/theme/tokens";
 const pal = (c: string) => Object.fromEntries(BASE_TOKENS.map((t) => [t, c]));
 const base = { manifestVersion: 1, id: "theme-pack", name: "T", version: "1.0.0", minAppVersion: "0.13.0" };
 const withThemes = { ...base, contributes: { themes: [{ id: "sol", name: "Sol", variants: { dark: { hard: pal("#112233") } } }] } };
-const row = (over: Partial<PluginRow> = {}): PluginRow => ({ id: "theme-pack", enabled: true, source: "folder", version: "1.0.0", installedAt: 5, lastError: "", starting: false, ...over });
+const row = (over: Partial<PluginRow> = {}): PluginRow => ({ id: "theme-pack", enabled: true, source: "folder", version: "1.0.0", installedAt: 5, lastError: "", starting: false, codeOk: true, ...over });
 const entry = (o: unknown = base, folder = "theme-pack", app = "0.13.0") => judgeEntry(folder, JSON.stringify(o), app);
 const codeEntry = () => entry({ ...base, id: "code-one", renderer: "main.js", apiVersion: 1 }, "code-one");
 const free = { restricted: false, safeMode: false };

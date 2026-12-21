@@ -3,20 +3,22 @@ import type { DatabaseSync } from "node:sqlite";
 import { getMeta, setMeta, transaction } from "./sql/dbCore";
 
 const RESTRICTED_KEY = "plugins_restricted";
-const COLS = "id, enabled, source, version, installed_at, last_error, starting";
+const COLS = "id, enabled, source, version, installed_at, last_error, starting, code_ok";
 
 export interface PluginRow {
   id: string; enabled: boolean; source: "folder" | "community"; version: string;
   installedAt: number; lastError: string; starting: boolean;
+  /** The owner agreed, in the "run code" prompt, that this plugin may run code. */
+  codeOk: boolean;
 }
 
 interface Row {
-  id: string; enabled: number; source: PluginRow["source"]; version: string; installed_at: number; last_error: string; starting: number;
+  id: string; enabled: number; source: PluginRow["source"]; version: string; installed_at: number; last_error: string; starting: number; code_ok: number;
 }
 
 const toRow = (r: Row): PluginRow => ({
   id: r.id, enabled: r.enabled === 1, source: r.source, version: r.version,
-  installedAt: r.installed_at, lastError: r.last_error, starting: r.starting === 1,
+  installedAt: r.installed_at, lastError: r.last_error, starting: r.starting === 1, codeOk: r.code_ok === 1,
 });
 
 export function listPluginRowsIn(db: DatabaseSync): PluginRow[] {
@@ -31,14 +33,14 @@ export function getPluginRowIn(db: DatabaseSync, id: string): PluginRow | null {
 /** Insert or update in place: never REPLACE, which would delete the row and cascade away the plugin's data. */
 export function upsertPluginRowIn(db: DatabaseSync, row: PluginRow): void {
   db.prepare(
-    `INSERT INTO plugins (${COLS}) VALUES (?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO plugins (${COLS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET enabled = excluded.enabled, source = excluded.source, version = excluded.version,
-       installed_at = excluded.installed_at, last_error = excluded.last_error, starting = excluded.starting`,
-  ).run(row.id, row.enabled ? 1 : 0, row.source, row.version, row.installedAt, row.lastError, row.starting ? 1 : 0);
+       installed_at = excluded.installed_at, last_error = excluded.last_error, starting = excluded.starting, code_ok = excluded.code_ok`,
+  ).run(row.id, row.enabled ? 1 : 0, row.source, row.version, row.installedAt, row.lastError, row.starting ? 1 : 0, row.codeOk ? 1 : 0);
 }
 
 const COLUMN: Record<string, string> = {
-  enabled: "enabled", source: "source", version: "version", installedAt: "installed_at", lastError: "last_error", starting: "starting",
+  enabled: "enabled", source: "source", version: "version", installedAt: "installed_at", lastError: "last_error", starting: "starting", codeOk: "code_ok",
 };
 
 /** Change the named fields of one row. False when there is no such row. */

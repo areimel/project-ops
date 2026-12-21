@@ -11,7 +11,7 @@ const good = {
   contributes: { themes: [{ id: "sol", name: "Sol", variants: { dark: { hard: pal("#112233") }, light: { soft: pal("#445566"), hard: pal("#778899") } } }] },
 };
 const text = (o: unknown = good) => JSON.stringify(o);
-const row = (over: Partial<PluginRow> = {}): PluginRow => ({ id: "theme-pack", enabled: true, source: "folder", version: "1.0.0", installedAt: 5, lastError: "", starting: false, ...over });
+const row = (over: Partial<PluginRow> = {}): PluginRow => ({ id: "theme-pack", enabled: true, source: "folder", version: "1.0.0", installedAt: 5, lastError: "", starting: false, codeOk: true, ...over });
 const ok = () => judgeEntry("theme-pack", text(), "0.13.0");
 const code = () => judgeEntry("code-one", text({ ...good, id: "code-one", renderer: "main.js", apiVersion: 1 }), "0.13.0");
 
@@ -44,9 +44,22 @@ describe("reconcileRows", () => {
   it("inserts a new folder disabled, removes a row with no folder, keeps a damaged folder's row", () => {
     const damaged = judgeEntry("dam-one", null, "0.13.0");
     const r = reconcileRows([row({ id: "gone-one" }), row({ id: "dam-one", version: "" })], [ok(), damaged], 9);
-    expect(r.insert).toEqual([{ id: "theme-pack", enabled: false, source: "folder", version: "1.0.0", installedAt: 9, lastError: "", starting: false }]);
+    expect(r.insert).toEqual([{ id: "theme-pack", enabled: false, source: "folder", version: "1.0.0", installedAt: 9, lastError: "", starting: false, codeOk: false }]);
     expect(r.remove).toEqual(["gone-one"]);
     expect(r.version).toEqual([]);
+  });
+  it("keeps the row of a plugin whose name is still in the folder (a symlink, or past the cap)", () => {
+    const r = reconcileRows([row({ id: "linked-one" }), row({ id: "gone-one" })], [], 9, ["linked-one"]);
+    expect(r.remove).toEqual(["gone-one"]);
+  });
+  it("switches off an enabled plugin that became a code plugin without consent, and only that", () => {
+    const code = (id: string) => judgeEntry(id, text({ ...good, id, renderer: "main.js", apiVersion: 1 }), "0.13.0");
+    const r = reconcileRows(
+      [row({ id: "became-code", codeOk: false }), row({ id: "agreed-code", codeOk: true }), row({ id: "off-code", enabled: false, codeOk: false }), row()],
+      [code("became-code"), code("agreed-code"), code("off-code"), ok()], 9,
+    );
+    expect(r.disable.map((d) => d.id)).toEqual(["became-code"]);
+    expect(r.disable[0]?.lastError).toMatch(/now includes code/);
   });
   it("reports a changed version", () => {
     expect(reconcileRows([row({ version: "0.9.0" })], [ok()], 9).version).toEqual([{ id: "theme-pack", version: "1.0.0" }]);
@@ -105,6 +118,7 @@ describe("canServe", () => {
   it("only main.js and styles.css of an enabled, ok code plugin, with Restricted mode and safe mode off", () => {
     expect(canServe(code(), r, o, "main.js")).toBe(true);
     expect(canServe(code(), r, o, "styles.css")).toBe(true);
+    expect(canServe(code(), { ...r, codeOk: false }, o, "main.js")).toBe(false);   // the owner never agreed to code
   });
   it("refuses in six negative cases", () => {
     expect(canServe(code(), r, { ...o, restricted: true }, "main.js")).toBe(false);

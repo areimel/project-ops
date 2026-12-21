@@ -64,12 +64,13 @@ export function rescanPlugins(): Promise<void> {
       return undefined;
     }
     // No await from here to the end: the verdicts, the rows and the snapshot change together.
-    const found2 = found.map((f) => judgeEntry(f.folder, f.manifestText, app.getVersion()));
+    const found2 = found.entries.map((f) => judgeEntry(f.folder, f.manifestText, app.getVersion()));
     try {
-      const plan = reconcileRows(listPluginRows(), found2, Date.now());
+      const plan = reconcileRows(listPluginRows(), found2, Date.now(), found.present);
       for (const row of plan.insert) upsertPluginRow(row);
       for (const id of plan.remove) deletePluginRow(id);
       for (const x of plan.version) patchPluginRow(x.id, { version: x.version });
+      for (const x of plan.disable) patchPluginRow(x.id, { enabled: false, starting: false, lastError: x.lastError });
     } catch (e) {
       log.warn("plugins", `Could not update the plugin list: ${e instanceof Error ? e.message : String(e)}`);
     }
@@ -145,8 +146,8 @@ export async function runPluginChange<T>(fn: () => Promise<T>): Promise<T> {
   try { return await fn(); } finally { busy = false; }
 }
 
-/** Insert or update the row for an installed folder: `enabled` is kept, the error and the start mark are cleared. */
+/** Insert or update the row for an installed folder: `enabled` and `codeOk` are kept (the rescan after it applies the code rule), the error and the start mark are cleared. */
 export function commitInstall(id: string, version: string, source: "folder" | "community", now: number): void {
   const old = getPluginRow(id);
-  upsertPluginRow({ id, enabled: old?.enabled ?? false, source, version, installedAt: now, lastError: "", starting: false });
+  upsertPluginRow({ id, enabled: old?.enabled ?? false, source, version, installedAt: now, lastError: "", starting: false, codeOk: old?.codeOk ?? false });
 }

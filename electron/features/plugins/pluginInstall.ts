@@ -54,6 +54,7 @@ export async function setEnabled(id: string, on: boolean): Promise<void> {
   const step = (): ReturnType<typeof enableStep> =>
     enableStep(getEntries().find((e) => e.id === id), on, { restricted: isPluginsRestricted(), safeMode: isSafeMode() });
   if (!getPluginRow(id)) throw new Error(NOT_INSTALLED);
+  let consent = false;
   let s = step();
   if (s.kind === "refuse") throw new Error(s.text);
   if (s.kind === "ask") {
@@ -65,13 +66,14 @@ export async function setEnabled(id: string, on: boolean): Promise<void> {
     });
     windowStillThere();
     if (!yes) return;
+    consent = true;
     // The plugin may have been removed, or Restricted mode turned back on, while the dialog was open.
     if (!getPluginRow(id)) throw new Error(NOT_INSTALLED);
     s = step();
     if (s.kind === "refuse") throw new Error(s.text);
   }
   if (!setPluginEnabled(id, on)) throw new Error(NOT_INSTALLED);
-  patchPluginRow(id, on ? { starting: false, lastError: "" } : { starting: false });
+  patchPluginRow(id, on ? { starting: false, lastError: "", ...(consent ? { codeOk: true } : {}) } : { starting: false });
   firePluginsChanged();
 }
 
