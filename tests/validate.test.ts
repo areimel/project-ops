@@ -69,4 +69,9 @@ describe("v.args and v.none", () => {
     expect(v.none([])).toEqual([]);
     expect(() => v.none([1])).toThrow(IpcArgError);
   });
+
+  it("pluginId: a plugin id only", () => {
+    expect(v.pluginId("theme-pack", at)).toBe("theme-pack");
+    for (const x of ["Theme", "settings", "a", 5, null, "../x"]) expect(() => v.pluginId(x, at)).toThrow(IpcArgError);
+  });
 });

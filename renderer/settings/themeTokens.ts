@@ -1,4 +1,4 @@
-import { contrastRatio, isHex } from "../theme/color";
+import { contrastRatio, isHex } from "../../shared/theme/color";
 
 /** Pure helpers for the Appearance section: reading a typed hex colour, and checking an accent. */
 

@@ -19,7 +19,7 @@ import { newsErrorText, toItems } from "./newsCore";
 import { parseInWorker } from "./newsParse";
 import { initNewsSources, pushFeed } from "./newsFeed";
 import {
-  CHECK_INTERVAL_MS, CONCURRENCY, type FeedTarget, FIRST_RUN_DELAY_MS, SOURCE_DEADLINE_MS, newsIntervalMs, canJoinRun, refreshTargets, sameFeed, shouldRunNews,
+  CHECK_INTERVAL_MS, CONCURRENCY, type FeedTarget, FIRST_RUN_DELAY_MS, SOURCE_DEADLINE_MS, newsIntervalMs, newsScheduleMinutes, canJoinRun, refreshTargets, sameFeed, shouldRunNews,
 } from "./newsRunCore";
 
 let latest = 0;
@@ -40,7 +40,7 @@ function setState(patch: Partial<NewsRefreshState>): void {
   emit("news:refresh-state-changed", refreshState());
 }
 
-const schedule = (): number | null => nextRunAt(state.lastRunAt, newsIntervalMs(getSettings().newsRefreshMinutes), Date.now(), FIRST_RUN_DELAY_MS);
+const schedule = (): number | null => nextRunAt(state.lastRunAt, newsIntervalMs(newsScheduleMinutes(getSettings())), Date.now(), FIRST_RUN_DELAY_MS);
 
 /** The generation a caller started in; compare with `isCurrent` after every await. */
 export const generation = (): number => latest;
@@ -180,7 +180,7 @@ export function refresh(id: string | null): Promise<void> {
 
 function tick(): void {
   const enabled = newsSourcesStore().list().filter((s) => s.enabled).length;
-  if (fullRun || !shouldRunNews(state.lastRunAt, getSettings().newsRefreshMinutes, Date.now(), enabled)) return;
+  if (fullRun || !shouldRunNews(state.lastRunAt, newsScheduleMinutes(getSettings()), Date.now(), enabled)) return;
   let due: Promise<void>;
   try { due = refresh(null); } catch (e) {   // e.g. a database saved by a newer version cannot be listed
     log.warn("news", "A scheduled refresh could not start.", e instanceof Error ? e.message : String(e));
@@ -199,7 +199,7 @@ export function initNews(): void {
   firstTimer.unref();
   tickTimer.unref();
   unsubSettings = onSettingsChanged((s) => {
-    const next = nextRunAt(state.lastRunAt, newsIntervalMs(s.newsRefreshMinutes), Date.now(), FIRST_RUN_DELAY_MS);
+    const next = nextRunAt(state.lastRunAt, newsIntervalMs(newsScheduleMinutes(s)), Date.now(), FIRST_RUN_DELAY_MS);
     if (next !== state.nextRunAt) setState({ nextRunAt: next });
   });
 }

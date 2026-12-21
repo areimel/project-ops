@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { NewsItem } from "../../shared/news/items";
-import { buildFeed, canJoinRun, feedEdited, refreshTargets, sameFeed, shouldRunNews, type FeedTarget } from "../../electron/features/news/newsRunCore";
+import { buildFeed, canJoinRun, feedEdited, newsScheduleMinutes, refreshTargets, sameFeed, shouldRunNews, type FeedTarget } from "../../electron/features/news/newsRunCore";
 
 const base: FeedTarget = { kind: "json", url: "https://a.example.org/x", api: "", itemsAt: "d", titleAt: "t", linkAt: "", dateAt: "", summaryAt: "" };
 const item = (id: string, sourceId: string, publishedAt: number): NewsItem => ({
@@ -62,5 +62,23 @@ describe("canJoinRun", () => {
     expect(canJoinRun(base, { ...base })).toBe(true);
     expect(canJoinRun(base, { ...base, url: "https://b.example.org/" })).toBe(false);
     expect(canJoinRun(base, { ...base, titleAt: "x" })).toBe(false);
+  });
+});
+
+describe("newsScheduleMinutes", () => {
+  it("is the setting while news and Resources are on", () => {
+    expect(newsScheduleMinutes({ newsRefreshMinutes: 30, features: {} })).toBe(30);
+  });
+  it("is 0 while news is off", () => {
+    expect(newsScheduleMinutes({ newsRefreshMinutes: 30, features: { news: false } })).toBe(0);
+  });
+  it("is 0 while Resources is off (the dependency)", () => {
+    expect(newsScheduleMinutes({ newsRefreshMinutes: 30, features: { resources: false } })).toBe(0);
+  });
+  it("is 0 when the setting is off", () => {
+    expect(newsScheduleMinutes({ newsRefreshMinutes: 0, features: {} })).toBe(0);
+  });
+  it("never starts a scheduled run while the feature is off", () => {
+    expect(shouldRunNews(null, newsScheduleMinutes({ newsRefreshMinutes: 30, features: { news: false } }), 100, 1)).toBe(false);
   });
 });

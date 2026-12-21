@@ -17,7 +17,8 @@ interface Props {
   now: number;
   scanning: boolean;
   onRescan(): void;
-  tasks: { open: number; overdue: number };
+  /** Null while the Tasks feature is off. */
+  tasks: { open: number; overdue: number } | null;
   /** The one-line summary from statusLine(). */
   line: { clear: boolean; text: string };
   calendar: CommitCalendar;
@@ -36,8 +37,8 @@ export function SituationBoard({ counts, roots, lastScan, now, scanning, onResca
         <PlateStatusLine line={line} />
         <PlateReadouts counts={counts} tasks={tasks} />
         <Mosaic className="dashboard-plate-mosaic" aria-label="Activity and tasks">
-          <ActivityPanel span={7} calendar={calendar} events={events} now={now} onShow={onShow} />
-          <TaskFeed span={5} />
+          <ActivityPanel span={tasks ? 7 : 12} calendar={calendar} events={events} now={now} onShow={onShow} />
+          {tasks && <TaskFeed span={5} />}
         </Mosaic>
         <PlateFooter roots={roots} lastScan={lastScan} now={now} scanning={scanning} onRescan={onRescan} />
       </div>

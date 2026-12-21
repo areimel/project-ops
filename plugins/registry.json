@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "theme-pack",
+      "name": "Theme pack",
+      "author": "Alec Reimel",
+      "description": "Solarized, Tokyo Night, Rosé Pine and Everforest, light and dark.",
+      "version": "1.0.0",
+      "minAppVersion": "0.13.0",
+      "kind": "data",
+      "files": [
+        {
+          "name": "manifest.json",
+          "size": 9251,
+          "sha256": "1da737ab42bd74aa21667bfd6f9894e4f5c87c3dc4a905694fa400c1ca99b57c"
+        }
+      ]
+    }
+  ]
+}

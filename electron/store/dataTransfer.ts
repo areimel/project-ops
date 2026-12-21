@@ -22,6 +22,8 @@ import { serviceSpec } from "../../shared/usage/services";
 import { servicesStore } from "./services";
 import { clearTokens, snapshotTokens } from "./tokens";
 import { getSettings, resetSettings, updateSettings } from "./settings";
+import { rescanPlugins } from "../features/plugins/plugins";
+import { clearPlugins } from "./plugins";
 import { getDb, isDbNewer, resetNewerDb } from "./db";
 import { resetLegacyNewer } from "./legacyImport";
 
@@ -81,6 +83,8 @@ export function resetData(): void {
   clearTokens();
   clearItems();
   clearSeenAt();
+  clearPlugins();   // rows and data go; Restricted mode is back on
+  void rescanPlugins();   // the folders come back as disabled rows
   // A failed settings clear throws (RESET_FAILED) after the data went, so the page is told either way.
   try { resetSettings(); } finally { pushAll(); }
 }

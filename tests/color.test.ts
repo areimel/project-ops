@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio, ensureContrast, hexToRgb, inkFor, isHex, luminance, mix, rgbToHex } from "../renderer/theme/color";
+import { contrastRatio, ensureContrast, hexToRgb, inkFor, isHex, luminance, mix, rgbToHex } from "../shared/theme/color";
 
 describe("hex parsing", () => {
   it("reads long and short forms", () => {

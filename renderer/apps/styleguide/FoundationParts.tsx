@@ -1,7 +1,7 @@
 // Small components the foundations entries share. Not an entry file, so it lives beside entries/, not in it.
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useSettings } from "../../hooks/useSettings";
-import { BASE_TOKENS } from "../../theme/tokenList";
+import { BASE_TOKENS } from "../../../shared/theme/tokens";
 import { contrastPairs } from "./styleguideModel";
 
 /** What a token resolves to where it is drawn (inside its frame), as the raw CSS text: "13px", "#141310". */

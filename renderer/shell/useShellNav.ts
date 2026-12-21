@@ -1,19 +1,24 @@
-import { useCallback, useMemo, useReducer, useRef } from "react";
-import { APPS } from "../apps/registry";
+import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { useLatest } from "../hooks/useLatest";
 import { fire } from "./ipcSafe";
-import { leavesScreen, homeRoute, routerReducer, type Route, type RouterAction } from "./router";
+import { getApps, useApps } from "./registry/appRegistry";
+import { leavesScreen, homeRoute, routeFor, routerReducer, type Route, type RouterAction } from "./router";
 import type { ConfirmOptions } from "./ShellContext";
 
-const APP_IDS = APPS.map((a) => a.id);
-const reducer = (route: Route, action: RouterAction): Route => routerReducer(route, action, APP_IDS);
+const appIds = (): string[] => getApps().map((a) => a.id);
+// The registry changes (a feature switch, a plugin screen), so the ids are read at each call.
+const reducer = (route: Route, action: RouterAction): Route => routerReducer(route, action, appIds());
 
 /**
  * Route state plus the navigation guard. `navigate` asks `confirm` first when a screen has set a guard message
  * and the move would leave that screen; the router itself stays pure.
  */
 export function useShellNav(confirm: (o: ConfirmOptions) => Promise<boolean>) {
-  const [route, dispatch] = useReducer(reducer, homeRoute(APP_IDS));
+  const [stored, dispatch] = useReducer(reducer, undefined, () => homeRoute(appIds()));
+  const ids = useApps().map((a) => a.id);
+  const route = routeFor(stored, ids);
+  // The screen is already gone (a feature switched off while it showed), so there is nothing to leave: no prompt.
+  useEffect(() => { if (route !== stored) dispatch({ type: "home" }); }, [route, stored]);
   const routeRef = useLatest(route);
   const guard = useRef<string | null>(null);
 

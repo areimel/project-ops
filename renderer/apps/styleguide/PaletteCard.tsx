@@ -1,10 +1,8 @@
-import { BASE_TOKENS } from "../../theme/tokenList";
-import { contrastRatio, isHex } from "../../theme/color";
-import type { Contrast, ResolvedMode, ThemeId } from "../../../shared/theme";
+import { BASE_TOKENS } from "../../../shared/theme/tokens";
+import { contrastRatio, isHex } from "../../../shared/theme/color";
+import type { PaletteVariant } from "./paletteModel";
 import { useTokenValues } from "./FoundationParts";
 import "./palettes.css";
-
-export interface PaletteVariant { theme: ThemeId; themeName: string; mode: ResolvedMode; contrast: Contrast }
 
 const NAMES = [...BASE_TOKENS];
 

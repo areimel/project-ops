@@ -3,9 +3,10 @@ import { join } from "node:path";
 import { brand } from "../shared/brand";
 import { actionAllowed, type WindowAction, type WindowState as WinState } from "../shared/windowActions";
 import type { Settings } from "../shared/settings";
-import { WINDOW_BG, resolveVariant } from "../shared/theme";
 import { appUrl } from "./features/appProtocol";
 import { windowIcon } from "./features/appIcon";
+import { onPluginsChanged, themeBackground, windowThemeAtStart } from "./features/themeWindow";
+import { themeArgs } from "../shared/theme/startupArg";
 import { emit } from "./ipc/handle";
 import { log } from "./features/logger";
 import { getSettings, onSettingsChanged } from "./store/settings";
@@ -34,12 +35,6 @@ export function showWindow(): void {
   w.focus();
 }
 
-const variantOf = (s: Settings) => resolveVariant(s, nativeTheme.shouldUseDarkColors);
-const backgroundFor = (s: Settings): string => {
-  const { theme, mode, contrast } = variantOf(s);
-  return WINDOW_BG[theme][mode][contrast];
-};
-
 /** APP_WINDOW_BOUNDS=1280x800 or x,y,w,h: dev aid that overrides saved bounds (ignored when packaged). */
 function boundsOverride(): WindowState["bounds"] | undefined {
   const raw = process.env[`${brand.envPrefix}_WINDOW_BOUNDS`];
@@ -53,6 +48,7 @@ function boundsOverride(): WindowState["bounds"] | undefined {
 export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: () => void }): BrowserWindow {
   const settings = getSettings();
   nativeTheme.themeSource = settings.mode;
+  const startTheme = windowThemeAtStart(settings);
   dropGuard(); rendererStuck = false;
 
   const override = boundsOverride();
@@ -67,7 +63,7 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
     title: brand.name,
     icon: windowIcon(settings.appIcon),           // Windows taskbar, X11; the GNOME dock reads the desktop entry (appIcon.ts)
     show: false,                                   // shown on ready-to-show: no white flash
-    backgroundColor: backgroundFor(settings),
+    backgroundColor: startTheme.bg,
     // The app header is the title bar: no OS frame (macOS keeps its traffic lights, inset into the 44 px header).
     ...(process.platform === "darwin"
       ? { titleBarStyle: "hiddenInset" as const, trafficLightPosition: { x: 14, y: 14 } }
@@ -75,7 +71,7 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
     webPreferences: {
       preload: join(__dirname, "preload.js"),
       contextIsolation: true, nodeIntegration: false, sandbox: true,
-      additionalArguments: [`--app-theme=${variantOf(settings).theme}:${variantOf(settings).mode}:${variantOf(settings).contrast}`],
+      additionalArguments: themeArgs(startTheme),
     },
   });
   win = w;
@@ -97,9 +93,10 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
   w.webContents.on("did-start-navigation", (e) => { if (e.isMainFrame && !e.isSameDocument) { dropGuard(); rendererStuck = false; } });
 
   // Keeps the ground colour in step with the theme so resizes and reloads never flash the wrong one.
-  const paint = (): void => { if (!w.isDestroyed()) w.setBackgroundColor(backgroundFor(getSettings())); };
+  const paint = (): void => { if (!w.isDestroyed()) w.setBackgroundColor(themeBackground(getSettings())); };
   const offSettings = onSettingsChanged((s) => { nativeTheme.themeSource = s.mode; paint(); });
   nativeTheme.on("updated", paint);
+  const offPlugins = onPluginsChanged(paint);
 
   w.on("close", (e) => {
     if (quitting) return;
@@ -112,6 +109,7 @@ export function createWindow(opts: { canHideToTray: () => boolean; onClosed?: ()
   });
   w.on("closed", () => {
     offSettings();
+    offPlugins();
     nativeTheme.removeListener("updated", paint);
     if (win === w) win = null;
     opts.onClosed?.();

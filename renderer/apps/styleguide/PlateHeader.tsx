@@ -1,5 +1,5 @@
 import { KeyValue, KeyValueList } from "../../components/common/KeyValue";
-import { ALL_TOKENS } from "../../theme/tokenList";
+import { ALL_TOKENS } from "../../../shared/theme/tokens";
 import { Barcode, HazardBand, RegMarks, Stamp } from "../../components/common/Graphics";
 import type { CatalogueEntry } from "./types";
 

@@ -1,7 +1,10 @@
-import { useLayoutEffect, useSyncExternalStore } from "react";
-import { resolveVariant, type Contrast, type ResolvedMode, type ThemeId } from "../../shared/theme";
+import { useLayoutEffect, useMemo, useSyncExternalStore } from "react";
+import type { Contrast, ResolvedMode, ThemeEntry, ThemeRef } from "../../shared/theme";
+import { usePluginThemes, usePluginThemesLoaded } from "../hooks/usePlugins";
+import { pageTheme, themeEntries } from "./themeModel";
+import { writeThemeStyle } from "./themeStyle";
 import { useSettings, useSettingsLoaded } from "../hooks/useSettings";
-import { ensureContrast, inkFor, isHex } from "./color";
+import { ensureContrast, inkFor, isHex } from "../../shared/theme/color";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
@@ -23,7 +26,7 @@ const ACCENT_PROPS = ["--accent", "--accent-ink", "--accent-text"] as const;
  * Sets `data-theme`, `data-mode` and `data-contrast` on `root` and applies (or clears) the accent override.
  * Also used before React mounts, with `window.app.initialTheme`.
  */
-export function applyTheme(root: HTMLElement, theme: ThemeId, mode: ResolvedMode, contrast: Contrast, accent: string | null = null): void {
+export function applyTheme(root: HTMLElement, theme: ThemeRef, mode: ResolvedMode, contrast: Contrast, accent: string | null = null): void {
   root.dataset.theme = theme;
   root.dataset.mode = mode;
   root.dataset.contrast = contrast;
@@ -37,17 +40,27 @@ export function applyTheme(root: HTMLElement, theme: ThemeId, mode: ResolvedMode
   root.style.setProperty("--accent-text", isHex(surface) && isHex(text) ? ensureContrast(accent, surface, text) : accent);
 }
 
+/** Built-in themes plus the themes of enabled plugins. */
+export function useThemeEntries(): readonly ThemeEntry[] {
+  const plugins = usePluginThemes();
+  return useMemo(() => themeEntries(plugins), [plugins]);
+}
+
 /** Call once in the shell. Keeps `<html>` in step with the saved theme, mode and accent. */
-export function useTheme(): { theme: ThemeId; mode: ResolvedMode; contrast: Contrast } {
+export function useTheme(): { theme: ThemeRef; mode: ResolvedMode; contrast: Contrast } {
   const [settings] = useSettings();
-  const loaded = useSettingsLoaded();
+  const settingsLoaded = useSettingsLoaded();
+  const themesLoaded = usePluginThemesLoaded();
+  const plugins = usePluginThemes();
   const dark = useSystemDark();
-  const { theme, mode, contrast } = resolveVariant(settings, dark);
-  // Until the saved settings arrive, keep what main.tsx applied from main's initial theme, so a saved
-  // light or soft choice does not flash the defaults first.
+  const { theme, mode, contrast, css } = useMemo(() => pageTheme(settings, dark, plugins), [settings, dark, plugins]);
+  const loaded = settingsLoaded && themesLoaded;
+  // Until the saved settings and the plugin themes arrive, keep what main.tsx applied from main's initial theme,
+  // so a saved light, soft or plugin choice does not flash the defaults first.
   useLayoutEffect(() => {
     if (!loaded) return;
+    writeThemeStyle(css);   // first: applyTheme reads --surface and --text from the new rule
     applyTheme(document.documentElement, theme, mode, contrast, settings.accent);
-  }, [loaded, theme, mode, contrast, settings.accent]);
+  }, [loaded, css, theme, mode, contrast, settings.accent]);
   return { theme, mode, contrast };
 }

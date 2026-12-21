@@ -1,4 +1,4 @@
-import { SPACES } from "../../../../theme/tokenList";
+import { SPACES } from "../../../../../shared/theme/tokens";
 import { TokenRows } from "../../FoundationParts";
 import type { CatalogueEntry } from "../../types";
 
@@ -7,7 +7,7 @@ export const entry = {
   title: "Space and shape",
   family: "foundations",
   source: "renderer/theme/tokens.css",
-  exports: ["renderer/theme/tokenList.ts"],
+  exports: ["shared/theme/tokens.ts"],
   purpose: "A seven-step space scale, one hairline weight, square corners and a short list of layers and durations. Nothing has a shadow.",
   useFor: ["Padding, gaps and margins from the --sp scale.", "Layers by token, so a popover never needs a magic z-index."],
   notFor: ["Rounded corners: --r is 0 by design.", "Motion other than a colour or border change in answer to an action."],

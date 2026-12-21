@@ -1,9 +1,11 @@
 import { SHELL_COMMANDS, SHELL_GROUPS, goCommands, hint, keysOf, type CommandSpec, type MenuContext } from "../../shared/commands";
 import type { AppDefinition } from "../apps/types";
 
-/** Pure: shell + go + active app commands, in that order. Feeds useShortcuts, the palette and ShortcutHelp. */
-export function activeCommands(app: AppDefinition | null, apps: readonly AppDefinition[]): CommandSpec[] {
-  return [...SHELL_COMMANDS, ...goCommands(apps), ...(app?.commands ?? [])];
+/** Pure: shell + go + active app + global plugin commands, in that order. Feeds useShortcuts, the palette and ShortcutHelp. */
+export function activeCommands(
+  app: AppDefinition | null, apps: readonly AppDefinition[], extra: readonly CommandSpec[] = [],
+): CommandSpec[] {
+  return [...SHELL_COMMANDS, ...goCommands(apps), ...(app?.commands ?? []), ...extra];
 }
 
 /** What the renderer tells the native menu (`menu:set-context`): the Go entries and the active app's menu. */

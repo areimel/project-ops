@@ -6,7 +6,7 @@ declare module "*/scripts/lib/display.mjs" {
   export function dropLock(): void;
 }
 declare module "*/scripts/lib/seed.mjs" {
-  export function seedProfile(dir: string, opts?: { light?: boolean }): void;
+  export function seedProfile(dir: string, opts?: { light?: boolean; plugins?: boolean; root?: string }): void;
 }
 declare module "*/scripts/lib/freePort.mjs" {
   export function isPortFree(port: number): Promise<boolean>;

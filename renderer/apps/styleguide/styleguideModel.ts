@@ -1,6 +1,6 @@
 // Pure logic of the styleguide: entry checks and order, the index rail, mode frames, scroll spy, contrast table.
 import type { ResolvedMode } from "../../../shared/theme";
-import { contrastRatio, isHex } from "../../theme/color";
+import { contrastRatio, isHex } from "../../../shared/theme/color";
 import type { CatalogueEntry, Family, Specimen } from "./types";
 
 export const FAMILIES: { id: Family; title: string }[] = [

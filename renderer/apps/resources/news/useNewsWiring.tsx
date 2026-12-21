@@ -6,7 +6,7 @@ import type { NewsSourcePatch } from "../../../../shared/news/sources";
 import { canAddNewsSource, canRefreshNews } from "./newsSectionModel";
 
 /** The News section's dialogs (null = closed, "new", or a source id; "list" for the catalogue), its commands and its save and remove. */
-export function useNewsWiring() {
+export function useNewsWiring(on: boolean) {
   const api = useNewsSources();
   const feed = useNewsFeed();
   const { running } = useNewsRefreshState();
@@ -16,10 +16,10 @@ export function useNewsWiring() {
   const [editing, setEditing] = useState<string | null>(null);
   const { sources } = api;
 
-  useCommandHandlers({
+  useCommandHandlers(on ? {
     ...(canRefreshNews(sources, running) ? { "resources.refresh-news": () => void attempt(() => feed.refresh(null), "News refreshed") } : {}),
     ...(canAddNewsSource(sources) ? { "resources.add-news-source": () => setEditing("new") } : {}),
-  });
+  } : {});
 
   const source = editing && editing !== "new" ? sources.find((s) => s.id === editing) ?? null : null;
   const save = async (patch: NewsSourcePatch): Promise<void> => {

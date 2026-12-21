@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   applyReading, cloudflareRequest, githubRequest, httpErrorText, isAllowedUrl,
-  parseCloudflareUsage, parseGithubUsage,
+  parseCloudflareUsage, parseGithubUsage, usageScheduleHours,
 } from "../../electron/features/usageCore";
 import { PROVIDER_METERS } from "../../shared/usage/services";
 
@@ -123,5 +123,20 @@ describe("applyReading", () => {
     expect(out[0]).toMatchObject({ used: 42, fetchedAt: NOW, limit: 2000 });
     expect(out[1]).toEqual(meters[1]);
     expect(meters[0].used).toBeNull();
+  });
+});
+
+describe("usageScheduleHours", () => {
+  it("is the setting while usage and Resources are on", () => {
+    expect(usageScheduleHours({ usageRefreshHours: 6, features: {} })).toBe(6);
+  });
+  it("is 0 while usage is off", () => {
+    expect(usageScheduleHours({ usageRefreshHours: 6, features: { usage: false } })).toBe(0);
+  });
+  it("is 0 while Resources is off (the dependency)", () => {
+    expect(usageScheduleHours({ usageRefreshHours: 6, features: { resources: false } })).toBe(0);
+  });
+  it("is 0 when the setting is off", () => {
+    expect(usageScheduleHours({ usageRefreshHours: 0, features: {} })).toBe(0);
   });
 });

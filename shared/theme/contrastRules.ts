@@ -1,11 +1,11 @@
 // The contrast rules every theme variant must meet, and the pure helpers that check a palette against them.
 // Used by tests/theme.test.ts and by scripts/theme-check.mjs (through scripts/lib/themeCheckEntry.ts).
-import type { Contrast, ResolvedMode, ThemeId } from "../../shared/theme";
+import type { Contrast, ResolvedMode } from "../theme";
 import { contrastRatio, ensureContrast } from "./color";
-import { BASE_TOKENS } from "./tokenList";
+import { BASE_TOKENS, type BaseToken, type ThemePalette } from "./tokens";
 
-export type Token = (typeof BASE_TOKENS)[number];
-export type Palette = Record<Token, string>;
+export type Token = BaseToken;
+export type Palette = ThemePalette;
 export type ContrastRule = { fg: Token; bg: Token; min: number; why: string };
 export type RuleResult = { rule: ContrastRule; ratio: number; ok: boolean; suggest?: string };
 
@@ -35,7 +35,7 @@ export const CONTRAST_RULES: readonly ContrastRule[] = [
 ];
 
 /** The declarations of one `[data-theme][data-mode][data-contrast]` block in a theme file, or null when it is missing. */
-export function parseThemeBlock(css: string, theme: ThemeId, mode: ResolvedMode, contrast: Contrast): Record<string, string> | null {
+export function parseThemeBlock(css: string, theme: string, mode: ResolvedMode, contrast: Contrast): Record<string, string> | null {
   const sel = `\\[data-theme="${theme}"\\]\\[data-mode="${mode}"\\]\\[data-contrast="${contrast}"\\]`; // `:root[...][...], [...][...] {`: root and any element
   const block = new RegExp(`:root${sel},\\s*${sel}\\s*\\{([^}]*)\\}`).exec(css);
   if (!block) return null;

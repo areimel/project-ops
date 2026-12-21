@@ -15,6 +15,7 @@ import { initUsage, shutdownUsage } from "./features/usageRun";
 import { initUpdate, shutdownUpdate } from "./features/update/update";
 import { createTray, hasTray } from "./features/tray";
 import { initAppIcon } from "./features/appIcon";
+import { initPlugins, servableFile } from "./features/plugins/plugins";
 import { registerIpc } from "./ipc/index";
 import { buildMenu } from "./menu";
 import { applySettingsToNative, getSettings } from "./store/settings";
@@ -70,8 +71,10 @@ if (!app.requestSingleInstanceLock()) {
     log.info("main", `Starting ${brand.name} ${app.getVersion()} (${process.platform}, electron ${process.versions.electron})`);
     lockDownSession();
     const dev = process.env.VITE_DEV_SERVER_URL;
-    if (dev) applyDevCsp(dev); else registerAppProtocol();
+    if (dev) applyDevCsp(dev);
+    registerAppProtocol({ devOrigin: dev ? new URL(dev).origin : null, servable: servableFile });
     registerIpc();
+    initPlugins();         // scan the plugins folder; the activation guard is swept first
     initProjects();        // pushes only; scans run when a root is added, on demand and on the schedule below
     initScanSchedule();    // automatic rescans (Settings > Projects), the first 20 s after start
     initResources();

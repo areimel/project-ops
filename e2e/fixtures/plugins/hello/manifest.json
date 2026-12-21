@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "id": "hello",
+  "name": "Hello",
+  "version": "1.0.0",
+  "minAppVersion": "0.13.0",
+  "apiVersion": 1,
+  "renderer": "main.js",
+  "author": "Project Ops tests",
+  "description": "The e2e fixture."
+}

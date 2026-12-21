@@ -3,6 +3,7 @@
 // open on the desktop itself: one Xephyr window holds them all and they cannot take keyboard focus.
 //
 //   node scripts/capture.mjs --out shot.png [--size 1280x800] [--seed | --seed-light | --empty | --profile <dir>]
+//                            [--seed-plugins (also install the theme pack and the e2e "hello" plugin folders)]
 //                            [--link project-ops://open/projects] [--eval '<js>'] [--delay 4000] [--keys /,Down]
 //   node scripts/capture.mjs --stop        shut the nested display down
 //
@@ -21,7 +22,7 @@ import { seedProfile } from "./lib/seed.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const VALUE_FLAGS = new Set(["out", "size", "profile", "link", "eval", "delay", "keys"]);
-const SWITCHES = new Set(["seed", "seed-light", "empty", "stop"]);   // --seed is the default, accepted for clarity
+const SWITCHES = new Set(["seed", "seed-light", "seed-plugins", "empty", "stop"]);   // --seed is the default, accepted for clarity
 
 function fail(message) {
   console.error(`capture: ${message}`);
@@ -51,7 +52,7 @@ function makeProfile(o) {
   const dir = mkdtempSync(join(tmpdir(), "project-ops-capture-"));
   if (o.empty) return dir;
   try {
-    seedProfile(dir, { light: Boolean(o["seed-light"]) });
+    seedProfile(dir, { light: Boolean(o["seed-light"]), plugins: Boolean(o["seed-plugins"]), root: ROOT });
   } catch (e) {
     fail(`seeding the profile failed: ${e.message}`);
   }

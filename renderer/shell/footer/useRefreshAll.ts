@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { lastScanAt } from "../../apps/dashboard/intelModel";
+import { useFeatureFlags } from "../../hooks/useFeatures";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useNewsFeed, useNewsRefreshState } from "../../hooks/useNews";
 import { useProjects } from "../../hooks/useProjects";
@@ -20,15 +21,16 @@ export function useRefreshAll(): { running: boolean; times: RefreshTimes; refres
   const news = useNewsRefreshState();
   const { refresh: refreshUsage } = useServices();
   const { refresh: refreshNews } = useNewsFeed();
+  const f = useFeatureFlags();
   const attempt = useAttempt();
   const rescan = canRescan(scanning, roots.length);
-  const running = scanning || usage.running || news.running;
+  const running = scanning || (f.usage && usage.running) || (f.news && news.running);
 
   const refresh = useCallback(() => {
     if (rescan) void attempt(projects.scan, scanMessage);
-    void attempt(() => refreshUsage(null));
-    void attempt(() => refreshNews(null));
-  }, [rescan, attempt, projects.scan, refreshUsage, refreshNews]);
+    if (f.usage) void attempt(() => refreshUsage(null));
+    if (f.news) void attempt(() => refreshNews(null));
+  }, [rescan, f.usage, f.news, attempt, projects.scan, refreshUsage, refreshNews]);
 
-  return { running, times: { projects: lastScanAt(projects.projects), usage: usage.lastRunAt, news: news.lastRunAt }, refresh };
+  return { running, times: { projects: lastScanAt(projects.projects), ...(f.usage ? { usage: usage.lastRunAt } : {}), ...(f.news ? { news: news.lastRunAt } : {}) }, refresh };
 }

@@ -1,5 +1,5 @@
 // Seeds an Electron user-data profile for the screenshot harness (CLAUDE.md, "Verifying without a person").
-//   seedProfile(dir, { light }) (CLI: node scripts/capture-seed.mjs <dir> [--light])
+//   seedProfile(dir, { light, plugins }) (CLI: node scripts/capture-seed.mjs <dir> [--light])
 // Writes <dir>/work/* (real folders with a package.json), projects.json (six records), resource-links.json
 // (five links in two groups plus one ungrouped), tasks.json (seven tasks across the four columns, ids 400000000000000N; one overdue, the rest due in 2027 or none)
 // and, with --light, settings.json. Fixed ids and times, so runs match.
@@ -11,13 +11,14 @@
 //   1000000000000004  old-brochure   archived (hidden from the grid by the default status filter)
 //   1000000000000005  vanished       folder does not exist, shows as missing
 //   1000000000000006  scratch-notes  manual, no git
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 
 const T0 = Date.UTC(2026, 10, 20, 9, 0, 0); // fixed "now" for the seed
 const DAY = 86_400_000;
 
-export function seedProfile(dirPath, { light = false } = {}) {
+export function seedProfile(dirPath, { light = false, plugins = false, root = process.cwd() } = {}) {
+  // `root` is the repository (where plugins/ and e2e/fixtures/ live); no import.meta here, because Playwright loads this file as CommonJS.
   const dir = resolve(dirPath);
   const work = join(dir, "work");
 
@@ -119,5 +120,15 @@ export function seedProfile(dirPath, { light = false } = {}) {
   put("projects.json", { version: 1, items: projects });
   put("resource-links.json", { version: 1, items: links });
   put("tasks.json", { version: 1, items: tasks });
+  if (plugins) {
+    // The theme pack's manifest and the e2e fixture plugin, as installed folders (each file named, no directory copy).
+    const install = (id, from, files) => {
+      const to = join(dir, "plugins", id);
+      mkdirSync(to, { recursive: true });
+      for (const f of files) copyFileSync(join(resolve(root), from, f), join(to, f));
+    };
+    install("theme-pack", "plugins/theme-pack", ["manifest.json"]);
+    install("hello", "e2e/fixtures/plugins/hello", ["manifest.json", "main.js"]);
+  }
   if (light) put("settings.json", { version: 1, values: { mode: "light" } });
 }

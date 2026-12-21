@@ -4,7 +4,7 @@ import { Dropdown } from "../components/common/Dropdown";
 import { Field } from "../components/common/Field";
 import { Switch } from "../components/common/Switch";
 import { useSettings } from "../hooks/useSettings";
-import { useSystemDark } from "../theme/useTheme";
+import { useSystemDark, useThemeEntries } from "../theme/useTheme";
 import { modeFromSwitch, modeFromSystemToggle, patchForVariant, selectedVariant } from "./themeControlsModel";
 
 /** Dark mode, follow system, and the theme for each mode. Used in Settings and in the header's Appearance panel. */
@@ -12,12 +12,14 @@ export function ThemeControls({ compact }: { compact?: boolean }) {
   const [settings, update] = useSettings();
   const systemDark = useSystemDark();
   const mode = resolveMode(settings.mode, systemDark);
-  const options = variantOptions();
   const save = (patch: Partial<Settings>) => { update(patch).catch((e: unknown) => console.error("Could not save settings:", e)); };
   const hint = (text: string) => (compact ? undefined : text);
-  const labelOf = (key: string) => options.find((o) => o.value === key)?.label ?? key;
-  const light = selectedVariant(settings, "light");
-  const dark = selectedVariant(settings, "dark");
+  const entries = useThemeEntries();
+  const light = selectedVariant(settings, "light", entries);
+  const dark = selectedVariant(settings, "dark", entries);
+  const lightOptions = variantOptions("light", entries, light);
+  const darkOptions = variantOptions("dark", entries, dark);
+  const labelOf = (options: { value: string; label: string }[], key: string) => options.find((o) => o.value === key)?.label ?? key;
 
   return (
     <div className={`settings-theme-controls ${compact ? "is-compact" : ""}`.trim()}>
@@ -30,11 +32,11 @@ export function ThemeControls({ compact }: { compact?: boolean }) {
           onChange={(on) => save({ mode: modeFromSystemToggle(on, systemDark) })} />
       </Field>
       <Field label="Light theme">
-        <Dropdown label="Light theme" options={options} selected={light} buttonText={labelOf(light)}
+        <Dropdown label="Light theme" options={lightOptions} selected={light} buttonText={labelOf(lightOptions, light)}
           onSelect={(k) => save(patchForVariant("light", k))} />
       </Field>
       <Field label="Dark theme">
-        <Dropdown label="Dark theme" options={options} selected={dark} buttonText={labelOf(dark)}
+        <Dropdown label="Dark theme" options={darkOptions} selected={dark} buttonText={labelOf(darkOptions, dark)}
           onSelect={(k) => save(patchForVariant("dark", k))} />
       </Field>
     </div>

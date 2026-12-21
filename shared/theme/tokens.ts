@@ -7,6 +7,10 @@ export const BASE_TOKENS = [
   "danger", "danger-ink", "danger-text", "success",
 ] as const;
 
+export type BaseToken = (typeof BASE_TOKENS)[number];
+/** One theme's base colours: every base token with its hex value. */
+export type ThemePalette = Record<BaseToken, string>;
+
 /** Colours derived from the base tokens (tokens.css), so they follow the theme and the accent override. */
 export const DERIVED_TOKENS = [
   "hover", "pressed", "selected", "scrim", "grid", "control-border", "focus", "glitch-a", "glitch-b",

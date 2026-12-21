@@ -1,0 +1,294 @@
+{
+  "manifestVersion": 1,
+  "id": "theme-pack",
+  "name": "Theme pack",
+  "version": "1.0.0",
+  "minAppVersion": "0.13.0",
+  "description": "Solarized, Tokyo Night, Rosé Pine and Everforest, light and dark.",
+  "author": "Alec Reimel",
+  "authorUrl": "https://github.com/areimel",
+  "contributes": {
+    "themes": [
+      {
+        "id": "solarized",
+        "name": "Solarized",
+        "variants": {
+          "light": {
+            "hard": {
+              "bg": "#fdf6e3",
+              "surface": "#eee8d5",
+              "surface-raised": "#e4ddc6",
+              "text": "#073642",
+              "text-muted": "#4c6169",
+              "line": "#b9b5a3",
+              "accent": "#1f6fae",
+              "accent-text": "#1b6199",
+              "accent-ink": "#fdf6e3",
+              "danger": "#c02a28",
+              "danger-ink": "#fdf6e3",
+              "danger-text": "#b02624",
+              "success": "#526000"
+            },
+            "soft": {
+              "bg": "#eee8d5",
+              "surface": "#fdf6e3",
+              "surface-raised": "#e4ddc6",
+              "text": "#455b62",
+              "text-muted": "#4a5f66",
+              "line": "#b9b5a3",
+              "accent": "#1f6fae",
+              "accent-text": "#1b6199",
+              "accent-ink": "#fdf6e3",
+              "danger": "#c02a28",
+              "danger-ink": "#fdf6e3",
+              "danger-text": "#b02624",
+              "success": "#526000"
+            }
+          },
+          "dark": {
+            "hard": {
+              "bg": "#00212b",
+              "surface": "#002b36",
+              "surface-raised": "#073642",
+              "text": "#eee8d5",
+              "text-muted": "#93a1a1",
+              "line": "#586e75",
+              "accent": "#268bd2",
+              "accent-text": "#4aa3e6",
+              "accent-ink": "#00212b",
+              "danger": "#e8514e",
+              "danger-ink": "#00212b",
+              "danger-text": "#f0716e",
+              "success": "#9db01a"
+            },
+            "soft": {
+              "bg": "#002b36",
+              "surface": "#073642",
+              "surface-raised": "#0a3a46",
+              "text": "#98a6a6",
+              "text-muted": "#95a5a5",
+              "line": "#586e75",
+              "accent": "#268bd2",
+              "accent-text": "#53a8e7",
+              "accent-ink": "#00212b",
+              "danger": "#e8514e",
+              "danger-ink": "#00212b",
+              "danger-text": "#f27f7d",
+              "success": "#9db01a"
+            }
+          }
+        }
+      },
+      {
+        "id": "tokyo-night",
+        "name": "Tokyo Night",
+        "variants": {
+          "light": {
+            "hard": {
+              "bg": "#e1e2e7",
+              "surface": "#d0d5e3",
+              "surface-raised": "#c4c8da",
+              "text": "#243c7c",
+              "text-muted": "#3d4a80",
+              "line": "#a8aecb",
+              "accent": "#1f55b5",
+              "accent-text": "#1b4a9a",
+              "accent-ink": "#e1e2e7",
+              "danger": "#b83434",
+              "danger-ink": "#e1e2e7",
+              "danger-text": "#8e2828",
+              "success": "#3f5a26"
+            },
+            "soft": {
+              "bg": "#d0d5e3",
+              "surface": "#e1e2e7",
+              "surface-raised": "#c4c8da",
+              "text": "#34508e",
+              "text-muted": "#3d4a80",
+              "line": "#a8aecb",
+              "accent": "#1f55b5",
+              "accent-text": "#1b4a9a",
+              "accent-ink": "#e1e2e7",
+              "danger": "#b83434",
+              "danger-ink": "#e1e2e7",
+              "danger-text": "#8e2828",
+              "success": "#3f5a26"
+            }
+          },
+          "dark": {
+            "hard": {
+              "bg": "#16161e",
+              "surface": "#1a1b26",
+              "surface-raised": "#1f2335",
+              "text": "#c0caf5",
+              "text-muted": "#8089b3",
+              "line": "#414868",
+              "accent": "#7aa2f7",
+              "accent-text": "#7aa2f7",
+              "accent-ink": "#16161e",
+              "danger": "#f7768e",
+              "danger-ink": "#16161e",
+              "danger-text": "#f7768e",
+              "success": "#9ece6a"
+            },
+            "soft": {
+              "bg": "#24283b",
+              "surface": "#292e42",
+              "surface-raised": "#2c3146",
+              "text": "#a9b1d6",
+              "text-muted": "#9aa3c6",
+              "line": "#414868",
+              "accent": "#7aa2f7",
+              "accent-text": "#7aa2f7",
+              "accent-ink": "#16161e",
+              "danger": "#f7768e",
+              "danger-ink": "#16161e",
+              "danger-text": "#f7768e",
+              "success": "#9ece6a"
+            }
+          }
+        }
+      },
+      {
+        "id": "rose-pine",
+        "name": "Rosé Pine",
+        "variants": {
+          "light": {
+            "hard": {
+              "bg": "#faf4ed",
+              "surface": "#fffaf3",
+              "surface-raised": "#f2e9e1",
+              "text": "#464261",
+              "text-muted": "#625e7c",
+              "line": "#cecacd",
+              "accent": "#75599a",
+              "accent-text": "#6f5592",
+              "accent-ink": "#faf4ed",
+              "danger": "#a04a63",
+              "danger-ink": "#faf4ed",
+              "danger-text": "#8f4259",
+              "success": "#286983"
+            },
+            "soft": {
+              "bg": "#f2e9e1",
+              "surface": "#fffaf3",
+              "surface-raised": "#ede2da",
+              "text": "#575279",
+              "text-muted": "#625e7c",
+              "line": "#cecacd",
+              "accent": "#75599a",
+              "accent-text": "#6f5592",
+              "accent-ink": "#faf4ed",
+              "danger": "#a04a63",
+              "danger-ink": "#faf4ed",
+              "danger-text": "#8f4259",
+              "success": "#286983"
+            }
+          },
+          "dark": {
+            "hard": {
+              "bg": "#191724",
+              "surface": "#1f1d2e",
+              "surface-raised": "#26233a",
+              "text": "#e0def4",
+              "text-muted": "#908caa",
+              "line": "#403d52",
+              "accent": "#c4a7e7",
+              "accent-text": "#c4a7e7",
+              "accent-ink": "#191724",
+              "danger": "#eb6f92",
+              "danger-ink": "#191724",
+              "danger-text": "#eb6f92",
+              "success": "#9ccfd8"
+            },
+            "soft": {
+              "bg": "#232136",
+              "surface": "#2a273f",
+              "surface-raised": "#35324d",
+              "text": "#d0cde8",
+              "text-muted": "#a3a0b9",
+              "line": "#44415a",
+              "accent": "#c4a7e7",
+              "accent-text": "#c4a7e7",
+              "accent-ink": "#191724",
+              "danger": "#eb6f92",
+              "danger-ink": "#191724",
+              "danger-text": "#ee85a2",
+              "success": "#9ccfd8"
+            }
+          }
+        }
+      },
+      {
+        "id": "everforest",
+        "name": "Everforest",
+        "variants": {
+          "light": {
+            "hard": {
+              "bg": "#fffbef",
+              "surface": "#f8f5e4",
+              "surface-raised": "#f2efdf",
+              "text": "#4c5960",
+              "text-muted": "#5f6e63",
+              "line": "#d3cdb0",
+              "accent": "#8da101",
+              "accent-text": "#5f7200",
+              "accent-ink": "#14191c",
+              "danger": "#e44a47",
+              "danger-ink": "#14191c",
+              "danger-text": "#c23a38",
+              "success": "#217a58"
+            },
+            "soft": {
+              "bg": "#f3ead3",
+              "surface": "#eae4ca",
+              "surface-raised": "#e5dfc5",
+              "text": "#55636a",
+              "text-muted": "#566459",
+              "line": "#c9c2a3",
+              "accent": "#8da101",
+              "accent-text": "#566700",
+              "accent-ink": "#14191c",
+              "danger": "#e44a47",
+              "danger-ink": "#14191c",
+              "danger-text": "#af3432",
+              "success": "#1e6e4f"
+            }
+          },
+          "dark": {
+            "hard": {
+              "bg": "#272e33",
+              "surface": "#2e383c",
+              "surface-raised": "#374145",
+              "text": "#e1d5b9",
+              "text-muted": "#a8b3aa",
+              "line": "#4b565c",
+              "accent": "#a7c080",
+              "accent-text": "#a7c080",
+              "accent-ink": "#272e33",
+              "danger": "#e67e80",
+              "danger-ink": "#272e33",
+              "danger-text": "#ed9a9c",
+              "success": "#83c092"
+            },
+            "soft": {
+              "bg": "#333c43",
+              "surface": "#38434a",
+              "surface-raised": "#3f4a50",
+              "text": "#d3c6aa",
+              "text-muted": "#b0bab2",
+              "line": "#56635f",
+              "accent": "#a7c080",
+              "accent-text": "#aec58a",
+              "accent-ink": "#272e33",
+              "danger": "#e67e80",
+              "danger-ink": "#272e33",
+              "danger-text": "#f3a6a8",
+              "success": "#8fcb9d"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

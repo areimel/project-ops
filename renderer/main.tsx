@@ -1,5 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { themeRule } from "../shared/plugins/themes";
+import { writeThemeStyle } from "./theme/themeStyle";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
@@ -17,5 +19,7 @@ const initial = window.app.initialTheme;
 document.documentElement.dataset.theme = initial.theme;
 document.documentElement.dataset.mode = initial.mode;
 document.documentElement.dataset.contrast = initial.contrast;
+// A plugin theme: main sends its palette, so its rule exists before the page has asked for the plugins.
+if (initial.tokens) writeThemeStyle(themeRule(initial.theme, initial.mode, initial.contrast, initial.tokens));
 
 createRoot(document.getElementById("root")!).render(<App />);
