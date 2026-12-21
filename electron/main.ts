@@ -70,7 +70,8 @@ if (!app.requestSingleInstanceLock()) {
     log.info("main", `Starting ${brand.name} ${app.getVersion()} (${process.platform}, electron ${process.versions.electron})`);
     lockDownSession();
     const dev = process.env.VITE_DEV_SERVER_URL;
-    if (dev) applyDevCsp(dev); else registerAppProtocol();
+    if (dev) applyDevCsp(dev);
+    registerAppProtocol({ devOrigin: dev ? new URL(dev).origin : null, servable: () => null });
     registerIpc();
     initProjects();        // pushes only; scans run when a root is added, on demand and on the schedule below
     initScanSchedule();    // automatic rescans (Settings > Projects), the first 20 s after start
