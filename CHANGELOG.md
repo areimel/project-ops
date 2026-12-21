@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Plugins: a plugin is a folder in the app's data folder. Settings > Plugins installs one from a folder, switches it on or off without a restart, removes it, and opens the plugins folder; a plugin that only adds themes works at once
+- A theme pack plugin is included in the repository (`plugins/theme-pack`): Solarized, Tokyo Night, Rosé Pine and Everforest, each light and dark, soft and hard; install it from its folder, then pick the themes in Settings > Appearance
+- A plugin that runs code can add a screen, commands and a settings section. Restricted mode is on by default and keeps every such plugin from running; turning it off and switching a plugin on each ask first, and a plugin that gains code in an update is switched off until you allow it
+- Safe mode (start the app with `--safe-mode`) loads no plugin for that run, so a plugin that causes trouble can be switched off with the "Switch every plugin off" button in Settings > Plugins
+- Settings > Features switches Tasks, Resources, News and Usage meters on and off; a feature that is off is hidden and idle and its data is kept, and Ctrl/Cmd+1 to 9 follow the screens that remain
+- Community plugins (experimental, off by default in Settings > Features): browse and install plugins from a list kept in this repository, with each file checked before it is installed
 - The app tells you when a new version is out: a notice in the footer, a row in Needs attention and a one-time message, all opening the update dialog with the release notes
 - On Linux, Install in the update dialog downloads the new version, checks it, asks for your password and restarts the app; Skip this version hides that release until a newer one
 - Where the app cannot install the update itself, the dialog shows the terminal commands to copy and a link to the release page

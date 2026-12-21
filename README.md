@@ -22,6 +22,9 @@ pnpm dev
 3. **Describe projects.** The edit button on a card opens a form: name and description (empty uses what was detected), one category, tags, status (active, paused, archived), and repo, site and docs links (https only). The scan never overwrites these. A new project's category starts as the first folder under the scan folder.
 4. **Filter.** The rail on the left filters by category (one), tags, status and stack, with counts (a tag's count is what clicking it would give). Clicking a tag cycles it: off, include (projects must have it), exclude (projects must not have it). Statuses default to active and paused, so archived projects are hidden until you turn them on. Search (`/`) matches name, description, category, tags, stack, branch and folder. Sort by last commit, name, date added or last edited; pinned projects always come first. Filters and sort are remembered between runs.
 
+5. **Plugins.** Settings > Plugins installs a plugin from a folder (a plugin is a folder with a `manifest.json`), switches it on or off, removes it, and opens the plugins folder. A plugin that only adds themes, such as the theme pack in `plugins/theme-pack/`, works at once. Plugins that run code stay off until you turn Restricted mode off and switch the plugin on; `--safe-mode` starts the app with every plugin off and lets you switch them all off from Settings > Plugins. How to write one: `docs/guides/write-a-plugin.md`.
+6. **Features.** Settings > Features switches Tasks, Resources, News and Usage meters on and off. A feature that is off is hidden and idle, and its data is kept. Community plugins (browse and install from a list in this repository) is experimental and off by default.
+
 A card's buttons: open the folder in your file manager, open it in your code editor, open a terminal there, copy the path, pin or unpin, edit. Links on the card (Repo, Site, Docs) open in your browser; Repo falls back to the git `origin` remote when you have not set one. Settings > Projects chooses the editor and terminal (Automatic uses the first one found on your `PATH`; VS Code, Cursor, Zed, Sublime Text, VSCodium and several terminals are known).
 
 Remove a project from the edit dialog; an Undo message follows. A removed project stays out of the list on later scans. Adding the same folder again with "Add folder" brings it back; there is no list of removed projects.
@@ -44,6 +47,7 @@ pnpm dist       # .deb in release/ (Linux x64)
 - A project folder you move or rename shows as missing, and a new card appears at the new place without your edits.
 - For a repository whose git config is not plain (anything beyond common keys: remotes, branches, user name, pull and push defaults), Project Ops does not run git. It still shows branch and remote read from the `.git` folder, but not the last commit or uncommitted changes. A `.git` file (worktree) and a repository with submodules show none of them.
 - Git facts are as fresh as the last scan or refresh. Editors installed as Flatpak or Snap that are not on `PATH` show as not found.
+- A plugin that runs code runs with the app's full trust once Restricted mode is off and you have switched it on: it can read and change everything the app can. Install only code you trust.
 - Never tried by a person: the real folder dialog, real editor and terminal launches, the tray, the installed `.deb`, and the Windows and macOS builds (Windows `.cmd` editor entries will probably not start). See `TODO.md`.
 
 ## For contributors

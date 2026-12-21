@@ -1,17 +1,20 @@
 # Add a theme
 
-The runbook for a new app theme. Follow it in order: pick a palette, write the CSS, run `pnpm theme:check <id>` until it is clean, then look at it. The contrast rules are in code (`renderer/theme/contrastRules.ts`), so most mistakes show up in the report before anyone opens the app.
+The runbook for a new built-in app theme. A theme can also be a plugin (a folder with colours in its manifest, no CSS file, no app release); that route is in [Write a plugin](write-a-plugin.md), and the theme pack (`plugins/theme-pack/`) is its example. Use this guide for a theme that ships inside the app.
 
-Examples use the id `slate`. The five themes that exist are Kojima (`renderer/theme/themes/kojima.css`), Gruvbox (`gruvbox.css`), Nord (`nord.css`), Monokai (`monokai.css`) and Catppuccin (`catppuccin.css`); read the ones closest to your palette before you start. Gruvbox and Catppuccin are the models for a palette that has its own light and dark forms, Nord for a cool palette, and Monokai for a dark-only palette whose light variants were derived.
+The runbook. Follow it in order: pick a palette, write the CSS, run `pnpm theme:check <id>` until it is clean, then look at it. The contrast rules are in code (`shared/theme/contrastRules.ts`), so most mistakes show up in the report before anyone opens the app.
+
+Examples use the id `slate`. The five built-in themes are Kojima (`renderer/theme/themes/kojima.css`), Gruvbox (`gruvbox.css`), Nord (`nord.css`), Monokai (`monokai.css`) and Catppuccin (`catppuccin.css`); read the ones closest to your palette before you start. Gruvbox and Catppuccin are the models for a palette that has its own light and dark forms, Nord for a cool palette, and Monokai for a dark-only palette whose light variants were derived.
 
 ## What a theme is
 
 - One CSS file in `renderer/theme/themes/` with four blocks: light soft, light hard, dark soft and dark hard (mode x contrast).
-- Each block sets the same 13 base tokens (`BASE_TOKENS` in `renderer/theme/tokenList.ts`), each as a six-digit hex colour, and nothing else.
+- Each block sets the same 13 base tokens (`BASE_TOKENS` in `shared/theme/tokens.ts`), each as a six-digit hex colour, and nothing else.
 - Everything else colour-wise is derived in `renderer/theme/tokens.css` (`--hover`, `--pressed`, `--selected`, `--scrim`, `--grid`, `--control-border`, `--focus`, `--glitch-a`, `--glitch-b`). Never set a derived token in a theme.
 - The accent override in Settings replaces `--accent`, `--accent-ink` and `--accent-text` at runtime, on top of any theme.
 - Type, spacing, shape and motion tokens are shared by all themes. A theme changes colour only.
-- The settings keep one theme and one contrast per mode: `lightTheme` with `lightContrast`, `darkTheme` with `darkContrast`. An unknown theme id heals to the default.
+- The settings keep one theme and one contrast per mode: `lightTheme` with `lightContrast`, `darkTheme` with `darkContrast`. A stored value that is neither a built-in id nor a plugin theme reference heals to the default; a plugin reference is kept while its plugin is missing, and the default shows until it is back.
+- Built-in ids are bare words (`kojima`); a plugin theme is `<pluginId>.<themeId>` (`theme-pack.solarized`). `THEMES` in `shared/theme.ts` is the built-in list only; plugin themes come from the plugins that are switched on.
 - Once the theme is in `THEMES` (`shared/theme.ts`) it shows by itself in the Light theme and Dark theme dropdowns (Settings > Appearance and the header's Appearance menu, both built from `variantOptions()`) and on the styleguide's Palettes sheet (`themeVariants()`). There is no picker code to write.
 
 ## Quick start
@@ -90,7 +93,7 @@ Soft is below hard in every row. Kojima soft also lowers the dark surfaces to `#
 
 ## Contrast rules
 
-`renderer/theme/contrastRules.ts` is the source of truth: `CONTRAST_RULES` is one list of 18 pairs. `tests/theme.test.ts` (run by `pnpm test`) and `pnpm theme:check` both read that list, so they cannot disagree. If this table and the file differ, the file wins.
+`shared/theme/contrastRules.ts` is the source of truth: `CONTRAST_RULES` is one list of 18 pairs. Main uses the same list to count the contrast warnings of a plugin theme, and `pnpm theme:check <plugin folder>` reports it for a plugin. `tests/theme.test.ts` (run by `pnpm test`) and `pnpm theme:check` both read that list, so they cannot disagree. If this table and the file differ, the file wins.
 
 | Pair (text on background) | Minimum | Where it shows up |
 | --- | --- | --- |
