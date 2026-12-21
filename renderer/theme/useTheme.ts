@@ -1,7 +1,7 @@
 import { useLayoutEffect, useSyncExternalStore } from "react";
-import { resolveVariant, type Contrast, type ResolvedMode, type ThemeId } from "../../shared/theme";
+import { resolveVariant, type Contrast, type ResolvedMode, type ThemeRef } from "../../shared/theme";
 import { useSettings, useSettingsLoaded } from "../hooks/useSettings";
-import { ensureContrast, inkFor, isHex } from "./color";
+import { ensureContrast, inkFor, isHex } from "../../shared/theme/color";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
@@ -23,7 +23,7 @@ const ACCENT_PROPS = ["--accent", "--accent-ink", "--accent-text"] as const;
  * Sets `data-theme`, `data-mode` and `data-contrast` on `root` and applies (or clears) the accent override.
  * Also used before React mounts, with `window.app.initialTheme`.
  */
-export function applyTheme(root: HTMLElement, theme: ThemeId, mode: ResolvedMode, contrast: Contrast, accent: string | null = null): void {
+export function applyTheme(root: HTMLElement, theme: ThemeRef, mode: ResolvedMode, contrast: Contrast, accent: string | null = null): void {
   root.dataset.theme = theme;
   root.dataset.mode = mode;
   root.dataset.contrast = contrast;
@@ -38,7 +38,7 @@ export function applyTheme(root: HTMLElement, theme: ThemeId, mode: ResolvedMode
 }
 
 /** Call once in the shell. Keeps `<html>` in step with the saved theme, mode and accent. */
-export function useTheme(): { theme: ThemeId; mode: ResolvedMode; contrast: Contrast } {
+export function useTheme(): { theme: ThemeRef; mode: ResolvedMode; contrast: Contrast } {
   const [settings] = useSettings();
   const loaded = useSettingsLoaded();
   const dark = useSystemDark();

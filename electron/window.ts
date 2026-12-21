@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { brand } from "../shared/brand";
 import { actionAllowed, type WindowAction, type WindowState as WinState } from "../shared/windowActions";
 import type { Settings } from "../shared/settings";
-import { WINDOW_BG, resolveVariant } from "../shared/theme";
+import { resolveVariant, windowBackground } from "../shared/theme";
 import { appUrl } from "./features/appProtocol";
 import { windowIcon } from "./features/appIcon";
 import { emit } from "./ipc/handle";
@@ -36,8 +36,7 @@ export function showWindow(): void {
 
 const variantOf = (s: Settings) => resolveVariant(s, nativeTheme.shouldUseDarkColors);
 const backgroundFor = (s: Settings): string => {
-  const { theme, mode, contrast } = variantOf(s);
-  return WINDOW_BG[theme][mode][contrast];
+  return windowBackground(variantOf(s), null);
 };
 
 /** APP_WINDOW_BOUNDS=1280x800 or x,y,w,h: dev aid that overrides saved bounds (ignored when packaged). */

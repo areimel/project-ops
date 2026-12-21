@@ -34,7 +34,7 @@ export const entry = {
   title: "Colour",
   family: "foundations",
   source: "renderer/theme/themes/kojima.css",
-  exports: ["renderer/theme/tokens.css", "renderer/theme/tokenList.ts", "renderer/theme/color.ts"],
+  exports: ["renderer/theme/tokens.css", "shared/theme/tokens.ts", "shared/theme/color.ts"],
   purpose: "Twelve base colours per mode, set by the theme file. Everything else is derived from them, so a new theme or an accent override changes the whole interface.",
   useFor: ["Any colour in a style rule, by token name.", "Checking that a new pairing is readable before using it."],
   notFor: ["Raw hex or rgba outside renderer/theme/.", "Telling states apart by colour alone."],

@@ -1,3 +1,4 @@
+import { BUILTIN_THEME_ENTRIES, type ThemeEntry } from "../../shared/theme";
 import { describe, expect, it } from "vitest";
 import { modeFromSwitch, modeFromSystemToggle, patchForVariant, selectedVariant } from "../../renderer/settings/themeControlsModel";
 
@@ -21,7 +22,14 @@ describe("themeControlsModel", () => {
   });
   it("reads the selected variant per mode", () => {
     const s = { lightTheme: "kojima", darkTheme: "kojima", lightContrast: "soft", darkContrast: "hard" } as const;
-    expect(selectedVariant(s, "light")).toBe("kojima:soft");
-    expect(selectedVariant(s, "dark")).toBe("kojima:hard");
+    expect(selectedVariant(s, "light", BUILTIN_THEME_ENTRIES)).toBe("kojima:soft");
+    expect(selectedVariant(s, "dark", BUILTIN_THEME_ENTRIES)).toBe("kojima:hard");
+  });
+  it("handles plugin themes", () => {
+    const PACK: ThemeEntry = { ref: "theme-pack.solarized", name: "Solarized", builtin: false, modes: { light: ["soft", "hard"], dark: ["hard"] } };
+    const s = { lightTheme: "kojima", darkTheme: PACK.ref, lightContrast: "soft", darkContrast: "soft" } as const;
+    expect(selectedVariant(s, "dark", [...BUILTIN_THEME_ENTRIES, PACK])).toBe("theme-pack.solarized:hard");
+    expect(selectedVariant(s, "dark", BUILTIN_THEME_ENTRIES)).toBe("theme-pack.solarized:soft");
+    expect(patchForVariant("dark", "theme-pack.solarized:hard")).toEqual({ darkTheme: "theme-pack.solarized", darkContrast: "hard" });
   });
 });

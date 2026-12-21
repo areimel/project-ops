@@ -1,15 +1,16 @@
 import { DEFAULT_APP_ICON, isAppIconId, type AppIconId } from "./appIcon";
 import { brand } from "./brand";
 import { isObject } from "./collections/heal";
+import { healFeatures, type FeatureOverrides } from "./features";
 import { healCategoryCodes } from "./projects/serial";
 import { isEditorId, isTerminalId, type EditorId, type TerminalId } from "./launchers";
-import { isContrast, isThemeId, type Contrast, type ThemeId } from "./theme";
+import { DEFAULT_THEME, isBuiltinTheme, isContrast, isThemeRef, type Contrast, type ThemeRef } from "./theme";
 import { isVersion } from "./update";
 
 export type ModeSetting = "system" | "light" | "dark";
 export interface Settings {
-  lightTheme: ThemeId;       // from shared/theme.ts; used while the mode in force is light
-  darkTheme: ThemeId;        // used while the mode in force is dark; an unknown id heals to the default
+  lightTheme: ThemeRef;      // from shared/theme.ts; used while the mode in force is light
+  darkTheme: ThemeRef;       // used while the mode in force is dark; a plugin reference is kept while the plugin is missing
   mode: ModeSetting;
   lightContrast: Contrast;   // "soft" or "hard", used while the mode in force is light
   darkContrast: Contrast;
@@ -26,6 +27,7 @@ export interface Settings {
   appIcon: AppIconId;        // shared/appIcon.ts: the window, tray and (packaged Linux) dock icon; default charcoal
   updateCheck: boolean;      // look for a newer release once a day; default true (Settings > About)
   updateSkippedVersion: string;   // a release the owner chose to skip (isVersion), "" = none; a newer one shows again
+  features: FeatureOverrides;   // shared/features.ts: the owner's overrides only; {} = every default
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -35,7 +37,7 @@ const MODES: readonly ModeSetting[] = ["system", "light", "dark"];
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 export function defaultSettings(): Settings {     // themes/mode from brand
-  const theme: ThemeId = isThemeId(brand.defaultTheme) ? brand.defaultTheme : "kojima";
+  const theme = DEFAULT_THEME;
   return {
     lightTheme: theme, darkTheme: theme,
     mode: brand.defaultMode,
@@ -48,6 +50,7 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     autoScan: true, autoScanMinutes: 15,
     appIcon: DEFAULT_APP_ICON,
     updateCheck: true, updateSkippedVersion: "",
+    features: {},
   };
 }
 
@@ -56,10 +59,10 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
   const out: Partial<Settings> = {};
   if (!isObject(raw)) return out;
   // A legacy single `theme` fills whichever per-mode key the input does not itself carry validly.
-  if (isThemeId(raw.lightTheme)) out.lightTheme = raw.lightTheme;
-  else if (isThemeId(raw.theme)) out.lightTheme = raw.theme;
-  if (isThemeId(raw.darkTheme)) out.darkTheme = raw.darkTheme;
-  else if (isThemeId(raw.theme)) out.darkTheme = raw.theme;
+  if (isThemeRef(raw.lightTheme)) out.lightTheme = raw.lightTheme;
+  else if (isBuiltinTheme(raw.theme)) out.lightTheme = raw.theme;
+  if (isThemeRef(raw.darkTheme)) out.darkTheme = raw.darkTheme;
+  else if (isBuiltinTheme(raw.theme)) out.darkTheme = raw.theme;
   if (MODES.includes(raw.mode as ModeSetting)) out.mode = raw.mode as ModeSetting;
   if (isContrast(raw.lightContrast)) out.lightContrast = raw.lightContrast;
   if (isContrast(raw.darkContrast)) out.darkContrast = raw.darkContrast;
@@ -83,6 +86,7 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
   if (isAppIconId(raw.appIcon)) out.appIcon = raw.appIcon;
   if (typeof raw.updateCheck === "boolean") out.updateCheck = raw.updateCheck;
   if (raw.updateSkippedVersion === "" || isVersion(raw.updateSkippedVersion)) out.updateSkippedVersion = raw.updateSkippedVersion;
+  if (isObject(raw.features)) out.features = healFeatures(raw.features);
   return out;
 }
 

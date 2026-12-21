@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CONTRASTS, THEMES, WINDOW_BG, isContrast, isThemeId, resolveMode, resolveVariant, themeVariants, variantKey, parseVariantKey, variantOptions, type Contrast, type ThemeId } from "../shared/theme";
-import { contrastRatio } from "../renderer/theme/color";
-import { ALL_TOKENS } from "../renderer/theme/tokenList";
-import { checkPalette, missingOrExtraTokens, parseThemeBlock, softBelowHard, type Palette } from "../renderer/theme/contrastRules";
+import { BUILTIN_THEME_ENTRIES, CONTRASTS, DEFAULT_THEME, THEMES, WINDOW_BG, isBuiltinTheme, isContrast, isThemeRef, resolveMode, resolveVariant, themeVariants, variantKey, parseVariantKey, variantOptions, windowBackground, type BuiltinThemeId, type Contrast, type ThemeEntry } from "../shared/theme";
+import { contrastRatio } from "../shared/theme/color";
+import { ALL_TOKENS } from "../shared/theme/tokens";
+import { checkPalette, missingOrExtraTokens, parseThemeBlock, softBelowHard, type Palette } from "../shared/theme/contrastRules";
 
-function parse(theme: ThemeId, mode: "light" | "dark", contrast: Contrast): Palette {
+function parse(theme: BuiltinThemeId, mode: "light" | "dark", contrast: Contrast): Palette {
   const css = readFileSync(resolve(__dirname, `../renderer/theme/themes/${theme}.css`), "utf8");
   const p = parseThemeBlock(css, theme, mode, contrast);
   if (!p) throw new Error(`no ${theme} ${mode} ${contrast} block`);
@@ -66,9 +66,9 @@ describe("token list", () => {
 
 describe("theme helpers", () => {
   it("knows the theme ids", () => {
-    expect(isThemeId("kojima")).toBe(true);
-    expect(isThemeId("kraft")).toBe(false);
-    expect(isThemeId("neon")).toBe(false);
+    expect(isBuiltinTheme("kojima")).toBe(true);
+    expect(isBuiltinTheme("kraft")).toBe(false);
+    expect(isBuiltinTheme("neon")).toBe(false);
   });
   it("resolves the mode", () => {
     expect(resolveMode("system", true)).toBe("dark");
@@ -98,7 +98,7 @@ describe("theme helpers", () => {
     for (const junk of ["", "kojima", "kojima:medium", "nope:soft", "kojima:soft:x", 4, null, undefined]) expect(parseVariantKey(junk)).toBeNull();
   });
   it("lists a dropdown option per theme and contrast", () => {
-    const o = variantOptions();
+    const o = variantOptions("dark", BUILTIN_THEME_ENTRIES);
     expect(o).toHaveLength(THEMES.length * CONTRASTS.length);
     expect(o).toContainEqual({ value: "kojima:soft", label: "Kojima Soft" });
     expect(o).toContainEqual({ value: "kojima:hard", label: "Kojima Hard" });
@@ -108,5 +108,42 @@ describe("theme helpers", () => {
     expect(v).toHaveLength(THEMES.length * 2 * CONTRASTS.length);
     expect(v.map((x) => x.label)).toContain("Dark hard");
     expect(v.map((x) => x.label)).toContain("Light soft");
+  });
+  const PACK: ThemeEntry = { ref: "theme-pack.solarized", name: "Solarized", builtin: false, modes: { light: ["soft", "hard"], dark: ["hard"] } };
+  const sp = { mode: "dark", lightTheme: "kojima", darkTheme: "theme-pack.solarized", lightContrast: "hard", darkContrast: "soft" } as const;
+  it("theme refs", () => {
+    for (const ok of ["kojima", "theme-pack.solarized", "ab.c", "my-pack.tokyo-night"]) expect(isThemeRef(ok)).toBe(true);
+    for (const bad of ["x", "nope", "a.b", "theme-pack.", ".solarized", "Theme-pack.x", "a.b.c", "x".repeat(33) + ".a", 4, null]) expect(isThemeRef(bad)).toBe(false);
+  });
+  it("an unavailable theme resolves to the default; the stored choice is not touched", () => {
+    const frozen = Object.freeze({ ...sp });
+    expect(resolveVariant(frozen, true)).toEqual({ theme: DEFAULT_THEME, mode: "dark", contrast: "soft" });
+    expect(resolveVariant(frozen, true, BUILTIN_THEME_ENTRIES)).toEqual({ theme: "kojima", mode: "dark", contrast: "soft" });
+    expect(frozen.darkTheme).toBe("theme-pack.solarized");
+  });
+  it("an available theme resolves to itself, and a missing contrast to the one that exists", () => {
+    expect(resolveVariant(sp, true, [...BUILTIN_THEME_ENTRIES, PACK])).toEqual({ theme: "theme-pack.solarized", mode: "dark", contrast: "hard" });
+    expect(resolveVariant({ ...sp, mode: "light", lightTheme: "theme-pack.solarized" }, true, [...BUILTIN_THEME_ENTRIES, PACK]).theme).toBe("theme-pack.solarized");
+  });
+  it("a theme without the mode in force resolves to the default", () => {
+    const darkOnly = { ...PACK, modes: { dark: ["hard"] as const } };
+    expect(resolveVariant({ ...sp, mode: "light", lightTheme: PACK.ref }, false, [...BUILTIN_THEME_ENTRIES, darkOnly]).theme).toBe("kojima");
+  });
+  it("per-mode options: built-ins first, plugins by name, the not-installed entry last", () => {
+    const z = { ...PACK, ref: "zz.alpha", name: "Alpha" };
+    const dark = variantOptions("dark", [...BUILTIN_THEME_ENTRIES, PACK, z], "gone.tokyo-night:soft");
+    expect(dark.slice(0, 10).map((o) => o.value)).toEqual(THEMES.flatMap((t) => [`${t.id}:soft`, `${t.id}:hard`]));
+    expect(dark.slice(10)).toEqual([
+      { value: "zz.alpha:hard", label: "Alpha Hard" },
+      { value: "theme-pack.solarized:hard", label: "Solarized Hard" },
+      { value: "gone.tokyo-night:soft", label: "Tokyo night (not installed)" },
+    ]);
+    expect(variantOptions("light", BUILTIN_THEME_ENTRIES, "kojima:soft")).toHaveLength(10);
+  });
+  it("window background: built-in from WINDOW_BG, plugin from its bg", () => {
+    const palette = parse("kojima", "dark", "hard");
+    expect(windowBackground({ theme: "nord", mode: "dark", contrast: "soft" }, null)).toBe(WINDOW_BG.nord.dark.soft);
+    expect(windowBackground({ theme: "theme-pack.solarized", mode: "dark", contrast: "hard" }, { ...palette, bg: "#002b36" })).toBe("#002b36");
+    expect(windowBackground({ theme: "theme-pack.solarized", mode: "dark", contrast: "hard" }, null)).toBe(WINDOW_BG[DEFAULT_THEME].dark.hard);
   });
 });

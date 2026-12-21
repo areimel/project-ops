@@ -1,8 +1,7 @@
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import { IPC } from "../shared/ipc";
 import type { AppBridge } from "../shared/ipc/bridge";
-import { isContrast, isThemeId } from "../shared/theme";
-import { brand } from "../shared/brand";
+import { DEFAULT_THEME, isBuiltinTheme, isContrast } from "../shared/theme";
 
 type Kind = "invoke" | "drop" | "event";
 function spec(channel: unknown, kind: Kind): void {
@@ -29,7 +28,7 @@ const rethrow = (e: unknown): never => { throw new Error((e instanceof Error ? e
 function initialTheme(): AppBridge["initialTheme"] {
   const arg = process.argv.find((a) => a.startsWith("--app-theme="))?.slice("--app-theme=".length) ?? "";
   const [theme, mode, contrast] = arg.split(":");
-  return { theme: isThemeId(theme) ? theme : brand.defaultTheme, mode: mode === "light" ? "light" : "dark", contrast: isContrast(contrast) ? contrast : "hard" };
+  return { theme: isBuiltinTheme(theme) ? theme : DEFAULT_THEME, mode: mode === "light" ? "light" : "dark", contrast: isContrast(contrast) ? contrast : "hard" };
 }
 
 const bridge: AppBridge = {

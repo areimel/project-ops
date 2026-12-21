@@ -7,6 +7,7 @@ export const tasks: AppDefinition = {
   name: "Tasks",
   icon: "kanban",
   summary: "A kanban board for the work on your projects.",
+  feature: "tasks",
   component: lazy(() => import("./TasksApp")),
   commands: [
     { id: "tasks.new", label: "New task", group: "Tasks", keys: ["n"] },

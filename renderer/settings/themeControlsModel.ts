@@ -1,4 +1,4 @@
-import { parseVariantKey, variantKey, type ResolvedMode } from "../../shared/theme";
+import { resolveVariant, parseVariantKey, variantKey, type ResolvedMode, type ThemeEntry } from "../../shared/theme";
 import type { ModeSetting, Settings } from "../../shared/settings";
 
 /** The dark-mode switch: on is dark, off is light. */
@@ -16,7 +16,17 @@ export function patchForVariant(mode: ResolvedMode, key: string): Partial<Settin
   return mode === "dark" ? { darkTheme: v.theme, darkContrast: v.contrast } : { lightTheme: v.theme, lightContrast: v.contrast };
 }
 
-/** The variant key a mode's dropdown shows as selected. */
-export function selectedVariant(s: Pick<Settings, "lightTheme" | "darkTheme" | "lightContrast" | "darkContrast">, mode: ResolvedMode): string {
-  return mode === "dark" ? variantKey(s.darkTheme, s.darkContrast) : variantKey(s.lightTheme, s.lightContrast);
+/**
+ * The variant key a mode's dropdown shows as selected: the contrast that exists for an available theme, else the
+ * stored key as it is (it matches the "not installed" option).
+ */
+export function selectedVariant(
+  s: Pick<Settings, "lightTheme" | "darkTheme" | "lightContrast" | "darkContrast">,
+  mode: ResolvedMode,
+  available: readonly ThemeEntry[],
+): string {
+  const [theme, contrast] = mode === "dark" ? [s.darkTheme, s.darkContrast] : [s.lightTheme, s.lightContrast];
+  if (!available.some((e) => e.ref === theme && e.modes[mode])) return variantKey(theme, contrast);
+  const r = resolveVariant({ mode, lightTheme: s.lightTheme, darkTheme: s.darkTheme, lightContrast: s.lightContrast, darkContrast: s.darkContrast }, mode === "dark", available);
+  return variantKey(r.theme, r.contrast);
 }

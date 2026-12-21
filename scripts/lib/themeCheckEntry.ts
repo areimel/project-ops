@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { THEMES, WINDOW_BG, themeVariants } from "../../shared/theme";
-import { checkPalette, missingOrExtraTokens, parseThemeBlock, softBelowHard, type Palette } from "../../renderer/theme/contrastRules";
+import { checkPalette, missingOrExtraTokens, parseThemeBlock, softBelowHard, type Palette } from "../../shared/theme/contrastRules";
 
 /** Prints the report for the ids in `args` (all themes when empty) and returns the exit code. */
 export function run(root: string, args: string[]): number {

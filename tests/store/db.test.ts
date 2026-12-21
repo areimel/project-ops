@@ -9,7 +9,7 @@ import { MIGRATIONS } from "../../electron/store/migrations";
 
 const TABLES = [
   "meta", "settings", "scan_roots", "projects", "project_tags", "project_links", "project_sites", "project_services",
-  "project_scans", "project_stack", "project_commit_days", "resource_links", "tasks", "task_tags", "services", "service_meters", "service_tokens", "news_sources", "news_items",
+  "project_scans", "project_stack", "project_commit_days", "resource_links", "tasks", "task_tags", "services", "service_meters", "service_tokens", "news_sources", "news_items", "plugins", "plugin_data",
 ];
 const names = (db: DatabaseSync): string[] =>
   (db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all() as { name: string }[]).map((r) => r.name);

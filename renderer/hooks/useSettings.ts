@@ -45,3 +45,7 @@ export function useSetting<K extends keyof Settings>(key: K): [Settings[K], (val
   }, [key]);
   return [value, setValue];
 }
+
+/** For code outside React (the shell's registry): the current settings and a change subscription. */
+export const getSettingsSnapshot = (): Settings => store.getSnapshot().value;
+export const subscribeSettings = (cb: () => void): (() => void) => store.subscribe(cb);

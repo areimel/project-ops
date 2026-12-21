@@ -4,7 +4,7 @@ import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, 
 describe("defaultSettings", () => {
   it("matches the contract defaults", () => {
     expect(defaultSettings()).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15, appIcon: "charcoal", updateCheck: true, updateSkippedVersion: "",
+      lightTheme: "kojima", darkTheme: "kojima", mode: "dark", lightContrast: "hard", darkContrast: "hard", accent: null, closeToTray: false, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15, appIcon: "charcoal", updateCheck: true, updateSkippedVersion: "", features: {},
     });
   });
 });
@@ -49,7 +49,7 @@ describe("healSettings", () => {
   it("reads the stored envelope", () => {
     const raw = { version: SETTINGS_VERSION, values: { theme: "kojima", mode: "light", accent: "#AABBCC", closeToTray: true } };
     expect(healSettings(raw)).toEqual({
-      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15, appIcon: "charcoal", updateCheck: true, updateSkippedVersion: "",
+      lightTheme: "kojima", darkTheme: "kojima", mode: "light", lightContrast: "hard", darkContrast: "hard", accent: "#aabbcc", closeToTray: true, editor: null, terminal: null, usageRefreshHours: 6, categoryCodes: {}, newsRefreshMinutes: 30, newsStrip: true, autoScan: true, autoScanMinutes: 15, appIcon: "charcoal", updateCheck: true, updateSkippedVersion: "", features: {},
     });
   });
   it("heals each key on its own and fills the rest", () => {
@@ -133,5 +133,17 @@ describe("categoryCodes setting", () => {
     expect(healSettingsPatch({ categoryCodes: { " Clients ": "cx", bad: "toolong" } })).toEqual({ categoryCodes: { clients: "CX" } });
     expect(healSettingsPatch({ categoryCodes: {} })).toEqual({ categoryCodes: {} });
     for (const bad of [null, "x", [], 3]) expect(healSettingsPatch({ categoryCodes: bad })).toEqual({});
+  });
+});
+
+describe("features setting", () => {
+  it("defaults to no overrides", () => {
+    expect(defaultSettings().features).toEqual({});
+  });
+  it("keeps known boolean overrides and drops the rest", () => {
+    expect(healSettingsPatch({ features: { tasks: false, x: true } })).toEqual({ features: { tasks: false } });
+  });
+  it("drops a value that is not an object", () => {
+    expect(healSettingsPatch({ features: "x" })).not.toHaveProperty("features");
   });
 });

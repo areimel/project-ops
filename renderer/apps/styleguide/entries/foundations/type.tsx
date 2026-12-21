@@ -1,4 +1,4 @@
-import { FONT_SIZES } from "../../../../theme/tokenList";
+import { FONT_SIZES } from "../../../../../shared/theme/tokens";
 import { TokenName, TokenRows } from "../../FoundationParts";
 import type { CatalogueEntry } from "../../types";
 
