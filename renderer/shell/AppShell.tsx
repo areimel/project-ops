@@ -111,7 +111,7 @@ export function AppShell() {
           name={name} mode={mode} hintOf={hintOf} paletteKey={keyFor(commands, "shell.palette")} onPalette={togglePalette}
           onSettings={() => navigate({ type: route.view === "settings" ? "home" : "settings" })}
           onHome={() => navigate({ type: "home" })} inSettings={route.view === "settings"}
-          menu={<AppMenu registry={registry} activeApp={app} maximized={win.maximized} onAbout={() => navigate({ type: "settings" })} />}
+          menu={<AppMenu registry={registry} activeApp={app} maximized={win.maximized} onAbout={() => navigate({ type: "settings", page: "about" })} />}
           windowControls={<WindowControls state={win} />}
         />
         <Sidebar
