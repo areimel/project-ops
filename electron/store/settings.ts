@@ -1,7 +1,7 @@
 import { BrowserWindow, nativeTheme } from "electron";
 import { SETTINGS_VERSION, classifySettingsFile, defaultSettings, healSettings, healSettingsPatch, type Settings } from "../../shared/settings";
-import { resolveVariant, windowBackground } from "../../shared/theme";
 import { log } from "../features/logger";
+import { themeBackground } from "../features/themeWindow";
 import { getDb, isDbNewer } from "./db";
 import { isLegacyNewer } from "./legacyImport";
 import { clearSettingsRows, readSettingsRows, writeSettingsRows } from "./sql/settingsRows";
@@ -39,7 +39,7 @@ function persist(next: Settings): void {
 /** nativeTheme follows the mode (menus, dialogs, prefers-color-scheme); the window background follows the variant. */
 export function applySettingsToNative(s: Settings = getSettings()): void {
   nativeTheme.themeSource = s.mode;
-  const bg = windowBackground(resolveVariant(s, nativeTheme.shouldUseDarkColors), null);
+  const bg = themeBackground(s);
   for (const win of BrowserWindow.getAllWindows()) if (!win.isDestroyed()) win.setBackgroundColor(bg);
 }
 

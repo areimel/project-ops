@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import type { ResolvedMode } from "../../../shared/theme";
+import { resolveVariant, type ResolvedMode } from "../../../shared/theme";
 import { useSettings } from "../../hooks/useSettings";
-import { applyTheme } from "../../theme/useTheme";
+import { applyTheme, useThemeEntries } from "../../theme/useTheme";
 import { framesFor, type ModeChoice } from "./styleguideModel";
 
 const MODE_NAME: Record<ResolvedMode, string> = { dark: "Dark", light: "Light" };
@@ -10,8 +10,9 @@ function Frame({ mode, labelled, children }: { mode: ResolvedMode; labelled: boo
   const [settings] = useSettings();
   const ref = useRef<HTMLDivElement>(null);
   // The frame re-derives every token from its own data-mode and keeps the owner's accent override.
-  const theme = mode === "dark" ? settings.darkTheme : settings.lightTheme;
-  const contrast = mode === "dark" ? settings.darkContrast : settings.lightContrast;
+  // An unavailable plugin theme shows the default, never an unstyled frame.
+  const entries = useThemeEntries();
+  const { theme, contrast } = resolveVariant({ ...settings, mode }, false, entries);
   useLayoutEffect(() => {
     if (ref.current) applyTheme(ref.current, theme, mode, contrast, settings.accent);
   }, [theme, mode, contrast, settings.accent]);

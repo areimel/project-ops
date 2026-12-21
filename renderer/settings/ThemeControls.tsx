@@ -1,10 +1,10 @@
-import { BUILTIN_THEME_ENTRIES, resolveMode, variantOptions } from "../../shared/theme";
+import { resolveMode, variantOptions } from "../../shared/theme";
 import type { Settings } from "../../shared/settings";
 import { Dropdown } from "../components/common/Dropdown";
 import { Field } from "../components/common/Field";
 import { Switch } from "../components/common/Switch";
 import { useSettings } from "../hooks/useSettings";
-import { useSystemDark } from "../theme/useTheme";
+import { useSystemDark, useThemeEntries } from "../theme/useTheme";
 import { modeFromSwitch, modeFromSystemToggle, patchForVariant, selectedVariant } from "./themeControlsModel";
 
 /** Dark mode, follow system, and the theme for each mode. Used in Settings and in the header's Appearance panel. */
@@ -14,10 +14,11 @@ export function ThemeControls({ compact }: { compact?: boolean }) {
   const mode = resolveMode(settings.mode, systemDark);
   const save = (patch: Partial<Settings>) => { update(patch).catch((e: unknown) => console.error("Could not save settings:", e)); };
   const hint = (text: string) => (compact ? undefined : text);
-  const light = selectedVariant(settings, "light", BUILTIN_THEME_ENTRIES);
-  const dark = selectedVariant(settings, "dark", BUILTIN_THEME_ENTRIES);
-  const lightOptions = variantOptions("light", BUILTIN_THEME_ENTRIES, light);
-  const darkOptions = variantOptions("dark", BUILTIN_THEME_ENTRIES, dark);
+  const entries = useThemeEntries();
+  const light = selectedVariant(settings, "light", entries);
+  const dark = selectedVariant(settings, "dark", entries);
+  const lightOptions = variantOptions("light", entries, light);
+  const darkOptions = variantOptions("dark", entries, dark);
   const labelOf = (options: { value: string; label: string }[], key: string) => options.find((o) => o.value === key)?.label ?? key;
 
   return (
