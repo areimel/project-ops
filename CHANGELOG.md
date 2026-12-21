@@ -25,6 +25,7 @@
 - The footer is a status bar: the screen's count, when the data was last refreshed, a refresh button and the short version (vX.X.X); the app name and screen name leave it
 - The footer's refresh button rescans your projects, refreshes the usage meters and fetches the news, all at once; Last refreshed shows the oldest of the three, with each in its tooltip
 - Rescan leaves the sidebar's quick actions (F5 still rescans); the news strip's pause button sits right after its lead
+- Settings is split into pages (General, Projects, Appearance, Features, Plugins, News, Data, About, and one per plugin) with a sub-nav; General holds dark mode, the editor and terminal, close to tray and the update check
 
 ## 0.12.0 - 2026-12-09
 - A sidebar on every screen lists the screens (Dashboard, Projects, Tasks, Resources); the screen buttons leave the title bar

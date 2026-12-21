@@ -12,11 +12,11 @@ Note: `package.json` says `0.13.0`, the version the plugin system first shipped 
 4. **Build.** `pnpm dist`. It writes to `release/`: `project-ops_<version>_amd64.deb` and `latest-linux.yml` (version, file name, size and SHA-512). It never uploads (`--publish never`).
 5. **Commit and tag.** Commit the version and changelog, then tag `v<version>` (the `v` matters: the updater and the fallback commands build `.../releases/download/v<version>/...`) and push the tag.
 6. **Publish.** Create a GitHub release for the tag (`gh release create v<version> release/project-ops_<version>_amd64.deb release/latest-linux.yml --title "<version>" --notes-file <notes>`), not marked as a pre-release or draft. Attach **both** files: without `latest-linux.yml` the updater reports "No release with an update file was found on GitHub."
-7. **Check.** On a machine with the previous `.deb` installed, open Settings > About and press "Check now": the new version should show, download and install.
+7. **Check.** On a machine with the previous `.deb` installed, open Settings > General and press "Check now": the new version should show, download and install.
 
 ## What the app does with it
 
-- A packaged build checks a minute after start and then once a day (Settings > About turns it off; "Check for updates" in the palette or Help menu checks now). A dev build never checks; `APP_UPDATE_FAKE=available|downloading|ready|error|current` shows a stand-in for captures.
+- A packaged build checks a minute after start and then once a day (Settings > General turns it off; "Check for updates" in the palette or Help menu checks now). A dev build never checks; `APP_UPDATE_FAKE=available|downloading|ready|error|current` shows a stand-in for captures.
 - On a `.deb` install (electron-builder writes `resources/package-type`) Install downloads the package, checks its SHA-512 against `latest-linux.yml`, runs `dpkg -i` through `pkexec` (a password prompt) and restarts the app.
 - Everywhere else (Windows, macOS, a Linux copy not installed from the `.deb`, or after a failed download or install) the dialog shows the terminal commands (`updateCommands` in `shared/update.ts`) and the release page.
 

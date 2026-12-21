@@ -198,7 +198,7 @@ export async function activate(ctx) {
   // A command for the palette on every screen, with no key.
   ctx.commands.register({ id: "reset", label: "Reset the tally", run: reset });
 
-  // A block at the end of the Settings screen.
+  // A page of its own in Settings, under Plugin settings.
   ctx.settings.registerSection({ title: "Tally", component: Settings });
 
   // Runs when the plugin is switched off, removed or updated.
@@ -228,7 +228,7 @@ Install it with Settings > Plugins > Install from folder. The plugin appears swi
 | `ctx.screens.register(screen)` | Adds the plugin's screen to the sidebar. `screen` is `{ name, icon, summary, component, commands? }`. One screen per plugin: a second call throws. Its app id is the plugin id, so `project-ops://open/<pluginId>` opens it. `name` and `summary` are 1 to 60 characters; `component` is a component; an `icon` that is not a Pixelarticons name the app has shows the `package` icon. Plugin screens follow the built-in ones in the sidebar, by plugin name, and take the next `Ctrl/Cmd+1..9` numbers. The app has room for 20 screens in all. Returns a function that removes the screen. |
 | screen `commands` | `{ id, label, keys?, run }`, at most 30. The command id becomes `<pluginId>.<id>` and must use letters, digits and dashes; a repeated id throws. A command is active only while the screen is shown, appears in the palette under the plugin's name and is not in the native menu. `keys` are plain single keys. A key is dropped, and the plugin's row says so ("The key w is used by the app, so it was left off."), when it has a modifier (`Shift+E`), when a shell command already uses it (`?`), or when the screen's earlier command took it. |
 | `ctx.commands.register(command)` | A command for the palette on every screen: `{ id, label, run }`, id `<pluginId>.<id>`, label 1 to 60 characters, grouped under the plugin's name. It has no keys and no menu item. At most 30 per plugin; a repeated id throws. Returns a function that removes it. |
-| `ctx.settings.registerSection(section)` | A titled block at the end of the Settings screen: `{ title, component }`, the title 1 to 60 characters. Returns a function that removes it. |
+| `ctx.settings.registerSection(section)` | A page of its own in Settings, under Plugin settings: `{ title, component }`, the title 1 to 60 characters. Returns a function that removes it. |
 | `ctx.data.load()`, `ctx.data.save(value)` | One JSON value for the plugin, stored by main. `load()` gives `null` when nothing is saved. `save` refuses a value that is not JSON or that is over 1 MB. The value is kept while the plugin is switched off or replaced, is deleted with the plugin, is not in the export file, and is cleared by Reset. |
 | `ctx.shell.toast(kind, message)` | A toast. `kind` is `info`, `success` or `error` (anything else is `info`); the message is cut to 300 characters. |
 | `ctx.shell.confirm(options)` | The app's confirm dialog: `{ title, body?, confirmLabel, danger? }`. Resolves to `true` when the owner confirms. |

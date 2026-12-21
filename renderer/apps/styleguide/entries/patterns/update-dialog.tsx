@@ -21,7 +21,7 @@ export const entry = {
   exports: ["UpdateDialog", "updateDialogModel"],
   purpose: "The one dialog about the app's own update, mounted once by the shell: a file plate (hazard band, version readouts), where things stand, the download's progress, the way by hand when the app cannot install, and the release notes as plain text.",
   useFor: [
-    "Opening from the footer's update cell, the dashboard's update row, the toast, Settings > About and the Check for updates command (useShell().openUpdate()).",
+    "Opening from the footer's update cell, the dashboard's update row, the toast, Settings > General and the Check for updates command (useShell().openUpdate()).",
     "A new update step: add the phase's title, status and buttons to updateDialogModel and a test; the component draws whatever the model says.",
   ],
   notFor: [
