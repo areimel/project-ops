@@ -3,7 +3,7 @@ import type { StatusCounts } from "../intelModel";
 
 export function PlateReadouts({ counts, tasks }: { counts: StatusCounts; tasks: { open: number; overdue: number } | null }) {
   return (
-    <ReadoutRow ariaLabel="Project and task counts" className="dashboard-plate-readouts">
+    <ReadoutRow ariaLabel="Project and task counts" className={tasks ? "dashboard-plate-readouts" : "dashboard-plate-readouts dashboard-plate-readouts-6"}>
       <Readout size="lg" value={counts.total} label="Total" />
       <Readout size="lg" value={counts.active} label="Active" />
       <Readout size="lg" value={counts.paused} label="Paused" />

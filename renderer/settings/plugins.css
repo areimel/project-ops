@@ -1,0 +1,11 @@
+/* Settings > Plugins and Features. Tokens only. */
+.settings-features-row { display: flex; align-items: center; gap: var(--sp-3); }
+
+.settings-plugins-list { margin: var(--sp-3) 0; }
+.settings-plugins-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.settings-plugins-name { font-weight: 600; }
+.settings-plugins-body { display: grid; gap: var(--sp-1); font-size: var(--fs-md); min-width: 0; overflow-wrap: anywhere; }
+.settings-plugins-state { color: var(--text-muted); }
+.settings-plugins-state.is-error { color: var(--danger-text); }
+.settings-plugins-actions { display: flex; align-items: center; gap: var(--sp-3); }
+.settings-plugins-safe { margin: var(--sp-3) 0; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
