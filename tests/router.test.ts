@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { homeRoute, leavesScreen, routerReducer, type Route } from "../renderer/shell/router";
+import { holdsLink, homeRoute, leavesScreen, routeFor, routerReducer, type Route } from "../renderer/shell/router";
 
 const IDS = ["projects", "other"];
 const home: Route = { view: "app", appId: "projects", recordId: null };
@@ -35,5 +35,34 @@ describe("leavesScreen", () => {
     expect(leavesScreen(home, { view: "app", appId: "other", recordId: null })).toBe(true);
     expect(leavesScreen(home, { view: "settings" })).toBe(true);
     expect(leavesScreen({ view: "settings" }, home)).toBe(true);
+  });
+});
+
+describe("routeFor", () => {
+  it("sends an app route whose app is gone home, and leaves the others alone", () => {
+    expect(routeFor({ view: "app", appId: "gone", recordId: "r" }, IDS)).toEqual(home);
+    const known: Route = { view: "app", appId: "other", recordId: null };
+    expect(routeFor(known, IDS)).toBe(known);
+    const settings: Route = { view: "settings" };
+    expect(routeFor(settings, IDS)).toBe(settings);
+  });
+});
+
+describe("holdsLink", () => {
+  const hello = { view: "app", appId: "hello" } as const;
+  it("holds a link to an unknown app until plugins have finished", () => {
+    expect(holdsLink(hello, IDS, { settings: true, plugins: false })).toBe(true);
+    expect(holdsLink(hello, IDS, { settings: true, plugins: true })).toBe(false);
+  });
+  it("does not hold a known app once settings have loaded", () => {
+    expect(holdsLink({ view: "app", appId: "other" }, IDS, { settings: true, plugins: false })).toBe(false);
+  });
+  it("holds every link until settings have loaded", () => {
+    expect(holdsLink({ view: "app", appId: "other" }, IDS, { settings: false, plugins: true })).toBe(true);
+    expect(holdsLink({ view: "settings" }, IDS, { settings: false, plugins: false })).toBe(true);
+  });
+  it("does not hold home or settings links once settings have loaded", () => {
+    expect(holdsLink({ view: "home" }, IDS, { settings: true, plugins: false })).toBe(false);
+    expect(holdsLink({ view: "settings" }, IDS, { settings: true, plugins: false })).toBe(false);
   });
 });

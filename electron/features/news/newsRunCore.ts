@@ -1,6 +1,8 @@
 // Pure decisions of the news run and feed (no electron). Tested in tests/main/newsRunCore.test.ts.
 import type { NewsFeed, NewsItem } from "../../../shared/news/items";
 import { NEWS_LIMITS, type NewsSourceFields, type NewsSourcePatch } from "../../../shared/news/sources";
+import { isFeatureOn } from "../../../shared/features";
+import type { Settings } from "../../../shared/settings";
 import { toItemView } from "./newsCore";
 
 export const FIRST_RUN_DELAY_MS = 30_000;
@@ -14,6 +16,10 @@ export const SLOW_PARSE_TEXT = "This source took too long to read, so it was sto
 /** Test runs the page may have going at once. */
 export const MAX_TESTS = 2;
 export const BUSY_TEXT = "A test is already running. Try again in a moment.";
+
+/** The schedule interval in minutes: the setting, or 0 while the news feature (or Resources) is off. */
+export const newsScheduleMinutes = (s: Pick<Settings, "newsRefreshMinutes" | "features">): number =>
+  isFeatureOn("news", s.features) ? s.newsRefreshMinutes : 0;
 
 export const newsIntervalMs = (minutes: number): number => minutes * 60_000;
 

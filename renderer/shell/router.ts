@@ -33,3 +33,19 @@ export function leavesScreen(from: Route, to: Route): boolean {
   if (from.view === "app" && to.view === "app") return from.appId !== to.appId;
   return from.view !== to.view;
 }
+
+/** An app route whose app has left the registry (a feature switched off, a plugin gone) goes home. */
+export function routeFor(route: Route, appIds: readonly string[]): Route {
+  return route.view === "app" && !appIds.includes(route.appId) ? homeRoute(appIds) : route;
+}
+
+/**
+ * True while a deep link must wait: settings have not loaded (the feature switches are unknown), or it names an app
+ * that is not there yet and plugin activation has not finished (a plugin screen may still register).
+ */
+export function holdsLink(
+  link: DeepLink, appIds: readonly string[], ready: { settings: boolean; plugins: boolean },
+): boolean {
+  if (!ready.settings) return true;
+  return link.view === "app" && !!link.appId && !appIds.includes(link.appId) && !ready.plugins;
+}

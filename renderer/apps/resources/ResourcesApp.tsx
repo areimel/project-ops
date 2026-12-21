@@ -6,6 +6,7 @@ import { EmptyState } from "../../components/common/EmptyState";
 import { Mosaic, MosaicCell } from "../../components/common/Mosaic";
 import { Spinner } from "../../components/common/Spinner";
 import { useAttempt } from "../../hooks/useAttempt";
+import { useFeatureFlags } from "../../hooks/useFeatures";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useServices, useUsageRefreshState } from "../../hooks/useServices";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
@@ -30,7 +31,8 @@ export default function ResourcesApp() {
   const refresh = useUsageRefreshState();
   const { confirm, toast } = useShell();
   const attempt = useAttempt();
-  const news = useNewsWiring();
+  const f = useFeatureFlags();
+  const news = useNewsWiring(f.news);
   /** Each dialog: null = closed, "new", or the id being edited. */
   const [serviceDialog, setServiceDialog] = useState<string | null>(null);
   const [linkDialog, setLinkDialog] = useState<string | null>(null);
@@ -48,12 +50,12 @@ export default function ResourcesApp() {
   const servicesFull = services.length >= SERVICE_LIMITS.max;
   const linksFull = links.links.length >= RESOURCE_LIMITS.max;
 
-  useTitleInfo({ count: status === "ready" ? titleCount(counts) : undefined });
+  useTitleInfo({ count: f.usage && status === "ready" ? titleCount(counts) : undefined });
 
   const refreshAll = () => void attempt(() => api.refresh(null), "Usage refreshed");
   useCommandHandlers({
-    ...(canRefresh && !refresh.running ? { "resources.refresh": refreshAll } : {}),
-    ...(servicesFull ? {} : { "resources.add-service": () => setServiceDialog("new") }),
+    ...(f.usage && canRefresh && !refresh.running ? { "resources.refresh": refreshAll } : {}),
+    ...(f.usage && !servicesFull ? { "resources.add-service": () => setServiceDialog("new") } : {}),
     ...(linksFull ? {} : { "resources.add-link": () => setLinkDialog("new") }),
   });
 
@@ -86,21 +88,21 @@ export default function ResourcesApp() {
     void attempt(() => links.remove(id), "Link removed");
   };
 
-  if (status === "loading") {
+  if (f.usage && status === "loading") {
     return <div className="app-root resources resources-center"><Spinner label="Loading resources" /></div>;
   }
 
-  const empty = status === "ready" && services.length === 0;
-  const loadError = status === "error"
+  const empty = f.usage && status === "ready" && services.length === 0;
+  const loadError = f.usage && status === "error"
     ? <>Your services could not be loaded: {api.error} <Button variant="link" onClick={() => void api.reload()}>Try again</Button></>
     : undefined;
 
   return (
     <div className="app-root resources">
       <div className="scroll-area resources-page">
-        <ResourcesPlate counts={counts} refresh={refresh} now={now} canRefresh={canRefresh} onRefresh={refreshAll} />
+        <ResourcesPlate counts={counts} refresh={refresh} now={now} canRefresh={canRefresh} onRefresh={refreshAll} usage={f.usage} />
         <Mosaic aria-label="Resources">
-          {empty ? (
+          {f.usage && (empty ? (
             <MosaicCell label="Usage">
               <EmptyState icon="speed-medium" title="No services yet"
                 body="Add GitHub or Cloudflare to watch Actions minutes or Workers requests against your plan, or a custom service to track a limit by hand. Renewal dates show here too."
@@ -111,23 +113,23 @@ export default function ResourcesApp() {
               onAdd={() => setServiceDialog("new")} onEdit={setServiceDialog}
               onOpen={(id) => void attempt(() => api.open(id))} onRefresh={(id) => void attempt(() => api.refresh(id), "Usage refreshed")} />
             <RenewalsPanel rows={renewals} span={4} narrowSpan={12} onEdit={setServiceDialog} />
-          </>)}
-          <NewsSection onOpenSources={() => news.setCatalogue(true)} />
+          </>))}
+          {f.news && <NewsSection onOpenSources={() => news.setCatalogue(true)} />}
           <ResourceLinks links={links.links} full={linksFull} onAdd={() => setLinkDialog("new")} onEdit={setLinkDialog}
             onOpen={(id) => void attempt(() => links.open(id))}
             error={links.status === "error" ? <>Your links could not be loaded: {links.error} <Button variant="link" onClick={() => void links.reload()}>Try again</Button></> : undefined} />
         </Mosaic>
       </div>
 
-      {news.catalogue && news.editing === null && (
+      {f.news && news.catalogue && news.editing === null && (
         <NewsSourcesDialog sources={news.api.sources} create={news.api.create} update={news.api.update}
           onEdit={news.setEditing} onAdd={() => news.setEditing("new")} onClose={() => news.setCatalogue(false)} />
       )}
-      {(news.editing === "new" || news.source) && (
+      {f.news && (news.editing === "new" || news.source) && (
         <NewsSourceDialog key={news.editing} source={news.source} onSave={news.save} test={news.api.test}
           onRemove={() => void news.remove()} onClose={() => news.setEditing(null)} />
       )}
-      {(serviceDialog === "new" || editingService) && (
+      {f.usage && (serviceDialog === "new" || editingService) && (
         <ServiceDialog key={serviceDialog} service={editingService} onSave={saveService} onClose={() => setServiceDialog(null)}
           onRemove={() => { if (editingService) void removeService(editingService.id, editingService.name); }} />
       )}

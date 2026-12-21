@@ -9,6 +9,7 @@ import { Mosaic, MosaicCell } from "../../../components/common/Mosaic";
 import { Toolbar } from "../../../components/common/Toolbar";
 import { cardCategory, cardStatus } from "../cardModel";
 import type { CardActions } from "../ProjectCard";
+import { useFeature } from "../../../hooks/useFeatures";
 import { ProjectTasksCell } from "../../tasks/ProjectTasksCell";
 import { GitCell, LinksCell, LocationCell, NotesCell, SiteCell, StackCell, TimelineCell } from "./DossierCells";
 import { Barcode, DotGrid, HazardBand, RegMarks, Stamp } from "../../../components/common/Graphics";
@@ -28,6 +29,7 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
   const headingRef = useRef<HTMLHeadingElement>(null);
   const id = p?.id;
   useEffect(() => { headingRef.current?.focus({ preventScroll: true }); }, [id]);
+  const tasksOn = useFeature("tasks");
   if (!p) {
     return (
       <div className="projects-dossier">
@@ -82,7 +84,7 @@ export function ProjectDossier({ project: p, now, actions: a, onBack }: DossierP
           <StackCell p={p} />
           <NotesCell p={p} />
           <LinksCell p={p} onOpen={(k) => a.openLink(p.id, k)} />
-          <ProjectTasksCell projectId={p.id} />
+          {tasksOn && <ProjectTasksCell projectId={p.id} />}
           <TimelineCell p={p} now={now} />
           <LocationCell p={p} actions={a} />
         </Mosaic>

@@ -49,6 +49,14 @@ describe("lastRefreshed", () => {
   it("says so when nothing has run", () => {
     expect(lastRefreshed({ projects: null, usage: null, news: null }, false, now).label).toBe("Not refreshed yet");
   });
+  it("leaves out the parts whose feature is off", () => {
+    const r = lastRefreshed({ projects: 1000 }, false, now);
+    expect(r.title).toBe("Projects: 4 d ago");
+    expect(r.title).not.toMatch(/Usage|News/);
+    expect(r.label).toBe("Refreshed 4 d ago");
+    const only = lastRefreshed({ projects: now - 2 * H, news: null }, false, now);
+    expect(only.title).toBe("Projects: 2 h ago · News: never");
+  });
   it("says Refreshing while any part runs", () => {
     expect(lastRefreshed({ projects: now, usage: null, news: null }, true, now).label).toBe("Refreshing…");
   });

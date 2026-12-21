@@ -15,12 +15,14 @@ interface Props {
   /** Any live service with a token: without one there is nothing to refresh. */
   canRefresh: boolean;
   onRefresh(): void;
+  /** False while the Usage meters feature is off: the header alone. */
+  usage: boolean;
 }
 
 const hex = (c: PlateCounts): string => [c.services, c.nearLimit, c.over, c.renewalsSoon].map((n) => (n & 0xfff).toString(16).padStart(3, "0")).join("");
 
 /** The situation plate: name, as-of, serial and barcode, four readouts, and when usage was and will be fetched. */
-export function ResourcesPlate({ counts, refresh, now, canRefresh, onRefresh }: Props) {
+export function ResourcesPlate({ counts, refresh, now, canRefresh, onRefresh, usage }: Props) {
   const id = hex(counts);
   return (
     <div className="resources-plate">
@@ -30,6 +32,7 @@ export function ResourcesPlate({ counts, refresh, now, canRefresh, onRefresh }: 
         <span className="resources-plate-serial">{fileSerial(id)}</span>
         <Barcode id={id} height={24} className="resources-plate-barcode" />
       </header>
+      {usage && <>
       <ReadoutRow ariaLabel="Service counts" className="resources-plate-readouts">
         <Readout size="lg" value={counts.services} label="Services" />
         <Readout size="lg" value={counts.nearLimit} label="Near limit" tone={counts.nearLimit > 0 ? "accent" : undefined} />
@@ -45,6 +48,7 @@ export function ResourcesPlate({ counts, refresh, now, canRefresh, onRefresh }: 
         <Button variant="quiet" icon="reload" disabled={refresh.running || !canRefresh}
           title={canRefresh ? undefined : "Add a token to a GitHub or Cloudflare service first."} onClick={onRefresh}>Refresh</Button>
       </footer>
+      </>}
     </div>
   );
 }

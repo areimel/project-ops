@@ -7,6 +7,7 @@ import { Spinner } from "../../components/common/Spinner";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useRoots, useScanState } from "../../hooks/useProjectRoots";
 import { useProjects } from "../../hooks/useProjects";
+import { useFeatureFlags } from "../../hooks/useFeatures";
 import { useTasks } from "../../hooks/useTasks";
 import { useNow } from "../../hooks/useNow";
 import { useResourceLinks } from "../../hooks/useResourceLinks";
@@ -41,13 +42,15 @@ export default function DashboardApp() {
   const res = useResourceLinks();
   const { navigate, openUpdate } = useShell();
   const attempt = useAttempt();
+  const f = useFeatureFlags();
   const { tasks } = useTasks();
   const { roots } = useRoots();
   const scanning = useScanState();
   const { projects, status } = api;
   const now = useNow([projects]);
   const pinned = useMemo(() => pinnedTiles(projects), [projects]);
-  const openTasks = useMemo(() => openTaskCounts(tasks), [tasks]);
+  const openCounts = useMemo(() => openTaskCounts(tasks), [tasks]);
+  const openTasks = f.tasks ? openCounts : undefined;
   const counts = useMemo(() => statusCounts(projects), [projects]);
   const lastScan = useMemo(() => lastScanAt(projects), [projects]);
   const { attention, taskStats } = useAttention(now);
@@ -84,11 +87,11 @@ export default function DashboardApp() {
   }
 
   const hasProjects = status === "ready" && projects.length > 0;
-  const news = <NewsPreview span={4} narrowSpan={12} onOpenNews={onNews} />;
-  const resources = (
+  const news = f.news ? <NewsPreview span={4} narrowSpan={12} onOpenNews={onNews} /> : null;
+  const resources = f.resources ? (
     <ResourcesTeaser span={4} narrowSpan={12} links={res.links} onOpen={(id) => void attempt(() => res.open(id))} onOpenResources={onResources}
       error={res.status === "error" ? <>Your links could not be loaded: {res.error} <Button variant="link" onClick={() => void res.reload()}>Try again</Button></> : undefined} />
-  );
+  ) : null;
   const main = status === "error" ? (
     <EmptyState icon="warning-box" title="Projects could not be loaded" body={api.error ?? undefined}
       action={<Button variant="quiet" icon="reload" onClick={() => void api.reload()}>Try again</Button>} />
@@ -96,13 +99,15 @@ export default function DashboardApp() {
     <EmptyState icon="dashboard" title="No projects yet"
       body="Add a folder of projects on the Projects screen. The ones you pin and the ones you open will show up here."
       action={<Button variant="primary" onClick={allProjects}>Go to Projects</Button>} />
-    <Mosaic aria-label="Tasks and resources">
-      <TaskFeed span={4} narrowSpan={12} />
-      {news}
-      {resources}
-    </Mosaic>
+    {(f.tasks || news || resources) && (
+      <Mosaic aria-label="Tasks and resources">
+        {f.tasks && <TaskFeed span={4} narrowSpan={12} />}
+        {news}
+        {resources}
+      </Mosaic>
+    )}
   </>) : (<>
-    <SituationBoard counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={taskStats}
+    <SituationBoard counts={counts} roots={roots.length} lastScan={lastScan} now={now} scanning={scanning} onRescan={rescan} tasks={f.tasks ? taskStats : null}
       line={statusLine(attention, schedule.upcoming)} calendar={calendar} events={events} onShow={show} />
     <Mosaic aria-label="Attention and launches">
       <AttentionPanel items={attention} span={6} narrowSpan={12} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} onNews={onNews} onUpdate={openUpdate} />

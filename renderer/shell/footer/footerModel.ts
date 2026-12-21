@@ -34,7 +34,8 @@ export function footerModel(route: Route, info: TitleInfo, version: string): Foo
 // ---- refresh
 
 /** When each part of the app's data was last refreshed (null: never). */
-export interface RefreshTimes { projects: number | null; usage: number | null; news: number | null }
+/** A part that is missing is a feature that is off. */
+export interface RefreshTimes { projects: number | null; usage?: number | null; news?: number | null }
 
 const PART_LABEL: Record<keyof RefreshTimes, string> = { projects: "Projects", usage: "Usage", news: "News" };
 
@@ -48,10 +49,10 @@ export function canRescan(scanning: boolean, roots: number): boolean {
  * schedule; "Refreshing…" while any part runs. The title lists every part.
  */
 export function lastRefreshed(times: RefreshTimes, running: boolean, now: number): { label: string; title: string } {
-  const parts = (Object.keys(PART_LABEL) as (keyof RefreshTimes)[]);
-  const title = parts.map((k) => `${PART_LABEL[k]}: ${times[k] === null ? "never" : timeAgo(times[k], now)}`).join(" · ");
+  const parts = (Object.keys(PART_LABEL) as (keyof RefreshTimes)[]).filter((k) => k in times);
+  const title = parts.map((k) => `${PART_LABEL[k]}: ${times[k] == null ? "never" : timeAgo(times[k], now)}`).join(" · ");
   if (running) return { label: "Refreshing…", title };
-  const known = parts.map((k) => times[k]).filter((t): t is number => t !== null);
+  const known = parts.map((k) => times[k]).filter((t): t is number => t != null);
   const label = known.length === 0 ? "Not refreshed yet" : `Refreshed ${timeAgo(Math.min(...known), now)}`;
   return { label, title };
 }

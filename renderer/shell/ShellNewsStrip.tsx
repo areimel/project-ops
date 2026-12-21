@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { NewsStrip, type NewsStripItem } from "../components/common/NewsStrip";
+import { useFeature } from "../hooks/useFeatures";
 import { useAttempt } from "../hooks/useAttempt";
 import { useNewsFeed } from "../hooks/useNews";
 import { useNow } from "../hooks/useNow";
@@ -12,7 +13,9 @@ export interface NewsStripModel { items: NewsStripItem[]; lead: StripLead }
 
 /** What the strip shows, or null when it is off or has nothing to show (the shell then reserves no row for it). */
 export function useNewsStripModel(): NewsStripModel | null {
-  const [on] = useSetting("newsStrip");
+  const [stripOn] = useSetting("newsStrip");
+  const newsOn = useFeature("news");
+  const on = stripOn && newsOn;
   const { feed } = useNewsFeed();
   const now = useNow([feed.items]);
   return useMemo(() => {

@@ -1,5 +1,7 @@
 // Pure part of the usage fetch (no electron): request builders, response parsers, error text, the URL allowlist
 // the interval helper. Everything here is tested in tests/main/usageCore.test.ts.
+import { isFeatureOn } from "../../shared/features";
+import type { Settings } from "../../shared/settings";
 import { USAGE_HOSTS, type AccountKind, type Meter } from "../../shared/usage/services";
 
 export interface UsageRequest {
@@ -14,6 +16,10 @@ export const FETCH_TIMEOUT_MS = 15_000;
 export const FIRST_RUN_DELAY_MS = 60_000;
 export const CHECK_INTERVAL_MS = 15 * 60_000;
 export const HOUR_MS = 3_600_000;
+
+/** The schedule interval in hours: the setting, or 0 while the usage feature (or Resources) is off. */
+export const usageScheduleHours = (s: Pick<Settings, "usageRefreshHours" | "features">): number =>
+  isFeatureOn("usage", s.features) ? s.usageRefreshHours : 0;
 
 /** The refresh interval in ms for the `usageRefreshHours` setting; 0 = off. */
 export const usageIntervalMs = (hours: number): number => hours * HOUR_MS;

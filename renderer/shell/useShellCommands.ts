@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import type { CommandSpec } from "../../shared/commands";
-import { APPS } from "../apps/registry";
 import type { AppDefinition } from "../apps/types";
 import { useAppEvent } from "../hooks/useAppEvent";
 import { useSetting } from "../hooks/useSettings";
@@ -15,6 +14,7 @@ interface Options {
   registry: HandlerRegistry;
   commands: readonly CommandSpec[];
   activeApp: AppDefinition | null;
+  apps: readonly AppDefinition[];
   navigate(action: RouterAction): void;
   togglePalette(): void;
   toggleHelp(): void;
@@ -27,7 +27,7 @@ interface Options {
  * (`menu:command`), and the palette (which calls `registry.run`). Also tells the native menu which app is active.
  */
 export function useShellCommands(o: Options): void {
-  const { registry, commands, activeApp, navigate, togglePalette, toggleHelp } = o;
+  const { registry, commands, activeApp, apps, navigate, togglePalette, toggleHelp } = o;
   const [mode, setMode] = useSetting("mode");
 
   useEffect(() => {
@@ -39,9 +39,9 @@ export function useShellCommands(o: Options): void {
       "shell.cycleMode": () => setMode(nextMode(mode)),
       "shell.fullscreen": () => fire(() => window.app.invoke("window:toggle-fullscreen"), "Toggling fullscreen"),
     };
-    for (const a of APPS) handlers[`go.${a.id}`] = () => navigate({ type: "open", appId: a.id });
+    for (const a of apps) handlers[`go.${a.id}`] = () => navigate({ type: "open", appId: a.id });
     return registry.register(handlers);
-  }, [registry, navigate, togglePalette, toggleHelp, mode, setMode]);
+  }, [registry, apps, navigate, togglePalette, toggleHelp, mode, setMode]);
 
   useShortcuts(commands, registry.table, o.commandsEnabled);
 
@@ -52,6 +52,6 @@ export function useShellCommands(o: Options): void {
   });
 
   useEffect(() => {
-    fire(() => window.app.invoke("menu:set-context", menuContext(activeApp, APPS)), "Updating the menu");
-  }, [activeApp]);
+    fire(() => window.app.invoke("menu:set-context", menuContext(activeApp, apps)), "Updating the menu");
+  }, [activeApp, apps]);
 }

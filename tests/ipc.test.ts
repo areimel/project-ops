@@ -31,4 +31,12 @@ describe("IPC channel map", () => {
     expect(IPC["settings:changed"].kind).toBe("event");
     expect(IPC["data:export"].kind).toBe("invoke");
   });
+
+  it("the plugins part declares the contract's channels with the right kinds", () => {
+    const invokes = ["list", "themes", "state", "set-restricted", "set-enabled", "install-folder", "remove", "open-folder",
+      "open-author", "data-get", "data-set", "activation", "community", "community-install"];
+    for (const v of invokes) expect(IPC[`plugins:${v}` as keyof typeof IPC]?.kind, `plugins:${v}`).toBe("invoke");
+    expect(IPC["plugins:changed"].kind).toBe("event");
+    expect(Object.keys(IPC_PARTS.plugins).length).toBe(invokes.length + 1);
+  });
 });

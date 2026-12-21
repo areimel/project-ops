@@ -6,6 +6,7 @@ import { Spinner } from "../../components/common/Spinner";
 import { useNow } from "../../hooks/useNow";
 import { useAttempt } from "../../hooks/useAttempt";
 import { useLatest } from "../../hooks/useLatest";
+import { useFeature } from "../../hooks/useFeatures";
 import { useTasks } from "../../hooks/useTasks";
 import { openTaskCounts } from "../tasks/tasksModel";
 import { useProjects, useRoots, useScanState } from "../../hooks/useProjects";
@@ -40,7 +41,9 @@ export default function ProjectsApp() {
   const scrolledTo = useRef<string | null>(null);
   const now = useNow();
   const { tasks } = useTasks();
-  const openTasks = useMemo(() => openTaskCounts(tasks), [tasks]);
+  const tasksOn = useFeature("tasks");
+  const openCounts = useMemo(() => openTaskCounts(tasks), [tasks]);
+  const openTasks = tasksOn ? openCounts : undefined;
 
   useTitleInfo({ count: status === "ready" ? projectCount(projects.length) : undefined });
 

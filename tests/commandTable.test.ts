@@ -16,6 +16,12 @@ describe("activeCommands", () => {
     const ids = activeCommands(notes, apps).map((c) => c.id);
     expect(ids).toEqual([...SHELL_COMMANDS.map((c) => c.id), "go.notes", "go.tasks", "notes.new", "notes.pin"]);
   });
+  it("ends with the extra (global plugin) commands", () => {
+    const cmd = { id: "plug.hello", label: "Hello", group: "Plug" };
+    expect(activeCommands(null, apps, [cmd]).at(-1)).toBe(cmd);
+    expect(activeCommands(notes, apps, [cmd]).map((c) => c.id).slice(-2)).toEqual(["notes.pin", "plug.hello"]);
+    expect(activeCommands(null, apps)).toEqual(activeCommands(null, apps, []));
+  });
   it("has no go commands for a single app", () => {
     expect(activeCommands(notes, [notes]).some((c) => c.id.startsWith("go."))).toBe(false);
   });
