@@ -8,6 +8,7 @@ interface PluginRow { id: string; source: string; enabled: boolean; lastError?: 
 const nav = (page: Page) => page.getByRole("navigation", { name: "Screens" });
 const link = (page: Page, name: string) => nav(page).getByRole("button", { name, exact: true });
 const toast = (page: Page) => page.locator(".toast-host");
+const settingsPage = (page: Page, name: string) => page.getByRole("navigation", { name: "Settings pages" }).getByRole("button", { name, exact: true });
 const themeOf = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme);
 
 /** Native accelerators (Ctrl+K, Ctrl+3) belong to the menu, which synthetic page keys never reach: run the menu item that owns it. */
@@ -42,7 +43,7 @@ test.describe("plugins", () => {
   test.use({ plugins: true });
 
   test("the theme pack works under Restricted mode", async ({ launch }) => {
-    const { app, page } = await launch("project-ops://settings");
+    const { app, page } = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(app, "cancel");
     expect(await invokeIn(page, "plugins:state")).toEqual({ restricted: true, safeMode: false });
     await invokeIn(page, "plugins:set-enabled", "theme-pack", true);
@@ -53,7 +54,7 @@ test.describe("plugins", () => {
   });
 
   test("a code plugin cannot be enabled while Restricted mode is on", async ({ launch }) => {
-    const { page } = await launch("project-ops://settings");
+    const { page } = await launch("project-ops://settings/plugins");
     await expect(invokeIn(page, "plugins:set-enabled", "hello", true)).rejects.toThrow();
     const row = page.getByRole("listitem").filter({ hasText: "The e2e fixture." });
     await expect(row.getByRole("switch", { name: "Enable Hello" })).toBeDisabled();
@@ -61,7 +62,7 @@ test.describe("plugins", () => {
   });
 
   test("Restricted mode off, enable hello, use it, restart", async ({ launch, relaunch }) => {
-    const first = await launch("project-ops://settings");
+    const first = await launch("project-ops://settings/plugins");
     const { app, page } = first;
     const restricted = page.getByRole("switch", { name: "Restricted mode" });
 
@@ -78,6 +79,7 @@ test.describe("plugins", () => {
     await page.getByRole("switch", { name: "Enable Hello" }).click();
     await expect.poll(() => messageBoxCount(app)).toBe(before + 1);
     await expect(link(page, "Hello")).toBeVisible();
+    await settingsPage(page, "Hello").click();
     await expectText(page, "Hello settings body");
 
     await link(page, "Hello").click();
@@ -95,7 +97,7 @@ test.describe("plugins", () => {
   });
 
   test("an enabled data plugin that gains code is switched off, not run", async ({ launch, relaunch, profile }) => {
-    const first = await launch("project-ops://settings");
+    const first = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(first.app, "confirm");
     await invokeIn(first.page, "plugins:set-restricted", false);
     await invokeIn(first.page, "plugins:set-enabled", "theme-pack", true);
@@ -107,7 +109,7 @@ test.describe("plugins", () => {
     writeFileSync(join(dir, "manifest.json"), JSON.stringify({ ...manifest, renderer: "main.js", apiVersion: 1 }));
     writeFileSync(join(dir, "main.js"), "globalThis.__themePackRan = true; export function activate() { globalThis.__themePackRan = true; }\n");
 
-    const { page } = await relaunch("project-ops://settings");
+    const { page } = await relaunch("project-ops://settings/plugins");
     const row = (await invokeIn<PluginRow[]>(page, "plugins:list")).find((p) => p.id === "theme-pack");
     expect(row?.enabled).toBe(false);
     expect(row?.lastError).toBe("This plugin now includes code, so it was switched off. Switch it on again to let it run.");
@@ -115,7 +117,7 @@ test.describe("plugins", () => {
   });
 
   test("disable removes the screen without a restart", async ({ launch }) => {
-    const { app, page } = await launch("project-ops://settings");
+    const { app, page } = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(app, "confirm");
     await invokeIn(page, "plugins:set-restricted", false);
     await invokeIn(page, "plugins:set-enabled", "hello", true);
@@ -132,7 +134,7 @@ test.describe("plugins", () => {
   });
 
   test("a deep link to a plugin screen waits for activation", async ({ launch, relaunch }) => {
-    const first = await launch("project-ops://settings");
+    const first = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(first.app, "confirm");
     await invokeIn(first.page, "plugins:set-restricted", false);
     await invokeIn(first.page, "plugins:set-enabled", "hello", true);
@@ -145,7 +147,7 @@ test.describe("plugins", () => {
   });
 
   test("safe mode can switch every plugin off and keeps their data", async ({ launch, relaunch }) => {
-    const first = await launch("project-ops://settings");
+    const first = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(first.app, "confirm");
     await invokeIn(first.page, "plugins:set-restricted", false);
     await invokeIn(first.page, "plugins:set-enabled", "hello", true);
@@ -153,12 +155,12 @@ test.describe("plugins", () => {
     await expectText(first.page, "Started in");
     await invokeIn(first.page, "plugins:data-set", "hello", { greeting: "kept" });
 
-    const safe = await relaunch("project-ops://settings", { args: ["--safe-mode"] });
+    const safe = await relaunch("project-ops://settings/plugins", { args: ["--safe-mode"] });
     await expectText(safe.page, "You can switch every plugin off here");
     await safe.page.getByRole("button", { name: "Switch every plugin off" }).click();
     await expect(toast(safe.page)).toContainText("switched off");
 
-    const { page } = await relaunch("project-ops://settings");
+    const { page } = await relaunch("project-ops://settings/plugins");
     const hello = (await invokeIn<PluginRow[]>(page, "plugins:list")).find((p) => p.id === "hello");
     expect(hello?.enabled).toBe(false);
     await expect(link(page, "Hello")).toHaveCount(0);
@@ -166,7 +168,7 @@ test.describe("plugins", () => {
   });
 
   test("safe mode loads nothing", async ({ launch, relaunch }) => {
-    const first = await launch("project-ops://settings");
+    const first = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(first.app, "confirm");
     await invokeIn(first.page, "plugins:set-restricted", false);
     await invokeIn(first.page, "plugins:set-enabled", "hello", true);
@@ -176,7 +178,7 @@ test.describe("plugins", () => {
     await expect.poll(() => themeOf(first.page)).toBe("theme-pack.solarized");
 
     for (const opts of [{ args: ["--safe-mode"] }, { env: { APP_SAFE_MODE: "1" } }]) {
-      const { page } = await relaunch("project-ops://settings", opts);
+      const { page } = await relaunch("project-ops://settings/plugins", opts);
       await expectText(page, "Safe mode is on for this run");
       await expect(link(page, "Hello")).toHaveCount(0);
       expect(await themeOf(page)).not.toBe("theme-pack.solarized");
@@ -189,7 +191,7 @@ test.describe("community install", () => {
   test.use({ plugins: false });
 
   test("install from the community list", async ({ launch }) => {
-    const { app, page } = await launch("project-ops://settings");
+    const { app, page } = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(app, "confirm");
     await invokeIn(page, "settings:set", { features: { "community-plugins": true } });
     await page.getByRole("button", { name: "Browse community plugins" }).click();
@@ -226,6 +228,7 @@ test.describe("feature flags", () => {
     await expect(link(page, "Dashboard")).toHaveAttribute("aria-current", "page");
     await expect(link(page, "Resources")).toHaveCount(0);
     await page.getByRole("button", { name: /^open settings/i }).click();
+    await settingsPage(page, "Features").click();
     const news = page.getByRole("switch", { name: "News" });
     await expect(news).toBeDisabled();
     await expect(news).toHaveAttribute("aria-checked", "false");
