@@ -7,13 +7,17 @@ import { readSmallBytes } from "../smallFile";
 
 const TEMP = /^\.(staging|old)-/;
 
-/** Every plugin folder under `root` (at most 50, by name) with its manifest text, or null when that is unreadable. Never throws. */
-export async function scanPluginsFolder(root: string): Promise<{ folder: string; manifestText: string | null }[]> {
+/**
+ * Every plugin folder under `root` (at most 50, by name) with its manifest text (null when that file is unreadable).
+ * `[]` when `root` does not exist (nothing is installed); `null` when it exists but cannot be read, so the caller
+ * must keep what it knows instead of treating every plugin as gone. Never throws.
+ */
+export async function scanPluginsFolder(root: string): Promise<{ folder: string; manifestText: string | null }[] | null> {
   let entries;
   try {
     entries = await readdir(root, { withFileTypes: true });
-  } catch {
-    return [];
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === "ENOENT" ? [] : null;
   }
   const names: string[] = [];
   for (const e of entries) {

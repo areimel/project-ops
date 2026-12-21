@@ -29,6 +29,11 @@ describe("scanPluginsFolder", () => {
   it("is [] for a missing root", async () => {
     expect(await scanPluginsFolder(join(root, "nope"))).toEqual([]);
   });
+  it("is null when the root exists but cannot be read (a regular file: ENOTDIR)", async () => {
+    const file = join(root, "..", "not-a-folder");
+    writeFileSync(file, "x");
+    expect(await scanPluginsFolder(file)).toBeNull();
+  });
   it("skips dot-folders, symlinked folders, files and non-ids; cleans leftovers", async () => {
     plugin("p-one");
     mkdirSync(join(root, "..x"));
@@ -47,13 +52,13 @@ describe("scanPluginsFolder", () => {
     symlinkSync(join(outside, "m.json"), join(root, "p-link", "manifest.json"));
     plugin("p-big", "x".repeat(10 * 1024 * 1024));
     mkdirSync(join(root, "p-dir", "manifest.json"), { recursive: true });
-    const r = await scanPluginsFolder(root);
+    const r = (await scanPluginsFolder(root))!;
     expect(r.map((x) => x.manifestText)).toEqual([null, null, null]);
     expect(r.map((x) => x.folder)).toEqual(["p-big", "p-dir", "p-link"]);
   });
   it("lists at most 50 folders, by name", async () => {
     for (let i = 0; i < 60; i++) plugin(`pl-${String(i).padStart(2, "0")}`);
-    const r = await scanPluginsFolder(root);
+    const r = (await scanPluginsFolder(root))!;
     expect(r).toHaveLength(50);
     expect(r[0].folder).toBe("pl-00");
   });
