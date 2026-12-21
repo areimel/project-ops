@@ -1,6 +1,31 @@
-/* Settings sheet: one column of sections separated by hairlines. Tokens only. */
+/* Settings: a sub-nav beside one page of sections separated by hairlines. Tokens only. */
 
 .settings { overflow-y: auto; background: var(--bg); }
+/* The screen: sub-nav column and a content column that scrolls on its own. */
+.settings-screen { display: grid; grid-template-columns: 13rem minmax(0, 1fr); min-height: 0; overflow: hidden; }
+.settings-content { min-height: 0; min-width: 0; overflow-y: auto; }
+
+.settings-nav { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; border-right: var(--line-w) solid var(--line); border-top: var(--line-w) solid var(--line); }
+.settings-nav-link {
+  position: relative; display: flex; align-items: center; gap: var(--sp-3); flex: none;
+  min-height: 44px; padding: 0 var(--sp-4); border: 0; border-bottom: var(--line-w) solid var(--line);
+  background: transparent; color: var(--text-muted); text-align: left; cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.settings-nav-link > svg { flex: none; }
+.settings-nav-link:hover { background: var(--hover); color: var(--text); }
+.settings-nav-link:focus-visible { outline-offset: -2px; }
+.settings-nav-link[aria-current="page"] { background: var(--selected); color: var(--text); box-shadow: inset var(--select-bar) 0 0 var(--accent); }
+.settings-nav-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-nav-heading { margin: 0; padding: var(--sp-4) var(--sp-4) var(--sp-2); color: var(--text-muted); border-bottom: var(--line-w) solid var(--line); }
+
+@media (max-width: 759px) {
+  .settings-screen { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .settings-nav { flex-direction: row; align-items: stretch; overflow: auto hidden; border-right: 0; border-bottom: var(--line-w) solid var(--line); }
+  .settings-nav-link { border-bottom: 0; white-space: nowrap; }
+  .settings-nav-link[aria-current="page"] { box-shadow: inset 0 calc(-1 * var(--select-bar)) 0 var(--accent); }
+  .settings-nav-heading { display: none; }
+}
 .settings-sheet {
   max-width: 860px;
   margin: 0 auto;
@@ -9,6 +34,10 @@
 .settings h1 { font-size: var(--fs-3xl); margin-bottom: var(--sp-5); }
 .settings-section { padding: var(--sp-5) 0; border-top: var(--line-w) solid var(--line); display: grid; gap: var(--sp-5); }
 .settings-section h2 { font-size: var(--fs-xl); }
+/* A built-in page is one section named like the page: its heading stays for screen readers, the h1 shows it. */
+.settings-sheet.is-single > .settings-section > h2 {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 /* Section headings and list items carry the accent square. */
 .settings-section h2, .settings-about-list li { display: flex; align-items: center; gap: var(--sp-3); }
 .settings-section h2::before, .settings-about-list li::before {

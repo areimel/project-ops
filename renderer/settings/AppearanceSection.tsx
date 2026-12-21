@@ -10,7 +10,7 @@ import { useSystemDark } from "../theme/useTheme";
 import { accentIsHardToRead, normalizeHex } from "./themeTokens";
 import { AppIconField } from "./AppIconField";
 import { SettingsSection } from "./SettingsSection";
-import { ThemeControls } from "./ThemeControls";
+import { ThemeFields } from "./ThemeControls";
 
 export function AppearanceSection() {
   const [settings, update] = useSettings();
@@ -43,7 +43,7 @@ export function AppearanceSection() {
 
   return (
     <SettingsSection id="set-appearance" title="Appearance">
-      <ThemeControls />
+      <ThemeFields />
       <Field label="Accent" hint="Replaces the orange accent.">
         <div className="settings-accent-control">
           <div className="settings-accent-row">
