@@ -12,10 +12,13 @@ export interface Running { app: ElectronApplication; page: Page }
 
 interface Fixtures {
   seed: SeedKind;
+  plugins: boolean;
   profile: string;
-  launch(link?: string): Promise<Running>;
-  relaunch(link?: string): Promise<Running>;
+  launch(link?: string, opts?: LaunchOptions): Promise<Running>;
+  relaunch(link?: string, opts?: LaunchOptions): Promise<Running>;
 }
+
+export interface LaunchOptions { env?: Record<string, string>; args?: string[] }
 
 /** Replaces the save and open dialogs in main: the real ones cannot be clicked in an unattended run. */
 export async function stubDialogs(app: ElectronApplication, paths: { save?: string; open?: string }): Promise<void> {
@@ -24,6 +27,22 @@ export async function stubDialogs(app: ElectronApplication, paths: { save?: stri
     dialog.showOpenDialog = (async () => (p.open ? { canceled: false, filePaths: [p.open] } : { canceled: true, filePaths: [] })) as typeof dialog.showOpenDialog;
   }, paths);
 }
+
+/** Replaces the native message boxes main asks plugin changes with, and records each call. Button 0 confirms, 1 cancels. */
+export async function stubMessageBoxes(app: ElectronApplication, answer: "confirm" | "cancel"): Promise<void> {
+  await app.evaluate(({ dialog }, a) => {
+    const g = globalThis as unknown as { __boxes?: unknown[] };
+    g.__boxes = g.__boxes ?? [];
+    dialog.showMessageBox = (async (...args: unknown[]) => {
+      g.__boxes!.push(args[args.length - 1]);
+      return { response: a === "confirm" ? 0 : 1, checkboxChecked: false };
+    }) as unknown as typeof dialog.showMessageBox;
+  }, answer);
+}
+
+/** How many message boxes main has shown since the stub went in. */
+export const messageBoxCount = (app: ElectronApplication): Promise<number> =>
+  app.evaluate(() => ((globalThis as unknown as { __boxes?: unknown[] }).__boxes ?? []).length);
 
 export const test = base.extend<Fixtures, { display: void }>({
   // Windows only ever open on the nested Xephyr display, and one test run at a time holds it.
@@ -34,24 +53,25 @@ export const test = base.extend<Fixtures, { display: void }>({
   }, { scope: "worker", auto: true }],
 
   seed: ["seeded", { option: true }],
+  plugins: [false, { option: true }],
 
-  profile: async ({ seed }, use) => {
+  profile: async ({ seed, plugins }, use) => {
     const dir = mkdtempSync(join(tmpdir(), "project-ops-e2e-"));
-    if (seed !== "empty") seedProfile(dir, { light: seed === "light" });
+    if (seed !== "empty") seedProfile(dir, { light: seed === "light", plugins, root: ROOT });
     await use(dir);
     rmSync(dir, { recursive: true, force: true });
   },
 
   launch: async ({ profile }, use) => {
     const held: { app: ElectronApplication | null } = { app: null };
-    const start = async (link?: string): Promise<Running> => {
+    const start = async (link?: string, opts: LaunchOptions = {}): Promise<Running> => {
       await held.app?.close().catch(() => undefined);
       // News is read from the saved answers in tests/fixtures/news, never from the network.
-      const env = { ...process.env, DISPLAY: `:${DISPLAY_NUM}`, APP_WINDOW_BOUNDS: "1280x800", APP_NEWS_FIXTURES: join(ROOT, "tests", "fixtures", "news") } as Record<string, string>;
+      const env = { ...process.env, DISPLAY: `:${DISPLAY_NUM}`, APP_WINDOW_BOUNDS: "1280x800", APP_NEWS_FIXTURES: join(ROOT, "tests", "fixtures", "news"), APP_PLUGIN_FIXTURES: join(ROOT, "plugins"), ...opts.env } as Record<string, string>;
       delete env.WAYLAND_DISPLAY;
       const app = await electron.launch({
         executablePath: require("electron") as string,
-        args: ["--no-sandbox", "--ozone-platform=x11", `--user-data-dir=${profile}`, ROOT, ...(link ? [link] : [])],
+        args: ["--no-sandbox", "--ozone-platform=x11", `--user-data-dir=${profile}`, ...(opts.args ?? []), ROOT, ...(link ? [link] : [])],
         cwd: ROOT,
         env,
       });
@@ -65,7 +85,7 @@ export const test = base.extend<Fixtures, { display: void }>({
   },
 
   relaunch: async ({ launch }, use) => {
-    await use((link) => launch(link));
+    await use((link, opts) => launch(link, opts));
   },
 });
 
