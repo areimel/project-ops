@@ -130,3 +130,18 @@ My calls (say so if you disagree):
 - `pnpm test:e2e e2e/ai.spec.ts` on the fake: create a profile, chat and see a streamed answer saved across a restart, triage after a refresh, a report, `hello`'s AI command, and the features off hiding everything.
 - **Live:** you create an `sk-unsloth-…` key in Unsloth Studio and enter it in Settings > AI with the Unsloth preset. Then Test, a chat turn and a triage run go against `homelab`. I never see the key.
 - **Known gaps to record:** hosted providers are untested without keys, and local models may be weak at tool calls and structured output (triage falls back to plain-text parsing).
+
+## As built
+
+The code wins. Where it differs from the design above:
+
+- **Channels.** Added: `ai:news-research-sources` (the numbers a brief cites), `ai:news-triage-run`, `ai:news-state` with its push, `ai:conversation-create` and `ai:conversations-changed`. `ai:news-research-stop` was not needed: `ai:stream-stop` stops any text stream. The stream push is `ai:stream-event`, not `ai:stream-chunk`.
+- **Files.** A module is a folder of plain exported functions, with no `{ id, role, run }` object. The chat store is `store/aiChat.ts` and `aiChatCore.ts`; the news agent's runs are `triageRun.ts`, `reportRun.ts` and `researchRun.ts`; `ai:generate` and the shared text stream are `text.ts`.
+- **Address rule.** `shared/ai/address.ts` has its own host checks; nothing was moved out of `newsGuard.ts`.
+- **Chat tools.** A sixth tool, `app_overview`.
+- **Report schedule.** Its own timer (first check after 90 s, then every minute), not `scheduleCore.ts`. A day with no report gets one at the first check after the report hour, so switching the agent on late in the day writes one at once. A failed model call gives a report written without a model, and a day with nothing to report calls none.
+- **Research.** The linked article has its source number whether or not it could be read, so the page can list the sources before the fetch.
+- **Owner context.** Also the hosting and services in projects' site details, the tracked services' names and the news sources that are on. Project categories are left out on purpose: a new project's category is a folder name, often a client's.
+- **AI Elements** were fetched from the registry as JSON, not with the CLI. The registry has no `response` component, so `response.tsx` is the app's own.
+- **Packages.** `unified`, `remark-parse`, `remark-gfm`, `remark-rehype` and `remend` are direct dependencies, so main counts a message's links with what the page draws them with. `streamdown` is held at `~2.8.3` and `remend` at `1.5.2`.
+- **Not done:** no real model has been called, only `APP_AI_FAKE` (`e2e/ai.spec.ts` runs on it).
