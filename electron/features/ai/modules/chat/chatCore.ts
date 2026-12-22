@@ -4,6 +4,7 @@ import { CHAT_LIMITS } from "../../../../../shared/ai/chat";
 import { httpsLinks } from "../../../../../shared/ai/chatLinks";
 import type { AiChatEvent } from "../../../../../shared/ai/request";
 import { isObject } from "../../../../../shared/collections/heal";
+import { healLink } from "../../../../../shared/projects/record";
 
 export const CHAT_MESSAGE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -16,6 +17,7 @@ export const CHAT_MESSAGES = {
   turn: "That message is too long.",
   file: "Attachments are not supported.",
   link: "That link is no longer there.",
+  unsafe: "That link cannot be opened. Only https addresses without a user name or password are allowed.",
 } as const;
 
 export function chatInstructions({ today, appName }: { today: string; appName: string }): string {
@@ -94,6 +96,9 @@ export function storedAnswer(
 
 /** The n-th https link of a stored message as the page numbers them; null when there is none. */
 export const linkAt = (parts: readonly unknown[], index: number): string | null => httpsLinks(textsOf(parts))[index] ?? null;
+
+/** The address main may open for a link that is there, or null: the rule every stored link passes (`healLink`). */
+export const openableLink = (parts: readonly unknown[], index: number): string | null => healLink(linkAt(parts, index));
 
 export interface TurnChannel {
   chunk(chunk: unknown): void;

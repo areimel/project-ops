@@ -11,6 +11,9 @@ export const NEWS_AGENT_LIMITS = {
   articleChars: 24_000, interests: 1000,
 } as const;
 
+/** The daily report's sections, in the order shown. The first holds the alerts and nothing else. */
+export const REPORT_SECTIONS = ["Needs attention", "Incidents and maintenance", "Releases", "Announcements", "Also noted"] as const;
+
 /** What the page gets for one item. */
 export interface NewsAssessment {
   itemId: string;
@@ -59,11 +62,5 @@ export interface NewsAgentState {
   reportRunning: boolean;
   lastTriageAt: number | null;
   lastError: string | null;   // owner-readable, from the last run that failed
-}
-
-/** The local calendar day of a time, YYYY-MM-DD. */
-export function localDay(ms: number): string {
-  const d = new Date(ms);
-  const p = (n: number): string => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  lastErrorRun: "triage" | "report" | null;   // which run `lastError` is from
 }

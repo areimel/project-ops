@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import {
-  LOW_RELEVANCE, RELATED_MAX, REPORT_SECTIONS, applyTriageRules, buildReport, clipArticle, emptyReport, fallbackReport,
-  isTrackedSource, parseTriage, pickForReport, pickForTriage, pickRelated, reportDue, researchSources, sectionFor,
-  titleSimilarity, trackedNames, triageBatches, type ReportSelection,
-} from "../../electron/features/ai/modules/newsAgent/newsAgentCore";
+import { LOW_RELEVANCE, applyTriageRules, parseTriage, pickForTriage, triageBatches } from "../../electron/features/ai/modules/newsAgent/triageCore";
+import { RELATED_MAX, clipArticle, pickRelated, researchSources, titleSimilarity } from "../../electron/features/ai/modules/newsAgent/researchCore";
+import { REPORT_SECTIONS } from "../../shared/ai/newsAgent";
+import { buildReport, emptyReport, fallbackReport, pickForReport, reportDue, sectionFor, type ReportSelection } from "../../electron/features/ai/modules/newsAgent/reportCore";
+import { isTrackedSource, trackedNames } from "../../electron/features/ai/modules/newsAgent/ownerContext";
 import { reportSchema, triageSchema } from "../../electron/features/ai/modules/newsAgent/schemas";
-import { NEWS_AGENT_LIMITS, localDay, type NewsAssessment, type NewsImportance, type NewsReport } from "../../shared/ai/newsAgent";
+import {
+  NEWS_AGENT_LIMITS, type NewsAssessment, type NewsImportance, type NewsReport,
+} from "../../shared/ai/newsAgent";
+import { localDayKey } from "../../shared/projects/record";
 import type { NewsItemView } from "../../shared/news/items";
 
 const HOUR = 3_600_000;
@@ -153,7 +156,7 @@ describe("reportDue", () => {
   });
 });
 
-const meta = { day: localDay(NOW), now: NOW, model: "Homelab (qwen3)" };
+const meta = { day: localDayKey(NOW), now: NOW, model: "Homelab (qwen3)" };
 const pick = (items: NewsItemView[], scores: NewsAssessment[], previous: NewsReport | null = null): ReportSelection =>
   pickForReport(items, scores, TRACKED, previous, NOW);
 
@@ -173,7 +176,7 @@ describe("pickForReport", () => {
 
   it("catches up since the previous report, without what it told", () => {
     const at = (daysAgo: number, entries: NewsItemView[], title: string = "Releases"): NewsReport => ({
-      ...emptyReport({ day: localDay(NOW - daysAgo * DAY), now: NOW - daysAgo * DAY, model: "" }),
+      ...emptyReport({ day: localDayKey(NOW - daysAgo * DAY), now: NOW - daysAgo * DAY, model: "" }),
       sections: [{ title, entries: entries.map((i) => ({ itemId: i.id, headline: "", summary: "", sourceName: "", hasLink: true })) }],
     });
     const items = [item(2), item(60), item(200)];

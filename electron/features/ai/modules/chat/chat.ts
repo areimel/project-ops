@@ -3,7 +3,7 @@
 // runs per conversation: a newer one, or removing the conversation, stops the older and keeps it from writing.
 import { convertToModelMessages, generateId, isStepCount, toUIMessageStream, validateUIMessages, type ToolSet, type UIMessage } from "ai";
 import type { ConversationDetail, ConversationView } from "../../../../../shared/ai/chat";
-import { localDay } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import { brand } from "../../../../../shared/brand";
 import { isFeatureOn } from "../../../../../shared/features";
 import { emit } from "../../../../ipc/handle";
@@ -13,13 +13,16 @@ import {
 import { getSettings } from "../../../../store/settings";
 import { openExternalHttps } from "../../../links";
 import { log } from "../../../logger";
-import { AI_ERROR_TEXT, AI_MAX_STEPS, AiError, aiErrorText, targetHost, type AiTarget } from "../../aiCore";
+import { AI_ERROR_TEXT, AI_MAX_STEPS, aiErrorTag, aiErrorText, ownError, targetHost, type AiTarget } from "../../aiCore";
 import { finishStream, registerStream, stopStream, streamWith } from "../../aiRun";
-import { targetFor } from "../../profiles";
-import { CHAT_MESSAGES, chatInstructions, checkTurn, linkAt, storedAnswer, turnChannel, type TurnMessage } from "./chatCore";
+import { onAiChatOff, targetFor } from "../../profiles";
+import { CHAT_MESSAGES, chatInstructions, checkTurn, linkAt, openableLink, storedAnswer, turnChannel, type TurnMessage } from "./chatCore";
 import { chatTools } from "./chatTools";
 
 const running = new Map<string, string>();   // conversation id -> the request id of its turn
+
+/** Switching chat off ends its turns as a stop does, so what already arrived is kept. */
+onAiChatOff(() => { for (const requestId of running.values()) stopStream(requestId); });
 
 function requireChat(): void {
   if (!isFeatureOn("ai-chat", getSettings().features)) throw new Error(CHAT_MESSAGES.off);
@@ -64,16 +67,17 @@ export function conversationRemove(id: string): void {
   pushConversations();
 }
 
+/** Stopping is allowed whatever the flags say. */
 export function chatStop(requestId: string): void {
-  requireChat();
   stopStream(requestId);
 }
 
 export function chatOpenLink(messageId: string, index: number): void {
   requireChat();
   const found = findMessage(messageId);
-  const url = found ? linkAt(found.message.parts, index) : null;
-  if (url === null || !openExternalHttps(url)) throw new Error(CHAT_MESSAGES.link);
+  if (!found || linkAt(found.message.parts, index) === null) throw new Error(CHAT_MESSAGES.link);
+  const url = openableLink(found.message.parts, index);
+  if (url === null || !openExternalHttps(url)) throw new Error(CHAT_MESSAGES.unsafe);
 }
 
 interface Turn {
@@ -114,7 +118,7 @@ async function start(turn: Turn, target: AiTarget, tools: ToolSet): Promise<() =
   const modelMessages = await convertToModelMessages(ui, { tools, ignoreIncompleteToolCalls: true });
   let failure: string | null = null;
   const result = await streamWith(target, {
-    system: chatInstructions({ today: localDay(Date.now()), appName: brand.name }),
+    system: chatInstructions({ today: localDayKey(Date.now()), appName: brand.name }),
     messages: modelMessages, tools, stopWhen: isStepCount(AI_MAX_STEPS),
     abortSignal: turn.signal, onError: (e) => { failure = e.message; },
   });
@@ -122,8 +126,7 @@ async function start(turn: Turn, target: AiTarget, tools: ToolSet): Promise<() =
   const stream = toUIMessageStream({
     stream: result.stream, tools, originalMessages: ui, generateMessageId: generateId,
     onError: (e) => {
-      const text = aiErrorText(e, host);
-      return target.key ? text.replaceAll(target.key, "(key)") : text;
+      return aiErrorText(e, host, target.key);
     },
     onEnd: ({ responseMessage, isAborted }) => {
       const answer = storedAnswer(responseMessage, isAborted || turn.signal.aborted);
@@ -135,8 +138,8 @@ async function start(turn: Turn, target: AiTarget, tools: ToolSet): Promise<() =
     try {
       for await (const chunk of stream) channel.chunk(chunk);
     } catch (e) {
-      log.warn("ai", "A chat stream broke off.", e instanceof Error ? e.message : String(e));
-      failure ??= AI_ERROR_TEXT.server;
+      log.warn("ai", "A chat stream broke off.", aiErrorTag(e));
+      failure ??= ownError(e)?.message ?? AI_ERROR_TEXT.server;
     }
     channel.close(turn.signal.aborted, failure);
   };
@@ -177,6 +180,6 @@ export async function chatSend(
   } catch (e) {
     if (signal.aborted) { stopped(); return; }
     release(conversationId, requestId, signal);
-    throw e instanceof AiError ? new Error(e.message) : e;
+    throw e;   // an AiError stays one, so handle.ts does not log a provider's words
   }
 }

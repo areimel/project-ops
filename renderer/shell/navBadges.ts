@@ -23,7 +23,7 @@ export interface NavBadgeInput {
   tasks: ReturnType<typeof tasksIntel>;
   services: readonly ServiceView[];
   news: readonly NewsItemView[];
-  /** Recent items the news agent scored as alerts that are not open incidents. */
+  /** How many alert items count (`alertItems` in aiNewsModel.ts, as the dashboard rows do). */
   alerts?: number;
 }
 

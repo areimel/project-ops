@@ -15,23 +15,19 @@ element with class `chat-root`.
 | --- | --- | --- |
 | `conversation` | `Conversation` | `<Conversation>…</Conversation>` in a flex column with a height |
 | | `ConversationContent` | `<ConversationContent>{messages}</ConversationContent>` |
-| | `ConversationEmptyState` | `<ConversationEmptyState title="…" description="…" icon={…} />` |
 | | `ConversationScrollButton` | `<ConversationScrollButton />` inside `Conversation` |
 | `message` | `Message` | `<Message from="user">` (`role` of a `UIMessage`) |
 | | `MessageContent` | `<MessageContent>…</MessageContent>`; the scope links are counted in |
-| | `MessageActions`, `MessageAction` | `<MessageAction label="Copy" onClick={…}><Icon name="copy" size={14} /></MessageAction>` |
 | `response` | `Response` | `<Response onLinkClick={(href, index) => …}>{markdown}</Response>` |
 | `prompt-input` | `PromptInput` | `<PromptInput onSubmit={({ text }) => send(text)}>` |
 | | `PromptInputBody`, `PromptInputTextarea` | `<PromptInputBody><PromptInputTextarea /></PromptInputBody>` |
 | | `PromptInputFooter`, `PromptInputTools` | the row under the field; tools on the left |
-| | `PromptInputButton`, `PromptInputSelect` | an icon button; a native `<select>` (the profile picker) |
+| | `PromptInputSelect` | a native `<select>` (the profile picker) |
 | | `PromptInputSubmit` | `<PromptInputSubmit status={status} onStop={stop} />` |
 | `reasoning` | `Reasoning`, `ReasoningTrigger`, `ReasoningContent` | `<Reasoning isStreaming={…}><ReasoningTrigger /><ReasoningContent>{text}</ReasoningContent></Reasoning>` |
 | `tool` | `Tool`, `ToolHeader`, `ToolContent`, `ToolInput`, `ToolOutput` | `<Tool><ToolHeader type={part.type} state={part.state} /><ToolContent><ToolInput input={part.input} /><ToolOutput output={part.output} errorText={part.errorText} /></ToolContent></Tool>` |
-| `sources` | `Sources`, `SourcesTrigger`, `SourcesContent`, `Source` | `<Source title="…" onClick={…} />` |
 | `suggestion` | `Suggestions`, `Suggestion` | `<Suggestion suggestion="…" onClick={(text) => send(text)} />` |
-| `code-block` | `CodeBlock` | `<CodeBlock code={…} language="ts" onCopy={…} />` |
-| `loader` | `Loader` | `<Loader />` while `status === "submitted"` |
+| `code-block` | `CodeBlock` | `<CodeBlock code={…} language="ts" />` |
 
 ## Links, images and HTML in model text
 
@@ -48,14 +44,13 @@ element with class `chat-root`.
 
 - `lucide-react` icons are Pixelarticons through the app's `Icon`; `"use client"` and the `@/` alias are gone.
 - **Removed:** attachments and file upload, paste and drop of files, speech input, web search, action menus, hover
-  cards, command and tab pieces, the model selector (a native select remains), message branches, image parts.
+  cards, command and tab pieces, the sources list, the loader (the app's `Spinner`), the copy button, the model selector (a native select remains), message branches, image parts.
 - **Removed dependencies:** `shiki` (its WebAssembly is refused by the CSP; code is plain monospace), `motion`
   (the shimmer is `animate-pulse`), `nanoid`, `@radix-ui/react-use-controllable-state`, radix slot, tooltip
   (`title` instead), scroll area (suggestions wrap), select and dropdown menu.
 - Streamdown's mermaid, math and code plugins are not installed, its controls and link dialog are off, and its own
   Tailwind classes are not generated: `../chat.css` styles the markdown.
 - `Reasoning` starts closed for a stored message (upstream opened it, then closed it after a second).
-- The copy button shows only with `onCopy`: the page has no clipboard permission, so main should write it.
 
 ## Theme bridge (`../tailwind.css`)
 

@@ -1,6 +1,7 @@
 // The daily report: written by the schedule once its hour has come, and again on demand. One run at a time. Triage
 // goes first, so the report sees fresh scores. A failed model call gives a report written without one.
-import { localDay, type NewsReport } from "../../../../../shared/ai/newsAgent";
+import { type NewsReport } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import { isSuperseded, supersededError } from "../../../../../shared/superseded";
 import { emit } from "../../../../ipc/handle";
 import { latestReport, listAssessments, reportForDay, saveReport } from "../../../../store/newsAgentStore";
@@ -38,7 +39,7 @@ export function runReport(): Promise<string | null> {
 /** The newest report of an earlier day that the window can reach. */
 function earlierReport(now: number): NewsReport | null {
   for (let back = 1; back <= REPORT_MAX_WINDOW_DAYS; back++) {
-    const found = reportForDay(localDay(now - back * DAY_MS));
+    const found = reportForDay(localDayKey(now - back * DAY_MS));
     if (found) return found;
   }
   return null;
@@ -54,7 +55,7 @@ async function write(run: Run): Promise<string | null> {
     const job = await jobFor("news-report");
     run.check();
     const now = Date.now();
-    const day = localDay(now);
+    const day = localDayKey(now);
     const { context, tracked } = gatherContext();
     const picked = pickForReport(feed().items, listAssessments(), tracked, earlierReport(now), now);
     const meta = { day, now, model: job.model };

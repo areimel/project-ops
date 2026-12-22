@@ -19,7 +19,7 @@ const reportStore = createPushStore<NewsReport | null>({
   initial: null,
 });
 
-const IDLE_AGENT: NewsAgentState = { triageRunning: false, reportRunning: false, lastTriageAt: null, lastError: null };
+const IDLE_AGENT: NewsAgentState = { triageRunning: false, reportRunning: false, lastTriageAt: null, lastError: null, lastErrorRun: null };
 const stateStore = createPushStore<NewsAgentState>({
   load: () => window.app.invoke("ai:news-state"),
   subscribe: (onPush) => window.app.on("ai:news-state-changed", onPush),

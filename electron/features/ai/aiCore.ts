@@ -19,9 +19,9 @@ export const PROVIDER_BASE_URLS = {
 
 /** The one host a hosted provider may be asked on when the profile has no address of its own. */
 export const PROVIDER_HOSTS = {
-  anthropic: "api.anthropic.com",
-  openai: "api.openai.com",
-  google: "generativelanguage.googleapis.com",
+  anthropic: new URL(PROVIDER_BASE_URLS.anthropic).host,
+  openai: new URL(PROVIDER_BASE_URLS.openai).host,
+  google: new URL(PROVIDER_BASE_URLS.google).host,
 } as const satisfies Partial<Record<AiProvider, string>>;
 
 /** Text already fit for the owner. */
@@ -38,6 +38,7 @@ export const AI_ERROR_TEXT = {
   refused: "That address may not be requested for this profile.",
   object: "The model did not answer in the expected form.",
   duplicate: "That request is already running.",
+  tooMuch: "The server sent too much data.",
 } as const;
 
 /** Why `url` may not be requested for this profile, or null. */
@@ -59,9 +60,18 @@ export function targetHost(profile: Pick<AiProfileFields, "provider" | "baseUrl"
   return profile.provider === "openai-compatible" ? "" : PROVIDER_HOSTS[profile.provider];
 }
 
+/** Our own error inside an SDK wrapper (a body read that `capResponse` cut off fails as an API call error). */
+export function ownError(e: unknown): AiError | null {
+  for (let at: unknown = e, depth = 0; depth < 5 && isObject(at); at = at.cause, depth += 1) {
+    if (at instanceof AiError) return at;
+  }
+  return null;
+}
+
 /** A retried call fails as a RetryError around the last real failure. */
 function unwrap(e: unknown): unknown {
-  return isObject(e) && e.name === "AI_RetryError" && e.lastError !== undefined ? e.lastError : e;
+  const last = isObject(e) && e.name === "AI_RetryError" && e.lastError !== undefined ? e.lastError : e;
+  return ownError(last) ?? last;
 }
 
 const statusOf = (e: unknown): number | null => (isObject(e) && typeof e.statusCode === "number" ? e.statusCode : null);
@@ -140,8 +150,11 @@ export interface Slots {
   run<T>(fn: () => Promise<T>, signal?: AbortSignal): Promise<T>;
 }
 
-/** At most `max` holders at once; the rest wait in order, and an aborted waiter leaves the queue. */
-export function slots(max: number): Slots {
+/**
+ * At most `max` holders at once; the rest wait in order, and an aborted waiter leaves the queue. With `queued` already
+ * waiting, the next is refused.
+ */
+export function slots(max: number, queued = Infinity): Slots {
   let held = 0;
   const waiting: (() => void)[] = [];
   const releaser = (): (() => void) => {
@@ -158,6 +171,7 @@ export function slots(max: number): Slots {
     new Promise((resolve, reject) => {
       if (signal?.aborted) { reject(signal.reason); return; }
       if (held < max) { held += 1; resolve(releaser()); return; }
+      if (waiting.length >= queued) { reject(new AiError(AI_REQUEST_MESSAGES.busy)); return; }
       const grant = (): void => {
         signal?.removeEventListener("abort", leave);
         resolve(releaser());
@@ -207,32 +221,62 @@ export function streamRegistry(max: number = AI_REQUEST_LIMITS.streams): StreamR
   };
 }
 
-/** The first complete JSON object or array in a reply that may hold prose or a code fence around it. */
-export function extractJson(text: string): unknown {
-  for (let start = 0; start < text.length; start += 1) {
-    if (text[start] !== "{" && text[start] !== "[") continue;
-    const end = closingAt(text, start);
-    if (end === -1) continue;
-    try { return JSON.parse(text.slice(start, end + 1)); } catch { /* not JSON from here; try the next bracket */ }
+export const JSON_REPLY_LIMITS = { chars: 400_000, candidates: 50 } as const;
+
+/**
+ * The first complete JSON object or array in a reply that may hold prose or a code fence around it. One pass pairs
+ * the brackets (this runs on the main thread, on text a server chose), then at most a fixed number are parsed.
+ */
+export function extractJson(reply: string): unknown {
+  const text = reply.slice(0, JSON_REPLY_LIMITS.chars);
+  const ends = closings(text);
+  let tried = 0;
+  for (let start = 0; start < text.length && tried < JSON_REPLY_LIMITS.candidates; start += 1) {
+    if (ends[start] === 0) continue;
+    tried += 1;
+    try { return JSON.parse(text.slice(start, ends[start] + 1)); } catch { /* not JSON; try the next one */ }
   }
   return undefined;
 }
 
-/** The index of the bracket that closes the one at `start`, skipping brackets inside strings; -1 when none does. */
-function closingAt(text: string, start: number): number {
-  let depth = 0;
+/**
+ * For each opening bracket, the index of the one that closes it; 0 when none does. Quotes count only inside
+ * brackets, and a line break ends a string (JSON allows none), so a stray quote in prose cannot swallow the rest.
+ */
+function closings(text: string): Int32Array {
+  const ends = new Int32Array(text.length);
+  const open: number[] = [];
   let quoted = false;
-  for (let i = start; i < text.length; i += 1) {
+  for (let i = 0; i < text.length; i += 1) {
     const c = text[i];
     if (quoted) {
       if (c === "\\") i += 1;
-      else if (c === '"') quoted = false;
-    } else if (c === '"') quoted = true;
-    else if (c === "{" || c === "[") depth += 1;
+      else if (c === '"' || c === "\n") quoted = false;
+    } else if (c === "{" || c === "[") open.push(i);
+    else if (open.length === 0) continue;
+    else if (c === '"') quoted = true;
     else if (c === "}" || c === "]") {
-      depth -= 1;
-      if (depth === 0) return i;
+      const start = open.pop()!;
+      if (text[start] === (c === "}" ? "{" : "[")) ends[start] = i;
+      else open.length = 0;       // crossed brackets: nothing still open can be JSON
     }
   }
-  return -1;
+  return ends;
+}
+
+export const AI_RESPONSE_MAX_BYTES = 32 * 1024 * 1024;   // one response, a whole stream included
+
+/** The same response with its body cut off by an error past `maxBytes`. Counts as it passes; nothing is buffered. */
+export function capResponse(response: Response, maxBytes: number = AI_RESPONSE_MAX_BYTES): Response {
+  if (!response.body) return response;
+  let size = 0;
+  const counted = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      size += chunk.byteLength;
+      if (size > maxBytes) controller.error(new AiError(AI_ERROR_TEXT.tooMuch));
+      else controller.enqueue(chunk);
+    },
+  }));
+  const { status, statusText, headers } = response;
+  return new Response(counted, { status, statusText, headers });
 }

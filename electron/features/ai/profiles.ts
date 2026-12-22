@@ -15,7 +15,7 @@ import { getSettings, onSettingsChanged } from "../../store/settings";
 import { log } from "../logger";
 import type { AiTarget } from "./aiCore";
 import { generateWith, invalidateAi } from "./aiRun";
-import { dropsKey, pickProfileId, sameDestination, testReply } from "./profilesCore";
+import { dropsKey, pickProfileId, sameDestination, switchedOff, testReply } from "./profilesCore";
 
 const CHANGED = "That profile changed while the request was starting. Try again.";
 const TEST_PROMPT = "Reply with the single word: ready";
@@ -120,15 +120,21 @@ export async function testProfile(id: string): Promise<AiTestResult> {
 }
 
 let initialised = false;
+const chatOff = new Set<() => void>();
 
-/** Stops running calls when AI is switched off. Once, after app ready. */
+/** For the chat module, which imports this file (so it is told, not imported). */
+export function onAiChatOff(cb: () => void): void { chatOff.add(cb); }
+
+/** Stops running calls and chat turns when their feature is switched off. Once, after app ready. */
 export function initAi(): void {
   if (initialised) return;
   initialised = true;
-  let on = aiOn();
+  let flags = getSettings().features;
   onSettingsChanged(() => {
-    const next = aiOn();
-    if (on && !next) invalidateAi();
-    on = next;
+    const next = getSettings().features;
+    const off = switchedOff(flags, next);
+    flags = next;
+    if (off.ai) invalidateAi();
+    if (off.chat) for (const cb of chatOff) cb();
   });
 }

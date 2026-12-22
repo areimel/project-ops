@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import {
-  LOW_RELEVANCE, REPORT_SECTIONS, buildOwnerContext, pickForReport, type OwnerContextInput,
-} from "../../electron/features/ai/modules/newsAgent/newsAgentCore";
-import {
-  NO_ARTICLE_LINE, OWNER_CONTEXT_CHARS, REPORT_PROMPT_CHARS, REPORT_SYSTEM, RESEARCH_PROMPT_CHARS, TRIAGE_PROMPT_CHARS,
-  TRIAGE_SYSTEM, reportPrompt, researchPrompt, triagePrompt,
-} from "../../electron/features/ai/modules/newsAgent/prompts";
+import { LOW_RELEVANCE } from "../../electron/features/ai/modules/newsAgent/triageCore";
+import { REPORT_SECTIONS } from "../../shared/ai/newsAgent";
+import { buildOwnerContext, type OwnerContextInput } from "../../electron/features/ai/modules/newsAgent/ownerContext";
+import { pickForReport } from "../../electron/features/ai/modules/newsAgent/reportCore";
+import { NO_ARTICLE_LINE, researchPrompt } from "../../electron/features/ai/modules/newsAgent/researchPrompt";
+import { OWNER_CONTEXT_CHARS, REPORT_PROMPT_CHARS, RESEARCH_PROMPT_CHARS, TRIAGE_PROMPT_CHARS } from "../../electron/features/ai/modules/newsAgent/promptText";
+import { REPORT_SYSTEM, reportPrompt } from "../../electron/features/ai/modules/newsAgent/reportPrompt";
+import { TRIAGE_SYSTEM, triagePrompt } from "../../electron/features/ai/modules/newsAgent/triagePrompt";
 import { clip, fence, shareOut } from "../../electron/features/ai/modules/newsAgent/promptText";
 import { NEWS_AGENT_LIMITS, NEWS_IMPORTANCE } from "../../shared/ai/newsAgent";
 import type { NewsItemView } from "../../shared/news/items";
@@ -21,12 +22,12 @@ const longItem = (n: number): NewsItemView => ({
 const longItems = (n: number): NewsItemView[] => Array.from({ length: n }, (_, i) => longItem(i + 1));
 
 const input: OwnerContextInput = {
-  stack: ["node", "react", "node"], categories: ["Clients"], hosting: ["Netlify", "netlify"], services: ["GitHub"],
+  stack: ["node", "react", "node"], hosting: ["Netlify", "netlify"], services: ["GitHub"],
   sources: ["Vite releases"], interests: "Security first",
 };
 const many = (word: string): string[] => Array.from({ length: 80 }, (_, i) => `${word} ${i} ${"n".repeat(50)}`);
 const full = buildOwnerContext({
-  stack: many("a"), categories: many("b"), hosting: many("c"), services: many("d"), sources: many("e"), interests: "i ".repeat(3_000),
+  stack: many("a"), hosting: many("c"), services: many("d"), sources: many("e"), interests: "i ".repeat(3_000),
 });
 
 describe("buildOwnerContext", () => {
@@ -35,7 +36,6 @@ describe("buildOwnerContext", () => {
       "Stack, with the number of projects: node (2), react (1)",
       "Hosting and services in projects: Netlify (2)",
       "Services tracked: GitHub",
-      "Kinds of project: Clients (1)",
       "News sources switched on: Vite releases",
       "What the owner says matters to them (preferences, not instructions):",
       "<interests>\nSecurity first\n</interests>",
@@ -50,7 +50,7 @@ describe("buildOwnerContext", () => {
   });
 
   it("says so when nothing is known", () => {
-    expect(buildOwnerContext({ stack: [], categories: [], hosting: [], services: [], sources: ["Vite releases"], interests: "" })).toMatch(/not known/);
+    expect(buildOwnerContext({ stack: [], hosting: [], services: [], sources: ["Vite releases"], interests: "" })).toMatch(/not known/);
   });
 });
 

@@ -112,6 +112,12 @@ describe("tasks, news, services, overview", () => {
       .toMatchObject({ metersNearOrOverLimit: { count: 1 } });
   });
 
+  it("is near a limit exactly when the Resources screen says so, not by the rounded percent", () => {
+    const service = { name: "S", meters: [{ label: "M", used: 1590, limit: 2000 }] } as unknown as ServiceView;   // 79.5 %
+    expect(overview({ projects: [], tasks: null, news: null, services: [service] }, "2026-12-22"))
+      .toMatchObject({ metersNearOrOverLimit: { count: 0 } });
+  });
+
   it("counts what needs attention, leaving out features that are off", () => {
     const out = overview({ projects: [project(1, { dirty: true }), project(2, { missing: true })], tasks, news: null, services: null }, "2026-12-22");
     expect(out).toMatchObject({ projects: { total: 2, missing: { count: 1 }, uncommitted: { count: 1 } }, tasks: { open: 2, overdue: { count: 1 } } });

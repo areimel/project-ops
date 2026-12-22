@@ -1,8 +1,8 @@
 // The chat's lookup tools: all read-only, and offered only while their feature is on. Each reads the views the page
 // gets and hands them to a pure mapper in toolData.ts.
 import { tool, type ToolSet } from "ai";
-import { z } from "zod";
-import { localDay } from "../../../../../shared/ai/newsAgent";
+import * as z from "zod";
+import { localDayKey } from "../../../../../shared/projects/record";
 import { isFeatureOn } from "../../../../../shared/features";
 import { NEWS_ITEM_KINDS } from "../../../../../shared/news/sources";
 import { PROJECT_STATUSES } from "../../../../../shared/projects/record";
@@ -44,7 +44,7 @@ export function chatTools(): ToolSet {
       inputSchema: z.object({
         status: z.enum(TASK_STATUSES).optional(), projectId: text, dueBefore: text, overdueOnly: z.boolean().optional(), query: text, limit,
       }),
-      execute: async (q) => listTasks(taskViews(), projectViews(), q, localDay(Date.now())),
+      execute: async (q) => listTasks(taskViews(), projectViews(), q, localDayKey(Date.now())),
     }),
     list_news: tool({
       description: "Status and release news from the owner's sources, open incidents first.",
@@ -64,7 +64,7 @@ export function chatTools(): ToolSet {
       execute: async () => overview({
         projects: projectViews(), tasks: tasks(),
         news: on.news ? feed().items : null, services: on.usage ? serviceViews() : null,
-      }, localDay(Date.now())),
+      }, localDayKey(Date.now())),
     }),
   };
   return Object.fromEntries(toolNames(on).map((name) => [name, all[name]]));

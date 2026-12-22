@@ -10,7 +10,6 @@ import { OWNER_CONTEXT_CHARS, clip, fence } from "./promptText";
  */
 export interface OwnerContextInput {
   stack: readonly string[];       // the stack ids of active and paused projects
-  categories: readonly string[];  // their categories
   hosting: readonly string[];     // hosting and services named in their site details, and the hosts of their repositories
   services: readonly string[];    // the services tracked on the Resources screen (names, and labels of live providers)
   sources: readonly string[];     // the names of the news sources that are on
@@ -19,7 +18,7 @@ export interface OwnerContextInput {
 
 const NAME_CHARS = 60;
 const LINE_CHARS = 300;
-const TOP = { stack: 15, categories: 8, hosting: 12, services: 15, sources: 25 } as const;
+const TOP = { stack: 15, hosting: 12, services: 15, sources: 25 } as const;
 
 /** Names with how often each occurs, most used first, then by name; spelling variants in case count as one. */
 export function countNames(names: readonly string[]): { name: string; count: number }[] {
@@ -46,7 +45,6 @@ export function buildOwnerContext(input: OwnerContextInput): string {
     ...listLine("Stack, with the number of projects", input.stack, TOP.stack, true),
     ...listLine("Hosting and services in projects", input.hosting, TOP.hosting, true),
     ...listLine("Services tracked", input.services, TOP.services, false),
-    ...listLine("Kinds of project", input.categories, TOP.categories, true),
   ];
   const interests = text(input.interests, NEWS_AGENT_LIMITS.interests);
   const facts = [

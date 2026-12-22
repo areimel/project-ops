@@ -1,11 +1,13 @@
 // The AI News Agent: what electron/ipc/aiNews.ts calls, the hook after each news refresh and the report's schedule.
 // Everything is idle while the `ai-news` feature is off; what is stored stays.
-import { localDay, type NewsAgentState } from "../../../../../shared/ai/newsAgent";
+import { type NewsAgentState } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import { isSuperseded } from "../../../../../shared/superseded";
 import { isDbNewer } from "../../../../store/db";
 import { reportForDay } from "../../../../store/newsAgentStore";
 import { getSettings, onSettingsChanged } from "../../../../store/settings";
 import { log } from "../../../logger";
+import { AiError } from "../../aiCore";
 import { onRefreshFinished, refreshState } from "../../../news/newsRun";
 import { mayAutoReport, REPORT_CHECK_MS, REPORT_FIRST_DELAY_MS } from "./agentRunCore";
 import { agentOn, agentState, assertWritable, endGeneration, setAgentState } from "./agentState";
@@ -27,7 +29,7 @@ function quietly(run: Promise<unknown>): void {
 /** The owner asked: the failure is theirs to read. */
 async function asked(run: Promise<string | null>): Promise<void> {
   const problem = await run;
-  if (problem) throw new Error(problem);
+  if (problem) throw new AiError(problem);   // it can quote the provider: handle.ts does not log an AiError's text
 }
 
 export async function triageNow(): Promise<void> {
@@ -50,7 +52,7 @@ function tick(): void {
   try {
     const now = Date.now();
     if (!agentOn() || isDbNewer() || refreshState().running || !mayAutoReport(now, reportFailedAt())) return;
-    if (!reportDue(now, getSettings().aiNewsReportHour, reportForDay(localDay(now))?.day ?? null)) return;
+    if (!reportDue(now, getSettings().aiNewsReportHour, reportForDay(localDayKey(now))?.day ?? null)) return;
     quietly(runReport());
   } catch (e) {
     log.warn("ai-news", "The report schedule could not check.", e instanceof Error ? e.message : String(e));

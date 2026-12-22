@@ -1,9 +1,8 @@
 // The profile and generic text channels of the AI integration (chat and the news agent register their own). The
 // patch and the request are the raw arguments and are healed in the feature code. A key is a bounded string,
 // shape-checked in the store, and no channel returns it.
-import type { AiProfilePatch } from "../../shared/ai/profiles";
+import { AI_LIMITS, type AiProfilePatch } from "../../shared/ai/profiles";
 import type { AiTextRequest } from "../../shared/ai/request";
-import { SERVICE_LIMITS } from "../../shared/usage/services";
 import { createProfile, listProfiles, removeProfile, setProfileKey, testProfile, updateProfile } from "../features/ai/profiles";
 import { generateText, startStream, stopStream } from "../features/ai/text";
 import { handle, type Check } from "./handle";
@@ -11,7 +10,7 @@ import { v } from "./validate";
 
 const patch = v.raw as Check<AiProfilePatch>;
 const request = v.raw as Check<AiTextRequest>;
-const key = v.nullable(v.string({ max: SERVICE_LIMITS.token }));
+const key = v.nullable(v.string({ max: AI_LIMITS.key }));
 
 export function register(): void {
   handle("ai:profiles", v.none, () => listProfiles());

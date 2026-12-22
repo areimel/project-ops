@@ -1,7 +1,6 @@
 import type { UIMessage } from "ai";
 import type { ComponentProps } from "react";
 import { cn } from "../lib/utils";
-import { Button } from "../ui/button";
 
 export type MessageProps = ComponentProps<"div"> & { from: UIMessage["role"] };
 
@@ -25,17 +24,4 @@ export const MessageContent = ({ className, ...props }: ComponentProps<"div">) =
     data-link-scope=""
     {...props}
   />
-);
-
-export const MessageActions = ({ className, ...props }: ComponentProps<"div">) => (
-  <div className={cn("flex items-center gap-1", className)} {...props} />
-);
-
-export type MessageActionProps = ComponentProps<typeof Button> & {
-  /** The accessible name, and the hover text. */
-  label: string;
-};
-
-export const MessageAction = ({ label, variant = "ghost", size = "icon-sm", ...props }: MessageActionProps) => (
-  <Button aria-label={label} size={size} title={label} variant={variant} {...props} />
 );

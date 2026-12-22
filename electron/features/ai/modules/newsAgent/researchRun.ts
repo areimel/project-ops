@@ -11,9 +11,10 @@ import { fetchNewsText } from "../../../news/newsFetch";
 import { newsHost } from "../../../news/newsGuard";
 import { articleInWorker } from "../../../news/newsParse";
 import { streamWith } from "../../aiRun";
-import { openTextStream, type TextSource } from "../../text";
+import { openTextStream } from "../../text";
 import { gatherContext, jobFor, type Job } from "./agentModel";
-import { isContextOverflow, SHORT_ARTICLE_CHARS, SOURCES_KEPT } from "./agentRunCore";
+import { SOURCES_KEPT } from "./agentRunCore";
+import { briefSource } from "./briefSource";
 import { agentOn, assertOn, startRun } from "./agentState";
 import { clipArticle, pickRelated, researchSources, type Article } from "./researchCore";
 import { researchPrompt } from "./researchPrompt";
@@ -58,31 +59,6 @@ async function readArticle(url: string | null, signal: AbortSignal): Promise<Art
   }
 }
 
-/** The stream, tried once more with a shorter article when the server says the prompt did not fit. */
-function briefSource(job: Job, article: Article | null, build: (a: Article | null) => { system: string; prompt: string }): TextSource {
-  return async ({ signal, onError }) => {
-    async function* text(): AsyncGenerator<string> {
-      let read = article;
-      for (let attempt = 0; ; attempt++) {
-        const failures: Error[] = [];
-        let sent = false;
-        const { system, prompt } = build(read);
-        const result = await streamWith(job.target, { system, prompt, abortSignal: signal, onError: (e) => failures.push(e) });
-        for await (const delta of result.textStream) { sent = true; yield delta; }
-        const failure = failures[0];
-        if (!failure) return;
-        if (attempt === 0 && !sent && read && isContextOverflow(failure.message)) {
-          read = clipArticle(read.text, SHORT_ARTICLE_CHARS);
-          continue;
-        }
-        onError(failure);
-        return;
-      }
-    }
-    return { textStream: text() };
-  };
-}
-
 /** Resolves once the stream is accepted; the markdown then arrives on `ai:stream-event`. */
 export async function research(requestId: string, itemId: string): Promise<void> {
   assertOn();
@@ -98,6 +74,11 @@ export async function research(requestId: string, itemId: string): Promise<void>
     const { context } = gatherContext();
     const now = Date.now();
     log.info("ai-news", `Research: ${article ? "article read" : "feed text only"}, ${related.length} related (${job.host}).`);
-    return briefSource(job, article, (a) => researchPrompt(context, view, a, related, now));
+    return briefSource({
+      article,
+      runSignal: run.signal,
+      build: (a) => researchPrompt(context, view, a, related, now),
+      stream: (request) => streamWith(job.target, request),
+    });
   });
 }

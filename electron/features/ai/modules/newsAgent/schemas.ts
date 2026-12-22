@@ -3,7 +3,7 @@
 // object. An entry that cannot be used is dropped, so one bad entry does not cost the batch; a reply with nothing
 // usable is passed on as it is, so the schema refuses it and objectWith tries once more.
 // No minimum or maximum in the schemas: some providers refuse those keywords. The core clamps.
-import { z } from "zod";
+import * as z from "zod";
 import { NEWS_IMPORTANCE, type NewsImportance } from "../../../../../shared/ai/newsAgent";
 import { isObject } from "../../../../../shared/collections/heal";
 

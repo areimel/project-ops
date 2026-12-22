@@ -41,7 +41,7 @@ export function AiNewsAgentField() {
         <Switch label="Score new items after each news refresh" checked={triage} onChange={setTriage} />
       </Field>
       <InterestsField />
-      <p className="hint">Your stack and services are used already. Add anything else: clients, tools, topics to ignore.</p>
+      <p className="hint">Your stack and services are used already. Add anything else: tools, topics to follow, topics to ignore. This text is sent to the model, so leave out client names.</p>
       <Field label="Write the daily report from">
         <Dropdown label="Write the daily report from" options={HOUR_OPTIONS} selected={hour} buttonText={hourLabel(hour)}
           className="settings-picker settings-ai-scroll" reveal onSelect={setHour} />

@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
 import { Icon } from "../../../components/common/Icon";
 import { prefersReducedMotion } from "../../../utils/reducedMotion";
@@ -23,31 +23,6 @@ export const Conversation = ({ className, ...props }: ConversationProps) => {
 
 export const ConversationContent = ({ className, ...props }: ComponentProps<typeof StickToBottom.Content>) => (
   <StickToBottom.Content className={cn("flex flex-col gap-6 p-4", className)} {...props} />
-);
-
-export type ConversationEmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
-  title?: string;
-  description?: string;
-  icon?: ReactNode;
-};
-
-export const ConversationEmptyState = ({
-  className,
-  title = "No messages yet",
-  description = "Start a conversation to see messages here",
-  icon,
-  children,
-  ...props
-}: ConversationEmptyStateProps) => (
-  <div className={cn("flex size-full flex-col items-center justify-center gap-3 p-8 text-center", className)} {...props}>
-    {children ?? (
-      <>
-        {icon && <div className="text-muted-foreground">{icon}</div>}
-        <h3 className="text-sm">{title}</h3>
-        {description && <p className="text-sm text-muted-foreground">{description}</p>}
-      </>
-    )}
-  </div>
 );
 
 /** A "jump to the latest" button, shown only while the reader has scrolled up. Put it inside Conversation. */

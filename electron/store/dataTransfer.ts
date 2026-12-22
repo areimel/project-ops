@@ -2,6 +2,8 @@
 import { readFile, stat, writeFile } from "node:fs/promises";
 import { brand } from "../../shared/brand";
 import { pickOpenFile, pickSaveFile } from "../features/files";
+import { emit } from "../ipc/handle";
+import { log } from "../features/logger";
 import { getWindow } from "../window";
 import { invalidateScan } from "../features/projectsScanRun";
 import { invalidateUsage } from "../features/usageRun";
@@ -26,7 +28,7 @@ import { servicesStore } from "./services";
 import { clearTokens, snapshotTokens } from "./tokens";
 import { aiProfileSpec } from "../../shared/ai/profiles";
 import { aiProfilesStore, clearAiKeys, setAiKey, snapshotAiKeys } from "./aiProfiles";
-import { clearConversations } from "./aiChat";
+import { clearConversations, listConversations } from "./aiChat";
 import { clearNewsAgent } from "./newsAgentStore";
 import { getSettings, resetSettings, updateSettings } from "./settings";
 import { rescanPlugins } from "../features/plugins/plugins";
@@ -45,6 +47,13 @@ const snapshotSecrets = (): (() => void) => {
   const restore = [snapshotTokens(), snapshotAiKeys()];
   return () => { for (const r of restore) r(); };
 };
+
+/** After a reset the Chat screen must drop what was deleted. A failure is logged: the data is already gone. */
+function pushClearedConversations(): void {
+  try { emit("ai:conversations-changed", listConversations()); } catch (e) {
+    log.warn("ai", "Could not send the conversations to the page.", e instanceof Error ? e.message : String(e));
+  }
+}
 
 const MAX_IMPORT_BYTES = 50 * 1024 * 1024;
 const FILTERS = [{ name: "JSON", extensions: ["json"] }];
@@ -111,5 +120,5 @@ export function resetData(): void {
   clearPlugins();   // rows and data go; Restricted mode is back on
   void rescanPlugins();   // the folders come back as disabled rows
   // A failed settings clear throws (RESET_FAILED) after the data went, so the page is told either way.
-  try { resetSettings(); } finally { pushAll(); pushProfiles(); pushNewsAgent(); }
+  try { resetSettings(); } finally { pushAll(); pushProfiles(); pushNewsAgent(); pushClearedConversations(); }
 }

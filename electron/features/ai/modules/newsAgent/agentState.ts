@@ -54,6 +54,7 @@ export function agentState(): NewsAgentState {
     triageRunning, reportRunning,
     lastTriageAt: lastTriageAt ?? (listAssessments()[0]?.assessedAt ?? null),
     lastError: triageError ?? reportError,
+    lastErrorRun: triageError !== null ? "triage" : reportError !== null ? "report" : null,
   };
 }
 

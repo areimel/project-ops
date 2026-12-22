@@ -1,10 +1,10 @@
 import { Button } from "../../../components/common/Button";
 import { Spinner } from "../../../components/common/Spinner";
 import { useAiProfiles } from "../../../hooks/useAi";
-import { aiNewsApi, useNewsAgentState } from "../../../hooks/useAiNews";
+import { aiNewsApi, useNewsAgentState, useNewsReport } from "../../../hooks/useAiNews";
 import { useAttempt } from "../../../hooks/useAttempt";
 import { useShell } from "../../../shell/ShellContext";
-import { agentStatus } from "./aiNewsModel";
+import { agentStatus, retryWritesReport } from "./aiNewsModel";
 import "./aiNews.css";
 
 /** What the agent is doing now, for the News section's head. */
@@ -16,11 +16,16 @@ export function AiNewsRunning() {
 
 /** What stops the agent: no AI profile yet, or its last run's failure. */
 export function AiNewsNotices() {
-  const { lastError, triageRunning } = useNewsAgentState(true);
+  const { lastError, lastErrorRun, triageRunning, reportRunning } = useNewsAgentState(true);
+  const { report } = useNewsReport(true);
   const { profiles, status } = useAiProfiles();
   const { navigate } = useShell();
   const attempt = useAttempt();
   const noProfile = status === "ready" && profiles.length === 0;
+  const retry = async () => {
+    const writeToo = retryWritesReport(lastErrorRun, report, Date.now());
+    if (await attempt(aiNewsApi.triageRun) && writeToo) await attempt(aiNewsApi.reportRun);
+  };
   return (
     <>
       {noProfile && (
@@ -32,7 +37,7 @@ export function AiNewsNotices() {
       {!noProfile && lastError && (
         <p className="resources-news-failure">
           {lastError}{" "}
-          <Button variant="link" disabled={triageRunning} onClick={() => void attempt(aiNewsApi.triageRun)}>Try again</Button>
+          <Button variant="link" disabled={triageRunning || reportRunning} onClick={() => void retry()}>Try again</Button>
         </p>
       )}
     </>

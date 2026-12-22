@@ -1,9 +1,9 @@
 // The daily report, the pure part: when it is due, what goes in, and the report built from the model's draft, or
 // without a model.
 import {
-  NEWS_AGENT_LIMITS, NEWS_IMPORTANCE, localDay, type NewsAssessment, type NewsImportance, type NewsReport,
-  type NewsReportEntry, type NewsReportSection,
+  NEWS_AGENT_LIMITS, NEWS_IMPORTANCE, REPORT_SECTIONS, type NewsAssessment, type NewsImportance, type NewsReport, type NewsReportEntry, type NewsReportSection,
 } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import { line, text } from "../../../../../shared/collections/heal";
 import type { NewsItemView } from "../../../../../shared/news/items";
 import { clip } from "./promptText";
@@ -17,8 +17,6 @@ export const REPORT_WINDOW_HOURS = 36;
 /** After a longer break the report catches up, but no further than this. */
 export const REPORT_MAX_WINDOW_DAYS = 7;
 
-/** The sections, in the order shown. The first holds the alerts and nothing else. */
-export const REPORT_SECTIONS = ["Needs attention", "Incidents and maintenance", "Releases", "Announcements", "Also noted"] as const;
 export type ReportSectionTitle = (typeof REPORT_SECTIONS)[number];
 
 /** One item of the report; its place in the list plus one is its key in the prompt. */
@@ -41,7 +39,7 @@ export interface ReportMeta { day: string; now: number; model: string }
  */
 export function reportDue(now: number, reportHour: number, lastReportDay: string | null): boolean {
   if (new Date(now).getHours() < reportHour) return false;
-  return lastReportDay === null || lastReportDay < localDay(now);
+  return lastReportDay === null || lastReportDay < localDayKey(now);
 }
 
 /**
@@ -54,7 +52,7 @@ export function pickForReport(
   items: readonly NewsItemView[], assessments: readonly NewsAssessment[], tracked: readonly string[],
   previous: NewsReport | null, now: number,
 ): ReportSelection {
-  const before = previous !== null && previous.day < localDay(now) ? previous : null;
+  const before = previous !== null && previous.day < localDayKey(now) ? previous : null;
   const told = new Map(before?.sections.flatMap((s) => s.entries.map((e) => [e.itemId, s.title] as const)) ?? []);
   const since = Math.max(
     Math.min(before?.createdAt ?? now, now - REPORT_WINDOW_HOURS * HOUR_MS), now - REPORT_MAX_WINDOW_DAYS * 24 * HOUR_MS,

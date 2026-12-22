@@ -8,7 +8,7 @@ import { AI_ADDRESS_MESSAGES, aiAddressProblem, healAiAddress } from "./address"
 export const AI_PROVIDERS = ["openai-compatible", "anthropic", "openai", "google"] as const;
 export type AiProvider = (typeof AI_PROVIDERS)[number];
 
-export const AI_LIMITS = { max: 20, name: 60, model: 120, maxTemperature: 2, maxOutputTokens: 200000 } as const;
+export const AI_LIMITS = { max: 20, name: 60, model: 120, maxTemperature: 2, maxOutputTokens: 200000, key: 512 } as const;
 
 export interface AiPreset {
   id: string;

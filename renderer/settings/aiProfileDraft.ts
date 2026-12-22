@@ -6,8 +6,6 @@ import {
   type AiProfilePatch, type AiProfileView, type AiProvider,
 } from "../../shared/ai/profiles";
 
-export const AI_KEY_MAX = 512;
-
 export interface AiProfileDraft {
   preset: string; provider: AiProvider; name: string; baseUrl: string; model: string;
   temperature: string; maxOutputTokens: string;   // as typed; "" = the provider's default

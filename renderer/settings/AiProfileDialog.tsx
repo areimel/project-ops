@@ -7,7 +7,7 @@ import { TokenField } from "../components/common/TokenField";
 import { aiApi } from "../hooks/useAi";
 import { errorMessage } from "../utils/errorMessage";
 import {
-  AI_KEY_MAX, draftOf, draftPatch, draftProblems, keyChange, keyNeedsReentry, newDraft, withPreset, type AiProfileDraft,
+  draftOf, draftPatch, draftProblems, keyChange, keyNeedsReentry, newDraft, withPreset, type AiProfileDraft,
 } from "./aiProfileDraft";
 
 interface Props {
@@ -91,7 +91,7 @@ export function AiProfileDialog({ profile, onSaved, onClose }: Props) {
         placeholder={preset?.modelHint} spellCheck={false} maxLength={AI_LIMITS.model} />
       {compatible && address}
       <TokenField noun="key" hasToken={!!saved?.hasKey && !lostKey} value={draft.key} onChange={(v) => set("key", v)}
-        removed={removeKey} onRemovedChange={setRemoveKey} maxLength={AI_KEY_MAX}
+        removed={removeKey} onRemovedChange={setRemoveKey} maxLength={AI_LIMITS.key}
         help={preset && !preset.needsKey ? "This server usually needs no key. A key is stored encrypted and never shown again."
           : "It is stored encrypted and never shown again."} />
       {lostKey && <p className="hint form-wide" role="status">Changing the address removes the saved key. Enter it again.</p>}

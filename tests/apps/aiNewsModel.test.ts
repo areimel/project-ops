@@ -3,7 +3,7 @@ import type { NewsAssessment, NewsImportance, NewsReport } from "../../shared/ai
 import type { NewsItemView } from "../../shared/news/items";
 import {
   agentStatus, aiNewsAttention, alertItems, assessmentMap, badgeTitle, byImportance, emptyReportText, forYou,
-  importanceTone, isFallbackReport, noiseLabel, reportDayLabel, reportExpanded, reportFooter, rowText,
+  importanceTone, isFallbackReport, noiseLabel, reportDayLabel, reportExpanded, reportFooter, retryWritesReport, rowText,
 } from "../../renderer/apps/resources/news/aiNewsModel";
 import { navBadges } from "../../renderer/shell/navBadges";
 
@@ -41,14 +41,23 @@ describe("marks and row text", () => {
 describe("For you", () => {
   const items = [item("u"), item("r"), item("x"), item("n"), item("a"), item("a2")];
   const scores = assessmentMap([score("r", "routine"), score("x", "noise"), score("n", "notable"), score("a", "alert"), score("a2", "alert")]);
-  it("orders alert, notable, routine, unscored, keeping the given order inside each", () => {
+  it("orders alert, then notable and unscored together, then routine, keeping the given order inside each", () => {
     const view = forYou(items, scores);
-    expect(view.shown.map((i) => i.id)).toEqual(["a", "a2", "n", "r", "u"]);
+    expect(view.shown.map((i) => i.id)).toEqual(["a", "a2", "u", "n", "r"]);
     expect(view.hiddenNoise).toBe(1);
   });
   it("puts noise last when nothing is hidden, and leaves an unscored list alone", () => {
     expect(byImportance(items, scores).at(-1)?.id).toBe("x");
     expect(byImportance(items, new Map()).map((i) => i.id)).toEqual(items.map((i) => i.id));
+  });
+  it("puts open incidents and open maintenance first whatever their score, and never hides them", () => {
+    const open = [
+      item("a"), item("inc", { kind: "incident", state: "open" }), item("mnt", { kind: "maintenance", state: "open" }),
+      item("done", { kind: "incident", state: "resolved" }),
+    ];
+    const marks = assessmentMap([score("a", "alert"), score("inc", "noise"), score("done", "routine")]);
+    expect(forYou(open, marks)).toMatchObject({ hiddenNoise: 0 });
+    expect(forYou(open, marks).shown.map((i) => i.id)).toEqual(["inc", "mnt", "a", "done"]);
   });
   it("words the hidden count", () => {
     expect(noiseLabel(0)).toBe("");
@@ -75,6 +84,13 @@ describe("report", () => {
     expect(reportExpanded("2026-12-21", { day: "2026-12-21", open: true }, NOW)).toBe(true);
     expect(reportExpanded("2026-12-22", { day: "2026-12-21", open: false }, NOW)).toBe(true);
   });
+  it("retries the report too unless today has one a model wrote", () => {
+    expect(retryWritesReport("triage", null, NOW)).toBe(true);
+    expect(retryWritesReport("triage", report({ day: "2026-12-21" }), NOW)).toBe(true);
+    expect(retryWritesReport("triage", report({ model: "" }), NOW)).toBe(true);
+    expect(retryWritesReport("triage", report(), NOW)).toBe(false);
+    expect(retryWritesReport("report", report(), NOW)).toBe(true);
+  });
   it("says when the first one comes", () => {
     expect(emptyReportText(7)).toBe("The first report is written after 07:00.");
   });
@@ -91,8 +107,19 @@ describe("alerts", () => {
     item("inc", { kind: "incident", state: "open", sourceId: "gh" }), item("same", { sourceId: "gh" }), item("n"),
   ];
   const scores = assessmentMap(["a", "b", "old", "inc", "same"].map((id) => score(id, "alert")).concat(score("n", "notable")));
-  it("takes recent alerts that are not open incidents", () => {
-    expect(alertItems(items, scores, NOW).map((i) => i.id)).toEqual(["a", "same", "b"]);
+  it("takes recent alerts that are neither open incidents nor from a source with one", () => {
+    expect(alertItems(items, scores, NOW).map((i) => i.id)).toEqual(["a", "b"]);
+  });
+  it("gives the badge the same count as the rows, seven days and no older", () => {
+    const edge = [...items, item("week", { publishedAt: NOW - 7 * DAY }), item("past", { publishedAt: NOW - 7 * DAY - 1 })];
+    const marks = assessmentMap([...scores.values(), score("week", "alert"), score("past", "alert")]);
+    const rows = aiNewsAttention(edge, marks, null, NOW);
+    const badge = navBadges({
+      attention: [], projects: [], tasks: { open: 0, overdue: 0, dueToday: 0 }, services: [], news: [],
+      alerts: alertItems(edge, marks, NOW).length,
+    }).resources;
+    expect(rows.map((r) => r.name)).toEqual(["Source a", "Source b", "Source week"]);
+    expect(badge?.count).toBe(rows.length);
   });
   it("leaves out a source that has an incident row, and uses today's headline", () => {
     expect(aiNewsAttention(items, scores, report(), NOW)).toEqual([

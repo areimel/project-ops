@@ -1,6 +1,7 @@
 // What the AI News Agent's results change on screen: importance marks, the "For you" view, the report's labels and
 // the dashboard's alert rows. Pure: no React, no DOM, no clock (every time-based function takes `now`).
-import { localDay, type NewsAssessment, type NewsImportance, type NewsReport } from "../../../../shared/ai/newsAgent";
+import { REPORT_SECTIONS, type NewsAgentState, type NewsAssessment, type NewsImportance, type NewsReport } from "../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../shared/projects/record";
 import type { NewsItemView } from "../../../../shared/news/items";
 import type { StatusTone } from "../../../components/common/StatusDot";
 import { plural } from "../../../utils/plural";
@@ -30,18 +31,23 @@ export function rowText(item: Pick<NewsItemView, "summary">, a: Pick<NewsAssessm
 
 // ---- order and "For you"
 
-const RANK: Record<NewsImportance, number> = { alert: 0, notable: 1, routine: 2, noise: 4 };
-const UNSCORED = 3;
+const RANK: Record<NewsImportance, number> = { alert: 1, notable: 2, routine: 3, noise: 4 };
 
-/** Alert, notable, routine, unscored, noise; inside each the given order stays. */
+/** An open incident or open maintenance: still going on, so no score may bury it. */
+const isOngoing = (i: NewsItemView): boolean => i.state === "open" && (i.kind === "incident" || i.kind === "maintenance");
+
+/**
+ * Ongoing trouble, then alert, notable, routine, noise; inside each the given order stays. An item with no score yet
+ * (new, or triage off or failing) ranks as notable, so it never sinks.
+ */
 export function byImportance(items: readonly NewsItemView[], scores: AssessmentMap): NewsItemView[] {
-  const rank = (i: NewsItemView): number => { const a = scores.get(i.id); return a ? RANK[a.importance] : UNSCORED; };
+  const rank = (i: NewsItemView): number => (isOngoing(i) ? 0 : RANK[scores.get(i.id)?.importance ?? "notable"]);
   return [...items].sort((a, b) => rank(a) - rank(b));
 }
 
-/** The "For you" view of an already ordered list: noise left out, the rest by importance. */
+/** The "For you" view of an already ordered list: noise left out (unless still going on), the rest by importance. */
 export function forYou(items: readonly NewsItemView[], scores: AssessmentMap): { shown: NewsItemView[]; hiddenNoise: number } {
-  const kept = items.filter((i) => scores.get(i.id)?.importance !== "noise");
+  const kept = items.filter((i) => isOngoing(i) || scores.get(i.id)?.importance !== "noise");
   return { shown: byImportance(kept, scores), hiddenNoise: items.length - kept.length };
 }
 
@@ -75,15 +81,23 @@ export function reportFooter(report: Pick<NewsReport, "model" | "itemCount" | "c
 /** There was something to write about, but no model wrote it. */
 export const isFallbackReport = (r: Pick<NewsReport, "model" | "itemCount">): boolean => r.model === "" && r.itemCount > 0;
 
+/**
+ * "Try again" scores again, then also writes the report when the report is what failed, or when today has none or
+ * only the one written without a model.
+ */
+export const retryWritesReport = (
+  failed: NewsAgentState["lastErrorRun"], report: Pick<NewsReport, "day" | "model" | "itemCount"> | null, now: number,
+): boolean => failed === "report" || report === null || report.day !== localDayKey(now) || isFallbackReport(report);
+
 /** Open when it is today's, unless the owner chose otherwise for this day. */
 export function reportExpanded(day: string, choice: { day: string; open: boolean } | null, now: number): boolean {
-  return choice?.day === day ? choice.open : day === localDay(now);
+  return choice?.day === day ? choice.open : day === localDayKey(now);
 }
 
 export const emptyReportText = (hour: number): string => `The first report is written after ${two(hour)}:00.`;
 
 /** The section whose entries carry the danger tone. */
-export const isUrgentSection = (title: string): boolean => title === "Needs attention";
+export const isUrgentSection = (title: string): boolean => title === REPORT_SECTIONS[0];
 
 // ---- alerts: the dashboard and the sidebar badge
 
@@ -91,22 +105,26 @@ export const isUrgentSection = (title: string): boolean => title === "Needs atte
 export const ALERT_DAYS = STRIP_DAYS;
 const DAY_MS = 86_400_000;
 
-/** Recent alert-scored items that are not open incidents (those have their own rows and count). Newest first. */
+/**
+ * The alert items that count, newest first: the dashboard's rows and the Resources badge both use this. Recent,
+ * alert-scored, not an open incident, and not from a source that already has an open-incident row.
+ */
 export function alertItems(items: readonly NewsItemView[], scores: AssessmentMap, now: number): NewsItemView[] {
+  const covered = new Set(items.filter(isOpenIncident).map((i) => i.sourceId));
   return orderNews(items.filter((i) =>
-    scores.get(i.id)?.importance === "alert" && !isOpenIncident(i) && now - i.publishedAt <= ALERT_DAYS * DAY_MS));
+    scores.get(i.id)?.importance === "alert" && !isOpenIncident(i) && !covered.has(i.sourceId)
+    && now - i.publishedAt <= ALERT_DAYS * DAY_MS));
 }
 
-/** One row per alert item, leaving out sources that already have an open-incident row. */
+/** One row per alert item that counts, with today's report headline when it has one. */
 export function aiNewsAttention(
   items: readonly NewsItemView[], scores: AssessmentMap, report: NewsReport | null, now: number,
 ): AttentionItem[] {
-  const covered = new Set(items.filter(isOpenIncident).map((i) => i.sourceId));
   const headlines = new Map<string, string>();
-  if (report && report.day === localDay(now)) {
+  if (report && report.day === localDayKey(now)) {
     for (const e of report.sections.flatMap((s) => s.entries)) if (e.itemId) headlines.set(e.itemId, e.headline);
   }
-  return alertItems(items, scores, now).filter((i) => !covered.has(i.sourceId)).map((i) => ({
+  return alertItems(items, scores, now).map((i) => ({
     kind: "news" as const, projectId: null, name: i.sourceName, tone: "accent" as const, detail: headlines.get(i.id) || i.title,
   }));
 }

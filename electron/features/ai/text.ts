@@ -4,7 +4,7 @@ import {
   AI_REQUEST_MESSAGES, healAiTextRequest, type AiStreamEvent, type AiTextRequest,
 } from "../../../shared/ai/request";
 import { emit } from "../../ipc/handle";
-import { AI_ERROR_TEXT, AiError } from "./aiCore";
+import { AI_ERROR_TEXT, ownError } from "./aiCore";
 import { finishStream, generateWith, registerStream, stopStream as abortStream, streamWith } from "./aiRun";
 import { targetFor } from "./profiles";
 
@@ -37,7 +37,7 @@ async function pump(requestId: string, signal: AbortSignal, source: TextSource):
       timer ??= setTimeout(flush, FLUSH_MS);
     }
   } catch (e) {
-    failure ??= e instanceof AiError ? e.message : AI_ERROR_TEXT.server;
+    failure ??= ownError(e)?.message ?? AI_ERROR_TEXT.server;
   }
   flush();
   close(requestId, signal, failure);

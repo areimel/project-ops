@@ -1,5 +1,6 @@
 // Pure text helpers shared by the news agent's prompt builders: cutting, fencing untrusted text, fitting to a budget.
-import { NEWS_AGENT_LIMITS, localDay } from "../../../../../shared/ai/newsAgent";
+import { NEWS_AGENT_LIMITS } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import type { NewsItemView } from "../../../../../shared/news/items";
 
 // Character budgets of the user prompts (the owner context included), at about four characters a token. With its
@@ -56,5 +57,5 @@ export function renderRows(rows: readonly PromptRow[], available: number): strin
 
 /** "GitHub status | incident, open | 2026-12-22" */
 export function itemFacts(item: NewsItemView): string {
-  return `${item.sourceName} | ${item.kind}${item.state ? `, ${item.state}` : ""} | ${localDay(item.publishedAt)}`;
+  return `${item.sourceName} | ${item.kind}${item.state ? `, ${item.state}` : ""} | ${localDayKey(item.publishedAt)}`;
 }

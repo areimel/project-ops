@@ -1,5 +1,6 @@
 // The research prompt: a cited brief in markdown on one item, from its article and the feed alone.
-import { NEWS_AGENT_LIMITS, localDay } from "../../../../../shared/ai/newsAgent";
+import { NEWS_AGENT_LIMITS } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import type { NewsItemView } from "../../../../../shared/news/items";
 import { RESEARCH_PROMPT_CHARS, fence, itemFacts, renderRows } from "./promptText";
 import { clipArticle, researchSources, usableArticle, type Article } from "./researchCore";
@@ -52,7 +53,7 @@ export function researchPrompt(
   const feed = [item, ...related];
   const first = researchSources(item, related).length - feed.length + 1;   // the item's own feed entry
   const before = [
-    `Today is ${localDay(now)}.`,
+    `Today is ${localDayKey(now)}.`,
     `Owner:\n${context}`,
     `Sources: ${cut ? "[1] is the article. " : first > 1 ? "[1] is the linked article, which could not be read: do not cite it. " : ""}[${first}] is the feed entry of the item itself.${
       related.length > 0 ? ` From [${first + 1}] on: other feed items that may be related.` : ""}`,

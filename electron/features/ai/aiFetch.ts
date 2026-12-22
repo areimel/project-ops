@@ -1,12 +1,12 @@
 // The fetch handed to every provider, so model calls go through Electron's net.fetch under one rule: the profile's
 // own origin (or the hosted provider's one host), http(s) as shared/ai/address.ts allows it, no cookies,
-// credentials or referrer, and no redirects. The response is returned as it is, so streaming works.
+// credentials or referrer, and no redirects. The response body is capped as it passes (not buffered), so streaming works.
 // Log lines carry the host only, never the path, a header or a body.
 import { net } from "electron";
 import { aiHost } from "../../../shared/ai/address";
 import type { AiProvider } from "../../../shared/ai/profiles";
 import { log } from "../logger";
-import { AI_ERROR_TEXT, AiError, requestAllowed } from "./aiCore";
+import { AI_ERROR_TEXT, AiError, capResponse, requestAllowed } from "./aiCore";
 
 export function aiFetch(baseUrl: string, provider: AiProvider = "openai-compatible"): typeof fetch {
   return async (input, init) => {
@@ -20,8 +20,8 @@ export function aiFetch(baseUrl: string, provider: AiProvider = "openai-compatib
       throw new AiError(problem);
     }
     log.info("ai", `request to ${aiHost(url)}`);
-    return net.fetch(url, {
+    return capResponse(await net.fetch(url, {
       ...init, redirect: "error", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer",
-    });
+    }));
   };
 }

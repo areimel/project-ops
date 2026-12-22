@@ -8,8 +8,10 @@ import { CodeBlock } from "./code-block";
 import { toolName, toolText } from "./toolModel";
 
 export type ToolState = ToolUIPart["state"];
+/** "stopped" is ours: see `shownToolState`. */
+type ShownState = ToolState | "stopped";
 
-const STATES: Record<ToolState, { label: string; icon: IconName; tone: string }> = {
+const STATES: Record<ShownState, { label: string; icon: IconName; tone: string }> = {
   "input-streaming": { label: "Pending", icon: "clock", tone: "text-muted-foreground" },
   "input-available": { label: "Running", icon: "loader", tone: "text-muted-foreground" },
   "approval-requested": { label: "Awaiting approval", icon: "clock", tone: "text-primary-text" },
@@ -17,6 +19,7 @@ const STATES: Record<ToolState, { label: string; icon: IconName; tone: string }>
   "output-available": { label: "Completed", icon: "check", tone: "text-success" },
   "output-error": { label: "Error", icon: "warning-box", tone: "text-destructive-text" },
   "output-denied": { label: "Denied", icon: "close", tone: "text-destructive-text" },
+  stopped: { label: "Stopped", icon: "square", tone: "text-muted-foreground" },
 };
 
 export const Tool = ({ className, ...props }: ComponentProps<typeof Collapsible>) => (
@@ -25,7 +28,7 @@ export const Tool = ({ className, ...props }: ComponentProps<typeof Collapsible>
 
 export type ToolHeaderProps = Omit<ComponentProps<typeof CollapsibleTrigger>, "type"> & {
   type: ToolUIPart["type"] | DynamicToolUIPart["type"];
-  state: ToolState;
+  state: ShownState;
   /** Shown instead of the name in `type`; give it for a dynamic tool. */
   title?: string;
 };

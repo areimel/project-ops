@@ -1,5 +1,5 @@
 import type { ChatStatus } from "ai";
-import type { ComponentProps, FormEvent, KeyboardEvent } from "react";
+import { useCallback, type ComponentProps, type FormEvent, type KeyboardEvent } from "react";
 import { Icon } from "../../../components/common/Icon";
 import { cn } from "../lib/utils";
 import { Button } from "../ui/button";
@@ -64,10 +64,6 @@ export const PromptInputTools = ({ className, ...props }: ComponentProps<"div">)
   <div className={cn("flex min-w-0 items-center gap-1", className)} {...props} />
 );
 
-export const PromptInputButton = ({ variant = "ghost", size = "icon-sm", ...props }: ComponentProps<typeof Button>) => (
-  <Button size={size} variant={variant} {...props} />
-);
-
 /** A plain native select, for a short list such as the profiles. */
 export const PromptInputSelect = ({ className, ...props }: ComponentProps<"select">) => (
   <select className={cn("h-7 max-w-48 rounded-md border border-control bg-card px-2 text-sm text-foreground", className)} {...props} />
@@ -81,10 +77,16 @@ export type PromptInputSubmitProps = ComponentProps<typeof Button> & {
 
 export const PromptInputSubmit = ({ status, onStop, variant = "default", size = "icon-sm", children, ...props }: PromptInputSubmitProps) => {
   const busy = status === "submitted" || status === "streaming";
+  // The key below replaces the button. React detaches the ref while the old one is still in the page, so if it had
+  // the focus (an answer that ended while Stop was focused), the focus goes to the field and not to nowhere.
+  const keepFocus = useCallback((button: HTMLButtonElement | null) => () => {
+    if (button && document.activeElement === button) button.form?.querySelector("textarea")?.focus();
+  }, []);
   return (
     <Button
       // Two elements, not one that changes type: a click on Stop must not go on to submit the form.
       key={busy ? "stop" : "send"}
+      ref={keepFocus}
       aria-label={busy ? "Stop" : "Send"}
       onClick={busy ? onStop : undefined}
       size={size}

@@ -5,7 +5,7 @@ import {
   Output, generateText, isStepCount, streamText,
   type ModelMessage, type StopCondition, type ToolSet,
 } from "ai";
-import { z } from "zod";
+import * as z from "zod";
 import { AI_REQUEST_LIMITS } from "../../../shared/ai/request";
 import { supersededError } from "../../../shared/superseded";
 import { log } from "../logger";
@@ -17,7 +17,7 @@ import { modelFor } from "./aiModels";
 
 globalThis.AI_SDK_LOG_WARNINGS = false;
 
-const limiter = slots(AI_REQUEST_LIMITS.concurrent);
+const limiter = slots(AI_REQUEST_LIMITS.concurrent, AI_REQUEST_LIMITS.queued);
 const streams = streamRegistry();
 let root = new AbortController();
 

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -46,5 +47,13 @@ describe("chat links", () => {
     expect(isHttpsHref("https://e.com")).toBe(true);
     expect(isHttpsHref("http://e.com")).toBe(false);
     expect(isHttpsHref(undefined)).toBe(false);
+  });
+});
+
+describe("the markdown parser main counts links with", () => {
+  const deps = (path: string): Record<string, string> => JSON.parse(readFileSync(path, "utf8")).dependencies;
+
+  it("is the version the page's renderer uses", () => {
+    expect(deps("package.json").remend).toBe(deps("node_modules/streamdown/package.json").remend);
   });
 });

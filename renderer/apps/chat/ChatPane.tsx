@@ -1,6 +1,6 @@
 // One conversation: the SDK's chat state wired to the thread and the composer. Keyed by the session.
 import { useChat } from "@ai-sdk/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../../components/common/Button";
 import { EmptyState } from "../../components/common/EmptyState";
 import { IconButton } from "../../components/common/IconButton";
@@ -11,7 +11,7 @@ import { useAttempt } from "../../hooks/useAttempt";
 import { useSettings } from "../../hooks/useSettings";
 import { useCommandHandlers, useShell } from "../../shell/ShellContext";
 import { ChatComposer } from "./ChatComposer";
-import { answeringProfile, canSend, isBusy, paneState, profileOptions, SUGGESTIONS } from "./chatModel";
+import { answerAnnouncement, answeringProfile, canSend, isBusy, paneState, profileOptions, SUGGESTIONS } from "./chatModel";
 import { currentSession, type ChatSession } from "./chatSession";
 import { ChatThread } from "./ChatThread";
 import { Suggestion, Suggestions } from "./elements/suggestion";
@@ -41,9 +41,18 @@ export function ChatPane({ session, loading, title, listOpen, onToggleList, onSa
   const state = paneState({ loading, profilesReady: profileStatus !== "loading", profileCount: profiles.length, messageCount: messages.length });
   const busy = isBusy(status);
 
+  const [announcement, setAnnouncement] = useState("");
+  const before = useRef(status);
+  useEffect(() => {
+    const was = before.current;
+    before.current = status;
+    setAnnouncement((said) => answerAnnouncement(was, status, said));
+  }, [status]);
+
   const send = async (text: string) => {
     if (creating.current || !canSend(text, profile, status)) return;
     setDraft("");
+    field.current?.focus();   // the Send button, or the clicked suggestion, is about to go
     if (!session.conversationId) {
       creating.current = true;
       let id = "";
@@ -98,8 +107,9 @@ export function ChatPane({ session, loading, title, listOpen, onToggleList, onSa
           profile={profile} options={profileOptions(profiles, aiRoles, aiDefaultProfile)}
           choice={choice !== null && profiles.some((p) => p.id === choice) ? choice : ""}
           onChoice={(id) => { session.profileId = id || null; setChoice(session.profileId); }}
-          onSend={(text) => void send(text)} onStop={() => void stop()} />
+          onSend={(text) => void send(text)} onStop={() => { field.current?.focus(); void stop(); }} />
       )}
+      <p className="visually-hidden" role="status">{announcement}</p>
     </section>
   );
 }

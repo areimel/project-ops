@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TEST_REPLY_MAX, dropsKey, pickProfileId, sameDestination, testReply } from "../../electron/features/ai/profilesCore";
+import { TEST_REPLY_MAX, dropsKey, pickProfileId, sameDestination, testReply, switchedOff } from "../../electron/features/ai/profilesCore";
 
 const ids = ["1000000000000001", "1000000000000002", "1000000000000003"];
 const [a, b, c] = ids;
@@ -41,5 +41,21 @@ describe("testReply", () => {
     expect(testReply("  rea\ndy \t now ")).toBe("rea dy now");
     expect(testReply("x".repeat(500))).toHaveLength(TEST_REPLY_MAX);
     expect(testReply(" \n ")).toBe("The model answered with no text.");
+  });
+});
+
+describe("switchedOff", () => {
+  const all = { ai: true, "ai-chat": true };
+
+  it("names what a change took down, by the flag or by what it depends on", () => {
+    expect(switchedOff(all, { ...all, "ai-chat": false })).toEqual({ ai: false, chat: true });
+    expect(switchedOff(all, { ...all, ai: false })).toEqual({ ai: true, chat: true });
+    expect(switchedOff({ ai: true }, {})).toEqual({ ai: true, chat: false });
+  });
+
+  it("says nothing when nothing went off", () => {
+    expect(switchedOff(all, all)).toEqual({ ai: false, chat: false });
+    expect(switchedOff({}, all)).toEqual({ ai: false, chat: false });
+    expect(switchedOff({ "ai-chat": true }, {})).toEqual({ ai: false, chat: false });
   });
 });

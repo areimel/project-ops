@@ -1,9 +1,10 @@
 // The generic text request (plugins, and any page code that wants one answer) and the events of a text stream.
 import { isRecordId } from "../collections/base";
 import { isObject } from "../collections/heal";
+import { AI_LIMITS } from "./profiles";
 import { isAiRole, type AiRoleId } from "./roles";
 
-export const AI_REQUEST_LIMITS = { promptChars: 200_000, systemChars: 20_000, maxOutputTokens: 200_000, concurrent: 3, streams: 8 } as const;
+export const AI_REQUEST_LIMITS = { promptChars: 200_000, systemChars: 20_000, maxOutputTokens: AI_LIMITS.maxOutputTokens, concurrent: 3, queued: 16, streams: 8 } as const;
 
 export interface AiTextRequest {
   prompt: string;

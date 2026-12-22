@@ -18,9 +18,6 @@ export interface ResearchTarget {
   publishedAt: number | null;   // null when the item has left the list
 }
 
-/** The brief has no links to follow: the model is told to write none, and one it writes anyway does nothing. */
-const ignoreLink = () => undefined;
-
 /** A sourced brief on one story, written as it is read. */
 export function NewsResearchDialog({ target, onOpen, onClose }: { target: ResearchTarget; onOpen(itemId: string): void; onClose(): void }) {
   const { text, status, error, stopped, sources, start, stop } = useResearch(target.itemId);
@@ -43,7 +40,8 @@ export function NewsResearchDialog({ target, onOpen, onClose }: { target: Resear
       {status === "loading" && <p className="resources-news-research-wait"><Spinner label="Reading the story" /><span className="hint">Reading the story and its sources…</span></p>}
       {text !== "" && (
         <div className="chat-root resources-news-research-brief">
-          <Response onLinkClick={ignoreLink}>{text}</Response>
+          {/* No link handler: the brief's links are its sources below, so any in the text is plain text. */}
+          <Response>{text}</Response>
         </div>
       )}
       {status === "error" && <p className="resources-news-failure" role="alert">{error}</p>}

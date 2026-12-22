@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  CHAT_MESSAGES, chatInstructions, checkTurn, linkAt, storedAnswer, turnChannel,
+  CHAT_MESSAGES, chatInstructions, checkTurn, linkAt, openableLink, storedAnswer, turnChannel,
 } from "../../electron/features/ai/modules/chat/chatCore";
 import { CHAT_LIMITS } from "../../shared/ai/chat";
 import type { AiChatEvent } from "../../shared/ai/request";
@@ -101,5 +101,17 @@ describe("turnChannel", () => {
 
   it("ends, not errors, when stopped", () => {
     expect(run((c) => c.close(true, "x"))).toEqual([{ requestId: "r", kind: "end" }]);
+  });
+});
+
+describe("openableLink", () => {
+  const parts = [text(`[a](https://u:p@example.com/) [b](https://example.com/ok) [c](https://example.com/${"x".repeat(2100)})`)];
+
+  it("refuses credentials and over-long addresses and keeps every link's number", () => {
+    expect(openableLink(parts, 0)).toBeNull();
+    expect(linkAt(parts, 0)).not.toBeNull();
+    expect(openableLink(parts, 1)).toBe("https://example.com/ok");
+    expect(openableLink(parts, 2)).toBeNull();
+    expect(openableLink(parts, 3)).toBeNull();
   });
 });

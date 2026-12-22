@@ -1,5 +1,6 @@
 // The daily report prompt: a research brief over the day's scored items, as data the page lays out.
-import { NEWS_AGENT_LIMITS, localDay } from "../../../../../shared/ai/newsAgent";
+import { NEWS_AGENT_LIMITS } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import { REPORT_PROMPT_CHARS, clip, fence, itemFacts, renderRows } from "./promptText";
 import type { ReportSelection } from "./reportCore";
 import type { AgentPrompt } from "./triagePrompt";
@@ -36,7 +37,7 @@ Accuracy:
 /** Items get the keys 1 to n in the selection's order, which buildReport maps back. */
 export function reportPrompt(context: string, picked: ReportSelection, now: number): AgentPrompt {
   const { items, counts } = picked;
-  const before = `Today is ${localDay(now)}.\n\nOwner:\n${context}\n\n`
+  const before = `Today is ${localDayKey(now)}.\n\nOwner:\n${context}\n\n`
     + `In this period: ${counts.alert} alert, ${counts.notable} notable, ${counts.routine} routine; ${counts.noise} left out as noise.\n\n`
     + "Items (number and title; source, kind and state, date, score; text):\n";
   const after = "\n\nWrite the report.";

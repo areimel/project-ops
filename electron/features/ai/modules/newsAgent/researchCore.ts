@@ -58,9 +58,6 @@ export function clipArticle(raw: string, max: number = NEWS_AGENT_LIMITS.article
   return { text: cut, truncated: true };
 }
 
-/** One line under the brief. The page opens it through `news:open` with the id; null when there is no link. */
-export type ResearchSource = NewsResearchSource;
-
 const hasText = (article: Article | null): article is Article => article !== null && article.text.trim() !== "";
 
 /** The article as the prompt uses it: null when there is nothing to read. */
@@ -70,7 +67,7 @@ export const usableArticle = (article: Article | null): Article | null => (hasTe
  * The numbers the brief cites: the linked article, the item's own feed entry, then the related items. The article
  * has its number whenever the item has a link, read or not, so the page can list the sources before the fetch.
  */
-export function researchSources(item: NewsItemView, related: readonly NewsItemView[]): ResearchSource[] {
+export function researchSources(item: NewsItemView, related: readonly NewsItemView[]): NewsResearchSource[] {
   const id = (i: NewsItemView): string | null => (i.hasLink ? i.id : null);
   return [
     ...(item.hasLink ? [{ title: item.title, itemId: id(item) }] : []),

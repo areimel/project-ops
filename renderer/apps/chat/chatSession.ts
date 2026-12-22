@@ -9,6 +9,7 @@ export interface ChatSession {
   conversationId: string | null;   // null until the first message is sent
   profileId: string | null;        // the picker's choice; null = by role
   focusOnMount: boolean;
+  listed: boolean;                 // the conversation has been seen in the saved list; kept here, the screen unmounts
   chat: Chat<UIMessage>;
 }
 
@@ -18,7 +19,7 @@ let current: ChatSession | null = null;
 export function makeSession(
   conversationId: string | null, messages: UIMessage[] = [], profileId: string | null = null, focusOnMount = false,
 ): ChatSession {
-  const session = { key: ++count, conversationId, profileId, focusOnMount } as ChatSession;
+  const session = { key: ++count, conversationId, profileId, focusOnMount, listed: false } as ChatSession;
   session.chat = new Chat<UIMessage>({
     messages,
     transport: new IpcChatTransport({ conversationId: () => session.conversationId, profileId: () => session.profileId }),

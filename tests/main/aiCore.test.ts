@@ -1,7 +1,8 @@
-import { APICallError, RetryError } from "ai";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import { APICallError, RetryError, generateText, streamText } from "ai";
 import { describe, expect, it } from "vitest";
 import {
-  AI_ERROR_TEXT, AiError, PROVIDER_BASE_URLS, PROVIDER_HOSTS, aiErrorText, callSettings, extractJson, mayRetryAsText,
+  AI_ERROR_TEXT, AiError, JSON_REPLY_LIMITS, PROVIDER_BASE_URLS, PROVIDER_HOSTS, aiErrorText, callSettings, capResponse, extractJson, mayRetryAsText, ownError,
   requestAllowed, slots, streamRegistry, targetHost,
 } from "../../electron/features/ai/aiCore";
 import { AI_REQUEST_MESSAGES } from "../../shared/ai/request";
@@ -143,6 +144,54 @@ describe("slots", () => {
   });
 });
 
+describe("slots with a bounded queue", () => {
+  it("refuses a waiter past the limit and takes one again once there is room", async () => {
+    const limiter = slots(1, 2);
+    const first = await limiter.acquire();
+    const second = limiter.acquire();
+    const third = limiter.acquire();
+    await expect(limiter.acquire()).rejects.toThrow(AI_REQUEST_MESSAGES.busy);
+    await expect(limiter.run(async () => 1)).rejects.toBeInstanceOf(AiError);
+    first();
+    const fourth = limiter.acquire();
+    (await second)();
+    (await third)();
+    (await fourth)();
+  });
+});
+
+describe("capResponse", () => {
+  const body = (...sizes: number[]): ReadableStream<Uint8Array> => new ReadableStream({
+    start(c) { for (const n of sizes) c.enqueue(new Uint8Array(n)); c.close(); },
+  });
+
+  it("passes a body within the cap, with status and headers", async () => {
+    const out = capResponse(new Response(body(4, 6), { status: 201, statusText: "Made", headers: { "x-a": "b" } }), 10);
+    expect([out.status, out.statusText, out.headers.get("x-a")]).toEqual([201, "Made", "b"]);
+    expect((await out.arrayBuffer()).byteLength).toBe(10);
+  });
+
+  it("errors the stream past the cap, after what was within it", async () => {
+    const reader = capResponse(new Response(body(6, 6)), 10).body!.getReader();
+    expect((await reader.read()).value?.byteLength).toBe(6);
+    await expect(reader.read()).rejects.toThrow(AI_ERROR_TEXT.tooMuch);
+  });
+
+  it("is told to the owner even when the SDK wraps it, plain or streamed", async () => {
+    const huge: typeof fetch = async () => capResponse(new Response("x".repeat(100), {
+      headers: { "content-type": "application/json" },
+    }), 10);
+    const model = createOpenAICompatible({ name: "t", baseURL: "http://homelab/v1", fetch: huge })("m");
+    const failed = await generateText({ model, prompt: "hi" }).then(() => null, (e: unknown) => e);
+    expect(aiErrorText(failed, "homelab")).toBe(AI_ERROR_TEXT.tooMuch);
+    // A streamed body that breaks makes reading the stream throw (no error part, no onError).
+    const result = streamText({ model, prompt: "hi", onError: () => undefined });
+    const thrown = await (async () => { for await (const _ of result.textStream) { /* read it out */ } })()
+      .then(() => null, (e: unknown) => e);
+    expect(ownError(thrown)?.message).toBe(AI_ERROR_TEXT.tooMuch);
+  });
+});
+
 describe("streamRegistry", () => {
   it("refuses a running id and more than the limit", () => {
     const registry = streamRegistry(2);
@@ -172,6 +221,22 @@ describe("extractJson", () => {
     expect(extractJson('list: [{"a":"\\"]"}] done')).toEqual([{ a: '"]' }]);
     expect(extractJson('a {not json} then {"ok":true}')).toEqual({ ok: true });
     expect(extractJson("<think>{</think> {\"a\":1}")).toEqual({ a: 1 });
+  });
+
+  it("skips brackets in strings, takes the outer of nested ones and ignores what surrounds them", () => {
+    expect(extractJson('x {"a":"}]{[","b":{"c":[[1],{}]}} y } ]')).toEqual({ a: "}]{[", b: { c: [[1], {}] } });
+    expect(extractJson('see { [1,2] } end')).toEqual([1, 2]);
+    expect(extractJson('{ a "stray quote\n{"a":1}')).toEqual({ a: 1 });
+    expect(extractJson("[ } {\"a\":1}")).toEqual({ a: 1 });
+  });
+
+  it("stays quick on unmatched brackets and tries only so many", () => {
+    const started = performance.now();
+    expect(extractJson("[".repeat(200_000))).toBeUndefined();
+    expect(extractJson("{x} ".repeat(100_000))).toBeUndefined();
+    expect(performance.now() - started).toBeLessThan(200);
+    expect(extractJson(`${"{x} ".repeat(JSON_REPLY_LIMITS.candidates)}{"a":1}`)).toBeUndefined();
+    expect(extractJson(`${" ".repeat(JSON_REPLY_LIMITS.chars)}{"a":1}`)).toBeUndefined();
   });
 
   it("gives undefined when there is none", () => {

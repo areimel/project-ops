@@ -5,6 +5,7 @@ import type { AiProfileView } from "../../shared/ai/profiles";
 import {
   answeringProfile, canSend, conversationRows, hintText, paneState, profileOptions, showLoader, toolLabel,
   toolPartName, toUiMessages,
+  answerAnnouncement, followList, openingChoice
 } from "../../renderer/apps/chat/chatModel";
 
 const profile = (id: string, name: string): AiProfileView => ({
@@ -97,5 +98,34 @@ describe("toUiMessages", () => {
       id: "c", title: "t", profileId: null, createdAt: 0, updatedAt: 0, messageCount: 1,
       messages: [{ id: "m1", role: "user", parts, createdAt: 0 }],
     })).toEqual([{ id: "m1", role: "user", parts }]);
+  });
+});
+
+describe("a shown conversation", () => {
+  it("starts with its own profile, a missing or new one by role", () => {
+    expect(openingChoice({ profileId: "abc" })).toBe("abc");
+    expect(openingChoice({ profileId: null })).toBeNull();
+    expect(openingChoice(null)).toBeNull();
+  });
+  it("is gone only once it has been listed and then is not", () => {
+    const ids = new Set(["a"]);
+    expect(followList("a", false, ids)).toEqual({ gone: false, listed: true });
+    expect(followList("a", true, new Set())).toEqual({ gone: true, listed: true });
+    expect(followList("b", false, ids)).toEqual({ gone: false, listed: false });
+    expect(followList(null, true, ids)).toEqual({ gone: false, listed: false });
+  });
+});
+
+describe("answer announcement and stopped tools", () => {
+  it("speaks once, when the answer ends", () => {
+    expect(answerAnnouncement("ready", "submitted", "Answer ready")).toBe("");
+    expect(answerAnnouncement("submitted", "streaming", "")).toBe("");
+    expect(answerAnnouncement("streaming", "ready", "")).toBe("Answer ready");
+    expect(answerAnnouncement("submitted", "error", "")).toBe("Answer failed");
+    expect(answerAnnouncement("ready", "ready", "Answer ready")).toBe("Answer ready");
+    expect(answerAnnouncement("ready", "ready", "")).toBe("");
+  });
+  it("words a stopped tool", () => {
+    expect(toolLabel("list_projects", "stopped")).toBe("Stopped looking up projects");
   });
 });

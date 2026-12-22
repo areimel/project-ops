@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CHAT_LIMITS, titleFromText } from "../../shared/ai/chat";
-import { NEWS_AGENT_LIMITS, healAssessment, localDay } from "../../shared/ai/newsAgent";
+import { NEWS_AGENT_LIMITS, healAssessment } from "../../shared/ai/newsAgent";
+import { localDayKey } from "../../shared/projects/record";
 import { AI_REQUEST_LIMITS, AI_REQUEST_MESSAGES, healAiTextRequest, isAiRequestId } from "../../shared/ai/request";
 import { healAiRoles, resolveProfileId } from "../../shared/ai/roles";
 
@@ -62,6 +63,6 @@ describe("news agent", () => {
   });
 
   it("names the local day", () => {
-    expect(localDay(new Date(2026, 0, 5, 23, 59).getTime())).toBe("2026-01-05");
+    expect(localDayKey(new Date(2026, 0, 5, 23, 59).getTime())).toBe("2026-01-05");
   });
 });

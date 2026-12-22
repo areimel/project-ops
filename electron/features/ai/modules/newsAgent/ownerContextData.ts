@@ -21,7 +21,6 @@ export function ownerContextInput(data: ContextData): OwnerContextInput {
   const live = data.projects.filter((p) => p.status !== "archived");
   return {
     stack: live.flatMap((p) => p.stack),
-    categories: [],
     hosting: live.flatMap((p) => [p.site.hosting, ...p.site.services, onGithub(p.links.repo) ? "GitHub" : ""]).filter((s) => s !== ""),
     services: data.services.flatMap((s) => (s.provider === "custom" ? [s.name] : [s.name, PROVIDER_LABELS[s.provider]])),
     sources: data.sources.filter((s) => s.enabled).map((s) => s.name),

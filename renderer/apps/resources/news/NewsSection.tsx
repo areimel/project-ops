@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useRef, useState, type ReactNode } from "react";
 import type { NewsItemView } from "../../../../shared/news/items";
 import { Button } from "../../../components/common/Button";
 import { Dropdown } from "../../../components/common/Dropdown";
@@ -18,11 +18,14 @@ import { AiNewsNotices, AiNewsRunning } from "./AiNewsStatus";
 import { forYou, noiseLabel } from "./aiNewsModel";
 import { NewsItemRow } from "./NewsItemRow";
 import { NewsReportPanel } from "./NewsReportPanel";
-import { NewsResearchDialog, type ResearchTarget } from "./NewsResearchDialog";
+import type { ResearchTarget } from "./NewsResearchDialog";
 import { canRefreshNews, capRows, errorLine, newLabel, newsBody, refreshLabel } from "./newsSectionModel";
 import { NEWS_SECTION_ID } from "./openNews";
 import { useNewsVisit } from "./useNewsVisit";
 import "./news.css";
+
+// Loaded on first use: it brings the chat's markdown renderer and Tailwind with it.
+const NewsResearchDialog = lazy(() => import("./NewsResearchDialog").then((m) => ({ default: m.NewsResearchDialog })));
 
 interface Props { onOpenSources(): void }
 
@@ -140,7 +143,11 @@ export function NewsSection({ onOpenSources }: Props) {
         )}
         {content}
       </div>
-      {ai && research && <NewsResearchDialog key={research.itemId} target={research} onOpen={openItem} onClose={() => setResearch(null)} />}
+      {ai && research && (
+        <Suspense fallback={null}>
+          <NewsResearchDialog key={research.itemId} target={research} onOpen={openItem} onClose={() => setResearch(null)} />
+        </Suspense>
+      )}
     </MosaicCell>
   );
 }

@@ -5,6 +5,7 @@ import { Message, MessageContent } from "./elements/message";
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "./elements/reasoning";
 import { Response } from "./elements/response";
 import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput, type ToolState } from "./elements/tool";
+import { shownToolState } from "./elements/toolModel";
 
 interface Props {
   message: UIMessage;
@@ -25,7 +26,10 @@ export const ChatMessage = memo(({ message, streaming, onOpenLink }: Props) => {
             if (part.text === "") return null;
             return user
               ? <div key={i} className="whitespace-pre-wrap wrap-anywhere">{part.text}</div>
-              : <Response key={i} onLinkClick={(_href, index) => onOpenLink(message.id, index)}>{part.text}</Response>;
+              : (
+                // Main stores the answer only when it ends, so until then there is nothing to open a link from.
+                <Response key={i} onLinkClick={streaming ? undefined : (_href, index) => onOpenLink(message.id, index)}>{part.text}</Response>
+              );
           }
           if (part.type === "reasoning") {
             const thinking = streaming && part.state === "streaming";
@@ -40,9 +44,10 @@ export const ChatMessage = memo(({ message, streaming, onOpenLink }: Props) => {
           const name = toolPartName(part);
           if (name === null) return null;
           const tool = part as { type: `tool-${string}`; state: ToolState; input?: unknown; output?: unknown; errorText?: string };
+          const state = shownToolState(tool.state, streaming);
           return (
             <Tool key={i}>
-              <ToolHeader type={tool.type} state={tool.state} title={toolLabel(name, tool.state)} />
+              <ToolHeader type={tool.type} state={state} title={toolLabel(name, state)} />
               <ToolContent className="max-h-72 overflow-auto">
                 <ToolInput input={tool.input ?? {}} />
                 <ToolOutput output={tool.output} errorText={tool.errorText} />

@@ -1,7 +1,8 @@
 // The triage prompt: the rubric that decides what is an alert, and one batch of items under short number keys.
-import { localDay } from "../../../../../shared/ai/newsAgent";
+import { localDayKey } from "../../../../../shared/projects/record";
 import type { NewsItemView } from "../../../../../shared/news/items";
 import { TRIAGE_PROMPT_CHARS, fence, itemFacts, renderRows } from "./promptText";
+import { LOW_RELEVANCE } from "./triageCore";
 
 export interface AgentPrompt { system: string; prompt: string }
 
@@ -27,7 +28,7 @@ importance: how urgent or consequential the item is for this owner.
 - noise: hide it. Things outside their stack and services, marketing, events, surveys, awards, a second item on the same story, and alpha, beta, rc, canary or nightly builds unless the owner asks for them.
 
 How the two work together:
-- Relevance limits importance. Under 25 is never an alert, however serious the event is for others.
+- Relevance limits importance. Under ${LOW_RELEVANCE} is never an alert, however serious the event is for others.
 - High relevance does not raise importance. A patch release of the owner's main framework is relevance 90 and routine.
 - An open incident or maintenance is never noise; on a service the owner does not use it is routine.
 - A resolved incident is never an alert.
@@ -48,7 +49,7 @@ Return one entry for every item, with its number as key. Skip none and invent no
 
 /** Items get the keys 1 to n in batch order, which parseTriage maps back to their ids. */
 export function triagePrompt(context: string, batch: readonly NewsItemView[], now: number): AgentPrompt {
-  const before = `Today is ${localDay(now)}.\n\nOwner:\n${context}\n\nItems (number and title; source, kind and state, date; text):\n`;
+  const before = `Today is ${localDayKey(now)}.\n\nOwner:\n${context}\n\nItems (number and title; source, kind and state, date; text):\n`;
   const after = `\n\nScore all ${batch.length} items, keys 1 to ${batch.length}.`;
   const room = TRIAGE_PROMPT_CHARS - before.length - after.length - 20;   // 20: the tags
   const rows = batch.map((item, i) => ({ key: i + 1, title: item.title, meta: itemFacts(item), detail: item.summary }));

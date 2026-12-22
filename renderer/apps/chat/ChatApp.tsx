@@ -4,7 +4,7 @@ import { chatApi, useConversations } from "../../hooks/useAiChat";
 import { useNow } from "../../hooks/useNow";
 import { useCommandHandlers, useShell, useTitleInfo } from "../../shell/ShellContext";
 import { plural } from "../../utils/plural";
-import { toUiMessages } from "./chatModel";
+import { followList, openingChoice, toUiMessages } from "./chatModel";
 import { ChatPane } from "./ChatPane";
 import { currentSession, makeSession, replaceSession, type ChatSession } from "./chatSession";
 import { ConversationList } from "./ConversationList";
@@ -22,7 +22,6 @@ export default function ChatApp() {
   const [loading, setLoading] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const latest = useRef(0);   // the latest request to show a conversation wins
-  const listed = useRef(new Set<string>());
 
   useTitleInfo({ count: status === "ready" ? plural(conversations.length, "conversation", "conversations") : undefined });
 
@@ -34,7 +33,7 @@ export default function ChatApp() {
 
   const newChat = () => {
     latest.current++;
-    show(makeSession(null, [], session.profileId, true));
+    show(makeSession(null, [], null, true));
   };
 
   const open = async (id: string) => {
@@ -46,7 +45,7 @@ export default function ChatApp() {
     await attempt(async () => {
       const detail = await chatApi.get(id);
       if (mine !== latest.current) return;
-      show(detail ? makeSession(detail.id, toUiMessages(detail), session.profileId) : makeSession(null, [], session.profileId));
+      show(detail ? makeSession(detail.id, toUiMessages(detail), openingChoice(detail)) : makeSession(null));
     });
     if (mine === latest.current) setLoading(false);
   };
@@ -56,14 +55,13 @@ export default function ChatApp() {
     if (route.view === "app" && route.appId === CHAT_APP_ID && route.recordId) void open(route.recordId);
   }, [route]);
 
-  // A conversation that leaves the list (reset, import, the limit) takes its thread with it.
+  // The conversation on show left the list (reset, or removed elsewhere): its thread goes with it.
   useEffect(() => {
     if (status !== "ready") return;
-    const ids = new Set(conversations.map((c) => c.id));
-    const id = session.conversationId;
-    if (id && !ids.has(id) && listed.current.has(id)) newChat();
-    listed.current = ids;
-  }, [conversations, status]);
+    const next = followList(session.conversationId, session.listed, new Set(conversations.map((c) => c.id)));
+    session.listed = next.listed;
+    if (next.gone) newChat();
+  }, [conversations, status, session, session.conversationId]);
 
   const remove = async (id: string, title: string) => {
     const ok = await confirm({ title: "Remove this conversation?", body: `"${title}" is deleted. It cannot be undone.`, confirmLabel: "Remove", danger: true });

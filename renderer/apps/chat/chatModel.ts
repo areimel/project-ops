@@ -2,6 +2,7 @@
 import type { ChatStatus, UIMessage } from "ai/ui";
 import type { ConversationDetail, ConversationView } from "../../../shared/ai/chat";
 import type { AiProfileView } from "../../../shared/ai/profiles";
+import { AI_REQUEST_MESSAGES } from "../../../shared/ai/request";
 import { resolveProfileId, type AiRoleMap } from "../../../shared/ai/roles";
 import { timeAgo } from "../../utils/timeAgo";
 
@@ -22,6 +23,19 @@ export function paneState(input: { loading: boolean; profilesReady: boolean; pro
   return input.profileCount === 0 ? "setup" : "empty";
 }
 
+/** The picker's choice a shown conversation starts with: its own last one, never the previous screen's. New chat = by role. */
+export const openingChoice = (detail: Pick<ConversationDetail, "profileId"> | null): string | null => detail?.profileId ?? null;
+
+/**
+ * Whether the conversation on show has left the list (reset, or removed elsewhere). `listed` is whether it was ever
+ * seen in it: one just made may not be there yet. Returns the new `listed` too.
+ */
+export function followList(id: string | null, listed: boolean, ids: ReadonlySet<string>): { gone: boolean; listed: boolean } {
+  if (id === null) return { gone: false, listed: false };
+  if (ids.has(id)) return { gone: false, listed: true };
+  return { gone: listed, listed };
+}
+
 export interface ConversationRow { id: string; title: string; when: string; active: boolean }
 
 export function conversationRows(list: readonly ConversationView[], activeId: string | null, now: number): ConversationRow[] {
@@ -39,12 +53,12 @@ const TOOL_SUBJECTS: Record<string, string> = {
   app_overview: "an overview of the app",
 };
 
-/** "Looking up projects", "Looked up projects", "Could not look up projects". */
+/** "Looking up projects", "Looked up projects", "Could not look up projects", "Stopped looking up projects". */
 export function toolLabel(name: string, state: string): string {
   const subject = TOOL_SUBJECTS[name] ?? name.replace(/_/g, " ");
   if (state === "output-available") return `Looked up ${subject}`;
   if (state === "output-error" || state === "output-denied") return `Could not look up ${subject}`;
-  return `Looking up ${subject}`;
+  return state === "stopped" ? `Stopped looking up ${subject}` : `Looking up ${subject}`;
 }
 
 /** The tool a message part calls, or null when it is not a tool part. */
@@ -77,13 +91,20 @@ export function profileOptions(
 export function hintText(profile: AiProfileView | null): string {
   return profile
     ? `Answers come from ${profile.name} (${profile.model}). It can read your projects, tasks, news and services, and changes nothing.`
-    : "No AI profile is set up. Add one in Settings > AI.";
+    : AI_REQUEST_MESSAGES.noProfile;
 }
 
 export const isBusy = (status: ChatStatus): boolean => status === "submitted" || status === "streaming";
 
 export const canSend = (text: string, profile: AiProfileView | null, status: ChatStatus): boolean =>
   text.trim() !== "" && profile !== null && !isBusy(status);
+
+/** What a screen reader is told once an answer ends; "" while one is on its way, else what was said last. */
+export function answerAnnouncement(before: ChatStatus, now: ChatStatus, said: string): string {
+  if (isBusy(now)) return "";
+  if (!isBusy(before)) return said;
+  return now === "error" ? "Answer failed" : "Answer ready";
+}
 
 /** True while an answer is on its way and nothing on screen shows that it is moving. */
 export function showLoader(status: ChatStatus, messages: readonly UIMessage[]): boolean {

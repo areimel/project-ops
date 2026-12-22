@@ -1,7 +1,7 @@
 {
   "name": "project-ops",
   "productName": "Project Ops",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Find, filter and open your coding projects.",
   "main": "dist-electron/main.js",
   "license": "MIT",
@@ -47,7 +47,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "remend": "1.5.2",
-    "streamdown": "~2.8.3",
+    "streamdown": "2.8.3",
     "swiper": "14.5.0",
     "tailwind-merge": "^3.7.3",
     "unified": "^11.0.5",
