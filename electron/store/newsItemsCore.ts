@@ -45,6 +45,9 @@ export function replaceSourceItemsIn(db: DatabaseSync, sourceId: string, items: 
     const del = db.prepare("DELETE FROM news_items WHERE id = ?");
     for (const id of have.keys()) if (!keep.has(id)) del.run(id);
     const put = db.prepare(`INSERT INTO news_items (${COLS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ${set}`);
+    // A verdict given while an incident was open is stale once it is over (and the reverse): it is scored again.
+    const stale = db.prepare("DELETE FROM news_assessments WHERE item_id = ?");
+    for (const i of items) if (have.has(i.id) && have.get(i.id)!.state !== i.state) stale.run(i.id);
     for (const i of items) put.run(i.id, sourceId, i.guid, i.title, i.url, i.summary, i.kind, i.state, i.publishedAt, i.fetchedAt);
   });
   return true;

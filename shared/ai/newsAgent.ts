@@ -51,6 +51,9 @@ export interface NewsReport {
   itemCount: number;          // how many items it was written from
 }
 
+/** One numbered source of a research brief, as `[n]` in its text; `itemId` opens it (`news:open`), null = no link. */
+export interface NewsResearchSource { n: number; title: string; itemId: string | null }
+
 export interface NewsAgentState {
   triageRunning: boolean;
   reportRunning: boolean;

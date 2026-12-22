@@ -7,6 +7,7 @@ import { invalidateScan } from "../features/projectsScanRun";
 import { invalidateUsage } from "../features/usageRun";
 import { invalidateAi } from "../features/ai/aiRun";
 import { pushProfiles } from "../features/ai/profiles";
+import { invalidateNewsAgent, pushNewsAgent } from "../features/ai/modules/newsAgent/newsAgent";
 import { invalidateNews } from "../features/news/newsRun";
 import { pushAll } from "../features/news/newsFeed";
 import { newsSourceSpec } from "../../shared/news/sources";
@@ -71,6 +72,7 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
   invalidateScan();   // a running scan must not write over what is imported
   invalidateUsage();
   invalidateNews();
+  invalidateNewsAgent();
   invalidateAi();
   forgetRemovedTask();   // an Undo for a task must not outlive the data it came from
   // All or nothing: a newer-version collection refuses before any write; a failed write (or settings update)
@@ -83,6 +85,7 @@ export async function importData(): Promise<{ imported: boolean; counts: Record<
   if (newsSourceSpec.name in counts) clearItems();
   pushAll();
   pushProfiles();   // after the moved keys went, so `hasKey` is current
+  pushNewsAgent();
   return { imported: true, counts };
 }
 
@@ -93,6 +96,7 @@ export function resetData(): void {
   invalidateScan();
   invalidateUsage();
   invalidateNews();
+  invalidateNewsAgent();
   invalidateAi();
   forgetRemovedTask();
   if (isDbNewer()) resetNewerDb();   // a database from a newer version is moved aside whole, never edited
@@ -107,5 +111,5 @@ export function resetData(): void {
   clearPlugins();   // rows and data go; Restricted mode is back on
   void rescanPlugins();   // the folders come back as disabled rows
   // A failed settings clear throws (RESET_FAILED) after the data went, so the page is told either way.
-  try { resetSettings(); } finally { pushAll(); pushProfiles(); }
+  try { resetSettings(); } finally { pushAll(); pushProfiles(); pushNewsAgent(); }
 }

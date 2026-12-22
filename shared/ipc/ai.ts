@@ -1,5 +1,5 @@
 import type { ConversationDetail, ConversationView } from "../ai/chat";
-import type { NewsAgentState, NewsAssessment, NewsReport } from "../ai/newsAgent";
+import type { NewsAgentState, NewsAssessment, NewsReport, NewsResearchSource } from "../ai/newsAgent";
 import type { AiProfilePatch, AiProfileView } from "../ai/profiles";
 import type { AiChatEvent, AiStreamEvent, AiTestResult, AiTextRequest } from "../ai/request";
 import { event, invoke } from "./define";
@@ -41,6 +41,7 @@ export const aiIpc = {
   "ai:news-report": invoke<[], NewsReport | null>(),                                  // the newest report
   "ai:news-report-run": invoke<[], void>(),                                           // write today's again
   "ai:news-research": invoke<[requestId: string, itemId: string], void>(),             // streams on ai:stream-event
+  "ai:news-research-sources": invoke<[itemId: string], NewsResearchSource[]>(),       // the numbers a brief cites
   "ai:news-state": invoke<[], NewsAgentState>(),
   "ai:news-assessments-changed": event<NewsAssessment[]>(),
   "ai:news-report-changed": event<NewsReport | null>(),
