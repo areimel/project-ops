@@ -14,14 +14,14 @@ import { useResourceLinks } from "../../hooks/useResourceLinks";
 import { useShell, useTitleInfo } from "../../shell/ShellContext";
 import { openTaskCounts } from "../tasks/tasksModel";
 import { openTasksBoard } from "../tasks/tasksViewStore";
-import { ProjectGrid } from "../projects/ProjectGrid";
+import { PinnedSlider } from "../projects/PinnedSlider";
+import { pinnedTiles } from "../projects/projectsModel";
 import { useProjectActions } from "../projects/useProjectActions";
 import { useProjectEditor } from "../projects/useProjectEditor";
 import { updateStoredFilters } from "../projects/viewStore";
 import { scanMessage } from "../../utils/projectText";
 import { AttentionPanel } from "./AttentionPanel";
 import { BreakdownPanel } from "./BreakdownPanel";
-import { pinnedTiles } from "./dashboardModel";
 import { breakdown, breakdownFilter, commitCalendar, lastScanAt, latestEvents, launchSchedule, statusCounts, statusLine, UNSORTED_FILTER } from "./intelModel";
 import { LaunchesPanel } from "./LaunchesPanel";
 import { RecentLedger } from "./RecentLedger";
@@ -113,12 +113,15 @@ export default function DashboardApp() {
       <AttentionPanel items={attention} span={6} narrowSpan={12} onShow={show} onUnsorted={onUnsorted} onTasks={onTasks} onResources={onResources} onNews={onNews} onUpdate={openUpdate} />
       <LaunchesPanel schedule={schedule} span={6} narrowSpan={12} onShow={show} />
     </Mosaic>
-    <section className="dashboard-section" aria-label="Pinned">
-      <SectionHead title="Pinned" end={<Button variant="link" onClick={allProjects}>All projects</Button>} />
-      {pinned.length > 0
-        ? <ProjectGrid projects={pinned} size="lg" label="Pinned projects" now={now} actions={actions} openTasks={openTasks} />
-        : <p className="hint dashboard-hint">Nothing is pinned. Pin a project on the Projects screen to keep it here.</p>}
-    </section>
+    {pinned.length > 0 ? (
+      <PinnedSlider projects={pinned} now={now} actions={actions} openTasks={openTasks}
+        end={<Button variant="link" onClick={allProjects}>All projects</Button>} />
+    ) : (
+      <section className="dashboard-section" aria-label="Pinned">
+        <SectionHead title="Pinned" end={<Button variant="link" onClick={allProjects}>All projects</Button>} />
+        <p className="hint dashboard-hint">Nothing is pinned. Pin a project on the Projects screen to keep it here.</p>
+      </section>
+    )}
     <Mosaic aria-label="Recent and resources">
       <RecentLedger projects={projects} now={now} actions={actions} span={4} narrowSpan={12} />
       {news}

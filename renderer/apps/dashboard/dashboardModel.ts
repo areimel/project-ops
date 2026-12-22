@@ -4,11 +4,6 @@ import { byName } from "../../utils/byName";
 
 export const RECENT_LIMIT = 8;
 
-/** Every pinned project, by name, so a tile keeps its place from day to day. */
-export function pinnedTiles(projects: readonly ProjectView[]): ProjectView[] {
-  return projects.filter((p) => p.pinned).sort(byName);
-}
-
 /**
  * The projects opened from the app most recently, newest first. Pinned ones are left out (they are already on
  * screen) and so are missing folders (nothing to open).

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   allCategories, allHosting, allServices, allTags, clearFilters, defaultFilters, facets, filterProjects, isFiltered, matchesQuery,
   relativeTime, SORT_OPTIONS, sortProjects, toggle, UNCATEGORISED, type ProjectFilters,
+  pinnedTiles,
 } from "../../renderer/apps/projects/projectsModel";
 import type { ProjectView } from "../../shared/projects/view";
 
@@ -98,6 +99,16 @@ describe("filters", () => {
   });
   it("combines with AND", () => {
     expect(names(filterProjects(all, f({ category: "work", stack: ["node"], tags: ["cli"] })))).toEqual(["B"]);
+  });
+});
+
+describe("pinnedTiles", () => {
+  it("is every pinned project by name, missing and archived ones included", () => {
+    const ps = [
+      project({ name: "zeta", pinned: true }), project({ name: "Alpha", pinned: true, missing: true }),
+      project({ name: "mid", pinned: true, status: "archived" }), project({ name: "beta" }),
+    ];
+    expect(names(pinnedTiles(ps))).toEqual(["Alpha", "mid", "zeta"]);
   });
 });
 

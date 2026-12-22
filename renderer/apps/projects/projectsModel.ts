@@ -123,6 +123,11 @@ const byName = (a: ProjectView, b: ProjectView) =>
   a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }) ||
   (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
+/** Every pinned project, by name, so a tile keeps its place from day to day. */
+export function pinnedTiles(projects: readonly ProjectView[]): ProjectView[] {
+  return projects.filter((p) => p.pinned).sort(byName);
+}
+
 /** Pinned first, then the chosen order; ties fall back to name then id. Returns a new array. */
 export function sortProjects(projects: readonly ProjectView[], key: SortKey): ProjectView[] {
   const newestFirst = (x: number | null, y: number | null) => {
