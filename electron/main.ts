@@ -16,6 +16,8 @@ import { initUpdate, shutdownUpdate } from "./features/update/update";
 import { createTray, hasTray } from "./features/tray";
 import { initAppIcon } from "./features/appIcon";
 import { initPlugins, servableFile } from "./features/plugins/plugins";
+import { shutdownAi } from "./features/ai/aiRun";
+import { initAi } from "./features/ai/profiles";
 import { registerIpc } from "./ipc/index";
 import { buildMenu } from "./menu";
 import { applySettingsToNative, getSettings } from "./store/settings";
@@ -29,6 +31,7 @@ function shutdown(): void {
   shutdownProjects();
   shutdownUsage();
   shutdownNews();
+  shutdownAi();
   shutdownUpdate();
   closeDb();
 }
@@ -80,6 +83,7 @@ if (!app.requestSingleInstanceLock()) {
     initResources();
     initUsage();
     initNews();
+    initAi();              // running model calls stop when AI is switched off
     initTasks();
     initUpdate();          // the app's own updates: a daily check in a packaged build (Settings > About)
     openMainWindow();

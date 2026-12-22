@@ -1,0 +1,229 @@
+// The pure part of the AI calls: owner-readable errors, the profile's call settings, the concurrency limiter, the
+// stream registry, the rule for which address a profile may request, and reading JSON out of a plain reply.
+import type { RecordBase } from "../../../shared/collections/base";
+import { isObject } from "../../../shared/collections/heal";
+import { aiAddressProblem, aiHost } from "../../../shared/ai/address";
+import type { AiProfileFields, AiProvider } from "../../../shared/ai/profiles";
+import { AI_REQUEST_LIMITS, AI_REQUEST_MESSAGES } from "../../../shared/ai/request";
+
+export interface AiTarget { profile: RecordBase & AiProfileFields; key: string | null }
+
+export const AI_TIMEOUT_MS = 120_000;   // one whole call, every step of it
+export const AI_MAX_STEPS = 5;          // the default step limit of a call with tools
+
+export const PROVIDER_BASE_URLS = {
+  anthropic: "https://api.anthropic.com/v1",
+  openai: "https://api.openai.com/v1",
+  google: "https://generativelanguage.googleapis.com/v1beta",
+} as const satisfies Partial<Record<AiProvider, string>>;
+
+/** The one host a hosted provider may be asked on when the profile has no address of its own. */
+export const PROVIDER_HOSTS = {
+  anthropic: "api.anthropic.com",
+  openai: "api.openai.com",
+  google: "generativelanguage.googleapis.com",
+} as const satisfies Partial<Record<AiProvider, string>>;
+
+/** Text already fit for the owner. */
+export class AiError extends Error {}
+
+export const AI_ERROR_TEXT = {
+  key: "The server refused the API key.",
+  noKey: "This profile has no API key. Add one in Settings > AI.",
+  notFound: "The server does not know that model or address.",
+  quota: "The server's rate limit or quota was reached. Try again later.",
+  server: "The server is not answering right now.",
+  stopped: "The request was stopped.",
+  redirect: "The server redirected the request. Enter its final address.",
+  refused: "That address may not be requested for this profile.",
+  object: "The model did not answer in the expected form.",
+  duplicate: "That request is already running.",
+} as const;
+
+/** Why `url` may not be requested for this profile, or null. */
+export function requestAllowed(profile: Pick<AiProfileFields, "provider" | "baseUrl">, url: string): string | null {
+  const problem = aiAddressProblem(url);
+  if (problem) return problem;
+  const u = new URL(url);
+  if (profile.baseUrl !== "") {
+    if (aiAddressProblem(profile.baseUrl) !== null) return AI_ERROR_TEXT.refused;
+    return u.origin === new URL(profile.baseUrl).origin ? null : AI_ERROR_TEXT.refused;
+  }
+  if (profile.provider === "openai-compatible") return AI_ERROR_TEXT.refused;
+  return u.protocol === "https:" && u.host === PROVIDER_HOSTS[profile.provider] ? null : AI_ERROR_TEXT.refused;
+}
+
+/** The host a profile talks to, for messages and log lines. */
+export function targetHost(profile: Pick<AiProfileFields, "provider" | "baseUrl">): string {
+  if (profile.baseUrl !== "") return aiHost(profile.baseUrl);
+  return profile.provider === "openai-compatible" ? "" : PROVIDER_HOSTS[profile.provider];
+}
+
+/** A retried call fails as a RetryError around the last real failure. */
+function unwrap(e: unknown): unknown {
+  return isObject(e) && e.name === "AI_RetryError" && e.lastError !== undefined ? e.lastError : e;
+}
+
+const statusOf = (e: unknown): number | null => (isObject(e) && typeof e.statusCode === "number" ? e.statusCode : null);
+
+/** A provider's message cut down: no address, nothing that looks like a key, at most 200 characters. */
+function scrub(message: string): string {
+  const clean = message
+    .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "(address)")
+    .replace(/\bBearer\s+\S+/gi, "(key)")
+    .replace(/\b(?:sk|pk|rk|AIza)[-_A-Za-z0-9*.]{6,}/g, "(key)")
+    .replace(/\s+/g, " ")
+    .trim();
+  return clean.length > 200 ? `${clean.slice(0, 199)}…` : clean;
+}
+
+/** One owner-readable line for a failed call. */
+export function aiErrorText(e: unknown, host: string): string {
+  const err = unwrap(e);
+  if (err instanceof AiError) return err.message;
+  const where = host || "the server";
+  const name = isObject(err) && typeof err.name === "string" ? err.name : "";
+  const message = isObject(err) && typeof err.message === "string" ? err.message : typeof err === "string" ? err : "";
+  if (name === "AbortError") return AI_ERROR_TEXT.stopped;
+  if (name === "TimeoutError" || /ERR_(CONNECTION_)?TIMED_OUT|ETIMEDOUT|timed out/i.test(message)) {
+    return `${where} took too long to answer.`;
+  }
+  if (name === "AI_LoadAPIKeyError") return AI_ERROR_TEXT.noKey;
+  const status = statusOf(err);
+  if (status === 401 || status === 403) return AI_ERROR_TEXT.key;
+  if (status === 404) return AI_ERROR_TEXT.notFound;
+  if (status === 429 || status === 402) return AI_ERROR_TEXT.quota;
+  if (status !== null && status >= 500) return AI_ERROR_TEXT.server;
+  if (status === null && /redirect/i.test(message)) return AI_ERROR_TEXT.redirect;
+  if (status === null && /cannot connect|could not connect|fetch failed|net::ERR_|ECONN|ENOTFOUND|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH|getaddrinfo/i.test(message)) {
+    return `Could not reach ${where}.`;
+  }
+  const detail = scrub(message);
+  return detail ? `The request to ${where} failed: ${detail}` : `The request to ${where} failed.`;
+}
+
+/**
+ * True when a structured-output call failed in a way a plain text call may get past: the reply was not the object,
+ * or the server does not take a response format (400 or 422). A refused key or an unreachable server is not.
+ */
+export function mayRetryAsText(e: unknown): boolean {
+  const err = unwrap(e);
+  const name = isObject(err) && typeof err.name === "string" ? err.name : "";
+  if (["AI_NoObjectGeneratedError", "AI_NoOutputGeneratedError", "AI_UnsupportedFunctionalityError"].includes(name)) return true;
+  const status = statusOf(err);
+  return status === 400 || status === 422;
+}
+
+export interface CallSettings { temperature?: number; maxOutputTokens?: number }
+
+/** The profile's settings for one call. An override replaces the profile's value; null leaves the setting out. */
+export function callSettings(
+  profile: Pick<AiProfileFields, "temperature" | "maxOutputTokens">,
+  overrides: { temperature?: number | null; maxOutputTokens?: number | null } = {},
+): CallSettings {
+  const temperature = overrides.temperature === undefined ? profile.temperature : overrides.temperature;
+  const maxOutputTokens = overrides.maxOutputTokens === undefined ? profile.maxOutputTokens : overrides.maxOutputTokens;
+  return { ...(temperature === null ? {} : { temperature }), ...(maxOutputTokens === null ? {} : { maxOutputTokens }) };
+}
+
+export interface Slots {
+  acquire(signal?: AbortSignal): Promise<() => void>;   // resolves to the release, which may be called twice
+  run<T>(fn: () => Promise<T>, signal?: AbortSignal): Promise<T>;
+}
+
+/** At most `max` holders at once; the rest wait in order, and an aborted waiter leaves the queue. */
+export function slots(max: number): Slots {
+  let held = 0;
+  const waiting: (() => void)[] = [];
+  const releaser = (): (() => void) => {
+    let done = false;
+    return () => {
+      if (done) return;
+      done = true;
+      const next = waiting.shift();
+      if (next) next();           // the slot passes straight on
+      else held -= 1;
+    };
+  };
+  const acquire = (signal?: AbortSignal): Promise<() => void> =>
+    new Promise((resolve, reject) => {
+      if (signal?.aborted) { reject(signal.reason); return; }
+      if (held < max) { held += 1; resolve(releaser()); return; }
+      const grant = (): void => {
+        signal?.removeEventListener("abort", leave);
+        resolve(releaser());
+      };
+      const leave = (): void => {
+        waiting.splice(waiting.indexOf(grant), 1);
+        reject(signal?.reason);
+      };
+      waiting.push(grant);
+      signal?.addEventListener("abort", leave, { once: true });
+    });
+  return {
+    acquire,
+    async run(fn, signal) {
+      const release = await acquire(signal);
+      try { return await fn(); } finally { release(); }
+    },
+  };
+}
+
+export interface StreamRegistry {
+  register(requestId: string): AbortController;   // throws for a running id, or when the registry is full
+  stop(requestId: string): void;
+  stopAll(): void;
+  done(requestId: string): void;
+}
+
+export function streamRegistry(max: number = AI_REQUEST_LIMITS.streams): StreamRegistry {
+  const running = new Map<string, AbortController>();
+  return {
+    register(requestId) {
+      if (running.has(requestId)) throw new AiError(AI_ERROR_TEXT.duplicate);
+      if (running.size >= max) throw new AiError(AI_REQUEST_MESSAGES.busy);
+      const controller = new AbortController();
+      running.set(requestId, controller);
+      return controller;
+    },
+    stop(requestId) {
+      running.get(requestId)?.abort();
+      running.delete(requestId);
+    },
+    stopAll() {
+      for (const controller of running.values()) controller.abort();
+      running.clear();
+    },
+    done(requestId) { running.delete(requestId); },
+  };
+}
+
+/** The first complete JSON object or array in a reply that may hold prose or a code fence around it. */
+export function extractJson(text: string): unknown {
+  for (let start = 0; start < text.length; start += 1) {
+    if (text[start] !== "{" && text[start] !== "[") continue;
+    const end = closingAt(text, start);
+    if (end === -1) continue;
+    try { return JSON.parse(text.slice(start, end + 1)); } catch { /* not JSON from here; try the next bracket */ }
+  }
+  return undefined;
+}
+
+/** The index of the bracket that closes the one at `start`, skipping brackets inside strings; -1 when none does. */
+function closingAt(text: string, start: number): number {
+  let depth = 0;
+  let quoted = false;
+  for (let i = start; i < text.length; i += 1) {
+    const c = text[i];
+    if (quoted) {
+      if (c === "\\") i += 1;
+      else if (c === '"') quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === "{" || c === "[") depth += 1;
+    else if (c === "}" || c === "]") {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}

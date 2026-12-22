@@ -72,6 +72,19 @@ export function applyCollections(
   return counts;
 }
 
+type Destination = { id: string; provider: string; baseUrl: string };
+
+/**
+ * Ids of AI profiles whose provider or address an import changed. Their stored keys must go: otherwise a file could
+ * point a profile at another server and the owner's key would be sent there.
+ */
+export function movedProfileIds(before: readonly unknown[], after: readonly unknown[]): string[] {
+  const old = new Map((before as Destination[]).map((p) => [p.id, p]));
+  return (after as Destination[])
+    .filter((p) => { const o = old.get(p.id); return o !== undefined && (o.provider !== p.provider || o.baseUrl !== p.baseUrl); })
+    .map((p) => p.id);
+}
+
 /** Reset: every collection emptied, children before parents (also a damaged or newer collection). */
 export function clearCollections(targets: Record<string, BundleCollection>): void {
   const rank = (name: string): number => { const i = COLLECTION_NAMES.indexOf(name); return i < 0 ? -1 : i; };

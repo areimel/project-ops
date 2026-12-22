@@ -70,3 +70,12 @@ export function healAiAddress(x: unknown): string | null {
 export function aiHost(url: string): string {
   try { return new URL(url).host; } catch { return ""; }
 }
+
+/** Scheme, host and port of a stored base address; "" for "" (the provider's own address) or one that does not parse. */
+export function aiOrigin(url: string): string {
+  if (url === "") return "";
+  try { return new URL(url).origin; } catch { return ""; }
+}
+
+/** True when a profile's key must be dropped because its address now points somewhere else. */
+export const aiOriginChanged = (before: string, after: string): boolean => aiOrigin(before) !== aiOrigin(after);

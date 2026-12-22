@@ -11,7 +11,10 @@ export const aiIpc = {
   // profiles
   "ai:profiles": invoke<[], AiProfileView[]>(),
   "ai:profile-create": invoke<[patch: AiProfilePatch], AiProfileView>(),
-  "ai:profile-update": invoke<[id: string, patch: AiProfilePatch], AiProfileView>(),   // provider in a patch is ignored
+  // provider in a patch is ignored. A key belongs to the address it was entered for: an update that changes the
+  // base address's origin (scheme, host or port; to or from "" too) deletes the stored key in the same step, so a
+  // changed address can never be sent the old key. The returned view then has `hasKey: false`.
+  "ai:profile-update": invoke<[id: string, patch: AiProfilePatch], AiProfileView>(),
   "ai:profile-remove": invoke<[id: string], void>(),
   "ai:profile-set-key": invoke<[id: string, key: string | null], void>(),             // null removes it
   "ai:profile-test": invoke<[id: string], AiTestResult>(),                            // one short request
