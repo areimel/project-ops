@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
+import { prefersReducedMotion } from "../../../utils/reducedMotion";
 import { markedAfterCount, shouldMarkSeen } from "./newsSectionModel";
 import { onNewsReveal, takeNewsReveal } from "./openNews";
 
@@ -22,8 +23,7 @@ export function useNewsVisit(anchor: RefObject<HTMLElement | null>, newItems: nu
       if (!takeNewsReveal()) return;
       const cell = cellOf(anchor.current);
       if (!cell) return;
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      cell.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      cell.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
       cell.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
     };
     reveal();
