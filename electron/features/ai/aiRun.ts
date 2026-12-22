@@ -10,7 +10,7 @@ import { AI_REQUEST_LIMITS } from "../../../shared/ai/request";
 import { supersededError } from "../../../shared/superseded";
 import { log } from "../logger";
 import {
-  AI_ERROR_TEXT, AI_MAX_STEPS, AI_TIMEOUT_MS, AiError, aiErrorText, callSettings, extractJson, mayRetryAsText,
+  AI_ERROR_TEXT, AI_MAX_STEPS, AI_TIMEOUT_MS, AiError, aiErrorTag, aiErrorText, callSettings, extractJson, mayRetryAsText,
   slots, streamRegistry, targetHost, type AiTarget,
 } from "./aiCore";
 import { modelFor } from "./aiModels";
@@ -48,9 +48,9 @@ function call(target: AiTarget, caller?: AbortSignal): Call {
     fail(e) {
       if (app.aborted) return supersededError();
       if (caller?.aborted) return new AiError(AI_ERROR_TEXT.stopped);
-      let text = timeout?.aborted ? `${host || "The server"} took too long to answer.` : aiErrorText(e, host);
-      if (target.key) text = text.replaceAll(target.key, "(key)");
-      log.warn("ai", `call to ${host} failed: ${text}`);
+      const text = timeout?.aborted ? `${host || "The server"} took too long to answer.` : aiErrorText(e, host, target.key);
+      // The log gets the host, the error class and the status only: a provider's message can echo request content.
+      log.warn("ai", `call to ${host} failed: ${timeout?.aborted ? "timeout" : aiErrorTag(e)}`);
       return new AiError(text);
     },
   };

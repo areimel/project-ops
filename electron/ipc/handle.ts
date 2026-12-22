@@ -3,6 +3,7 @@ import { isAbsolute } from "node:path";
 import { stat } from "node:fs/promises";
 import { IPC, type ArgsOf, type DropChannel, type EventChannel, type InvokeChannel, type PayloadOf, type ResultOf } from "../../shared/ipc";
 import { isSuperseded } from "../../shared/superseded";
+import { AiError } from "../features/ai/aiCore";
 import { log } from "../features/logger";
 import { getWindow } from "../window";
 import { IpcArgError } from "./validate";
@@ -27,7 +28,9 @@ function assertSender(e: IpcMainInvokeEvent, channel: string): void {
 /** Errors cross IPC as plain Error(message); a superseded request is expected and not logged. */
 function plain(channel: string, e: unknown): Error {
   const message = e instanceof Error ? e.message : String(e);
-  if (!isSuperseded(e)) log[e instanceof IpcArgError ? "warn" : "error"]("ipc", `${channel}: ${message}`);
+  // An AI failure's text can quote a provider's reply, so the log names the channel only (aiRun.ts logs host and status).
+  if (e instanceof AiError) log.warn("ipc", `${channel}: an AI call failed`);
+  else if (!isSuperseded(e)) log[e instanceof IpcArgError ? "warn" : "error"]("ipc", `${channel}: ${message}`);
   return new Error(message);
 }
 

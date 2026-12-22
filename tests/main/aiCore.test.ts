@@ -179,3 +179,14 @@ describe("extractJson", () => {
     expect(extractJson('{"a":')).toBeUndefined();
   });
 });
+
+describe("secrets in failure text", () => {
+  it("redacts the exact key before the message is cut or re-spaced", async () => {
+    const { aiErrorText, aiErrorTag } = await import("../../electron/features/ai/aiCore");
+    const key = "local-key_1234.5678";
+    const long = `${"x".repeat(190)} ${key} tail`;
+    expect(aiErrorText(new Error(long), "homelab:8000", key)).not.toContain("local-key");
+    expect(aiErrorText(new Error(`bad token ${key}`), "homelab:8000", key)).toContain("(key)");
+    expect(aiErrorTag(Object.assign(new Error(`echo ${key}`), { name: "AI_APICallError", statusCode: 500 }))).toBe("AI_APICallError 500");
+  });
+});

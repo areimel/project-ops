@@ -67,8 +67,9 @@ function unwrap(e: unknown): unknown {
 const statusOf = (e: unknown): number | null => (isObject(e) && typeof e.statusCode === "number" ? e.statusCode : null);
 
 /** A provider's message cut down: no address, nothing that looks like a key, at most 200 characters. */
-function scrub(message: string): string {
-  const clean = message
+function scrub(message: string, key?: string | null): string {
+  // The exact key goes first, before anything is cut or re-spaced, so a part of it can never survive.
+  const clean = (key ? message.replaceAll(key, "(key)") : message)
     .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "(address)")
     .replace(/\bBearer\s+\S+/gi, "(key)")
     .replace(/\b(?:sk|pk|rk|AIza)[-_A-Za-z0-9*.]{6,}/g, "(key)")
@@ -78,7 +79,7 @@ function scrub(message: string): string {
 }
 
 /** One owner-readable line for a failed call. */
-export function aiErrorText(e: unknown, host: string): string {
+export function aiErrorText(e: unknown, host: string, key?: string | null): string {
   const err = unwrap(e);
   if (err instanceof AiError) return err.message;
   const where = host || "the server";
@@ -98,8 +99,16 @@ export function aiErrorText(e: unknown, host: string): string {
   if (status === null && /cannot connect|could not connect|fetch failed|net::ERR_|ECONN|ENOTFOUND|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH|getaddrinfo/i.test(message)) {
     return `Could not reach ${where}.`;
   }
-  const detail = scrub(message);
+  const detail = scrub(message, key);
   return detail ? `The request to ${where} failed: ${detail}` : `The request to ${where} failed.`;
+}
+
+/** What a log line may say about a failure: the error's class name and HTTP status, never its message. */
+export function aiErrorTag(e: unknown): string {
+  const err = unwrap(e);
+  const name = isObject(err) && typeof err.name === "string" ? err.name.replace(/[^A-Za-z0-9_]/g, "").slice(0, 60) : "";
+  const status = statusOf(err);
+  return [name || "Error", status ? String(status) : ""].filter(Boolean).join(" ");
 }
 
 /**
