@@ -3,6 +3,7 @@ import { useFeature } from "../hooks/useFeatures";
 import { usePluginSettingsSections } from "../shell/registry/appRegistry";
 import { useShell } from "../shell/ShellContext";
 import { AboutSection } from "./AboutSection";
+import { AiSection } from "./AiSection";
 import { AppearanceSection } from "./AppearanceSection";
 import { DataSection } from "./DataSection";
 import { FeaturesSection } from "./FeaturesSection";
@@ -17,18 +18,19 @@ import "./settings.css";
 
 const BUILT_IN: Record<string, ComponentType> = {
   general: GeneralSection, projects: ProjectsSection, appearance: AppearanceSection, features: FeaturesSection,
-  plugins: PluginsSection, news: NewsSection, data: DataSection, about: AboutSection,
+  plugins: PluginsSection, ai: AiSection, news: NewsSection, data: DataSection, about: AboutSection,
 };
 
 /** The `settings` route: a sub-nav and one page of ruled sections. Quiet, and the same on every theme. */
 export function SettingsScreen() {
   const { route, navigate } = useShell();
   const newsOn = useFeature("news");
+  const aiOn = useFeature("ai");
   const pluginSections = usePluginSettingsSections();
   const requested = route.view === "settings" ? route.page : "general";
   const entries = useMemo(
-    () => settingsPages({ newsOn, plugins: pluginSections.map((s) => ({ pluginId: s.pluginId, name: s.pluginName })) }),
-    [newsOn, pluginSections],
+    () => settingsPages({ newsOn, aiOn, plugins: pluginSections.map((s) => ({ pluginId: s.pluginId, name: s.pluginName })) }),
+    [newsOn, aiOn, pluginSections],
   );
   const page = resolvePage(requested, entries);
   const entry = entries.find((e) => e.id === page);

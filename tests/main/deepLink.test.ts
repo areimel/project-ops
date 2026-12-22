@@ -12,6 +12,7 @@ describe("parseDeepLink", () => {
   });
   it("parses settings pages and plugin pages", () => {
     expect(parseDeepLink("project-ops://settings/about")).toEqual({ view: "settings", page: "about" });
+    expect(parseDeepLink("project-ops://settings/ai")).toEqual({ view: "settings", page: "ai" });
     expect(parseDeepLink("project-ops://settings/x")).toEqual({ view: "settings", page: "x" });
     expect(parseDeepLink("project-ops://settings/plugin")).toEqual({ view: "settings", page: "plugin" });
     expect(parseDeepLink("project-ops://settings/plugin/hello-world")).toEqual({ view: "settings", page: "plugin.hello-world" });

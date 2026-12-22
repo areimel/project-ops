@@ -64,8 +64,4 @@
 .resources-meter-edit .text-field { flex: 1 1 140px; min-width: 0; }
 .resources-meter-edit.is-custom { padding-bottom: var(--sp-3); border-bottom: var(--line-w) solid var(--line); }
 .resources-presets { align-items: center; }
-.resources-token { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3); border: var(--line-w) solid var(--line); }
-.resources-token-saved { font-family: var(--font-mono); font-size: var(--fs-sm); }
-.resources-token-field { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
-.resources-token-field .text-field { align-self: stretch; }
 .resources-service-provider { display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; color: var(--text-muted); }

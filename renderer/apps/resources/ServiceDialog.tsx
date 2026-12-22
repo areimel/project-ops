@@ -7,10 +7,10 @@ import { FormDialog } from "../../components/common/FormDialog";
 import { Segmented } from "../../components/common/Segmented";
 import { TextArea } from "../../components/common/TextArea";
 import { TextField } from "../../components/common/TextField";
+import { TokenField } from "../../components/common/TokenField";
 import { errorMessage } from "../../utils/errorMessage";
 import { MetersFields } from "./MetersFields";
 import { draftOf, draftPatch, draftProblem, newDraft, tokenProblem, withProvider, type ServiceDraft } from "./serviceDraft";
-import { TokenField } from "./TokenField";
 
 /** What the dialog hands over: the changed fields, and the token (a string sets it, null removes it, undefined leaves it). */
 export interface ServiceChange { patch: ServicePatch; token: string | null | undefined }
@@ -84,7 +84,8 @@ export function ServiceDialog({ service, onSave, onRemove, onClose, inline }: Pr
       <MetersFields provider={draft.provider} meters={draft.meters} onChange={(m) => set("meters", m)} error={problem?.meters} />
       {live && (
         <TokenField hasToken={service?.hasToken ?? false} value={draft.token} onChange={(v) => set("token", v)}
-          removed={removeToken} onRemovedChange={setRemoveToken} error={tokenError} help={TOKEN_HELP[draft.provider]} />
+          removed={removeToken} onRemovedChange={setRemoveToken} error={tokenError} help={TOKEN_HELP[draft.provider]}
+          maxLength={SERVICE_LIMITS.token} />
       )}
       <TextArea label="Notes" value={draft.notes} onChange={(v) => set("notes", v)} maxLength={SERVICE_LIMITS.notes} rows={3} />
       <p className="hint form-wide">Notes are plain text and stored unencrypted. Do not keep passwords or secrets here.</p>
