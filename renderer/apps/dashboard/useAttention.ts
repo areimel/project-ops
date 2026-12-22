@@ -3,8 +3,10 @@ import { localDayKey } from "../../../shared/projects/record";
 import { useProjects } from "../../hooks/useProjects";
 import { useServices } from "../../hooks/useServices";
 import { useTasks } from "../../hooks/useTasks";
+import { useNewsAssessments, useNewsReport } from "../../hooks/useAiNews";
+import { aiNewsAttention } from "../resources/news/aiNewsModel";
 import { tasksIntel } from "../tasks/tasksModel";
-import { useFeatureFlags } from "../../hooks/useFeatures";
+import { useFeature, useFeatureFlags } from "../../hooks/useFeatures";
 import { gateSources } from "../../utils/featureGate";
 import { useNewsFeed } from "../../hooks/useNews";
 import { useSetting } from "../../hooks/useSettings";
@@ -21,15 +23,22 @@ export function useAttention(now: number): { attention: AttentionItem[]; taskSta
   const { state: update } = useUpdate();
   const [skipped] = useSetting("updateSkippedVersion");
   const f = useFeatureFlags();
+  const ai = useFeature("ai-news");
+  const scores = useNewsAssessments(ai);
+  const { report } = useNewsReport(ai);
   const src = gateSources({ tasks, services, news: feed.items }, f);
   const taskStats = useMemo(() => tasksIntel(src.tasks, localDayKey(now)), [src.tasks, now]);
-  // The update row goes after every danger row (missing folders, overdue tasks, open incidents), before the lesser ones.
+  // The update row goes after every danger row (missing folders, overdue tasks, open incidents), before the lesser ones;
+  // the news agent's alerts go ahead of it.
   const attention = useMemo(() => [
-    ...withTaskAttention(
-      withNewsAttention(withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)), newsAttention(src.news)),
-      updateAttention(update, skipped),
+    ...withNewsAttention(
+      withTaskAttention(
+        withNewsAttention(withTaskAttention(attentionItems(projects, now), taskAttention(taskStats)), newsAttention(src.news)),
+        updateAttention(update, skipped),
+      ),
+      aiNewsAttention(src.news, scores, report, now),
     ),
     ...usageAttention(src.services, now),
-  ], [projects, now, taskStats, src.services, src.news, update, skipped]);
+  ], [projects, now, taskStats, src.services, src.news, scores, report, update, skipped]);
   return { attention, taskStats };
 }
