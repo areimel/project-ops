@@ -15,7 +15,7 @@ test.describe("seeded profile", () => {
     await expect(page.locator(".projects-card")).toHaveCount(5);
     const names = await page.locator(".projects-card-name-text").allInnerTexts();
     expect(names.slice().sort()).toEqual(["Atlas site", "harbor-api", "quiet-garden", "scratch-notes", "vanished-does-not-exist"]);
-    expect(names[0]).toBe("Atlas site");   // pinned first
+    expect(names[0]).toBe("Atlas site");   // the pinned row comes first
     expect(names).not.toContain("old-brochure");
   });
 

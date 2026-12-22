@@ -79,11 +79,12 @@ export function activeFilters(f: ProjectFilters): ActiveFilter[] {
   return out;
 }
 
-/** Filters to use so `project` is in the result: unchanged when it already is, else defaults widened to its status. */
+/** Filters to use so the project is on screen: unchanged when pinned (always shown) or already in the result, else
+ *  defaults widened to its status. */
 export function revealFilters(projects: readonly ProjectView[], f: ProjectFilters, id: string): ProjectFilters | null {
   const p = projects.find((x) => x.id === id);
   if (!p) return null;
-  if (filterProjects([p], f).length === 1) return f;
+  if (p.pinned || filterProjects([p], f).length === 1) return f;
   const d = defaultFilters();
   return d.statuses.includes(p.status) ? d : { ...d, statuses: [...d.statuses, p.status] };
 }

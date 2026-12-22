@@ -19,6 +19,8 @@ interface Props<T extends string | number> {
   onSelect: (v: T) => void;
   /** Which side the menu opens on. Default "below". */
   placement?: "below" | "above";
+  /** Scroll the whole menu into view when it opens, for a button inside a scroller. */
+  reveal?: boolean;
   /** Start open without taking focus (the styleguide). An outside click or Escape still closes it. */
   defaultOpen?: boolean;
 }
@@ -45,6 +47,9 @@ export function Dropdown<T extends string | number>(p: Props<T>) {
   useEffect(() => {
     if (open && userOpened.current) (menu.current?.children[active] as HTMLElement | undefined)?.focus();
   }, [open, active]);
+  useEffect(() => {
+    if (open && p.reveal && userOpened.current) menu.current?.scrollIntoView({ block: "nearest" });
+  }, [open]);
 
   const choose = (v: T) => { p.onSelect(v); close(true); };
   const onMenuKey = (e: KeyboardEvent) => {

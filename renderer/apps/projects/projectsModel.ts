@@ -128,7 +128,20 @@ export function pinnedTiles(projects: readonly ProjectView[]): ProjectView[] {
   return projects.filter((p) => p.pinned).sort(byName);
 }
 
-/** Pinned first, then the chosen order; ties fall back to name then id. Returns a new array. */
+/** The projects the grid, its filters and its counts cover: pinned ones show in their own row. */
+export function unpinnedProjects(projects: readonly ProjectView[]): ProjectView[] {
+  return projects.filter((p) => !p.pinned);
+}
+
+/** What the grid says when the filters leave it empty; `projects` includes the pinned ones. */
+export function emptyGridText(projects: readonly ProjectView[], filters: ProjectFilters): { title: string; body: string } {
+  const n = filterProjects(projects.filter((p) => p.pinned), filters).length;
+  if (n === 0) return { title: "No projects match", body: "Nothing fits the search and filters you have set." };
+  const where = n === 1 ? "It is" : "They are";
+  return { title: "No other projects match", body: `${plural(n, "pinned project matches", "pinned projects match")}. ${where} in the Pinned row above.` };
+}
+
+/** The chosen order; ties fall back to name then id. Returns a new array. */
 export function sortProjects(projects: readonly ProjectView[], key: SortKey): ProjectView[] {
   const newestFirst = (x: number | null, y: number | null) => {
     if (x === y) return 0;
@@ -137,7 +150,6 @@ export function sortProjects(projects: readonly ProjectView[], key: SortKey): Pr
     return y - x;
   };
   return projects.slice().sort((a, b) => {
-    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
     let d = 0;
     if (key === "name") d = 0;
     else if (key === "lastCommit") d = newestFirst(a.lastCommitAt, b.lastCommitAt);
@@ -145,15 +157,6 @@ export function sortProjects(projects: readonly ProjectView[], key: SortKey): Pr
     else d = newestFirst(a.updatedAt, b.updatedAt);
     return d || byName(a, b);
   });
-}
-
-/**
- * Where the unpinned projects start in a sorted result (pinned sort first): the number of pinned ones at the
- * front, which is the whole length when every project is pinned. Pinned ones show as large cards.
- */
-export function pinnedSplit(sorted: readonly ProjectView[]): number {
-  const i = sorted.findIndex((p) => !p.pinned);
-  return i < 0 ? sorted.length : i;
 }
 
 // ---- facets ----

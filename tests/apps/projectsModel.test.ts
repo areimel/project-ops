@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   allCategories, allHosting, allServices, allTags, clearFilters, defaultFilters, facets, filterProjects, isFiltered, matchesQuery,
   relativeTime, SORT_OPTIONS, sortProjects, toggle, UNCATEGORISED, type ProjectFilters,
-  pinnedTiles,
+  pinnedTiles, unpinnedProjects, emptyGridText,
 } from "../../renderer/apps/projects/projectsModel";
 import type { ProjectView } from "../../shared/projects/view";
 
@@ -112,6 +112,27 @@ describe("pinnedTiles", () => {
   });
 });
 
+describe("unpinnedProjects", () => {
+  it("keeps the unpinned ones in order", () => {
+    const ps = [project({ name: "b" }), project({ name: "x", pinned: true }), project({ name: "a" })];
+    expect(names(unpinnedProjects(ps))).toEqual(["b", "a"]);
+  });
+});
+
+describe("emptyGridText", () => {
+  const ps = [
+    project({ name: "atlas", pinned: true }), project({ name: "atlas two", pinned: true }),
+    project({ name: "solo", pinned: true }), project({ name: "other" }),
+  ];
+  it("says where the matching pinned projects are", () => {
+    expect(emptyGridText(ps, f({ query: "solo" }))).toEqual({ title: "No other projects match", body: "1 pinned project matches. It is in the Pinned row above." });
+    expect(emptyGridText(ps, f({ query: "atlas" })).body).toBe("2 pinned projects match. They are in the Pinned row above.");
+  });
+  it("keeps the plain text when no pinned project matches", () => {
+    expect(emptyGridText(ps, f({ query: "nothing" }))).toEqual({ title: "No projects match", body: "Nothing fits the search and filters you have set." });
+  });
+});
+
 describe("sortProjects", () => {
   it("name: numeric, base sensitivity, stable on ties by id", () => {
     const ps = [project({ name: "item 10" }), project({ name: "Item 2" }), project({ name: "item 2" })];
@@ -119,11 +140,10 @@ describe("sortProjects", () => {
     expect(names(out)).toEqual(["Item 2", "item 2", "item 10"]);
     expect(out[0].id < out[1].id).toBe(true);
   });
-  it("pinned first in every key, returns a new array", () => {
-    const ps = [project({ name: "A", lastCommitAt: 9 }), project({ name: "Z", pinned: true, lastCommitAt: 1 })];
-    for (const k of ["name", "lastCommit", "added", "updated"] as const) expect(names(sortProjects(ps, k))[0]).toBe("Z");
-    expect(sortProjects(ps, "name")).not.toBe(ps);
-    expect(names(ps)).toEqual(["A", "Z"]);
+  it("ignores pinning and returns a new array", () => {
+    const ps = [project({ name: "Z", pinned: true }), project({ name: "A" })];
+    expect(names(sortProjects(ps, "name"))).toEqual(["A", "Z"]);
+    expect(names(ps)).toEqual(["Z", "A"]);
   });
   it("lastCommit newest first with null last", () => {
     const ps = [project({ name: "N" }), project({ name: "Old", lastCommitAt: 1 }), project({ name: "New", lastCommitAt: 5 }), project({ name: "M" })];
