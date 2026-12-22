@@ -90,7 +90,7 @@ export function registerPluginCommand(owner: PluginOwner, def: PluginCommandDef)
 export function registerSettingsSection(owner: PluginOwner, def: { title: string; component: PluginSettingsSection["component"] }): () => void {
   const title = typeof def.title === "string" ? def.title.trim() : "";
   if (!title || title.length > 60) throw new Error(`${owner.name}: a settings section title must be 1 to 60 characters.`);
-  const entry = { owner, section: { pluginId: owner.id, title, component: def.component } };
+  const entry = { owner, section: { pluginId: owner.id, pluginName: owner.name, title, component: def.component } };
   sections = [...sections, entry];
   changed();
   return () => {

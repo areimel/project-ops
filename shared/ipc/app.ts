@@ -4,8 +4,9 @@ import type { WindowAction, WindowState } from "../windowActions";
 import { event, invoke } from "./define";
 
 export interface AppInfo { version: string; platform: string; electron: string; chrome: string; node: string; isPackaged: boolean }
-export interface DeepLink { view: "home" | "settings" | "app"; appId?: string; recordId?: string }
-// project-ops://home | project-ops://settings | project-ops://open/<appId>[/<recordId>]
+export interface DeepLink { view: "home" | "settings" | "app"; appId?: string; recordId?: string; page?: string }
+// project-ops://home | project-ops://settings[/<page>] | project-ops://settings/plugin/<pluginId>
+//   | project-ops://open/<appId>[/<recordId>]  (a plugin's settings page is `page: "plugin.<pluginId>"`)
 // appId matches ^[a-z][a-z0-9-]{0,31}$, recordId isRecordId; the renderer checks appId against its registry.
 
 export const appIpc = {

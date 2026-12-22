@@ -8,7 +8,7 @@ import { useUpdate } from "../hooks/useUpdate";
 import { useShell } from "../shell/ShellContext";
 import { canCheck, updateStatusText } from "../shell/update/updateModel";
 
-/** Settings > About: the daily check, where the update stands, Check now, and View update while a release is known. */
+/** Settings > General: the daily check, where the update stands, Check now, and View update while a release is known. */
 export function UpdatesField() {
   const [daily, setDaily] = useSetting("updateCheck");
   const { state, check } = useUpdate();

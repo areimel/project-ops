@@ -5,7 +5,7 @@ import { expect, goTo, expectText, invokeIn, stubDialogs, test } from "./app";
 const count = async (page: import("@playwright/test").Page, channel: string) => ((await invokeIn<unknown[]>(page, channel)) ?? []).length;
 
 test("export, reset and import round-trip every collection", async ({ launch, profile }) => {
-  const { app, page } = await launch("project-ops://settings");
+  const { app, page } = await launch("project-ops://settings/data");
   const file = join(profile, "export.json");
   await stubDialogs(app, { save: file, open: file });
 

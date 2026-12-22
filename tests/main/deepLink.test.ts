@@ -10,6 +10,12 @@ describe("parseDeepLink", () => {
     expect(parseDeepLink("project-ops://open/notes")).toEqual({ view: "app", appId: "notes" });
     expect(parseDeepLink(`project-ops://open/notes/${ID}`)).toEqual({ view: "app", appId: "notes", recordId: ID });
   });
+  it("parses settings pages and plugin pages", () => {
+    expect(parseDeepLink("project-ops://settings/about")).toEqual({ view: "settings", page: "about" });
+    expect(parseDeepLink("project-ops://settings/x")).toEqual({ view: "settings", page: "x" });
+    expect(parseDeepLink("project-ops://settings/plugin")).toEqual({ view: "settings", page: "plugin" });
+    expect(parseDeepLink("project-ops://settings/plugin/hello-world")).toEqual({ view: "settings", page: "plugin.hello-world" });
+  });
   it("accepts a trailing slash and any scheme case", () => {
     expect(parseDeepLink("PROJECT-OPS://open/tasks/")).toEqual({ view: "app", appId: "tasks" });
     expect(parseDeepLink("project-ops://home/")).toEqual({ view: "home" });
@@ -28,7 +34,8 @@ describe("parseDeepLink", () => {
   });
   it("rejects extra segments, queries, fragments and long input", () => {
     for (const u of [
-      `project-ops://open/notes/${ID}/more`, "project-ops://home/x", "project-ops://settings/x",
+      `project-ops://open/notes/${ID}/more`, "project-ops://home/x", "project-ops://settings/a/b/c", "project-ops://settings/Bad_Id",
+      "project-ops://settings/plugin/BAD", "project-ops://settings/about/x", "project-ops://settings/about?x=1", "project-ops://settings#a",
       "project-ops://open/notes?x=1", "project-ops://open/notes#top", `project-ops://open/${"a".repeat(300)}`,
       "project-ops://open/notes ", "project-ops://open/no tes",
     ]) expect(parseDeepLink(u)).toBeNull();

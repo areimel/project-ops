@@ -54,7 +54,7 @@ To add a cell:
 
 ## Add a launcher (editor or terminal)
 
-`shared/launchers.ts`: add an entry to `EDITOR_TABLE` or `TERMINAL_TABLE`: `id`, `label`, and for each platform a builder. `run("cmd", ...before)` gives `cmd ...before <dir>`; write a function for flags such as `--working-directory=<dir>`. The folder is always its own argv element. Add the id to the expected lists in `tests/projects/launchers.test.ts`. Nothing else changes: the Settings pickers (`projectsSettingsModel.ts`), detection (`which`) and validation (`isEditorId`, `isTerminalId`) read the table. Notes:
+`shared/launchers.ts`: add an entry to `EDITOR_TABLE` or `TERMINAL_TABLE`: `id`, `label`, and for each platform a builder. `run("cmd", ...before)` gives `cmd ...before <dir>`; write a function for flags such as `--working-directory=<dir>`. The folder is always its own argv element. Add the id to the expected lists in `tests/projects/launchers.test.ts`. Nothing else changes: the Settings pickers on General (`LauncherField.tsx`, `projectsSettingsModel.ts`), detection (`which`) and validation (`isEditorId`, `isTerminalId`) read the table. Notes:
 
 - Detection looks the command up on `PATH` (absolute entries only). A program that is an app bundle or a Flatpak is not found by name.
 - macOS entries use `open -a <App>` and are untested; Windows entries are untested, and a `.cmd` shim such as `code.cmd` probably cannot be started with `shell: false` (`launch.ts` explains why this is left).

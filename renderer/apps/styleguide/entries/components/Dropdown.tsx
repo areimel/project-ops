@@ -19,7 +19,7 @@ export const entry = {
   purpose: "A button that opens a short menu of labelled choices and keeps one selected. Reach for it when the owner picks exactly one value from a fixed list and the list should stay out of the way until asked for.",
   useFor: [
     "The sort order in the projects toolbar, where the button text states the current choice (\"Sort: Name\").",
-    "The editor and terminal pickers in Settings > Projects, one value out of the detected programs.",
+    "The editor and terminal pickers in Settings > General, one value out of the detected programs.",
     "Any list of about three to ten fixed options where the selection is shown on the button itself.",
   ],
   notFor: [

@@ -44,7 +44,7 @@ describe("appRegistry", () => {
     const u1 = registerPluginCommand(owner, { id: "ping", label: "Ping", run });
     const u2 = registerSettingsSection(owner, { title: "Hello", component: C });
     expect(getPluginCommands().map((c) => c.id)).toEqual(["hello.ping"]);
-    expect(getPluginSettingsSections()).toEqual([{ pluginId: "hello", title: "Hello", component: C }]);
+    expect(getPluginSettingsSections()).toEqual([{ pluginId: "hello", pluginName: owner.name, title: "Hello", component: C }]);
     u1(); u2();
     expect(getPluginCommands()).toEqual([]);
     expect(getPluginSettingsSections()).toEqual([]);

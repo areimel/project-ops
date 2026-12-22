@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { ROOT_LIMIT } from "../../shared/projects/roots";
-import type { Settings } from "../../shared/settings";
-import { installedFor, type LauncherKind } from "../../shared/launchers";
 import { Button } from "../components/common/Button";
 import { Dropdown } from "../components/common/Dropdown";
 import { EmptyState } from "../components/common/EmptyState";
@@ -10,30 +8,15 @@ import { IconButton } from "../components/common/IconButton";
 import { List, ListRow } from "../components/common/List";
 import { Spinner } from "../components/common/Spinner";
 import { Switch } from "../components/common/Switch";
-import { useLaunchers, useRoots, useScanState, reloadLaunchers } from "../hooks/useProjectRoots";
+import { useRoots, useScanState, reloadLaunchers } from "../hooks/useProjectRoots";
 import { useProjects } from "../hooks/useProjects";
 import { useSetting } from "../hooks/useSettings";
 import { useAttempt } from "../hooks/useAttempt";
 import { useShell } from "../shell/ShellContext";
 import { projectCount, scanMessage } from "../utils/projectText";
-import { launcherChoices, settingFromValue } from "./projectsSettingsModel";
 import { scanIntervalLabel, scanIntervalOptions } from "./scanSettingsModel";
 import { SerialCodesField } from "./SerialCodesField";
 import { SettingsSection } from "./SettingsSection";
-
-/** One picker for the program a project opens in: the same field for the editor and the terminal. */
-function LauncherField(p: { kind: LauncherKind; settingKey: "editor" | "terminal"; label: string; hint: string }) {
-  const [setting, setSetting] = useSetting(p.settingKey);
-  const launchers = useLaunchers();
-  const installed = launchers ? installedFor(p.kind, launchers) : null;
-  const c = launcherChoices(p.kind, window.app.platform, installed, setting);
-  return (
-    <Field label={p.label} hint={p.hint}>
-      <Dropdown label={p.label} options={c.options} selected={c.selected} buttonText={c.buttonText} className="settings-picker"
-        onSelect={(v) => setSetting(settingFromValue(v) as Settings["editor" | "terminal"])} />
-    </Field>
-  );
-}
 
 function ScanFolders() {
   const { confirm } = useShell();
@@ -105,8 +88,6 @@ export function ProjectsSection() {
     <SettingsSection id="set-projects" title="Projects">
       <ScanFolders />
       <AutoScanFields />
-      <LauncherField kind="editor" settingKey="editor" label="Code editor" hint="Used by Open in editor." />
-      <LauncherField kind="terminal" settingKey="terminal" label="Terminal" hint="Used by Open in terminal." />
       <SerialCodesField />
       <Field label="Installed programs" hint="Looks for editors and terminals again, for example after you install one.">
         <Button variant="quiet" icon="reload" disabled={checking} onClick={check}>Check again</Button>

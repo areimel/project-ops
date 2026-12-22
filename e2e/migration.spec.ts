@@ -93,7 +93,7 @@ test.describe("newer database", () => {
   test("reset starts fresh", async ({ launch, profile }) => {
     const path = join(profile, DB);
     makeNewerDb(path);
-    const { page } = await launch("project-ops://settings");
+    const { page } = await launch("project-ops://settings/data");
     await page.getByRole("button", { name: "Reset all data" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Reset all data" }).click();
     await expectText(page, "data reset");

@@ -17,7 +17,7 @@ export interface PluginScreenDef {
 }
 export interface PluginCommandDef { id: string; label: string; run: () => void }
 export interface PluginCommand extends CommandSpec { pluginId: string; run: () => void }
-export interface PluginSettingsSection { pluginId: string; title: string; component: ComponentType }
+export interface PluginSettingsSection { pluginId: string; pluginName: string; title: string; component: ComponentType }
 export interface PluginScreenEntry { owner: PluginOwner; seq: number; app: AppDefinition; droppedKeys: string[] }
 
 const SHELL_KEYS = new Set(SHELL_COMMANDS.flatMap((c) => (c.keys ?? []).map((k) => k.toLowerCase())));

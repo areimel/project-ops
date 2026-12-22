@@ -13,7 +13,7 @@ describe("footerModel", () => {
     expect(footerModel(app, {}, "1").count).toBeUndefined();
   });
   it("ignores a leftover count in settings", () => {
-    expect(footerModel({ view: "settings" }, { count: "42 projects" }, "1")).toEqual({ state: { label: "v1", tone: "plain" } });
+    expect(footerModel({ view: "settings", page: "general" }, { count: "42 projects" }, "1")).toEqual({ state: { label: "v1", tone: "plain" } });
   });
 });
 

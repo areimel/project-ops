@@ -39,10 +39,19 @@ test.describe("seeded profile", () => {
     expect(cols.done).toEqual(["Write the deployment notes"]);
   });
 
-  test("settings opens with its sections", async ({ launch }) => {
+  test("settings opens on General and has a page per section", async ({ launch }) => {
     const { page } = await launch("project-ops://settings");
-    await expectText(page, "scan folders", "appearance", "behaviour", "data", "about", "export data", "import data", "reset all data");
-    expect(await bodyText(page)).toContain("no scan folders yet");
+    const pages = page.getByRole("navigation", { name: "Settings pages" });
+    for (const name of ["General", "Projects", "Appearance", "Features", "Plugins", "News", "Data", "About"]) {
+      await expect(pages.getByRole("button", { name, exact: true })).toBeVisible();
+    }
+    await expectText(page, "dark mode", "code editor", "close to tray");
+
+    await pages.getByRole("button", { name: "Projects", exact: true }).click();
+    await expectText(page, "no scan folders yet");
+
+    await pages.getByRole("button", { name: "Data", exact: true }).click();
+    await expectText(page, "export data", "import data", "reset all data");
   });
 });
 
