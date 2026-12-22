@@ -1,0 +1,80 @@
+/* What preflight would have done, for the chat screen only, and the markdown of a Response.
+   The reset selectors are :where(), so they have no specificity and every utility wins over them. */
+:where(.chat-root, .chat-root *, .chat-root ::before, .chat-root ::after) {
+  box-sizing: border-box;
+  border: 0 solid var(--line);
+}
+:where(.chat-root button) { padding: 0; background: transparent; text-align: inherit; }
+:where(.chat-root textarea, .chat-root select) { margin: 0; }
+:where(.chat-root h1, .chat-root h2, .chat-root h3, .chat-root h4, .chat-root p, .chat-root pre) { margin: 0; }
+
+/* Model text. Its headings are small: the app's h1 (display face, 34px) is for page titles. */
+.chat-markdown { display: flex; flex-direction: column; gap: var(--sp-3); overflow-wrap: anywhere; }
+.chat-markdown :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0; font-family: var(--font-heading); font-weight: var(--fw-bold); letter-spacing: normal; line-height: var(--lh-tight);
+}
+.chat-markdown :where(h1) { font-size: var(--fs-xl); }
+.chat-markdown :where(h2) { font-size: var(--fs-lg); }
+.chat-markdown :where(h3, h4, h5, h6) { font-size: var(--fs-md); }
+.chat-markdown :where(p) { margin: 0; }
+.chat-markdown :where(ul, ol) { margin: 0; padding-left: var(--sp-5); }
+.chat-markdown :where(ul) { list-style: disc; }
+.chat-markdown :where(ol) { list-style: decimal; }
+.chat-markdown :where(li > p) { display: inline; }
+.chat-markdown :where(blockquote) { margin: 0; padding-left: var(--sp-3); border-left: 2px solid var(--line); color: var(--text-muted); }
+.chat-markdown :where(hr) { width: 100%; margin: 0; border-top-width: var(--line-w); }
+.chat-markdown :where(strong) { font-weight: var(--fw-bold); }
+.chat-markdown :where(div:has(> table), div:has(> div > table)) { max-width: 100%; overflow: auto; }
+.chat-markdown :where(table) { border-collapse: collapse; }
+.chat-markdown :where(th, td) { padding: var(--sp-1) var(--sp-2); border: var(--line-w) solid var(--line); text-align: left; vertical-align: top; }
+.chat-markdown .chat-link {
+  display: inline; padding: 0; color: var(--accent-text); user-select: text;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.chat-markdown .chat-inline-code {
+  padding: 0 var(--sp-1); border-radius: 2px; background: var(--surface-raised); font-family: var(--font-mono); font-size: 0.92em;
+}
+
+/* The screen around the elements: the conversation list and the pane. */
+.chat { display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); position: relative; }
+.chat-list { display: flex; flex-direction: column; min-height: 0; border-right: var(--line-w) solid var(--line); background: var(--bg); }
+.chat-list-head { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-3) var(--sp-3) 0; }
+.chat-list-scroll { flex: 1; min-height: 0; padding: var(--sp-2); }
+.chat-list-scroll ul { list-style: none; margin: 0; padding: 0; }
+.chat-list-scroll .hint { margin: 0; padding: 0 var(--sp-1); }
+.chat-row { position: relative; display: flex; align-items: center; min-height: 48px; border-radius: 2px; }
+.chat-row:hover { background: var(--surface); }
+.chat-row.is-active { background: var(--surface-raised); box-shadow: inset var(--select-bar) 0 0 var(--accent); }
+.chat-row-open {
+  display: grid; flex: 1; min-width: 0; gap: 2px; padding: var(--sp-2) var(--sp-3); border: 0; background: none;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.chat-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-row-when { color: var(--text-muted); font-size: var(--fs-xs); }
+/* Out of the way until the row is pointed at or holds focus, but always reachable by Tab. */
+.chat-row-actions { position: absolute; right: var(--sp-1); display: flex; opacity: 0; pointer-events: none; background: var(--surface-raised); }
+.chat-row:hover .chat-row-actions, .chat-row:focus-within .chat-row-actions { opacity: 1; pointer-events: auto; }
+.chat-row-input {
+  width: 100%; height: var(--control-h); margin: 0 var(--sp-2); padding: 0 var(--sp-2); border: var(--line-w) solid var(--control-border);
+  border-radius: 2px; background: var(--bg); color: var(--text); font: inherit;
+}
+.chat-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.chat-pane-head {
+  display: flex; flex-shrink: 0; align-items: center; gap: var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-4);
+  border-bottom: var(--line-w) solid var(--line);
+}
+/* The conversation's name, not a page headline: the text face at heading size. */
+.chat-pane .chat-pane-title {
+  min-width: 0; overflow: hidden; font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-bold);
+  letter-spacing: normal; line-height: var(--lh-tight); text-overflow: ellipsis; white-space: nowrap;
+}
+.chat-pane-blank { display: grid; flex: 1; min-height: 0; align-content: safe center; justify-items: center; padding: var(--sp-4); }
+.chat-pane-blank .empty-state { max-width: 560px; text-align: center; }
+.chat .chat-list-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .chat { grid-template-columns: minmax(0, 1fr); }
+  .chat .chat-list-toggle { display: inline-flex; }
+  .chat-list { display: none; position: absolute; top: 45px; bottom: 0; left: 0; z-index: var(--z-chrome); width: min(280px, 100%); border-top: var(--line-w) solid var(--line); }
+  .chat.is-list-open .chat-list { display: flex; }
+}
