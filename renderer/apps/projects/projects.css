@@ -78,10 +78,6 @@
 }
 .projects-active-clear { margin-left: var(--sp-1); font-size: var(--fs-sm); }
 
-/* Group heads above a grid; only the styleguide's section-heads sheet uses this now. */
-.projects-group { margin-bottom: var(--sp-3); }
-.projects-grid + .projects-group { margin-top: var(--sp-6); }
-
 /* ---- Narrow windows: the rail folds into a bar above the grid ---- */
 @media (max-width: 860px) {
   .projects { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }

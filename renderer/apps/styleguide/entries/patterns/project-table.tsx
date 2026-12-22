@@ -23,7 +23,7 @@ export const entry = {
   exports: ["ProjectTable"],
   purpose: "The dense layout of the Projects grid: one row per project in a real table with a sticky header, for owners who scan many projects at once. Status, name, category, tags, stack, branch, last commit and the actions. Clicking the Name or Last commit header sets the sort, and the header shows which column sorts and which way (aria-sort).",
   useFor: [
-    "The Projects screen's Table layout (the layout switch in the toolbar) for every project that is not pinned. Pinned projects stay large cards above the table.",
+    "The Projects screen's Table layout (the layout switch in the toolbar) for every project that is not pinned. Pinned projects are in the Pinned slider above the search bar, not in the table.",
     "Comparing projects by last commit or by name: the two sortable headers.",
   ],
   notFor: [

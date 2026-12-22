@@ -52,6 +52,10 @@ The dashboard's activity calendar. MIT licensed, Copyright (c) 2021 Jonathan Gru
 
 `@dnd-kit/core`, `@dnd-kit/sortable` and `@dnd-kit/utilities` (drag and drop on the Tasks board) are MIT licensed, Copyright (c) 2021, Claudéric Demers.
 
+## Swiper
+
+The pinned projects slider on the Projects screen and the dashboard is Swiper (`swiper/react`, `swiper/modules` and `swiper/css`, version 14.5.0). MIT licensed, Copyright (c) 2019 Vladimir Kharlampidi.
+
 ## Floating UI
 
 `@floating-ui/react`, `@floating-ui/react-dom`, `@floating-ui/dom`, `@floating-ui/core` and `@floating-ui/utils` (the activity calendar's tooltips) are MIT licensed, Copyright (c) 2021-present Floating UI contributors.
