@@ -96,6 +96,21 @@ test.describe("plugins", () => {
     await expectText(second.page, "Hello screen", `Saved: {"greeting":"hi"}`);
   });
 
+  test("a plugin asks the owner's model through ctx.ai", async ({ launch }) => {
+    const { app, page } = await launch("project-ops://settings/plugins", { env: { APP_AI_FAKE: "1" } });
+    await stubMessageBoxes(app, "confirm");
+    await invokeIn(page, "plugins:set-restricted", false);
+    await invokeIn(page, "plugins:set-enabled", "hello", true);
+    await expect(link(page, "Hello")).toBeVisible();
+    await invokeIn(page, "settings:set", { features: { ai: true } });
+    await invokeIn(page, "ai:profile-create", { name: "Fake", provider: "openai-compatible", preset: "unsloth", baseUrl: "http://homelab:8000/v1", model: "fake" });
+
+    await link(page, "Hello").click();
+    await expectText(page, "AI: available");
+    await palette(page, "Hello: ask the model");
+    await expect(toast(page)).toContainText("Fake answer to: hello from the plugin");
+  });
+
   test("an enabled data plugin that gains code is switched off, not run", async ({ launch, relaunch, profile }) => {
     const first = await launch("project-ops://settings/plugins");
     await stubMessageBoxes(first.app, "confirm");
@@ -229,7 +244,7 @@ test.describe("feature flags", () => {
     await expect(link(page, "Resources")).toHaveCount(0);
     await page.getByRole("button", { name: /^open settings/i }).click();
     await settingsPage(page, "Features").click();
-    const news = page.getByRole("switch", { name: "News" });
+    const news = page.getByRole("switch", { name: "News", exact: true });
     await expect(news).toBeDisabled();
     await expect(news).toHaveAttribute("aria-checked", "false");
 

@@ -45,6 +45,44 @@ export interface PluginListing<T> {
   onChange(cb: (list: T[]) => void): Disposer;
 }
 
+export interface PluginAiProfile { id: string; name: string; model: string }
+
+export interface PluginAiRequest {
+  /** What to ask. At most 200,000 characters; it is sent to the owner's provider. */
+  prompt: string;
+  /** Instructions for the model, at most 20,000 characters. Sent with the prompt. */
+  system?: string;
+  /** A profile id from `ai.profiles()`. Without it, the owner's profile for plugins is used. */
+  profile?: string;
+  /** A whole number from 1 to 200,000. Without it, the profile's own limit applies. */
+  maxOutputTokens?: number;
+}
+
+export interface PluginAiStream {
+  /** The whole text once the model has finished, or what had arrived when `stop` was called. Rejects on a failure. */
+  done: Promise<string>;
+  stop(): void;
+}
+
+/**
+ * The owner's model, with the owner's profile and key. A plugin never sees the key or the server's address.
+ * Every `generate` and `stream` sends its prompt to the owner's provider. Added in Project Ops 0.14.0: check
+ * `ctx.ai` exists, or set `minAppVersion` to "0.14.0". At most 3 model calls run at once across the app.
+ */
+export interface PluginAi {
+  /** True when AI is switched on and a profile is set up for plugins. */
+  available(): Promise<boolean>;
+  /** The owner's profiles: names only. */
+  profiles(): Promise<PluginAiProfile[]>;
+  /** One answer. Rejects with a readable message when AI is off, no profile is set up or the call fails. */
+  generate(options: PluginAiRequest): Promise<string>;
+  /**
+   * The answer in parts: `onText` gets each new piece. At most 2 streams run per plugin; a third one's `done`
+   * rejects. A running stream is stopped when the plugin is switched off, removed or updated.
+   */
+  stream(options: PluginAiRequest, onText: (text: string) => void): PluginAiStream;
+}
+
 export interface DropdownOption<T extends string | number> { value: T; label: string }
 
 export interface PluginUi {
@@ -107,6 +145,7 @@ export interface PluginContext {
   };
   projects: PluginListing<PluginProject>;
   tasks: PluginListing<PluginTask>;
+  ai: PluginAi;
   /** Runs when the plugin is disabled, removed or updated, after `deactivate`, in reverse order. Returns a function that cancels it. */
   onDispose(fn: Disposer): Disposer;
 }

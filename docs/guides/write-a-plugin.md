@@ -234,9 +234,49 @@ Install it with Settings > Plugins > Install from folder. The plugin appears swi
 | `ctx.shell.confirm(options)` | The app's confirm dialog: `{ title, body?, confirmLabel, danger? }`. Resolves to `true` when the owner confirms. |
 | `ctx.shell.navigate(to)` | `"home"`, `"settings"` or `{ app, record? }`. Resolves to `true` when it asked the shell to go; an app id the shell does not have opens the first screen. |
 | `ctx.projects`, `ctx.tasks` | `list()` resolves to the app's current list, cut down to the fields of `PluginProject` and `PluginTask` (copies: changing them changes nothing in the app); `onChange(cb)` calls `cb(newList)` after every change and returns a function that stops listening. The typed fields are `PluginProject` and `PluginTask` in `index.d.ts`. A callback that throws is logged and does not stop the others. |
+| `ctx.ai` | The owner's model. See [Ask a model](#ask-a-model-ctxai). |
 | `ctx.onDispose(fn)` | Runs `fn` when the plugin is switched off, removed or updated. Everything the plugin registered through `ctx` is undone in the same pass, last registered first; `deactivate` runs before all of it. A throw in one function is logged and the rest still run. Returns a function that cancels it. |
 
 `ctx.ui` members: `Button`, `IconButton`, `Icon`, `Badge`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `EmptyState`, `Field`, `TextField`, `TextArea`, `Switch`, `Checkbox`, `Dropdown`, `SectionHead`, `Toolbar`, `Spinner`, and `iconNames`, the list of every icon name an `icon` prop accepts. An icon name that is not in `iconNames` shows the `code` icon in these components. The props are typed in `index.d.ts`.
+
+### Ask a model: `ctx.ai`
+
+`ctx.ai` sends a prompt to the model the owner set up in Settings > AI. It was added in Project Ops 0.14.0 without a new `apiVersion`, so a plugin that needs it sets `minAppVersion` to `"0.14.0"`, and a plugin that can do without it checks that `ctx.ai` exists.
+
+| Call | What it does |
+| --- | --- |
+| `ctx.ai.available()` | Resolves to `true` when AI is switched on in Settings > Features and a profile is set up for plugins. |
+| `ctx.ai.profiles()` | Resolves to the owner's profiles as `{ id, name, model }`. |
+| `ctx.ai.generate(options)` | Resolves to one answer. `options` is `{ prompt, system?, profile?, maxOutputTokens? }`; `profile` is an id from `profiles()`. Without it, the profile the owner gave the Plugins job is used. |
+| `ctx.ai.stream(options, onText)` | Calls `onText` with each new piece of the answer and returns `{ done, stop }`. `done` resolves to the whole text, or to what had arrived when `stop()` was called, and rejects on a failure. |
+
+A command that summarises the open tasks:
+
+```js
+export function activate(ctx) {
+  async function summarise() {
+    if (!ctx.ai || !(await ctx.ai.available())) return ctx.shell.toast("info", "Set up AI in Settings > AI first.");
+    const open = (await ctx.tasks.list()).filter((t) => t.status !== "done");
+    const answer = await ctx.ai.generate({
+      system: "Summarise these tasks in two sentences.",
+      prompt: open.map((t) => `- ${t.title} (${t.priority}, due ${t.due ?? "no date"})`).join("\n") || "No open tasks.",
+    });
+    ctx.shell.toast("success", answer);
+  }
+  ctx.commands.register({ id: "summary", label: "Summarise open tasks", run: () => {
+    summarise().catch((e) => ctx.shell.toast("error", e.message));
+  } });
+}
+```
+
+What to know before you use it:
+
+- Every `generate` and `stream` sends its prompt and `system` text to the owner's provider, which may be a hosted service that charges for it. Send only what the job needs, and say in your plugin's description or screen what you send. The example sends each open task's title, priority and due date, and no notes.
+- The owner's profile and key are used. A plugin never sees the key or the server's address.
+- There is no AI permission for each plugin. A code plugin already has the page's full trust, so switching it on allows this too.
+- Limits: a prompt of at most 200,000 characters (`system` 20,000), 2 streams at once per plugin (a third one's `done` rejects), and 3 model calls at once across the app, so a call can wait for its turn.
+- A running stream is stopped when the plugin is switched off, removed or updated. A `generate` call that is under way cannot be cancelled.
+- Errors are readable sentences (AI switched off, no profile, the provider's failure): catch them and show them.
 
 ### How a code plugin runs
 
