@@ -1,6 +1,10 @@
 import { DEFAULT_APP_ICON, isAppIconId, type AppIconId } from "./appIcon";
 import { brand } from "./brand";
 import { isObject } from "./collections/heal";
+import { isRecordId } from "./collections/base";
+import { text } from "./collections/heal";
+import { NEWS_AGENT_LIMITS } from "./ai/newsAgent";
+import { healAiRoles, type AiRoleMap } from "./ai/roles";
 import { healFeatures, type FeatureOverrides } from "./features";
 import { healCategoryCodes } from "./projects/serial";
 import { isEditorId, isTerminalId, type EditorId, type TerminalId } from "./launchers";
@@ -28,6 +32,11 @@ export interface Settings {
   updateCheck: boolean;      // look for a newer release once a day; default true (Settings > About)
   updateSkippedVersion: string;   // a release the owner chose to skip (isVersion), "" = none; a newer one shows again
   features: FeatureOverrides;   // shared/features.ts: the owner's overrides only; {} = every default
+  aiDefaultProfile: string | null;   // an AI profile id; null (or a removed one) = the first profile
+  aiRoles: AiRoleMap;        // shared/ai/roles.ts: a profile per role; a role without one uses the default
+  aiNewsTriage: boolean;     // score new news items after each news refresh; default true
+  aiNewsInterests: string;   // the owner's own words on what news matters; at most 1000 characters
+  aiNewsReportHour: number;  // integer 0..23, the local hour from which the daily report is written; default 7
 }
 // file settings.json = { version, values }. Adding a key with a default needs no bump: an older file simply
 // lacks it and heals to the default. Bump only when a stored key changes meaning, with a migration here.
@@ -51,6 +60,8 @@ export function defaultSettings(): Settings {     // themes/mode from brand
     appIcon: DEFAULT_APP_ICON,
     updateCheck: true, updateSkippedVersion: "",
     features: {},
+    aiDefaultProfile: null, aiRoles: {},
+    aiNewsTriage: true, aiNewsInterests: "", aiNewsReportHour: 7,
   };
 }
 
@@ -87,6 +98,13 @@ export function healSettingsPatch(raw: unknown): Partial<Settings> {
   if (typeof raw.updateCheck === "boolean") out.updateCheck = raw.updateCheck;
   if (raw.updateSkippedVersion === "" || isVersion(raw.updateSkippedVersion)) out.updateSkippedVersion = raw.updateSkippedVersion;
   if (isObject(raw.features)) out.features = healFeatures(raw.features);
+  if (raw.aiDefaultProfile === null || isRecordId(raw.aiDefaultProfile)) out.aiDefaultProfile = raw.aiDefaultProfile;
+  if (isObject(raw.aiRoles)) out.aiRoles = healAiRoles(raw.aiRoles);
+  if (typeof raw.aiNewsTriage === "boolean") out.aiNewsTriage = raw.aiNewsTriage;
+  if (typeof raw.aiNewsInterests === "string") out.aiNewsInterests = text(raw.aiNewsInterests, NEWS_AGENT_LIMITS.interests);
+  if (typeof raw.aiNewsReportHour === "number" && Number.isInteger(raw.aiNewsReportHour) && raw.aiNewsReportHour >= 0 && raw.aiNewsReportHour <= 23) {
+    out.aiNewsReportHour = raw.aiNewsReportHour;
+  }
   return out;
 }
 

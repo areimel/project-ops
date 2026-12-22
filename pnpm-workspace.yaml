@@ -2,3 +2,5 @@ allowBuilds:
   electron: true
   esbuild: true
   electron-winstaller: false
+  ai: false
+  skills: false
