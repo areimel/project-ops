@@ -37,9 +37,11 @@ interface Props {
   size?: CardSize;
   /** Open tasks of this project; shown on the large card. */
   openTasks?: number;
+  /** Default "li"; "div" where the card sits inside a list item (the pinned slider). */
+  as?: "li" | "div";
 }
 
-function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", openTasks }: Props) {
+function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", openTasks, as = "li" }: Props) {
   const sec = cardSections(size);
   const large = size === "lg";
   const status = cardStatus(p);
@@ -69,7 +71,7 @@ function ProjectCardImpl({ project: p, selected, now, actions: a, size = "md", o
   const descStyle = { "--desc-lines": sec.descLines ?? "none" } as CSSProperties;
 
   return (
-    <Card as="li" className={`projects-card projects-card-${size}`} style={descStyle} muted={cardMuted(p)} selected={selected} data-project-id={p.id} aria-label={p.name}>
+    <Card as={as} role={as === "div" ? "group" : undefined} className={`projects-card projects-card-${size}`} style={descStyle} muted={cardMuted(p)} selected={selected} data-project-id={p.id} aria-label={p.name}>
       {large && <HazardBand className="projects-card-hazard" />}
       <CardHeader
         start={<button type="button" className="projects-card-cat" title={`Show ${category} only`}

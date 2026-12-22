@@ -1,10 +1,10 @@
 /* The condensed table layout. Quiet on purpose: text face names, mono header labels, one line per row. */
-/* No overflow here: the screen's scroll area scrolls both ways, so the sticky header sticks to it. */
+/* No overflow here: the screen's scroller scrolls both ways, so the sticky header sticks to it, under its bar. */
 .projects-table-wrap { min-width: 0; }
 .projects-table { width: 100%; min-width: 960px; border-collapse: separate; border-spacing: 0; font-size: var(--fs-md); }
 
 .projects-table thead th {
-  position: sticky; top: 0; z-index: 1; padding: var(--sp-2); background: var(--bg);
+  position: sticky; top: var(--projects-bar-h, 0px); z-index: 1; padding: var(--sp-2); background: var(--bg);
   border-bottom: var(--line-w) solid var(--line); color: var(--text-muted); text-align: left; white-space: nowrap;
 }
 .projects-table-sort {

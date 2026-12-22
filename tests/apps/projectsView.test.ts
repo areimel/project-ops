@@ -5,7 +5,7 @@ import {
 import {
   VIEW_STATE_KEY, activeFilters, categoryValue, cycleTag, healViewState, includeTag, revealFilters, tagState, visibleTags,
 } from "../../renderer/apps/projects/filterState";
-import { UNCATEGORISED, defaultFilters, pinnedSplit, type Facet, type ProjectFilters } from "../../renderer/apps/projects/projectsModel";
+import { UNCATEGORISED, defaultFilters, type Facet, type ProjectFilters } from "../../renderer/apps/projects/projectsModel";
 import type { ProjectView } from "../../shared/projects/view";
 
 let n = 0;
@@ -71,6 +71,11 @@ describe("revealFilters", () => {
   it("falls back to defaults, widened to the project's status", () => {
     expect(revealFilters(all, f({ category: "Home" }), work.id)).toEqual(defaultFilters());
     expect(revealFilters(all, f(), old.id)?.statuses).toEqual(["active", "paused", "archived"]);
+  });
+  it("leaves the filters alone for a pinned project, which is always shown", () => {
+    const pin = project({ pinned: true, status: "archived" });
+    const cur = f({ query: "no match" });
+    expect(revealFilters([...all, pin], cur, pin.id)).toBe(cur);
   });
   it("is null for an unknown id", () => {
     expect(revealFilters(all, f(), "ffffffffffffffff")).toBeNull();
@@ -168,15 +173,6 @@ describe("activeFilters", () => {
     expect(status.remove(on).statuses).toEqual(defaultFilters().statuses);
     expect(stack.remove(on).stack).toEqual([]);
     expect(activeFilters(activeFilters(on).reduce((g, c) => c.remove(g), on))).toEqual([]);
-  });
-});
-
-describe("pinnedSplit", () => {
-  it("counts the pinned projects at the front", () => {
-    expect(pinnedSplit([])).toBe(0);
-    expect(pinnedSplit([project(), project()])).toBe(0);
-    expect(pinnedSplit([project({ pinned: true }), project({ pinned: true })])).toBe(2);
-    expect(pinnedSplit([project({ pinned: true }), project({ pinned: true }), project()])).toBe(2);
   });
 });
 

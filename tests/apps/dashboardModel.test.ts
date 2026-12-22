@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pinnedTiles, recentTiles } from "../../renderer/apps/dashboard/dashboardModel";
+import { recentTiles } from "../../renderer/apps/dashboard/dashboardModel";
 import type { ProjectView } from "../../shared/projects/view";
 
 let n = 0;
@@ -17,11 +17,6 @@ function project(o: Partial<ProjectView> = {}): ProjectView {
 const names = (list: { name: string }[]) => list.map((x) => x.name);
 
 describe("tiles", () => {
-  it("pinned: every pinned project by name, missing ones included", () => {
-    const ps = [project({ name: "zeta", pinned: true }), project({ name: "Alpha", pinned: true, missing: true }), project({ name: "beta" })];
-    expect(names(pinnedTiles(ps))).toEqual(["Alpha", "zeta"]);
-  });
-
   it("recent: newest open first, without never-opened, pinned or missing projects, capped", () => {
     const ps = [
       project({ name: "old", lastOpenedAt: 10 }), project({ name: "new", lastOpenedAt: 30 }), project({ name: "never" }),

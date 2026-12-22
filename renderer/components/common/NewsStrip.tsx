@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cx } from "../../utils/cx";
+import { prefersReducedMotion, REDUCED_MOTION_QUERY } from "../../utils/reducedMotion";
 import { isHeld, stripDuration, stripMode, toggleLabel } from "./newsStripModel";
 import { Icon, type IconName } from "./Icon";
 import { IconButton } from "./IconButton";
@@ -20,13 +21,11 @@ interface Props {
   ariaLabel?: string;
 }
 
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-
 function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() => typeof matchMedia === "function" && matchMedia(REDUCED_QUERY).matches);
+  const [reduced, setReduced] = useState(prefersReducedMotion);
   useEffect(() => {
     if (typeof matchMedia !== "function") return;
-    const mq = matchMedia(REDUCED_QUERY);
+    const mq = matchMedia(REDUCED_MOTION_QUERY);
     const on = () => setReduced(mq.matches);
     on();
     mq.addEventListener("change", on);

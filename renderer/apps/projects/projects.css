@@ -1,4 +1,4 @@
-/* Projects: the filter rail, the toolbar and the grouping of the grid. Card styles are in projectCard.css, the edit form in projectDialog.css. Tokens only. */
+/* Projects: the filter rail, the toolbar and the scrolling column. Card styles are in projectCard.css, the edit form in projectDialog.css. Tokens only. */
 
 .projects { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 0; }
 .projects.projects-center { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: auto; }
@@ -45,7 +45,23 @@
 .projects-rail-foot .btn { width: 100%; }
 
 /* ---- Main column ---- */
-.projects-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+/* One scroller: the pinned row, the sticky bar, then the grid. A size container, so its children can take its visible
+   width (cqi) and height (cqb). The stable gutter keeps cqi from counting the scrollbar. */
+.projects-main { min-width: 0; min-height: 0; overflow: auto; container-type: size; scrollbar-gutter: stable; }
+/* The table is wider than a narrow column and scrolls sideways; the row and the bar stay put at the left. */
+.projects-content.is-table { min-width: min-content; }
+.projects-pinned-area, .projects-bar { position: sticky; left: 0; width: 100cqi; }
+.projects-pinned-area { padding: var(--sp-5) var(--sp-5) var(--sp-4); }
+.projects-bar { top: 0; z-index: var(--z-chrome); background: var(--bg); }
+.projects-pinned-area + .projects-bar { border-top: var(--line-w) solid var(--line); }
+.projects-results { padding: var(--sp-5); }
+.projects-results > .empty-state { margin-top: var(--sp-6); }
+/* While filtering, keep enough height that the stuck bar does not drop as the results shrink. */
+.projects-results.is-filtered { min-height: calc(100cqb - var(--projects-bar-h, 0px)); }
+/* Focus and scrollIntoView stop below the stuck bar (and the table's header). Not scroll-padding on the scroller:
+   that would also move it when something in the bar itself takes focus. */
+.projects-results :is(.projects-card, button, a) { scroll-margin-top: var(--projects-bar-h, 0px); }
+.projects-results .projects-table tbody button { scroll-margin-top: calc(var(--projects-bar-h, 0px) + var(--control-h)); }
 .projects-search { flex: 1 1 200px; max-width: 340px; }
 .projects-search input { padding-left: var(--sp-3); }
 .projects-sort .dropdown-text { font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-track); text-transform: uppercase; }
@@ -62,10 +78,6 @@
 }
 .projects-active-clear { margin-left: var(--sp-1); font-size: var(--fs-sm); }
 
-/* Pinned and other projects, when the result has both. */
-.projects-group { margin-bottom: var(--sp-3); }
-.projects-grid + .projects-group { margin-top: var(--sp-6); }
-
 /* ---- Narrow windows: the rail folds into a bar above the grid ---- */
 @media (max-width: 860px) {
   .projects { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
@@ -79,5 +91,5 @@
   .projects-rail:not(.is-open) .projects-rail-groups { display: none; }
   .projects-rail.is-open .projects-rail-toggle { border-bottom: var(--line-w) solid var(--line); }
   .projects-rail-group { padding: var(--sp-3) var(--sp-5); }
-  .toolbar.projects-toolbar, .projects-active, .scroll-area.projects-scroll { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .toolbar.projects-toolbar, .projects-active, .projects-pinned-area, .projects-results { padding-left: var(--sp-4); padding-right: var(--sp-4); }
 }

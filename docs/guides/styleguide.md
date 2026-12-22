@@ -16,7 +16,7 @@ Before building or changing UI, read the matching entry in `renderer/apps/styleg
 | --- | --- |
 | `entries/foundations/` | colour, type, spacing, label look, icons; the Palettes sheet shows a card for every theme variant (each theme in soft and hard, light and dark) at once, from `themeVariants()`, with `PaletteCard.tsx` |
 | `entries/components/` | one sheet per file in `renderer/components/common/*.tsx`, named after the file |
-| `entries/patterns/` | compositions that are not a common component (9 sheets: project card, dossier plate and cells, trait rows, filter chips, resource links, section heads, toolbars, dialog form) |
+| `entries/patterns/` | compositions that are not a common component (12 sheets: project card, project table, pinned slider, dossier plate and cells, trait rows, filter chips, resource links, section heads, toolbars, dialog form, update dialog) |
 | `types.ts` | the `CatalogueEntry` and `Specimen` contract |
 | `catalogue.ts` | `import.meta.glob` over `entries/**/*.tsx`; adding a file is all the registration there is |
 | `styleguideModel.ts` | pure: entry checks, family order, index rail, mode frames, scroll spy, contrast table (`tests/apps/styleguideModel.test.ts`) |

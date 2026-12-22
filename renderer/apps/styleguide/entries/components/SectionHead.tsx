@@ -11,7 +11,7 @@ export const entry = {
   purpose: "The heading of a section inside a screen: a muted mono kicker led by an accent square, with an optional action on the right. It is a real heading element, so it can be the start of a section's outline.",
   useFor: [
     "The groups of the dashboard: Pinned (with an All projects link), Recent and Resources (with Add link).",
-    "The Pinned and Other projects groups of the projects grid, with a class for spacing.",
+    "The Pinned head of the Projects screen, which the slider draws itself, with the previous and next buttons at the end.",
     "The Site part of the edit dialog, as level 3, inside a form grid (className form-wide).",
   ],
   notFor: [
@@ -55,6 +55,6 @@ export const entry = {
   notes: [
     "The heading level is 2 by default. Screens use level 2 for their groups and level 3 inside a dialog or a form; level 4 is not used yet.",
     "hint (renderer/styles/base.css) is the small muted paragraph that explains a section or an empty state. text-muted is only the muted colour, for a single span or line of metadata.",
-    "className is for spacing on the row only, such as projects-group or form-wide; it never changes the heading.",
+    "className is for spacing on the row only, such as form-wide or projects-rail-title; it never changes the heading.",
   ],
 } satisfies CatalogueEntry;

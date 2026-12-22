@@ -57,5 +57,6 @@ export const entry = {
     "Keyboard: Arrow Down on the button opens the menu, arrows, Home and End move, Enter or Space picks, Escape closes and returns focus to the button.",
     "The menu is position absolute under the button, so leave room below it (or use placement \"above\" with room above). An empty option list disables the button.",
     "defaultOpen exists for this page only: it opens the menu without moving focus. Screens never pass it.",
+    "reveal scrolls the whole menu into view when the owner opens it, for a button inside a scroller. The Sort control in the Projects bar sets it, because the bar can sit low in the window and the menu would open below the fold.",
   ],
 } satisfies CatalogueEntry;

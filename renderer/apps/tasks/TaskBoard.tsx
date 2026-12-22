@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { closestCorners, DndContext, DragOverlay } from "@dnd-kit/core";
 import { TASK_STATUSES, type TaskStatus, type TaskView } from "../../../shared/tasks/tasks";
 import type { ProjectView } from "../../../shared/projects/view";
+import { prefersReducedMotion } from "../../utils/reducedMotion";
 import { BOARD_INSTRUCTIONS, boardAnnouncements } from "./boardAnnouncements";
 import { TaskCard } from "./TaskCard";
 import { TaskColumn } from "./TaskColumn";
@@ -23,8 +24,6 @@ interface Props {
   onDragActive?(active: boolean): void;
 }
 
-const reducedMotion = (): boolean => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /** Four columns side by side; a card moves by dragging it (or its grip with the keyboard). */
 export function TaskBoard({ all, columns, hiddenDone, onShowAllDone, projectsById, todayKey, onOpen, onAdd, onPlace, onDragActive }: Props) {
   const tasksById = useMemo(() => {
@@ -45,7 +44,7 @@ export function TaskBoard({ all, columns, hiddenDone, onShowAllDone, projectsByI
             receiving={activeId !== null && order[s].includes(activeId)} />
         ))}
       </div>
-      <DragOverlay dropAnimation={reducedMotion() ? null : undefined}>
+      <DragOverlay dropAnimation={prefersReducedMotion() ? null : undefined}>
         {lifted && <TaskCard task={lifted} project={projectOf(lifted)} todayKey={todayKey} onOpen={onOpen} overlay />}
       </DragOverlay>
     </DndContext>

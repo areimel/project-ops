@@ -33,7 +33,7 @@ export function ProjectsToolbar(p: Props) {
       <TextField className="projects-search" type="search" label="Search projects" hideLabel placeholder="Search projects"
         title={hint("projects.search")} value={p.query} onChange={p.onQuery} ref={p.searchRef}
         onKeyDown={(e) => { if (e.key === "Escape" && p.query) { e.stopPropagation(); p.onQuery(""); } }} />
-      <Dropdown className="projects-sort" label="Sort projects" buttonText={`Sort: ${sortLabel}`}
+      <Dropdown className="projects-sort" label="Sort projects" buttonText={`Sort: ${sortLabel}`} reveal
         options={SORT_OPTIONS} selected={p.sort} onSelect={p.onSort} />
       <div className="projects-layout"><Segmented label="Layout" options={LAYOUT_OPTIONS} value={p.layout} onChange={p.onLayout} /></div>
       <span className="label projects-count" aria-live="polite" title={`${p.shown} of ${p.total} projects shown`}>

@@ -1,0 +1,17 @@
+/* The pinned row (PinnedSlider.tsx), loaded after swiper/css. Tokens only. */
+.projects-pinned { min-width: 0; }
+/* The same values as the dashboard's section heads; the height holds while the buttons come and go. */
+.projects-pinned .section-head { min-height: var(--control-h); margin-bottom: var(--sp-3); }
+.projects-pinned-end { display: flex; align-items: center; gap: var(--sp-3); }
+.projects-pinned-nav { display: flex; gap: var(--sp-1); }
+.projects-pinned .icon-btn[aria-disabled="true"] { opacity: 0.45; }
+.projects-pinned .icon-btn[aria-disabled="true"]:hover { background: none; border-color: transparent; }
+
+/* Swiper clips at its padding edge: the padding and matching negative margin leave room for focus rings. */
+.projects-pinned .projects-pinned-swiper { min-width: 0; margin: calc(-1 * var(--sp-1)); padding: var(--sp-1); }
+.projects-pinned .swiper-wrapper { margin: 0; padding: 0; list-style: none; }
+/* 64px of the next card shows. One card alone takes the row, up to a cap. */
+.projects-pinned .swiper-slide { display: flex; width: min(600px, 100% - 64px); height: auto; }
+.projects-pinned .swiper-slide:only-child { width: min(900px, 100%); }
+/* Off-screen rendering would change the row's height as cards come into view. */
+.projects-pinned .projects-card { flex: 1; min-width: 0; content-visibility: visible; }

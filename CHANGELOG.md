@@ -23,6 +23,9 @@
 - A source's Test button shows what it would read before you save it; an address on this computer or a private network is refused
 - News items are a cache: they are not exported, and reset clears them; the news sources are exported
 - The footer is a status bar: the screen's count, when the data was last refreshed, a refresh button and the short version (vX.X.X); the app name and screen name leave it
+- Pinned projects sit in one row at the top of the Projects screen and on the dashboard: a slider of large cards with previous and next buttons, so pins no longer push the grid down
+- The search, sort and size bar sits directly above the grid and stays at the top while the grid scrolls; it and the filter rail change only the grid, and the counts leave pinned projects out
+- A search or filter that matches only pinned projects says so in the grid and points to the Pinned row; a tag or category clicked on a pinned card filters the grid and brings the bar to the top
 - The footer's refresh button rescans your projects, refreshes the usage meters and fetches the news, all at once; Last refreshed shows the oldest of the three, with each in its tooltip
 - Rescan leaves the sidebar's quick actions (F5 still rescans); the news strip's pause button sits right after its lead
 - Settings is split into pages (General, Projects, Appearance, Features, Plugins, News, Data, About, and one per plugin) with a sub-nav; General holds dark mode, the editor and terminal, close to tray and the update check
