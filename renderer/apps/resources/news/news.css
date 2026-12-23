@@ -16,7 +16,8 @@
 }
 .resources-news-row:last-child { border-bottom: 0; }
 .resources-news-row:hover { background: var(--hover); }
-.resources-news-kind { min-width: 0; }
+.resources-news-marks { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; }
+.resources-news-kind { min-width: 0; max-width: 100%; }
 .resources-news-kind .badge { max-width: 100%; color: var(--tone-text); border-color: var(--tone); }
 .resources-news-row.is-quiet .resources-news-kind .badge { border-color: var(--line); }
 .resources-news-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -41,8 +42,11 @@ button.resources-news-title:hover { color: var(--accent-text); }
 }
 /* The compact row (the dashboard cell): the kind sits above the title instead of beside it. */
 .resources-news-row.is-compact { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.resources-news-row.is-compact .resources-news-kind { justify-self: start; }
-@container (max-width: 420px) { .resources-news-row { grid-template-columns: minmax(0, 1fr); gap: 2px; } .resources-news-kind { justify-self: start; } }
+.resources-news-row.is-compact .resources-news-marks { flex-direction: row; flex-wrap: wrap; }
+@container (max-width: 420px) {
+  .resources-news-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .resources-news-marks { flex-direction: row; flex-wrap: wrap; }
+}
 
 /* ---- Sources dialog ---- */
 .resources-news-sources { display: flex; flex-direction: column; gap: var(--sp-5); }

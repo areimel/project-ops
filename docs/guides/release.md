@@ -2,7 +2,7 @@
 
 The runbook for publishing a new version so installed copies see it. The app's updater (`electron/features/update/`, through `electron-updater`) reads the **stable GitHub releases** of the repository named in `electron-builder.yml` (`publish`: `areimel/project-ops`, which `tests/brand.test.ts` keeps in step with `brand.links.source`). It finds the newest release that is not a draft or a pre-release, reads its `latest-linux.yml`, and compares that file's `version` with the running one (`app.getVersion()`, which is `package.json` `version`). So a release needs three things to match: the `package.json` version, the tag, and the `latest-linux.yml` attached to it.
 
-Note: `package.json` says `0.13.0`, the version the plugin system first shipped in (a plugin's `minAppVersion` is compared against it). Set `package.json` to the version you are releasing before every published release, or installed copies and plugins will compare against the wrong number.
+Note: `package.json` says `0.14.0`, the version the AI integration first ships in (a plugin's `minAppVersion` is compared against it). Set `package.json` to the version you are releasing before every published release, or installed copies and plugins will compare against the wrong number.
 
 ## Steps
 

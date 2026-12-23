@@ -6,7 +6,7 @@ export const THEME_LOCAL_ID = /^[a-z][a-z0-9-]{0,31}$/;
 /** Ids a plugin may not take: deep-link and command prefixes, and every app id (built-in and dev). */
 export const RESERVED_PLUGIN_IDS: readonly string[] = [
   "shell", "go", "settings", "home", "app", "plugins", "features",
-  "dashboard", "projects", "tasks", "resources", "styleguide",
+  "dashboard", "projects", "tasks", "resources", "chat", "styleguide", "ai",
 ];
 
 export const PLUGIN_LIMITS = {

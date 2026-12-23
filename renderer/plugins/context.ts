@@ -9,6 +9,7 @@ import { pluginsApi } from "../hooks/usePlugins";
 import { registerPluginCommand, registerPluginScreen, registerSettingsSection, droppedKeysOf } from "../shell/registry/appRegistry";
 import { CREDITS } from "../utils/credits";
 import { errorMessage } from "../utils/errorMessage";
+import { createPluginAi } from "./aiBridge";
 import { toPluginProject, toPluginTask } from "./apiModel";
 import { PluginBoundary } from "./PluginBoundary";
 import type { Disposers } from "./runtimeModel";
@@ -101,6 +102,7 @@ export function createContextFactory(shell: ShellBridge) {
       },
       projects: listing("projects:list", "projects:changed", toPluginProject),
       tasks: listing("tasks:list", "tasks:changed", toPluginTask),
+      ai: createPluginAi(owner.id, disposers),
       onDispose(fn: () => void): () => void {
         need(typeof fn === "function", "onDispose needs a function.");
         if (!live()) return noop;

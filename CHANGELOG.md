@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- AI (off by default): switch it on in Settings > Features, then add a connection in Settings > AI: your own server (Unsloth Studio, Ollama, LM Studio or any OpenAI-compatible one), or OpenRouter, DeepSeek, Anthropic, OpenAI or Google with your API key; each job can use its own model, and keys are stored encrypted and never shown again
+- A Chat screen (Settings > Features > AI chat) with an assistant that can look up your projects, tasks, news and services, changes nothing, and keeps your conversations
+- An AI news agent (Settings > Features > AI news agent) scores news for how much it matters to you, with a short summary; "For you" hides the noise, and alerts show on the dashboard and the Resources badge
+- The news agent writes a daily report at the hour you pick in Settings > AI, and Research on a story reads its article and writes a brief with numbered sources
+- Plugins can ask your model for text (`ctx.ai`); an AI job sends its text to the provider of the profile it uses, and chats, assessments and reports are not exported
 - Plugins: a plugin is a folder in the app's data folder. Settings > Plugins installs one from a folder, switches it on or off without a restart, removes it, and opens the plugins folder; a plugin that only adds themes works at once
 - A theme pack plugin is included in the repository (`plugins/theme-pack`): Solarized, Tokyo Night, Rosé Pine and Everforest, each light and dark, soft and hard; install it from its folder, then pick the themes in Settings > Appearance
 - A plugin that runs code can add a screen, commands and a settings section. Restricted mode is on by default and keeps every such plugin from running; turning it off and switching a plugin on each ask first, and a plugin that gains code in an update is switched off until you allow it

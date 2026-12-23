@@ -1,0 +1,62 @@
+/* The AI News Agent's parts: importance marks, the daily report and the research note. A research tool, not a
+   chat: dense, sourced, tone only where it means something. Tokens only; classes start with resources-news. */
+
+/* ---- Marks ---- */
+.resources-news-importance { max-width: 100%; }
+.resources-news-importance .badge { color: var(--tone-text); border-color: var(--tone); }
+.resources-news-importance.is-alert .badge { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
+.resources-news-importance.tone-muted .badge { border-color: transparent; padding-inline: 0; }
+.resources-news-summary.is-agent { -webkit-line-clamp: 3; color: var(--text); }
+.resources-news-research-btn.btn { font-size: var(--fs-xs); min-height: 0; height: auto; padding-block: 0; }
+.resources-news-agent { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-sm); }
+.resources-news-failure { margin: 0; color: var(--danger-text); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.resources-news-noise { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); }
+
+/* ---- Daily report ---- */
+.resources-news-report { container-type: inline-size; }
+.resources-news-report:hover { border-color: var(--line); }
+.resources-news-report-day { color: var(--text); }
+.resources-news-report-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.resources-news-report-body { display: flex; flex-direction: column; gap: var(--sp-4); }
+/* Section names in a gutter as wide as the list's kind column, so the report and the list share one left edge. */
+.resources-news-report-row { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); align-items: start; gap: var(--sp-3); }
+.resources-news-report-row > :last-child { grid-column: 2; }
+.resources-news-report-section { padding-top: var(--sp-3); border-top: var(--line-w) solid var(--line); }
+.resources-news-report-section .section-head { grid-column: 1; margin: 0; }
+.resources-news-report-section.is-urgent .kicker { color: var(--danger-text); }
+.resources-news-report-section.is-urgent .kicker::before { background: var(--danger); }
+.resources-news-report-lead { max-width: 68ch; font-size: var(--fs-lg); line-height: var(--lh-body); }
+.resources-news-report-list { display: flex; flex-direction: column; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.resources-news-report-entry { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.resources-news-report-section.is-urgent .resources-news-report-entry { padding-left: var(--sp-3); box-shadow: inset var(--select-bar) 0 0 var(--danger); }
+.resources-news-report-headline { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; overflow-wrap: anywhere; }
+button.resources-news-report-headline { cursor: pointer; }
+button.resources-news-report-headline:hover { color: var(--accent-text); }
+.resources-news-report-summary { max-width: 80ch; color: var(--text-muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.resources-news-report-foot { gap: var(--sp-3); padding-inline: var(--sp-4); color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
+.resources-news-report-fallback { color: var(--accent-text); }
+.resources-news-report-actions { display: inline-flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+@container (max-width: 640px) {
+  .resources-news-report-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+  .resources-news-report-row > :last-child, .resources-news-report-section .section-head { grid-column: 1; }
+}
+
+/* ---- Research note ---- */
+.resources-news-research-wait { display: flex; align-items: center; gap: var(--sp-3); }
+.resources-news-research-brief { max-width: 70ch; line-height: var(--lh-body); user-select: text; }
+.resources-news-research-brief .chat-markdown :where(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--sp-2); color: var(--text-muted); font-family: var(--label-font); font-size: var(--label-size);
+  font-weight: var(--label-weight); letter-spacing: var(--label-track); text-transform: uppercase;
+}
+.resources-news-research-state { align-self: center; }
+.resources-news-research-sources { display: flex; flex-direction: column; gap: var(--sp-2); padding-top: var(--sp-3); border-top: var(--line-w) solid var(--line); }
+.resources-news-research-sources ol { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
+.resources-news-research-sources li { display: flex; align-items: baseline; gap: var(--sp-2); min-width: 0; overflow-wrap: anywhere; }
+.resources-news-research-n { flex: none; color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
+.resources-news-research-source { padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Under the kind badge, lined up with it (past its 12px icon). */
+.resources-news-row:not(.is-compact) .resources-news-marks .resources-news-importance { margin-left: calc(12px + var(--sp-1)); }
+@container (max-width: 420px) { .resources-news-row:not(.is-compact) .resources-news-marks .resources-news-importance { margin-left: 0; } }
+/* One hairline table: the wrappers the markdown renderer puts around it draw nothing. */
+.resources-news-research-brief .chat-markdown div:has(table) { border: 0; padding: 0; background: none; }
+.resources-news-report .card-header:last-child { border-bottom: 0; }

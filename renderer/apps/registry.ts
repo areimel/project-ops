@@ -1,3 +1,4 @@
+import { chat } from "./chat";
 import { dashboard } from "./dashboard";
 import { projects } from "./projects";
 import { resources } from "./resources";
@@ -6,7 +7,7 @@ import { tasks } from "./tasks";
 import type { AppDefinition } from "./types";
 
 /** The apps every build has. The first app is the home screen. */
-export const BASE_APPS: AppDefinition[] = [dashboard, projects, tasks, resources];
+export const BASE_APPS: AppDefinition[] = [dashboard, projects, tasks, resources, chat];
 
-/** Dev-only apps. They go last so Ctrl/Cmd+1..4 never move, and they are absent from release builds. */
+/** Dev-only apps. They go last so Ctrl/Cmd+1..5 never move, and they are absent from release builds. */
 export const DEV_APPS: AppDefinition[] = [styleguide];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PluginContext, PluginProject, PluginTask } from "../../plugin-api/index";
+import type { PluginAi, PluginContext, PluginProject, PluginTask } from "../../plugin-api/index";
 import type { createContextFactory } from "../../renderer/plugins/context";
 import type { toPluginProject, toPluginTask } from "../../renderer/plugins/apiModel";
 import type { UiKit } from "../../renderer/plugins/uiKit";
@@ -19,6 +19,8 @@ const _task = yes<TaskView extends PluginTask ? true : false>();
 const _mapP = yes<Equal<ReturnType<typeof toPluginProject>, PluginProject>>();
 const _mapT = yes<Equal<ReturnType<typeof toPluginTask>, PluginTask>>();
 
+const _ai = yes<Equal<Built["ai"], PluginAi>>();
+
 const NAMES = [
   "Button", "IconButton", "Icon", "Badge", "Card", "CardHeader", "CardBody", "CardFooter", "EmptyState", "Field",
   "TextField", "TextArea", "Switch", "Checkbox", "Dropdown", "SectionHead", "Toolbar", "Spinner", "iconNames",
@@ -27,7 +29,7 @@ const _names = yes<Equal<keyof PluginContext["ui"], (typeof NAMES)[number]>>();
 
 describe("the plugin API typings", () => {
   it("match what the runtime builds (checked by the compiler)", () => {
-    void [_built, _ui, _keys, _project, _task, _mapP, _mapT, _names];
+    void [_built, _ui, _keys, _project, _task, _mapP, _mapT, _names, _ai];
     expect(NAMES).toHaveLength(19);
   });
 });

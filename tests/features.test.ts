@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { FEATURES, featureRows, healFeatures, isFeatureOn } from "../shared/features";
 
 describe("FEATURES", () => {
-  it("lists the five features in order, with unique ids", () => {
+  it("lists the eight features in order, with unique ids", () => {
     const ids = FEATURES.map((f) => f.id);
-    expect(ids).toEqual(["tasks", "resources", "news", "usage", "community-plugins"]);
+    expect(ids).toEqual(["tasks", "resources", "news", "usage", "ai", "ai-chat", "ai-news", "community-plugins"]);
     expect(new Set(ids).size).toBe(ids.length);
   });
   it("only depends on known ids, without a cycle", () => {
@@ -79,7 +79,9 @@ describe("featureRows", () => {
     const rows = featureRows({});
     expect(rows.map((r) => r.def.id)).toEqual(FEATURES.map((f) => f.id));
     expect(rows.map((r) => r.value)).toEqual(FEATURES.map((f) => f.default));
-    expect(rows.every((r) => r.blockedBy === null)).toBe(true);
+    // AI is off by default, so the two features that need it are blocked by it; nothing else is blocked.
+    expect(rows.filter((r) => r.blockedBy !== null).map((r) => [r.def.id, r.blockedBy])).toEqual([["ai-chat", "AI"], ["ai-news", "AI"]]);
+    expect(featureRows({ ai: true }).every((r) => r.blockedBy === null)).toBe(true);
     expect(featureRows({ "community-plugins": true }).at(-1)).toMatchObject({ on: true, value: true });
   });
 });

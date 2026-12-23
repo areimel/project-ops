@@ -1,6 +1,6 @@
 # Add another app (a new screen)
 
-Project Ops has four built-in apps, `dashboard` (the home screen), `projects` (the grid), `tasks` (the kanban board) and `resources` (links, usage meters and news), plus a dev-only screen, `styleguide` (`docs/guides/styleguide.md`). An app is a folder in `renderer/apps/` plus one entry in `BASE_APPS`; the sidebar, the command palette, the native menu and the shortcut help are generated from it. Every app gets a link in the sidebar (a count badge comes from `renderer/shell/navBadges.ts`), a Go menu entry and a `Ctrl/Cmd+1..9` shortcut (`goCommands` in `shared/commands.ts`), in the order of the list the shell shows. There is no home index and no switch in the title bar: the first app (`dashboard`) is where the wordmark and `project-ops://home` go.
+Project Ops has five built-in apps, `dashboard` (the home screen), `projects` (the grid), `tasks` (the kanban board), `resources` (links, usage meters and news) and `chat` (the AI assistant, shown while the `ai-chat` feature is on), plus a dev-only screen, `styleguide` (`docs/guides/styleguide.md`). An app is a folder in `renderer/apps/` plus one entry in `BASE_APPS`; the sidebar, the command palette, the native menu and the shortcut help are generated from it. Every app gets a link in the sidebar (a count badge comes from `renderer/shell/navBadges.ts`), a Go menu entry and a `Ctrl/Cmd+1..9` shortcut (`goCommands` in `shared/commands.ts`), in the order of the list the shell shows. There is no home index and no switch in the title bar: the first app (`dashboard`) is where the wordmark and `project-ops://home` go.
 
 The list the shell shows is not a constant. `renderer/shell/registry/appRegistry.ts` is a small store: the built-in apps whose `feature` is on (`BASE_APPS`), then the screens that plugins have registered (by plugin name; they use the numbers after the built-in ones), then `DEV_APPS`. Components read it through `useApps()`; code outside React uses `getApps()`. `APPS` no longer exists. At most 20 apps are shown in all (the native menu takes no more). A screen that a plugin adds is not written like the steps below: it is `ctx.screens.register` (`docs/guides/write-a-plugin.md`), and its app id is the plugin id, which is why an app id here must never be a plugin id: `RESERVED_PLUGIN_IDS` in `shared/plugins/limits.ts` lists every built-in and dev app id, and a new app's id must be added to it.
 
@@ -18,7 +18,7 @@ The example id is `habits`. It must match `^[a-z][a-z0-9-]{0,31}$` and is also t
 | `renderer/components/common/Icon.tsx` | one path in `PATHS` for the app icon |
 | `renderer/apps/registry.ts` | one import and one array entry, in `BASE_APPS` (or `DEV_APPS`, see below) |
 | `shared/plugins/limits.ts` | the id in `RESERVED_PLUGIN_IDS`, so no plugin can take it (`tests/registry.test.ts` fails when an app id is missing from it) |
-| `tests/registry.test.ts` | the first test expects `BASE_APPS` ids to equal `["dashboard", "projects", "tasks", "resources"]` exactly, the second `DEV_APPS` to equal `["styleguide"]`; update the one you changed |
+| `tests/registry.test.ts` | the first test expects `BASE_APPS` ids to equal `["dashboard", "projects", "tasks", "resources", "chat"]` exactly, the second `DEV_APPS` to equal `["styleguide"]`; update the one you changed |
 
 ## Steps
 

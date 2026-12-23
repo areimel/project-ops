@@ -35,3 +35,8 @@
 .field-control { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
 .field-hint { font-size: var(--fs-sm); color: var(--text-muted); }
 
+/* TokenField: a saved secret as a ruled row, or the entry field with its help. */
+.token-field { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3); border: var(--line-w) solid var(--line); }
+.token-field-saved { font-family: var(--font-mono); font-size: var(--fs-sm); }
+.token-field-entry { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+.token-field-entry .text-field { align-self: stretch; }

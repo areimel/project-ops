@@ -1,11 +1,14 @@
 import { Button } from "../../../components/common/Button";
 import { MosaicCell } from "../../../components/common/Mosaic";
+import { useNewsAssessments } from "../../../hooks/useAiNews";
 import { useAttempt } from "../../../hooks/useAttempt";
+import { useFeature } from "../../../hooks/useFeatures";
 import { useNewsFeed } from "../../../hooks/useNews";
 import { useNow } from "../../../hooks/useNow";
 import { PanelHint, type PanelSpan } from "../../dashboard/PanelParts";
 import "../../dashboard/panels.css";
-import { moreCount, previewItems } from "./newsModel";
+import { byImportance } from "./aiNewsModel";
+import { moreCount, orderNews, PREVIEW_CAP, previewItems } from "./newsModel";
 import { NewsItemRow } from "./NewsItemRow";
 import "./news.css";
 
@@ -14,7 +17,9 @@ export function NewsPreview({ span, narrowSpan, onOpenNews }: PanelSpan & { onOp
   const { feed, status, error, open, reload } = useNewsFeed();
   const attempt = useAttempt();
   const now = useNow([feed]);
-  const shown = previewItems(feed.items);
+  // Without scores (the agent off) every item is unscored and the order is the plain one.
+  const scores = useNewsAssessments(useFeature("ai-news"));
+  const shown = scores.size > 0 ? byImportance(orderNews(feed.items), scores).slice(0, PREVIEW_CAP) : previewItems(feed.items);
   const more = moreCount(feed.items);
   return (
     <MosaicCell label="News" span={span} narrowSpan={narrowSpan}
@@ -26,7 +31,7 @@ export function NewsPreview({ span, narrowSpan, onOpenNews }: PanelSpan & { onOp
       ) : (
         <>
           <ul className="resources-news-list" aria-label="News">
-            {shown.map((i) => <NewsItemRow key={i.id} item={i} now={now} seenAt={feed.seenAt} compact onOpen={(id) => void attempt(() => open(id))} />)}
+            {shown.map((i) => <NewsItemRow key={i.id} item={i} now={now} seenAt={feed.seenAt} compact assessment={scores.get(i.id)} onOpen={(id) => void attempt(() => open(id))} />)}
           </ul>
           {more > 0 && <PanelHint>+{more} more</PanelHint>}
         </>

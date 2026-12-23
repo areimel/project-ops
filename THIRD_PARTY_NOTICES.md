@@ -76,6 +76,84 @@ Reads the RSS and Atom feeds of the News section. MIT licensed, Copyright (c) 20
 
 Reads the web pages of the News section's scraped sources. MIT licensed, Copyright 2019 Tao Qiufeng.
 
+## ai
+
+The Vercel AI SDK (`ai`): every model call, and the chat's message stream. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## @ai-sdk/react
+
+The chat screen's state (`useChat`). Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## @ai-sdk/openai-compatible
+
+Local servers, OpenRouter and DeepSeek. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## @ai-sdk/anthropic
+
+Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## @ai-sdk/openai
+
+Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## @ai-sdk/google
+
+Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## zod
+
+The shapes of the chat's tools and of the news agent's structured answers. MIT licensed, Copyright (c) 2025 Colin McDonnell.
+
+## AI Elements
+
+The chat screen's components in `renderer/apps/chat/elements/` are copied from Vercel AI Elements (https://ai-sdk.dev/elements) and changed (`elements/README.md` lists how). Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## shadcn/ui
+
+The primitives in `renderer/apps/chat/ui/` and `lib/` follow shadcn/ui (https://github.com/shadcn-ui/ui). MIT licensed, Copyright (c) 2023 shadcn.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## streamdown
+
+Draws the model's markdown. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## remend
+
+Completes unfinished markdown, as Streamdown does, when links are counted. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2023 Vercel, Inc.
+
+## unified and remark
+
+`unified`, `remark-parse`, `remark-gfm` and `remark-rehype` parse a stored chat answer to find its links. MIT licensed, Copyright (c) Titus Wormer.
+
+## use-stick-to-bottom
+
+Keeps the chat at its newest message. MIT licensed, Copyright (c) 2024 - present StackBlitz.
+
+## Radix Collapsible
+
+`@radix-ui/react-collapsible` (tool and reasoning blocks in the chat). MIT licensed, Copyright (c) 2022 WorkOS.
+
+## class-variance-authority
+
+Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Copyright 2022 Joe Bell.
+
+## clsx
+
+MIT licensed, Copyright (c) Luke Edwards.
+
+## tailwind-merge
+
+MIT licensed, Copyright (c) 2021 Dany Castillo.
+
+## Tailwind CSS
+
+Generates the chat screen's styles at build time (`tailwindcss`, `@tailwindcss/vite`); the generated CSS ships in the app. MIT licensed, Copyright (c) Tailwind Labs, Inc.
+
 ## Gruvbox colour palette
 
 The Gruvbox theme's colours come from the Gruvbox palette (https://github.com/morhetz/gruvbox). MIT licensed, Copyright (c) 2012 Pavel Pertsev.

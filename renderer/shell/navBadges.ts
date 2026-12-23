@@ -23,11 +23,15 @@ export interface NavBadgeInput {
   tasks: ReturnType<typeof tasksIntel>;
   services: readonly ServiceView[];
   news: readonly NewsItemView[];
+  /** How many alert items count (`alertItems` in aiNewsModel.ts, as the dashboard rows do). */
+  alerts?: number;
 }
+
+const alertTitle = (n: number): string => (n > 0 ? plural(n, "news alert", "news alerts") : "");
 
 /** One badge per app id; null when the app has nothing to show. */
 export function navBadges(input: NavBadgeInput): Record<string, NavBadge | null> {
-  const { attention, projects, tasks, services, news } = input;
+  const { attention, projects, tasks, services, news, alerts = 0 } = input;
 
   const missing = projects.filter((p) => p.missing).length;
   const over = services.filter((s) => serviceLevel(s) === "over").length;
@@ -52,11 +56,11 @@ export function navBadges(input: NavBadgeInput): Record<string, NavBadge | null>
         : null,
     [RESOURCES_APP_ID]: over + incidents > 0
       ? {
-        count: over + incidents, tone: "danger",
-        title: [over > 0 ? `${over} over limit` : "", incidents > 0 ? plural(incidents, "incident", "incidents") : ""].filter(Boolean).join(", "),
+        count: over + incidents + alerts, tone: "danger",
+        title: [over > 0 ? `${over} over limit` : "", incidents > 0 ? plural(incidents, "incident", "incidents") : "", alertTitle(alerts)].filter(Boolean).join(", "),
       }
-      : near > 0
-        ? { count: near, tone: "accent", title: `${near} near limit` }
+      : near + alerts > 0
+        ? { count: near + alerts, tone: "accent", title: [alertTitle(alerts), near > 0 ? `${near} near limit` : ""].filter(Boolean).join(", ") }
         : null,
   };
 }

@@ -12,7 +12,7 @@ export interface FeatureDef {
   removeBy?: string;              // experimental only: YYYY-MM-DD; a test fails after it
 }
 
-export type FeatureId = "tasks" | "resources" | "news" | "usage" | "community-plugins";
+export type FeatureId = "tasks" | "resources" | "news" | "usage" | "ai" | "ai-chat" | "ai-news" | "community-plugins";
 export type FeatureOverrides = Record<string, boolean>;
 
 export const FEATURES: readonly FeatureDef[] = [
@@ -20,6 +20,9 @@ export const FEATURES: readonly FeatureDef[] = [
   { id: "resources", name: "Resources", description: "Your links, services and news, on their own screen.", stage: "stable", default: true, dependsOn: [] },
   { id: "news", name: "News", description: "Status and release news from the sources you pick.", stage: "stable", default: true, dependsOn: ["resources"] },
   { id: "usage", name: "Usage meters", description: "Usage meters and renewals for the services you pay for.", stage: "stable", default: true, dependsOn: ["resources"] },
+  { id: "ai", name: "AI", description: "Connect language models, local or hosted, for the features below and for plugins. Set up in Settings > AI.", stage: "stable", default: false, dependsOn: [] },
+  { id: "ai-chat", name: "AI chat", description: "A Chat screen with an assistant that can look up your projects, tasks, news and services.", stage: "stable", default: false, dependsOn: ["ai"] },
+  { id: "ai-news", name: "AI news agent", description: "Scores news for relevance and importance, researches a story and writes a daily report.", stage: "stable", default: false, dependsOn: ["ai", "news"] },
   {
     id: "community-plugins", name: "Community plugins",
     description: "Browse and install plugins from the community list. Its downloads have not run against the live site yet.",

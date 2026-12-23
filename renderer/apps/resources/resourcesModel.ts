@@ -2,11 +2,11 @@
 // no DOM, and nothing reads the clock (`now` is a parameter).
 import type { IconName } from "../../components/common/Icon";
 import type { Meter, MeterPeriod, ServiceView } from "../../../shared/usage/services";
+import { meterLevel, meterPercent, type MeterLevel } from "../../../shared/usage/meters";
 import { plural } from "../../utils/plural";
 import { timeAgo } from "../../utils/timeAgo";
 
 export const RESOURCES_APP_ID = "resources";
-export const WARN_AT = 0.8;
 export const RENEWAL_SOON_DAYS = 30;
 
 const HOUR = 3_600_000;
@@ -15,20 +15,7 @@ const NBSP = " ";
 
 // ---- meters
 
-export type MeterLevel = "none" | "ok" | "warn" | "over";
-
-/** none = no limit or nothing used yet; warn from 80 % of the limit, over from 100 %. */
-export function meterLevel(m: Pick<Meter, "used" | "limit">): MeterLevel {
-  if (m.used === null || m.limit === null || m.limit <= 0) return "none";
-  const ratio = m.used / m.limit;
-  return ratio >= 1 ? "over" : ratio >= WARN_AT ? "warn" : "ok";
-}
-
-/** Whole percent used (over 100 when over the limit); null without a limit or a value. */
-export function meterPercent(m: Pick<Meter, "used" | "limit">): number | null {
-  if (m.used === null || m.limit === null || m.limit <= 0) return null;
-  return Math.round((m.used / m.limit) * 100);
-}
+export { WARN_AT, meterLevel, meterPercent, type MeterLevel } from "../../../shared/usage/meters";
 
 /** The bar's fill, 0 to 1. */
 export const meterFill = (m: Pick<Meter, "used" | "limit">): number => Math.min(1, Math.max(0, (meterPercent(m) ?? 0) / 100));

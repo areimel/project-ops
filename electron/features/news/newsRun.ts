@@ -33,6 +33,20 @@ let firstTimer: ReturnType<typeof setTimeout> | null = null;
 let tickTimer: ReturnType<typeof setInterval> | null = null;
 let unsubSettings: (() => void) | null = null;
 
+const finished = new Set<() => void>();
+
+/** Called after each refresh, full or single, that ran to its end (not after a superseded one or a test). */
+export function onRefreshFinished(listener: () => void): () => void {
+  finished.add(listener);
+  return () => { finished.delete(listener); };
+}
+
+function tellFinished(): void {
+  for (const listener of finished) {
+    try { listener(); } catch (e) { log.warn("news", "A step after the refresh failed.", e instanceof Error ? e.message : String(e)); }
+  }
+}
+
 export const refreshState = (): NewsRefreshState => ({ ...state });
 
 function setState(patch: Partial<NewsRefreshState>): void {
@@ -147,6 +161,7 @@ async function run(list: NewsSourceRecord[], full: boolean): Promise<void> {
     const failed = ends.find((r): r is PromiseRejectedResult => r.status === "rejected");
     if (failed) throw failed.reason;
     if (full && current()) { state = { ...state, lastRunAt: Date.now() }; setState({ nextRunAt: schedule() }); }
+    if (current()) tellFinished();
   } catch (e) {
     if (!isSuperseded(e)) throw e;
   } finally {

@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { brand } from "./shared/brand";
@@ -17,6 +18,8 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    // Only renderer/apps/chat uses it (tailwind.css there: no preflight, classes scanned in that folder only).
+    tailwindcss(),
     // The Content-Security-Policy is a response header set by the main process (shared/csp.ts), not a <meta> tag.
     {
       name: "app-title",

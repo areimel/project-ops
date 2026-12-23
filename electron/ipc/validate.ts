@@ -1,3 +1,4 @@
+import { isAiRequestId } from "../../shared/ai/request";
 import { isRecordId } from "../../shared/collections/base";
 import { isPluginId } from "../../shared/plugins/limits";
 import type { Check } from "./handle";
@@ -26,6 +27,7 @@ export const v: {
   object<S extends Record<string, Check<unknown>>>(shape: S): Check<{ [K in keyof S]: ReturnType<S[K]> }>;
   recordId: Check<string>;            // isRecordId
   pluginId: Check<string>;            // isPluginId
+  aiRequestId: Check<string>;         // isAiRequestId
   raw: Check<unknown>;                // only for payloads that go straight into a heal()
 } = {
   none: (a) => {
@@ -63,5 +65,6 @@ export const v: {
   },
   recordId: (x, at) => (isRecordId(x) ? x : bad(at, "a record id")),
   pluginId: (x, at) => (isPluginId(x) ? x : bad(at, "a plugin id")),
+  aiRequestId: (x, at) => (isAiRequestId(x) ? x : bad(at, "a request id")),
   raw: (x) => x,
 };

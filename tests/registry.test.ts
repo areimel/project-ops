@@ -10,23 +10,29 @@ const all = () => visibleApps(BASE_APPS, DEV_APPS, () => true, []);
 const withFlags = (o: FeatureOverrides) => visibleApps(BASE_APPS, DEV_APPS, (id: FeatureId) => isFeatureOn(id, o), []);
 
 describe("app registry", () => {
-  it("has the dashboard first (the home screen), then projects, tasks and resources", () => {
-    expect(BASE_APPS.map((a) => a.id)).toEqual(["dashboard", "projects", "tasks", "resources"]);
+  it("has the dashboard first (the home screen), then projects, tasks, resources and chat", () => {
+    expect(BASE_APPS.map((a) => a.id)).toEqual(["dashboard", "projects", "tasks", "resources", "chat"]);
   });
   it("lists the dev-only apps separately", () => {
     expect(DEV_APPS.map((a) => a.id)).toEqual(["styleguide"]);
   });
-  it("marks tasks and resources with their feature, and no other built-in", () => {
+  it("marks tasks, resources and chat with their feature, and no other built-in", () => {
     const by = Object.fromEntries(BASE_APPS.map((a) => [a.id, a.feature]));
-    expect(by).toEqual({ dashboard: undefined, projects: undefined, tasks: "tasks", resources: "resources" });
+    expect(by).toEqual({ dashboard: undefined, projects: undefined, tasks: "tasks", resources: "resources", chat: "ai-chat" });
   });
   it("keeps the base apps first, then the dev apps", () => {
     expect(all().map((a) => a.id)).toEqual([...BASE_APPS, ...DEV_APPS].map((a) => a.id));
   });
   it("drops an app whose feature is off, and Go numbers follow", () => {
     const apps = visibleApps(BASE_APPS, DEV_APPS, (id) => id !== "tasks", []);
-    expect(apps.map((a) => a.id)).toEqual(["dashboard", "projects", "resources", "styleguide"]);
+    expect(apps.map((a) => a.id)).toEqual(["dashboard", "projects", "resources", "chat", "styleguide"]);
     expect(goCommands(apps).find((c) => c.id === "go.resources")?.accelerator).toBe("CmdOrCtrl+3");
+  });
+  it("shows Chat only with AI and AI chat on, as the fifth screen", () => {
+    expect(withFlags({}).map((a) => a.id)).not.toContain("chat");
+    expect(withFlags({ "ai-chat": true }).map((a) => a.id)).not.toContain("chat");
+    const apps = withFlags({ ai: true, "ai-chat": true });
+    expect(goCommands(apps).find((c) => c.id === "go.chat")?.accelerator).toBe("CmdOrCtrl+5");
   });
   it("hides the commands of a feature that is off", () => {
     const res = (o: FeatureOverrides) => withFlags(o).find((a) => a.id === "resources");

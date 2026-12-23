@@ -1,0 +1,59 @@
+/* Tailwind, for the chat screen only (AI Elements are written in it).
+   - No preflight: only the theme and the utilities are imported; chat.css has the little reset they need.
+   - source(none) + @source: classes are generated from this folder's code only.
+   - The utilities sit inside :where(.chat-root), so none of them applies outside the chat screen, and they are
+     not in a cascade layer: the app's CSS is unlayered and would beat any layered rule. A utility has one
+     class of specificity, so it wins over the app's element rules (button, a, h1, svg) and over chat.css. */
+@layer theme;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./chat.css";
+
+:where(.chat-root) {
+  @tailwind utilities source(none);
+}
+
+@source "./**/*.{ts,tsx}";
+
+/* The bridge: shadcn's names onto the app's semantic tokens, so every theme and variant applies by itself.
+   `reference` emits no variables of its own; `inline` writes the app's var() into each utility. */
+@theme inline reference {
+  --color-*: initial;   /* no default palette: a class such as text-zinc-500 generates nothing */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--text-muted);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-primary-text: var(--accent-text);
+  --color-secondary: var(--surface-raised);
+  --color-secondary-foreground: var(--text);
+  --color-accent: var(--surface-raised);   /* shadcn's hover surface, not the app's accent */
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--danger-ink);
+  --color-destructive-text: var(--danger-text);
+  --color-success: var(--success);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-control: var(--control-border);
+  --color-ring: var(--focus);
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-mono);
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-md);
+}

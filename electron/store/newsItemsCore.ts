@@ -38,10 +38,17 @@ const sameItem = (a: NewsItem, b: NewsItem): boolean =>
 export function replaceSourceItemsIn(db: DatabaseSync, sourceId: string, items: readonly NewsItem[]): boolean {
   const have = new Map(itemsOfIn(db, sourceId).map((i) => [i.id, i]));
   if (have.size === items.length && items.every((i) => { const h = have.get(i.id); return h !== undefined && sameItem(h, i); })) return false;
+  // A kept item is updated in place, never deleted and re-inserted: its assessment would cascade away with it.
+  const keep = new Set(items.map((i) => i.id));
+  const set = COLS.split(", ").slice(1).map((c) => `${c} = excluded.${c}`).join(", ");
   transaction(db, () => {
-    db.prepare("DELETE FROM news_items WHERE source_id = ?").run(sourceId);
-    const ins = db.prepare(`INSERT OR REPLACE INTO news_items (${COLS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-    for (const i of items) ins.run(i.id, sourceId, i.guid, i.title, i.url, i.summary, i.kind, i.state, i.publishedAt, i.fetchedAt);
+    const del = db.prepare("DELETE FROM news_items WHERE id = ?");
+    for (const id of have.keys()) if (!keep.has(id)) del.run(id);
+    const put = db.prepare(`INSERT INTO news_items (${COLS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ${set}`);
+    // A verdict given while an incident was open is stale once it is over (and the reverse): it is scored again.
+    const stale = db.prepare("DELETE FROM news_assessments WHERE item_id = ?");
+    for (const i of items) if (have.has(i.id) && have.get(i.id)!.state !== i.state) stale.run(i.id);
+    for (const i of items) put.run(i.id, sourceId, i.guid, i.title, i.url, i.summary, i.kind, i.state, i.publishedAt, i.fetchedAt);
   });
   return true;
 }
